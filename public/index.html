@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="doc-title">Qi ISC · إدارة الثغرات</title>
+  <link rel="stylesheet" href="/styles.css?v=20261014d" />
+  <link rel="icon" href="/logo.png" />
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="n-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="n-assets" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+    <symbol id="n-shield" viewBox="0 0 24 24"><path d="M12 3 3 7v5c0 5 5 8 9 10 4-2 9-5 9-10V7zM12 8v5M12 17h.01"/></symbol>
+    <symbol id="n-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="n-report" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="n-tools" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="n-sync" viewBox="0 0 24 24"><path d="M20 7a9 9 0 0 0-15-2L3 7M3 3v4h4M4 17a9 9 0 0 0 15 2l2-2M21 21v-4h-4"/></symbol>
+    <symbol id="n-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="n-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="n-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="n-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#view" id="skip-link">انتقل إلى المحتوى</a>
+  <button class="nav-backdrop" id="nav-backdrop" type="button" tabindex="-1" aria-label="إغلاق القائمة" hidden></button>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <div class="logo">
+        <span class="logo-mark"><img src="/logo.png" alt="Qi ISC" /></span>
+        <div class="logo-text"><span class="logo-org-main">Qi ISC <span class="brand-separator">/</span> CVEM</span><span class="logo-sub" id="logo-sub">إدارة الثغرات الأمنية</span></div>
+        <button class="icon-btn mobile-nav-close" id="nav-close" type="button" aria-label="إغلاق القائمة"><svg><use href="#n-close"/></svg></button>
+      </div>
+      <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+        <span class="nav-label" id="nav-label">مساحة العمل</span>
+        <a href="#dashboard" data-tab="dashboard" class="nav-item active"><svg><use href="#n-dashboard"/></svg><span id="nav-dashboard">نظرة عامة</span></a>
+        <a href="#assets" data-tab="assets" class="nav-item"><svg><use href="#n-assets"/></svg><span id="nav-assets">الأصول والتقنيات</span></a>
+        <a href="#exposure" data-tab="exposure" class="nav-item"><svg><use href="#n-shield"/></svg><span id="nav-exposure">الثغرات على أصولك</span></a>
+        <a href="#testing" data-tab="testing" class="nav-item"><svg><use href="#n-shield"/></svg><span id="nav-testing">مركز الفحص</span></a>
+        <a href="#cves" data-tab="cves" class="nav-item"><svg><use href="#n-database"/></svg><span id="nav-cves">قاعدة الثغرات</span></a>
+        <a href="#reports" data-tab="reports" class="nav-item"><svg><use href="#n-report"/></svg><span id="nav-reports">التقارير</span></a>
+        <div class="nav-divider"></div>
+        <details class="nav-tools" id="nav-tools">
+          <summary><svg><use href="#n-tools"/></svg><span id="nav-tools-label">أدوات متقدمة</span><svg class="nav-caret"><use href="#n-chevron"/></svg></summary>
+          <div class="nav-tools-body">
+            <a href="#assets/containers" data-tab="asset-containers" class="nav-item"><span id="nav-containers">الحاويات الرئيسية</span></a>
+            <a href="#topology" data-tab="topology" class="nav-item"><span id="nav-topology">البنية التحتية</span></a>
+            <a href="#cves/new" data-tab="cves-new" class="nav-item"><span id="nav-cves-new">جديد اليوم</span></a>
+            <a href="#present" data-tab="present" class="nav-item"><span id="nav-present">العرض التقديمي</span></a>
+            <a href="#draw" data-tab="draw" class="nav-item"><span id="nav-draw">لوحة الرسم</span></a>
+            <a href="#integrations" data-tab="integrations" class="nav-item"><span id="nav-integrations">التكاملات</span></a>
+          </div>
+        </details>
+        <a href="#sync" data-tab="sync" class="nav-item"><svg><use href="#n-sync"/></svg><span id="nav-sync">مزامنة البيانات</span></a>
+        <a href="#sources" data-tab="sources" class="nav-item"><svg><use href="#n-database"/></svg><span id="nav-sources">مصادر البيانات</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="#settings" data-tab="settings" class="nav-item"><svg><use href="#n-tools"/></svg><span id="nav-settings">الإعدادات</span></a>
+        <div class="status-row"><span class="pulse live" id="foot-pulse"></span><span class="status-text" id="foot-status">جارٍ الاتصال…</span></div>
+        <span class="version mono">CVEM v0.1.0 · VA/PT</span>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div class="workspace-heading">
+          <button class="icon-btn sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" title="طي/فتح القائمة"><svg><use href="#n-menu"/></svg></button>
+          <span class="workspace-label" id="workspace-name">نظرة عامة</span>
+        </div>
+        <div class="global-search"><svg><use href="#n-search"/></svg><input id="global-search" type="search" autocomplete="off" aria-label="البحث في قاعدة الثغرات" /><kbd>↵</kbd></div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost btn-sm" id="lang-toggle" title="Switch language"><span id="lang-toggle-label">EN</span></button>
+          <div class="user-chip" id="user-chip"></div>
+          <div class="sync-chip" id="sync-chip" hidden><span class="pulse" id="chip-pulse"></span><span id="chip-text">آخر مزامنة —</span></div>
+          <span id="topbar-sync" hidden>مزامنة</span>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/vendor/mermaid.min.js"></script>
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/vendor/dompurify.min.js"></script>
+  <script src="/app.js?v=20261014e"></script>
+</body>
+</html>

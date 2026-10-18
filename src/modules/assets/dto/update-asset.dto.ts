@@ -1,0 +1,33 @@
+import { IsIn, IsOptional, IsString, MaxLength, IsUrl } from 'class-validator';
+import { AssetStatus } from '../../../core/entities/asset.entity';
+
+export class UpdateAssetDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  vendor?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  product?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  version?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  @IsUrl()
+  url?: string;
+
+  @IsOptional()
+  @IsIn(['low', 'medium', 'high', 'critical'])
+  criticality?: string;
+
+  @IsOptional()
+  @IsIn([AssetStatus.ACTIVE, AssetStatus.SUSPENDED])
+  status?: AssetStatus;
+}

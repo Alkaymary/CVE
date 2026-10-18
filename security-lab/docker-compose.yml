@@ -1,0 +1,9 @@
+services:
+  security-lab:
+    build: .
+    container_name: cvem-security-lab
+    ports:
+      - "127.0.0.1:8099:8080"
+    environment:
+      PORT: "8080"
+    restart: unless-stopped

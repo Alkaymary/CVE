@@ -1,0 +1,378 @@
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Cron, CronExpression } from '@nestjs/schedule';
+import { InjectRepository } from '@nestjs/typeorm';
+import { DeepPartial, DataSource, In, Repository } from 'typeorm';
+import { SyncRunKind, SyncSource } from '../../core/entities/sync-run.entity';
+import { CpeEntity } from '../../core/entities/cpe.entity';
+import { CveEntity } from '../../core/entities/cve.entity';
+import { ReferenceEntity } from '../../core/entities/reference.entity';
+import { CORPUS_CHANGED, DomainEvents } from '../../core/events/domain-events';
+import { RunView, SyncRunService, toRunView } from '../../core/sync/sync-run.service';
+import { NvdApiClient } from './nvd-api.client';
+import {
+  CpeRow,
+  cpeIdentity,
+  MappedCve,
+  mapNvdCve,
+  referenceIdentity,
+  RefRow,
+} from './nvd.mapper';
+import { SyncStateKeys, SyncStateRepository } from './sync-state.repository';
+import { NvdCve, NvdQuery } from './nvd.types';
+
+export interface SyncStatus {
+  running: boolean;
+  state: Record<string, string>;
+  lastRun: RunView | null;
+}
+
+const FIRST_RUN_LOOKBACK_DAYS = 7;
+const WINDOW_DAYS = 119;
+const DAY_MS = 86400_000;
+const INSERT_CHUNK = 500;
+
+interface PendingNew {
+  cveId: string;
+  cpes: CpeRow[];
+  refs: RefRow[];
+}
+
+interface PendingChildren {
+  id: number;
+  cpes: CpeRow[];
+  refs: RefRow[];
+}
+
+@Injectable()
+export class NvdSyncService {
+  private readonly logger = new Logger(NvdSyncService.name);
+
+  constructor(
+    private readonly client: NvdApiClient,
+    private readonly config: ConfigService,
+    private readonly syncState: SyncStateRepository,
+    private readonly events: DomainEvents,
+    private readonly runs: SyncRunService,
+    @InjectRepository(CveEntity) private readonly cveRepo: Repository<CveEntity>,
+    @InjectRepository(CpeEntity) private readonly cpeRepo: Repository<CpeEntity>,
+    @InjectRepository(ReferenceEntity) private readonly refRepo: Repository<ReferenceEntity>,
+    private readonly dataSource: DataSource,
+  ) {}
+
+  isRunning(): Promise<boolean> {
+    return this.runs.isActive(SyncSource.NVD);
+  }
+
+  @Cron(CronExpression.EVERY_DAY_AT_3AM)
+  async scheduledSync(): Promise<void> {
+    try {
+      await this.runIncremental();
+    } catch (error) {
+      this.logger.error(`Scheduled NVD sync failed: ${this.errorMessage(error)}`);
+    }
+  }
+
+  async runIncremental(): Promise<{ processed: number }> {
+    const now = new Date();
+    const previous = await this.syncState.get(SyncStateKeys.lastSyncEnd);
+    const from = previous
+      ? new Date(previous)
+      : new Date(now.getTime() - FIRST_RUN_LOOKBACK_DAYS * DAY_MS);
+
+    if (!previous) {
+      this.logger.warn(
+        `No sync state found: syncing the last ${FIRST_RUN_LOOKBACK_DAYS} days only. ` +
+          'Use POST /api/sync/backfill for full history.',
+      );
+    }
+
+    const run = await this.runs.begin({
+      source: SyncSource.NVD,
+      kind: SyncRunKind.INCREMENTAL,
+      meta: { from: from.toISOString(), to: now.toISOString(), resumeFrom: previous },
+    });
+
+    try {
+      const processed = await this.syncRange('lastMod', from, now, run.id);
+      const announced = processed > 0 ? ({ processed, source: 'nvd' } as const) : null;
+
+      // Move the high-water mark and announce the change in the same transaction.
+      //
+      // NVD pages the API from inside `syncRange`, so a transaction cannot span the
+      // corpus write itself — holding one open across network calls is exactly what the
+      // outbox design exists to avoid. What actually makes an announcement unrecoverable
+      // is advancing `lastSyncEnd`: once the marker moves past a window nothing will ever
+      // re-read it, so an event still unwritten at that point is lost for good. Binding
+      // the insert to the marker's transaction closes that window from both sides. Crash
+      // before it and the marker is still behind, so the next sync re-reads the range and
+      // publishes again; crash after it and the row is already committed.
+      await this.dataSource.transaction(async (manager) => {
+        await this.syncState.set(SyncStateKeys.lastSyncEnd, formatDate(new Date()), manager);
+        if (announced) {
+          await this.events.emitDurable(CORPUS_CHANGED, announced, manager);
+        }
+      });
+
+      await this.runs.succeed(run.id, { processed });
+
+      if (announced) {
+        await this.events.emit(CORPUS_CHANGED, announced);
+      }
+      return { processed };
+    } catch (error) {
+      await this.runs.fail(run.id, error);
+      throw error;
+    }
+  }
+
+  async runBackfill(from?: Date, to?: Date): Promise<{ processed: number }> {
+    const end = to ?? new Date();
+    const cursorValue = await this.syncState.get(SyncStateKeys.backfillCursor);
+    const start = from ?? (cursorValue ? new Date(cursorValue) : null);
+    if (!start) {
+      throw new BadRequestException(
+        'backfill "from" is required (or a previous failed backfill cursor must exist)',
+      );
+    }
+    if (start.getTime() >= end.getTime()) {
+      throw new BadRequestException('backfill "from" must be before "to"');
+    }
+    if (!from && cursorValue) {
+      this.logger.log(`Resuming backfill from ${formatDate(start)}`);
+    }
+
+    const run = await this.runs.begin({
+      source: SyncSource.NVD,
+      kind: SyncRunKind.BACKFILL,
+      meta: { from: start.toISOString(), to: end.toISOString(), resumed: Boolean(cursorValue) && !from },
+    });
+
+    try {
+      const processed = await this.syncRange('pub', start, end, run.id);
+      const announced = processed > 0 ? ({ processed, source: 'nvd' } as const) : null;
+
+      // Same transaction the incremental path uses (see `runIncremental`): drop the
+      // resume cursor, move the high-water mark, and announce the change together, so
+      // the backfill can neither forget its progress nor publish an event it then loses.
+      await this.dataSource.transaction(async (manager) => {
+        await this.syncState.clear(SyncStateKeys.backfillCursor, manager);
+        await this.syncState.set(SyncStateKeys.lastSyncEnd, formatDate(new Date()), manager);
+        if (announced) {
+          await this.events.emitDurable(CORPUS_CHANGED, announced, manager);
+        }
+      });
+
+      await this.runs.succeed(run.id, { processed });
+
+      if (announced) {
+        await this.events.emit(CORPUS_CHANGED, announced);
+      }
+      return { processed };
+    } catch (error) {
+      await this.runs.fail(run.id, error);
+      throw error;
+    }
+  }
+
+  async getStatus(): Promise<SyncStatus> {
+    const [running, state, lastRun] = await Promise.all([
+      this.runs.isActive(SyncSource.NVD),
+      this.syncState.getAll(),
+      this.runs.latest(SyncSource.NVD),
+    ]);
+    return { running, state, lastRun: lastRun ? toRunView(lastRun) : null };
+  }
+
+  listRuns(limit?: number): Promise<RunView[]> {
+    return this.runs.history(SyncSource.NVD, limit).then((rows) => rows.map(toRunView));
+  }
+
+  private async syncRange(
+    kind: 'lastMod' | 'pub',
+    from: Date,
+    to: Date,
+    runId: number,
+  ): Promise<number> {
+    let processed = 0;
+    for (const [winFrom, winTo] of splitWindows(from, to, WINDOW_DAYS)) {
+      if (kind === 'pub') {
+        await this.syncState.set(SyncStateKeys.backfillCursor, formatDate(winFrom));
+      }
+      const count = await this.syncWindow(kind, winFrom, winTo);
+      processed += count;
+      this.logger.log(
+        `NVD ${kind} window ${formatDate(winFrom)}..${formatDate(winTo)}: ${count} CVEs (total ${processed})`,
+      );
+      // A backfill spans many windows and each can take minutes, so the run has to
+      // look alive between them. Without this the stale-reaper would kill a healthy
+      // multi-hour backfill and let a second one start on top of it.
+      await this.runs.heartbeat(runId);
+    }
+    return processed;
+  }
+
+  private async syncWindow(kind: 'lastMod' | 'pub', from: Date, to: Date): Promise<number> {
+    const query: NvdQuery = {
+      resultsPerPage: this.config.get<number>('nvd.resultsPerPage') ?? 2000,
+    };
+    if (kind === 'lastMod') {
+      query.lastModStartDate = formatDate(from);
+      query.lastModEndDate = formatDate(to);
+    } else {
+      query.pubStartDate = formatDate(from);
+      query.pubEndDate = formatDate(to);
+    }
+
+    let startIndex = 0;
+    let processed = 0;
+    for (;;) {
+      const page = await this.client.fetchPage({ ...query, startIndex });
+      const items = page.vulnerabilities ?? [];
+      await this.processPage(items.map((item) => item.cve));
+      processed += items.length;
+      this.logger.log(`NVD ${kind} page ${startIndex}: ${processed}/${page.totalResults}`);
+
+      const next = startIndex + page.resultsPerPage;
+      if (next >= page.totalResults || items.length === 0) {
+        break;
+      }
+      startIndex = next;
+    }
+    return processed;
+  }
+
+  private async processPage(cves: NvdCve[]): Promise<void> {
+    if (cves.length === 0) {
+      return;
+    }
+    const mapped = cves.map((cve) => ({ cve, data: mapNvdCve(cve) }));
+    const existing = await this.cveRepo.find({
+      where: { cveId: In(mapped.map((entry) => entry.cve.id)) },
+    });
+    const byId = new Map(existing.map((row) => [row.cveId, row]));
+
+    const toInsert: DeepPartial<CveEntity>[] = [];
+    const toUpdate: CveEntity[] = [];
+    const pendingNew: PendingNew[] = [];
+    const children: PendingChildren[] = [];
+
+    for (const { cve, data } of mapped) {
+      const current = byId.get(cve.id) ?? null;
+      if (this.isUnchanged(current, data)) {
+        continue;
+      }
+      const { cpes, references, ...fields } = data;
+      if (current) {
+        this.cveRepo.merge(current, fields);
+        toUpdate.push(current);
+        children.push({ id: current.id, cpes, refs: references });
+      } else {
+        toInsert.push({ cveId: cve.id, ...fields });
+        pendingNew.push({ cveId: cve.id, cpes, refs: references });
+      }
+    }
+
+    if (toInsert.length > 0) {
+      await this.chunkInsert(this.cveRepo, toInsert);
+    }
+    if (toUpdate.length > 0) {
+      await this.cveRepo.save(toUpdate);
+    }
+
+    if (pendingNew.length > 0) {
+      const fresh = await this.cveRepo.find({
+        where: { cveId: In(pendingNew.map((entry) => entry.cveId)) },
+      });
+      const freshById = new Map(fresh.map((row) => [row.cveId, row.id]));
+      for (const entry of pendingNew) {
+        const id = freshById.get(entry.cveId);
+        if (id === undefined) {
+          throw new Error(`Failed to resolve database id for ${entry.cveId}`);
+        }
+        children.push({ id, cpes: entry.cpes, refs: entry.refs });
+      }
+    }
+
+    if (children.length > 0) {
+      const ids = children.map((entry) => entry.id);
+      await this.cpeRepo.createQueryBuilder().delete().where('cve_id IN (:...ids)', { ids }).execute();
+      await this.refRepo.createQueryBuilder().delete().where('cve_id IN (:...ids)', { ids }).execute();
+
+      // The delete above makes this replace-semantics, and the mapper already
+      // dedupes within each CVE. `orIgnore` is the third line of defense: if a
+      // concurrent writer inserts the same tuple first, the unique index on
+      // (cve_id, dedup_key) turns that into a no-op instead of a duplicate.
+      const cpeRows = children.flatMap((entry) =>
+        entry.cpes.map((cpe) => ({
+          cveId: entry.id,
+          ...cpe,
+          dedupKey: cpeIdentity(cpe),
+        })),
+      );
+      const refRows = children.flatMap((entry) =>
+        entry.refs.map((ref) => ({
+          cveId: entry.id,
+          ...ref,
+          dedupKey: referenceIdentity(ref),
+        })),
+      );
+      await this.chunkInsert(this.cpeRepo, cpeRows, true);
+      await this.chunkInsert(this.refRepo, refRows, true);
+    }
+  }
+
+  private isUnchanged(existing: CveEntity | null, mapped: MappedCve): boolean {
+    if (!existing || !mapped.modified || !existing.modified) {
+      return false;
+    }
+    return existing.modified.getTime() >= mapped.modified.getTime();
+  }
+
+  /**
+   * `orIgnore` suppresses unique-violation races on the dedup_key indexes
+   * instead of aborting the whole ingest batch.
+   */
+  private async chunkInsert<T extends object>(
+    repo: Repository<T>,
+    rows: T[],
+    orIgnore = false,
+  ): Promise<void> {
+    for (let i = 0; i < rows.length; i += INSERT_CHUNK) {
+      const chunk = rows.slice(i, i + INSERT_CHUNK);
+      // `orIgnore` suppresses unique-violation races on the dedup_key indexes
+      // instead of aborting the whole ingest batch.
+      if (orIgnore) {
+        await repo
+          .createQueryBuilder()
+          .insert()
+          .into(repo.metadata.tableName)
+          .values(chunk as object[])
+          .orIgnore()
+          .execute();
+      } else {
+        await repo.insert(chunk);
+      }
+    }
+  }
+
+  private errorMessage(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
+
+function splitWindows(from: Date, to: Date, chunkDays: number): [Date, Date][] {
+  const windows: [Date, Date][] = [];
+  const end = to.getTime();
+  let cursor = from.getTime();
+  while (cursor < end) {
+    const winEnd = Math.min(cursor + chunkDays * DAY_MS, end);
+    windows.push([new Date(cursor), new Date(winEnd)]);
+    cursor = winEnd + 1;
+  }
+  return windows;
+}
+
+function formatDate(date: Date): string {
+  return date.toISOString().replace(/\.\d{3}Z$/, '.000');
+}

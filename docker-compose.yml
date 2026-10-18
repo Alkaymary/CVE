@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cvem-db
+    environment:
+      POSTGRES_DB: cvem
+      POSTGRES_USER: cvem
+      POSTGRES_PASSWORD: cvem
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    container_name: cvem-zap
+    command: zap.sh -daemon -host 0.0.0.0 -port 8090 -config api.key=${ZAP_API_KEY:-change-this-dast-key} -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true
+    ports:
+      - "127.0.0.1:${ZAP_PORT:-8090}:8090"
+    volumes:
+      - zapdata:/zap/wrk
+
+volumes:
+  pgdata:
+  zapdata:
