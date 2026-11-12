@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/logo-mark.png" alt="CVEM" width="96" height="96" />
+  <img src="public/logo-mark.png" alt="Xeander" width="96" height="96" />
 </p>
 
-<h1 align="center">CVEM</h1>
+<h1 align="center">Xeander</h1>
 <p align="center"><strong>CVE Storage &amp; Vulnerability Exposure Management</strong></p>
 <p align="center">Ingest vulnerabilities, inventory assets, detect technologies, match vulnerable versions and deliver prioritized findings with an exposure score.</p>
 

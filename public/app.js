@@ -61,7 +61,7 @@ const STR = {
     uiAssetOptions: 'إدارة الأصل',
     uiLoginHeading: 'رؤية واضحة. معالجة أسرع.',
     uiLoginSub: 'مساحة واحدة لمتابعة أصولك وتقنياتها والثغرات التي تحتاج إلى اهتمامك.',
-    docTitle: 'International Smart Card QI / Xeander CVE Management',
+    docTitle: 'Xeander CVE Management',
     appSub: 'إدارة أمن المعلومات · فرع VA/PT',
     navOperations: 'العمليات',
     navIntelligence: 'الاستخبارات',
@@ -2388,7 +2388,7 @@ const STR = {
     uiAssetOptions: 'Manage asset',
     uiLoginHeading: 'Clear visibility. Faster action.',
     uiLoginSub: 'One workspace for your assets, their technologies and the findings that need your attention.',
-    docTitle: 'International Smart Card QI / Xeander CVE Management',
+    docTitle: 'Xeander CVE Management',
     appSub: 'Information Security Department · VA/PT Branch',
     navOperations: 'Operations',
     navIntelligence: 'Intelligence',
@@ -17226,7 +17226,7 @@ function renderLogin() {
   $('#view').innerHTML = `
     <div class="login-wrap">
       <section class="login-story" aria-label="${t('uiSecurity')}">
-        <div class="login-brand"><img src="/logo-mark.png" alt="" /><span>Qi ISC / CVEM</span></div>
+        <div class="login-brand"><img src="/logo-mark.png" alt="" /><span>Xeander</span></div>
         <div class="login-story-body">
           <h1>${t('uiLoginHeading')}</h1>
           <p>${t('uiLoginSub')}</p>
@@ -17236,11 +17236,11 @@ function renderLogin() {
             <li><span class="login-step-num">03</span>${t('uiStep3')}</li>
           </ol>
         </div>
-        <p class="login-story-foot">Qi ISC · ${t('uiSecurity')}</p>
+        <p class="login-story-foot">Xeander · ${t('uiSecurity')}</p>
       </section>
       <form class="login-card" id="login-form" autocomplete="off">
         <div class="login-logo">
-          <img class="login-qi" src="/logo-mark.png" alt="Qi" />
+          <img class="login-qi" src="/logo-mark.png" alt="Xeander" />
         </div>
         <p class="login-welcome" id="login-welcome" hidden></p>
         <h2>${t('loginTitle')}</h2>
@@ -17522,7 +17522,7 @@ function signupShell(inner) {
   $('#view').innerHTML = `
     <div class="login-wrap">
       <section class="login-story" aria-label="${t('uiSecurity')}">
-        <div class="login-brand"><img src="/logo-mark.png" alt="" /><span>Qi ISC / CVEM</span></div>
+        <div class="login-brand"><img src="/logo-mark.png" alt="" /><span>Xeander</span></div>
         <div class="login-story-body">
           <h1>${t('uiLoginHeading')}</h1>
           <p>${t('uiLoginSub')}</p>
@@ -17532,7 +17532,7 @@ function signupShell(inner) {
             <li><span class="login-step-num">03</span>${t('uiStep3')}</li>
           </ol>
         </div>
-        <p class="login-story-foot">Qi ISC · ${t('uiSecurity')}</p>
+        <p class="login-story-foot">Xeander · ${t('uiSecurity')}</p>
       </section>
       ${inner}
     </div>`;
@@ -17542,7 +17542,7 @@ function renderSignup() {
   if (authToken()) { window.location.hash = '#main'; return; }
   signupShell(`
       <form class="login-card signup-card" id="signup-form" autocomplete="off" novalidate>
-        <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Qi" /></div>
+        <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Xeander" /></div>
         <ol class="signup-steps" aria-hidden="true">
           <li class="is-active" data-dot="0">1</li>
           <li data-dot="1">2</li>
@@ -17685,7 +17685,7 @@ function renderSignup() {
       const message = result && result.emailSent ? t('signupPendingBody') : t('signupPendingNoMail');
       signupShell(`
         <div class="login-card">
-          <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Qi" /></div>
+          <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Xeander" /></div>
           <div class="signup-status" role="status">
             <h3>${t('signupPendingTitle')}</h3>
             <p>${esc(message)}</p>
@@ -17708,7 +17708,7 @@ function renderSignup() {
 async function renderSignupVerify(token) {
   signupShell(`
       <div class="login-card" id="signup-verify">
-        <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Qi" /></div>
+        <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Xeander" /></div>
         <h2>${t('signupVerifyOk')}</h2>
         <div class="signup-status" id="signup-verify-status" role="status"><p>${t('signupWorking')}</p></div>
         <p class="login-alt"><a href="#login">${t('signupVerifyGo')}</a></p>
