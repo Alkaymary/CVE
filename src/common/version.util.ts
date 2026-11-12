@@ -58,7 +58,15 @@ export function versionMatches(row: VersionedCpe, version?: string | null): bool
   }
 
   const cpeVersion = row.version;
-  if (!cpeVersion || cpeVersion === '*' || cpeVersion === '-') {
+  // CPE 2.3 separates ANY from NA. `*` says the whole product is affected, so a
+  // bounded match is correct; `-` says the version does not apply, and treating
+  // it as "any version" confirmed PHP 8.3.36 against three 2007 CVEs whose CPE
+  // carries no version at all. NA is absence of evidence, not evidence of any
+  // version (ADR-0021).
+  if (cpeVersion === '-') {
+    return false;
+  }
+  if (!cpeVersion || cpeVersion === '*') {
     return true;
   }
   return compareVersions(version, cpeVersion) === 0;

@@ -8,6 +8,12 @@ import { CpeEntity } from '../../core/entities/cpe.entity';
 import { CveEntity } from '../../core/entities/cve.entity';
 import { ReferenceEntity } from '../../core/entities/reference.entity';
 import { CORPUS_CHANGED, DomainEvents } from '../../core/events/domain-events';
+import {
+  CpeVersionRange,
+  VULNERABILITY_CREATED,
+  VULNERABILITY_UPDATED,
+  toVulnerabilityEvent,
+} from '../../core/events/resource-events';
 import { RunView, SyncRunService, toRunView } from '../../core/sync/sync-run.service';
 import { NvdApiClient } from './nvd-api.client';
 import {
@@ -76,11 +82,18 @@ export class NvdSyncService {
   async runIncremental(): Promise<{ processed: number }> {
     const now = new Date();
     const previous = await this.syncState.get(SyncStateKeys.lastSyncEnd);
-    const from = previous
-      ? new Date(previous)
+    const previousRun = previous ? null : await this.runs.latestSuccessful(SyncSource.NVD);
+    const runEnd = previousRun?.meta?.to;
+    const checkpoint = previous ?? (
+      typeof runEnd === 'string' ? runEnd : previousRun?.finishedAt?.toISOString()
+    );
+    const parsedCheckpoint = checkpoint ? parseSyncStateDate(checkpoint) : null;
+    const hasCheckpoint = parsedCheckpoint !== null;
+    const from = hasCheckpoint
+      ? new Date(Math.min(parsedCheckpoint.getTime(), now.getTime()))
       : new Date(now.getTime() - FIRST_RUN_LOOKBACK_DAYS * DAY_MS);
 
-    if (!previous) {
+    if (!hasCheckpoint) {
       this.logger.warn(
         `No sync state found: syncing the last ${FIRST_RUN_LOOKBACK_DAYS} days only. ` +
           'Use POST /api/sync/backfill for full history.',
@@ -90,7 +103,11 @@ export class NvdSyncService {
     const run = await this.runs.begin({
       source: SyncSource.NVD,
       kind: SyncRunKind.INCREMENTAL,
-      meta: { from: from.toISOString(), to: now.toISOString(), resumeFrom: previous },
+      meta: {
+        from: from.toISOString(),
+        to: now.toISOString(),
+        resumeFrom: hasCheckpoint ? checkpoint : null,
+      },
     });
 
     try {
@@ -108,7 +125,9 @@ export class NvdSyncService {
       // before it and the marker is still behind, so the next sync re-reads the range and
       // publishes again; crash after it and the row is already committed.
       await this.dataSource.transaction(async (manager) => {
-        await this.syncState.set(SyncStateKeys.lastSyncEnd, formatDate(new Date()), manager);
+        // Persist only through the bound we actually fetched. A long run must not skip
+        // updates that arrive after `now` while its pages are being ingested.
+        await this.syncState.set(SyncStateKeys.lastSyncEnd, now.toISOString(), manager);
         if (announced) {
           await this.events.emitDurable(CORPUS_CHANGED, announced, manager);
         }
@@ -129,7 +148,8 @@ export class NvdSyncService {
   async runBackfill(from?: Date, to?: Date): Promise<{ processed: number }> {
     const end = to ?? new Date();
     const cursorValue = await this.syncState.get(SyncStateKeys.backfillCursor);
-    const start = from ?? (cursorValue ? new Date(cursorValue) : null);
+    const cursor = cursorValue ? parseSyncStateDate(cursorValue) : null;
+    const start = from ?? cursor;
     if (!start) {
       throw new BadRequestException(
         'backfill "from" is required (or a previous failed backfill cursor must exist)',
@@ -157,7 +177,7 @@ export class NvdSyncService {
       // the backfill can neither forget its progress nor publish an event it then loses.
       await this.dataSource.transaction(async (manager) => {
         await this.syncState.clear(SyncStateKeys.backfillCursor, manager);
-        await this.syncState.set(SyncStateKeys.lastSyncEnd, formatDate(new Date()), manager);
+        await this.syncState.set(SyncStateKeys.lastSyncEnd, end.toISOString(), manager);
         if (announced) {
           await this.events.emitDurable(CORPUS_CHANGED, announced, manager);
         }
@@ -197,7 +217,7 @@ export class NvdSyncService {
     let processed = 0;
     for (const [winFrom, winTo] of splitWindows(from, to, WINDOW_DAYS)) {
       if (kind === 'pub') {
-        await this.syncState.set(SyncStateKeys.backfillCursor, formatDate(winFrom));
+        await this.syncState.set(SyncStateKeys.backfillCursor, winFrom.toISOString());
       }
       const count = await this.syncWindow(kind, winFrom, winTo);
       processed += count;
@@ -247,79 +267,108 @@ export class NvdSyncService {
       return;
     }
     const mapped = cves.map((cve) => ({ cve, data: mapNvdCve(cve) }));
-    const existing = await this.cveRepo.find({
-      where: { cveId: In(mapped.map((entry) => entry.cve.id)) },
-    });
-    const byId = new Map(existing.map((row) => [row.cveId, row]));
-
-    const toInsert: DeepPartial<CveEntity>[] = [];
-    const toUpdate: CveEntity[] = [];
-    const pendingNew: PendingNew[] = [];
-    const children: PendingChildren[] = [];
-
-    for (const { cve, data } of mapped) {
-      const current = byId.get(cve.id) ?? null;
-      if (this.isUnchanged(current, data)) {
-        continue;
-      }
-      const { cpes, references, ...fields } = data;
-      if (current) {
-        this.cveRepo.merge(current, fields);
-        toUpdate.push(current);
-        children.push({ id: current.id, cpes, refs: references });
-      } else {
-        toInsert.push({ cveId: cve.id, ...fields });
-        pendingNew.push({ cveId: cve.id, cpes, refs: references });
-      }
-    }
-
-    if (toInsert.length > 0) {
-      await this.chunkInsert(this.cveRepo, toInsert);
-    }
-    if (toUpdate.length > 0) {
-      await this.cveRepo.save(toUpdate);
-    }
-
-    if (pendingNew.length > 0) {
-      const fresh = await this.cveRepo.find({
-        where: { cveId: In(pendingNew.map((entry) => entry.cveId)) },
+    await this.dataSource.transaction(async (manager) => {
+      const cveRepo = manager.withRepository(this.cveRepo);
+      const cpeRepo = manager.withRepository(this.cpeRepo);
+      const refRepo = manager.withRepository(this.refRepo);
+      const existing = await cveRepo.find({
+        where: { cveId: In(mapped.map((entry) => entry.cve.id)) },
       });
-      const freshById = new Map(fresh.map((row) => [row.cveId, row.id]));
-      for (const entry of pendingNew) {
-        const id = freshById.get(entry.cveId);
-        if (id === undefined) {
-          throw new Error(`Failed to resolve database id for ${entry.cveId}`);
+      const byId = new Map(existing.map((row) => [row.cveId, row]));
+
+      const toInsert: DeepPartial<CveEntity>[] = [];
+      const toUpdate: CveEntity[] = [];
+      let createdRows: CveEntity[] = [];
+      const pendingNew: PendingNew[] = [];
+      const children: PendingChildren[] = [];
+
+      for (const { cve, data } of mapped) {
+        const current = byId.get(cve.id) ?? null;
+        if (this.isUnchanged(current, data)) {
+          continue;
         }
-        children.push({ id, cpes: entry.cpes, refs: entry.refs });
+        const { cpes, references, ...fields } = data;
+        if (current) {
+          cveRepo.merge(current, fields);
+          addSource(current, 'nvd');
+          toUpdate.push(current);
+          children.push({ id: current.id, cpes, refs: references });
+        } else {
+          toInsert.push({ cveId: cve.id, ...fields, sources: ['nvd'] });
+          pendingNew.push({ cveId: cve.id, cpes, refs: references });
+        }
       }
-    }
 
-    if (children.length > 0) {
-      const ids = children.map((entry) => entry.id);
-      await this.cpeRepo.createQueryBuilder().delete().where('cve_id IN (:...ids)', { ids }).execute();
-      await this.refRepo.createQueryBuilder().delete().where('cve_id IN (:...ids)', { ids }).execute();
+      if (toInsert.length > 0) {
+        await this.chunkInsert(cveRepo, toInsert);
+      }
+      if (toUpdate.length > 0) {
+        await cveRepo.save(toUpdate);
+      }
 
-      // The delete above makes this replace-semantics, and the mapper already
-      // dedupes within each CVE. `orIgnore` is the third line of defense: if a
-      // concurrent writer inserts the same tuple first, the unique index on
-      // (cve_id, dedup_key) turns that into a no-op instead of a duplicate.
-      const cpeRows = children.flatMap((entry) =>
-        entry.cpes.map((cpe) => ({
-          cveId: entry.id,
-          ...cpe,
-          dedupKey: cpeIdentity(cpe),
-        })),
-      );
-      const refRows = children.flatMap((entry) =>
-        entry.refs.map((ref) => ({
-          cveId: entry.id,
-          ...ref,
-          dedupKey: referenceIdentity(ref),
-        })),
-      );
-      await this.chunkInsert(this.cpeRepo, cpeRows, true);
-      await this.chunkInsert(this.refRepo, refRows, true);
-    }
+      if (pendingNew.length > 0) {
+        createdRows = await cveRepo.find({
+          where: { cveId: In(pendingNew.map((entry) => entry.cveId)) },
+        });
+        const freshById = new Map(createdRows.map((row) => [row.cveId, row.id]));
+        for (const entry of pendingNew) {
+          const id = freshById.get(entry.cveId);
+          if (id === undefined) {
+            throw new Error(`Failed to resolve database id for ${entry.cveId}`);
+          }
+          children.push({ id, cpes: entry.cpes, refs: entry.refs });
+        }
+      }
+
+      if (children.length > 0) {
+        const ids = children.map((entry) => entry.id);
+        await cpeRepo.createQueryBuilder().delete().where('cve_id IN (:...ids)', { ids }).execute();
+        await refRepo.createQueryBuilder().delete().where('cve_id IN (:...ids)', { ids }).execute();
+
+        // The delete above makes this replace-semantics, and the mapper already
+        // dedupes within each CVE. `orIgnore` is the third line of defense: if a
+        // concurrent writer inserts the same tuple first, the unique index on
+        // (cve_id, dedup_key) turns that into a no-op instead of a duplicate.
+        const cpeRows = children.flatMap((entry) =>
+          entry.cpes.map((cpe) => ({
+            cveId: entry.id,
+            ...cpe,
+            dedupKey: cpeIdentity(cpe),
+          })),
+        );
+        const refRows = children.flatMap((entry) =>
+          entry.refs.map((ref) => ({
+            cveId: entry.id,
+            ...ref,
+            dedupKey: referenceIdentity(ref),
+          })),
+        );
+        await this.chunkInsert(cpeRepo, cpeRows, true);
+        await this.chunkInsert(refRepo, refRows, true);
+      }
+
+      // The mapper rows carry the exact affected-product entries being written,
+      // so the event payload can summarize them without re-reading relations.
+      const cpeRanges = new Map<number, CpeVersionRange[]>();
+      for (const entry of children) {
+        cpeRanges.set(entry.id, entry.cpes);
+      }
+
+      for (const row of createdRows) {
+        await this.events.emitDurable(
+          VULNERABILITY_CREATED,
+          toVulnerabilityEvent(row, 'nvd', cpeRanges.get(row.id)),
+          manager,
+        );
+      }
+      for (const row of toUpdate) {
+        await this.events.emitDurable(
+          VULNERABILITY_UPDATED,
+          toVulnerabilityEvent(row, 'nvd', cpeRanges.get(row.id)),
+          manager,
+        );
+      }
+    });
   }
 
   private isUnchanged(existing: CveEntity | null, mapped: MappedCve): boolean {
@@ -361,6 +410,14 @@ export class NvdSyncService {
   }
 }
 
+/** Record that `source` contributed to this CVE, without disturbing other fields. */
+function addSource(cve: CveEntity, source: string): void {
+  const sources = cve.sources ?? [];
+  if (!sources.includes(source)) {
+    cve.sources = [...sources, source];
+  }
+}
+
 function splitWindows(from: Date, to: Date, chunkDays: number): [Date, Date][] {
   const windows: [Date, Date][] = [];
   const end = to.getTime();
@@ -375,4 +432,12 @@ function splitWindows(from: Date, to: Date, chunkDays: number): [Date, Date][] {
 
 function formatDate(date: Date): string {
   return date.toISOString().replace(/\.\d{3}Z$/, '.000');
+}
+
+function parseSyncStateDate(value: string): Date | null {
+  // Older state rows used NVD's timezone-less query format. Treat those values as UTC,
+  // not as the server's local timezone, while accepting new ISO timestamps as-is.
+  const hasTimezone = /(?:Z|[+-]\d{2}(?::?\d{2})?)$/i.test(value);
+  const date = new Date(hasTimezone ? value : `${value}Z`);
+  return Number.isFinite(date.getTime()) ? date : null;
 }

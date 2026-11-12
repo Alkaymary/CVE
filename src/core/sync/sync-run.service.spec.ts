@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { ConfigService } from '@nestjs/config';
 import { QueryFailedError, type Repository } from 'typeorm';
+import { DomainEvents } from '../events/domain-events';
+import { SYNC_STARTED, SYNC_SUCCEEDED, SYNC_FAILED } from '../events/operational-events';
 import {
   SyncRunEntity,
   SyncRunKind,
@@ -98,6 +100,13 @@ function matchesCriterion(actual: unknown, expected: unknown): boolean {
 }
 
 class FakeSyncRunRepo {
+  readonly manager = {
+    transaction: async <T>(work: (manager: unknown) => Promise<T>): Promise<T> => {
+      const before = this.rows.map((row) => Object.assign(new SyncRunEntity(), row));
+      try { return await work({ getRepository: () => this }); }
+      catch (error) { this.rows = before; throw error; }
+    },
+  };
   rows: SyncRunEntity[] = [];
   saveCalls = 0;
   /** `take` from the most recent `find()`, to assert limit clamping. */
@@ -155,13 +164,16 @@ class FakeSyncRunRepo {
     return { affected, raw: [], generatedMaps: [] };
   }
 
-  async findOne(options: { where?: Record<string, unknown> }) {
+  async findOne(options: { where?: Record<string, unknown>; order?: Record<string, string> }) {
     const where = options?.where ?? {};
-    return this.rows.find((row) =>
+    const matches = this.rows.filter((row) =>
       Object.entries(where).every(([key, value]) =>
         matchesCriterion((row as unknown as Record<string, unknown>)[key], value),
-      ),
-    ) ?? null;
+      ));
+    if (options.order?.startedAt === 'DESC') {
+      matches.sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime());
+    }
+    return matches[0] ?? null;
   }
 
   async find(options: { where?: Record<string, unknown>; order?: Record<string, string>; take?: number }) {
@@ -235,12 +247,67 @@ function staleRun(source = SyncSource.NVD, ageMs = 60 * MINUTE): SyncRunEntity {
 function serviceWith(
   repo: FakeSyncRunRepo,
   config: { staleMinutes?: number; historyLimit?: number } = {},
+  events = new DomainEvents(),
 ): SyncRunService {
   const configService = new ConfigService({
     sync: { staleMinutes: config.staleMinutes ?? 30, historyLimit: config.historyLimit ?? 50 },
   });
-  return new SyncRunService(configService, repo.asRepository());
+  return new SyncRunService(configService, repo.asRepository(), events);
 }
+
+describe('sync lifecycle delivery events', () => {
+  it('emits one start and one completion; late completions do not duplicate notifications', async () => {
+    const repo = new FakeSyncRunRepo();
+    const events = new DomainEvents();
+    const calls: Array<{ event: string; payload: Record<string, unknown> }> = [];
+    for (const event of [SYNC_STARTED, SYNC_SUCCEEDED, SYNC_FAILED]) {
+      events.onDurable(event, (payload: Record<string, unknown>, manager) => {
+        assert.ok(manager);
+        calls.push({ event, payload });
+      });
+    }
+    const service = serviceWith(repo, {}, events);
+    const run = await service.begin({ source: SyncSource.NVD, kind: SyncRunKind.INCREMENTAL, meta: { token: 'private' } });
+    await assert.rejects(service.begin({ source: SyncSource.NVD, kind: SyncRunKind.INCREMENTAL }), SyncAlreadyRunningError);
+    await service.succeed(run.id, { processed: 5, added: 3, updated: 2 });
+    await service.fail(run.id, 'late completion');
+    assert.deepEqual(calls.map((call) => call.event), [SYNC_STARTED, SYNC_SUCCEEDED]);
+    assert.equal(calls[1].payload.processed, 5);
+    assert.equal(calls[1].payload.status, 'succeeded');
+    assert.equal('meta' in calls[0].payload, false);
+    assert.equal('error' in calls[1].payload, false);
+  });
+
+  it('records failures and abandoned runs without exposing raw errors', async () => {
+    const repo = new FakeSyncRunRepo();
+    const events = new DomainEvents();
+    const calls: Record<string, unknown>[] = [];
+    events.onDurable(SYNC_FAILED, (payload: Record<string, unknown>) => { calls.push(payload); });
+    const service = serviceWith(repo, { staleMinutes: 1 }, events);
+    const run = await service.begin({ source: SyncSource.NVD, kind: SyncRunKind.INCREMENTAL });
+    await service.fail(run.id, 'credential-bearing diagnostic');
+    const abandoned = await service.begin({ source: SyncSource.NVD, kind: SyncRunKind.INCREMENTAL });
+    repo.stored(abandoned.id).heartbeatAt = new Date(Date.now() - 120_000);
+    assert.equal(await service.reapStale(SyncSource.NVD), true);
+    assert.equal(await service.reapStale(SyncSource.NVD), false);
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every((payload) => payload.status === 'failed' && !('error' in payload)));
+  });
+
+  it('rolls back claims and completion when durable delivery fails', async () => {
+    const repo = new FakeSyncRunRepo();
+    const events = new DomainEvents();
+    const service = serviceWith(repo, {}, events);
+    const off = events.onDurable(SYNC_STARTED, () => { throw new Error('outbox unavailable'); });
+    await assert.rejects(service.begin({ source: SyncSource.NVD, kind: SyncRunKind.INCREMENTAL }), /outbox unavailable/);
+    assert.equal(repo.rows.length, 0);
+    off();
+    const run = await service.begin({ source: SyncSource.NVD, kind: SyncRunKind.INCREMENTAL });
+    events.onDurable(SYNC_SUCCEEDED, () => { throw new Error('outbox unavailable'); });
+    await assert.rejects(service.succeed(run.id), /outbox unavailable/);
+    assert.equal(repo.stored(run.id).status, SyncRunStatus.RUNNING);
+  });
+});
 
 async function rejects(promise: Promise<unknown>): Promise<Error> {
   try {
@@ -529,6 +596,28 @@ describe('SyncRunService queries', () => {
     await service.fail(run.id, new Error('boom'));
     assert.equal(await service.isActive(SyncSource.NVD), false);
     assert.equal((await service.latest(SyncSource.NVD))?.status, SyncRunStatus.FAILED);
+  });
+
+  it('uses the latest successful run rather than a newer failed attempt as the checkpoint', async () => {
+    const repo = new FakeSyncRunRepo();
+    const service = serviceWith(repo);
+    const succeeded = await service.begin({
+      source: SyncSource.CVEFEED,
+      kind: SyncRunKind.DAILY,
+      meta: { before: '2026-10-21 09:00:00' },
+    });
+    await service.succeed(succeeded.id);
+    const failed = await service.begin({
+      source: SyncSource.CVEFEED,
+      kind: SyncRunKind.DAILY,
+      meta: { before: '2026-10-22 09:00:00' },
+    });
+    await service.fail(failed.id, new Error('feed unavailable'));
+
+    const checkpoint = await service.latestSuccessful(SyncSource.CVEFEED);
+
+    assert.equal(checkpoint?.id, succeeded.id);
+    assert.equal(checkpoint?.meta?.before, '2026-10-21 09:00:00');
   });
 });
 

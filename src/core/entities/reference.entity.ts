@@ -1,7 +1,7 @@
 import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { CveEntity } from './cve.entity';
 
-@Entity('references')
+@Entity({ name: 'references', schema: 'public' })
 @Index(['cveId', 'dedupKey'], { unique: true })
 export class ReferenceEntity {
   @PrimaryGeneratedColumn()

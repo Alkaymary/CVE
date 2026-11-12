@@ -1,3 +1,5 @@
+export const INTEGRATION_TEST = 'integration.test';
+
 /**
  * How a message physically reaches its destination.
  *
@@ -22,8 +24,19 @@ export interface DeliveryRequest {
   /** 1-based attempt number. */
   attempt: number;
   timeoutMs: number;
+  /**
+   * Department that owns the subscription, when it has one. Destinations that resolve a
+   * department-level transport (the SMTP relay) need it; the others ignore it.
+   */
+  workspaceId?: number | null;
+  /** Named SMTP server chosen by an email subscription; null uses the department default. */
+  serverId?: number | null;
   /** Subscription secret, for destinations that authenticate rather than sign. */
   secret: string;
+  /** Recipients for email subscriptions. Unused by HTTP webhooks. */
+  recipients?: string[];
+  /** Chat IDs for Telegram subscriptions. Unused by HTTP webhooks and email. */
+  chatIds?: string[];
 }
 
 export interface DeliveryResult {

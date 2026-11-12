@@ -3,9 +3,22 @@ import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, In, LessThanOrEqual, Repository } from 'typeorm';
-import { DeliveryOutboxEntity, DeliveryStatus } from './delivery-outbox.entity';
+import { DeliveryChannel, DeliveryOutboxEntity, DeliveryStatus } from './delivery-outbox.entity';
+import { EmailSubscriptionEntity } from './email-subscription.entity';
+import { TelegramSubscriptionEntity } from './telegram-subscription.entity';
 import { WebhookSubscriptionEntity } from './webhook-subscription.entity';
 import type { DeliveryResult } from './delivery-destination';
+import { webhookEventSchemaVersion } from './webhook-events';
+import { currentTenant } from '../../core/tenancy/tenant-context';
+import { severityMatches } from './severity-filter';
+import { WorkspaceExtensionPolicyService } from '../workspace-settings/workspace-extension-policy.service';
+import { EntitlementsService } from '../billing/entitlements.service';
+
+interface OutboxEventIdentity {
+  eventId: string;
+  occurredAt: Date;
+  schemaVersion: number;
+}
 
 export interface OutboxOptions {
   batchSize: number;
@@ -22,6 +35,16 @@ export interface OutboxOptions {
 }
 
 export const OUTBOX_OPTIONS = Symbol('OUTBOX_OPTIONS');
+
+export function telegramAssetScopeMatches(
+  subscription: { assetIds?: unknown },
+  payload: Record<string, unknown>,
+): boolean {
+  const ids = subscription.assetIds;
+  if (!Array.isArray(ids) || ids.length === 0) return true;
+  const assetId = payload.assetId;
+  return Number.isSafeInteger(assetId) && ids.includes(assetId as number);
+}
 
 /**
  * Exponential backoff, honouring a receiver-supplied hint.
@@ -76,6 +99,12 @@ export class OutboxService {
     private readonly subscriptions: Repository<WebhookSubscriptionEntity>,
     private readonly dataSource: DataSource,
     @Optional() @Inject(OUTBOX_OPTIONS) overrides?: Partial<OutboxOptions>,
+    @Optional() @InjectRepository(EmailSubscriptionEntity)
+    private readonly emailSubscriptions?: Repository<EmailSubscriptionEntity>,
+    @Optional() @InjectRepository(TelegramSubscriptionEntity)
+    private readonly telegramSubscriptions?: Repository<TelegramSubscriptionEntity>,
+    @Optional() private readonly extensionPolicy?: WorkspaceExtensionPolicyService,
+    @Optional() private readonly entitlements?: EntitlementsService,
   ) {
     this.options = {
       batchSize: config.get<number>('delivery.batchSize') ?? 20,
@@ -108,45 +137,93 @@ export class OutboxService {
     manager?: EntityManager,
   ): Promise<number> {
     const subscriptions = manager ? manager.getRepository(WebhookSubscriptionEntity) : this.subscriptions;
+    const emailSubscriptions = this.emailSubscriptions
+      ? (manager ? manager.getRepository(EmailSubscriptionEntity) : this.emailSubscriptions)
+      : undefined;
+    const telegramSubscriptions = this.telegramSubscriptions
+      ? (manager ? manager.getRepository(TelegramSubscriptionEntity) : this.telegramSubscriptions)
+      : undefined;
     const outbox = manager ? manager.getRepository(DeliveryOutboxEntity) : this.repo;
 
-    const targets = await subscriptions.find({ where: { active: true } });
-    const now = new Date();
-    const interested = targets.filter(
-      (subscription) =>
-        !Array.isArray(subscription.events) ||
-        subscription.events.length === 0 ||
-        subscription.events.includes(event),
-    );
-    if (interested.length === 0) {
+    const [webhookTargets, emailTargets, telegramTargets] = await Promise.all([
+      subscriptions.find({ where: { active: true } }),
+      emailSubscriptions
+        ? emailSubscriptions.find({ where: { active: true } })
+        : Promise.resolve([]),
+      telegramSubscriptions
+        ? telegramSubscriptions.find({ where: { active: true } })
+        : Promise.resolve([]),
+    ]);
+    const interested = (subscription: { events: string[] }): boolean =>
+      !Array.isArray(subscription.events) ||
+      subscription.events.length === 0 ||
+      subscription.events.includes(event);
+    // Department channels only hear their own department (ADR-0017). A channel with
+    // no department is the platform-wide kind and keeps receiving everything, which is
+    // why existing subscriptions are not re-routed by the migration.
+    const workspaceId = currentTenant()?.workspaceId ?? null;
+    const inScope = (subscription: { workspaceId?: number | null }): boolean =>
+      subscription.workspaceId === null ||
+      subscription.workspaceId === undefined ||
+      subscription.workspaceId === workspaceId;
+    const passes = (subscription: { events: string[]; workspaceId?: number | null; severities?: string[] }): boolean =>
+      inScope(subscription) && interested(subscription) && severityMatches(subscription.severities, payload);
+    const candidates = [
+      ...webhookTargets.filter((subscription) => passes(subscription)).map((subscription) => ({
+        channel: DeliveryChannel.HttpWebhook,
+        subscription,
+      })),
+      ...emailTargets.filter((subscription) => passes(subscription)).map((subscription) => ({
+        channel: DeliveryChannel.Email,
+        subscription,
+      })),
+      ...telegramTargets.filter((subscription) => passes(subscription) && telegramAssetScopeMatches(subscription, payload)).map((subscription) => ({
+        channel: DeliveryChannel.Telegram,
+        subscription,
+      })),
+    ];
+    const targets = await this.filterByExtensionPolicy(candidates);
+    if (targets.length === 0) {
       return 0;
     }
 
-    const rows = interested.map((subscription) =>
-      outbox.create({
-        deliveryId: randomUUID(),
-        subscriptionId: subscription.id,
-        event,
-        payload,
-        status: DeliveryStatus.PENDING,
-        attempts: 0,
-        maxAttempts: this.options.maxAttempts,
-        // Stamped from this process's clock, but it is only ever *compared* against
-        // `now()` evaluated by the database (see `claim`). A host clock that runs ahead
-        // of the database's therefore delays a message's first attempt by the skew —
-        // seconds, not minutes, and self-correcting on the first retry. Nothing here
-        // depends on the two clocks agreeing exactly, so no synchronisation is required.
-        nextAttemptAt: now,
-        claimedAt: null,
-        heartbeatAt: null,
-        lastError: null,
-        responseStatus: null,
-        deliveredAt: null,
-      }),
+    // Email sends are metered per department; refuse before writing anything so the
+    // caller's transaction rolls back instead of silently queueing over quota.
+    if (this.entitlements) {
+      const emailByWorkspace = new Map<number, number>();
+      for (const target of targets) {
+        if (target.channel !== DeliveryChannel.Email) continue;
+        const workspaceId = target.subscription.workspaceId;
+        if (workspaceId === null || workspaceId === undefined) continue;
+        emailByWorkspace.set(workspaceId, (emailByWorkspace.get(workspaceId) ?? 0) + 1);
+      }
+      for (const [workspaceId, count] of emailByWorkspace) {
+        await this.entitlements.assert(workspaceId, 'emailSends', count);
+      }
+    }
+
+    const identity = this.newEventIdentity(event);
+    const rows = targets.map(({ channel, subscription }) =>
+      outbox.create(this.newMessage(channel, subscription.id, event, payload, identity)),
     );
     await outbox.save(rows);
     this.logger.log(`Queued "${event}" for ${rows.length} subscription(s)`);
     return rows.length;
+  }
+
+  /** Queue a targeted integration test, bypassing the subscription's event filter. */
+  async enqueueTarget(
+    channel: DeliveryChannel,
+    subscriptionId: number,
+    event: string,
+    payload: Record<string, unknown>,
+  ): Promise<string> {
+    const row = this.repo.create(
+      this.newMessage(channel, subscriptionId, event, payload, this.newEventIdentity(event)),
+    );
+    await this.repo.save(row);
+    this.logger.log(`Queued "${event}" for ${channel} subscription #${subscriptionId}`);
+    return row.deliveryId;
   }
 
   /**
@@ -235,7 +312,13 @@ export class OutboxService {
         lastError: null,
       },
     );
-    await this.subscriptions.update({ id: row.subscriptionId }, { consecutiveFailures: 0 });
+    if (row.channel === DeliveryChannel.Email) {
+      await this.emailSubscriptions?.update({ id: row.subscriptionId }, { consecutiveFailures: 0 });
+    } else if (row.channel === DeliveryChannel.Telegram) {
+      await this.telegramSubscriptions?.update({ id: row.subscriptionId }, { consecutiveFailures: 0 });
+    } else {
+      await this.subscriptions.update({ id: row.subscriptionId }, { consecutiveFailures: 0 });
+    }
   }
 
   /**
@@ -291,9 +374,10 @@ export class OutboxService {
       return status;
     }
 
-    const failures = await this.bumpFailures(row.subscriptionId);
+    const channel = row.channel ?? DeliveryChannel.HttpWebhook;
+    const failures = await this.bumpFailures(row.subscriptionId, channel);
     if (failures >= this.options.disableAfterFailures) {
-      await this.disable(row.subscriptionId, `${failures} consecutive failed deliveries`);
+      await this.disable(row.subscriptionId, `${failures} consecutive failed deliveries`, channel);
     }
     return status;
   }
@@ -340,17 +424,25 @@ export class OutboxService {
    * This sweeps `pending` rows only; the in-flight row belongs to `retire()`, which the
    * worker calls for the specific message it holds.
    */
-  async disable(subscriptionId: number, reason: string): Promise<void> {
-    await this.subscriptions.update(
-      { id: subscriptionId },
-      {
-        active: false,
-        disabledAt: new Date(),
-        disabledReason: reason.slice(0, this.options.maxTextLength),
-      },
-    );
+  async disable(
+    subscriptionId: number,
+    reason: string,
+    channel: DeliveryChannel = DeliveryChannel.HttpWebhook,
+  ): Promise<void> {
+    const patch = {
+      active: false,
+      disabledAt: new Date(),
+      disabledReason: reason.slice(0, this.options.maxTextLength),
+    };
+    if (channel === DeliveryChannel.Email) {
+      await this.emailSubscriptions?.update({ id: subscriptionId }, patch);
+    } else if (channel === DeliveryChannel.Telegram) {
+      await this.telegramSubscriptions?.update({ id: subscriptionId }, patch);
+    } else {
+      await this.subscriptions.update({ id: subscriptionId }, patch);
+    }
     const result = await this.repo.update(
-      { subscriptionId, status: DeliveryStatus.PENDING },
+      { subscriptionId, channel, status: DeliveryStatus.PENDING },
       { status: DeliveryStatus.DEAD, lastError: `subscription disabled: ${reason}` },
     );
     this.logger.warn(
@@ -361,13 +453,16 @@ export class OutboxService {
   }
 
   /** Counters for an operator view and for health checks. */
-  async stats(): Promise<Record<DeliveryStatus, number> & { total: number }> {
-    const rows = await this.repo
+  async stats(channel?: DeliveryChannel): Promise<Record<DeliveryStatus, number> & { total: number }> {
+    const query = this.repo
       .createQueryBuilder('d')
       .select('d.status', 'status')
       .addSelect('COUNT(*)::int', 'count')
-      .groupBy('d.status')
-      .getRawMany<{ status: DeliveryStatus; count: number }>();
+      .groupBy('d.status');
+    if (channel) {
+      query.where('d.channel = :channel', { channel });
+    }
+    const rows = await query.getRawMany<{ status: DeliveryStatus; count: number }>();
 
     const out = {
       total: 0,
@@ -384,10 +479,17 @@ export class OutboxService {
   }
 
   /** Newest first, optionally narrowed to one subscription. */
-  history(subscriptionId?: number, limit?: number): Promise<DeliveryOutboxEntity[]> {
+  history(
+    subscriptionId?: number,
+    limit?: number,
+    channel?: DeliveryChannel,
+  ): Promise<DeliveryOutboxEntity[]> {
     const take = Math.min(Math.max(limit ?? 50, 1), 200);
     return this.repo.find({
-      where: subscriptionId ? { subscriptionId } : {},
+      where: {
+        ...(subscriptionId ? { subscriptionId } : {}),
+        ...(channel ? { channel } : {}),
+      },
       order: { id: 'DESC' },
       take,
     });
@@ -409,7 +511,89 @@ export class OutboxService {
     return (result.affected ?? 0) > 0;
   }
 
-  private async bumpFailures(subscriptionId: number): Promise<number> {
+  /**
+   * ADR-0031: a disabled department capability skips enqueue without deleting channels.
+   * Platform channels (`workspace_id` null) are never gated by department policy.
+   */
+  private async filterByExtensionPolicy<
+    T extends { channel: DeliveryChannel; subscription: { workspaceId?: number | null } },
+  >(targets: T[]): Promise<T[]> {
+    if (!this.extensionPolicy || targets.length === 0) return targets;
+    const workspaceIds = [
+      ...new Set(
+        targets
+          .map((target) => target.subscription.workspaceId)
+          .filter((id): id is number => Number.isSafeInteger(id)),
+      ),
+    ];
+    if (!workspaceIds.length) return targets;
+    const views = new Map(
+      await Promise.all(
+        workspaceIds.map(async (workspaceId) => {
+          const view = await this.extensionPolicy!.view(workspaceId);
+          return [workspaceId, view] as const;
+        }),
+      ),
+    );
+    return targets.filter(({ channel, subscription }) => {
+      const workspaceId = subscription.workspaceId;
+      if (workspaceId == null) return true;
+      const view = views.get(workspaceId);
+      if (!view) return true;
+      if (channel === DeliveryChannel.HttpWebhook) return view.allowWebhook;
+      if (channel === DeliveryChannel.Email) return view.allowEmail;
+      if (channel === DeliveryChannel.Telegram) return view.allowTelegram;
+      return true;
+    });
+  }
+
+  private newEventIdentity(event: string): OutboxEventIdentity {
+    return {
+      eventId: randomUUID(),
+      occurredAt: new Date(),
+      schemaVersion: webhookEventSchemaVersion(event),
+    };
+  }
+
+  private newMessage(
+    channel: DeliveryChannel,
+    subscriptionId: number,
+    event: string,
+    payload: Record<string, unknown>,
+    identity: OutboxEventIdentity,
+  ): Partial<DeliveryOutboxEntity> {
+    return {
+      deliveryId: randomUUID(),
+      ...identity,
+      subscriptionId,
+      channel,
+      event,
+      payload,
+      status: DeliveryStatus.PENDING,
+      attempts: 0,
+      maxAttempts: this.options.maxAttempts,
+      nextAttemptAt: new Date(),
+      claimedAt: null,
+      heartbeatAt: null,
+      lastError: null,
+      responseStatus: null,
+      deliveredAt: null,
+    };
+  }
+
+  private async bumpFailures(subscriptionId: number, channel: DeliveryChannel): Promise<number> {
+    if (channel === DeliveryChannel.Email) {
+      if (!this.emailSubscriptions) return 0;
+      await this.emailSubscriptions.increment({ id: subscriptionId }, 'consecutiveFailures', 1);
+      const row = await this.emailSubscriptions.findOne({ where: { id: subscriptionId } });
+      return row?.consecutiveFailures ?? 0;
+    }
+    if (channel === DeliveryChannel.Telegram) {
+      if (!this.telegramSubscriptions) return 0;
+      await this.telegramSubscriptions.increment({ id: subscriptionId }, 'consecutiveFailures', 1);
+      const row = await this.telegramSubscriptions.findOne({ where: { id: subscriptionId } });
+      return row?.consecutiveFailures ?? 0;
+    }
     await this.subscriptions.increment({ id: subscriptionId }, 'consecutiveFailures', 1);
     const row = await this.subscriptions.findOne({ where: { id: subscriptionId } });
     return row?.consecutiveFailures ?? 0;

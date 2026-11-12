@@ -11,6 +11,7 @@ import {
 import { IsOptional, Matches } from 'class-validator';
 import { RunView, SyncAlreadyRunningError } from '../../core/sync/sync-run.service';
 import { CveFeedService, CveFeedStatus } from './cvefeed.service';
+import { Permissions } from '../auth/decorators';
 
 class RunDto {
   @IsOptional()
@@ -28,6 +29,7 @@ export class CveFeedController {
 
   constructor(private readonly cvefeed: CveFeedService) {}
 
+  @Permissions('sync:manage')
   @Post('run')
   @HttpCode(202)
   async run(@Body() dto: RunDto): Promise<{ started: true }> {
@@ -49,12 +51,14 @@ export class CveFeedController {
     return { started: true };
   }
 
+  @Permissions('sync:view')
   @Get('status')
   status(): Promise<CveFeedStatus> {
     return this.cvefeed.getStatus();
   }
 
   /** Recent run history for this source, newest first. */
+  @Permissions('sync:view')
   @Get('runs')
   listRuns(@Query('limit') limit?: string): Promise<RunView[]> {
     const parsed = limit === undefined ? undefined : parseInt(limit, 10);

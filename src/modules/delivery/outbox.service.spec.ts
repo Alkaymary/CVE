@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { describe, it, beforeEach } from 'node:test';
 import { OutboxService, backoffMs } from './outbox.service';
 import { WebhookSubscriptionEntity } from './webhook-subscription.entity';
-import { DeliveryOutboxEntity, DeliveryStatus } from './delivery-outbox.entity';
+import { runWithTenant } from '../../core/tenancy/tenant-context';
+import { DeliveryChannel, DeliveryOutboxEntity, DeliveryStatus } from './delivery-outbox.entity';
+import { EmailSubscriptionEntity } from './email-subscription.entity';
 import {
   computeSignature,
   generateSecret,
@@ -288,16 +290,20 @@ describe('OutboxService', () => {
   let service: OutboxService;
   let outboxRepo: FakeOutboxRepo;
   let subs: FakeSubscriptionRepo;
+  let emailSubs: FakeSubscriptionRepo;
   const claimGuard = new ClaimNotFaked();
 
   const build = (): void => {
     outboxRepo = new FakeOutboxRepo();
     subs = new FakeSubscriptionRepo();
+    emailSubs = new FakeSubscriptionRepo();
     service = new OutboxService(
       configStub,
       outboxRepo as unknown as Repository<DeliveryOutboxEntity>,
       subs as unknown as SubRepo,
       claimGuard as unknown as DataSource,
+      undefined,
+      emailSubs as unknown as Repository<EmailSubscriptionEntity>,
     );
   };
 
@@ -312,6 +318,7 @@ describe('OutboxService', () => {
       id: outboxRepo.rows.length + 1,
       deliveryId: `d-${outboxRepo.rows.length + 1}`,
       subscriptionId: 1,
+      channel: DeliveryChannel.HttpWebhook,
       event: 'corpus.changed',
       payload: {},
       status: DeliveryStatus.DELIVERING,
@@ -348,6 +355,26 @@ describe('OutboxService', () => {
       assert.equal(outboxRepo.rows.length, 2);
     });
 
+    it('shares one event identity across targets without sharing delivery ids', async () => {
+      subs.seed({ name: 'A' });
+      subs.seed({ name: 'B' });
+      await service.enqueue('corpus.changed', { processed: 5 });
+
+      const [first, second] = outboxRepo.rows;
+      assert.ok(first.eventId);
+      assert.equal(first.eventId, second.eventId);
+      assert.notEqual(first.deliveryId, second.deliveryId);
+      assert.equal(first.schemaVersion, 1);
+      assert.ok(first.occurredAt instanceof Date);
+      assert.equal(first.occurredAt?.getTime(), second.occurredAt?.getTime());
+    });
+
+    it('queues email subscriptions with the email channel', async () => {
+      emailSubs.seed({ name: 'Security mailbox' });
+      assert.equal(await service.enqueue('corpus.changed', { processed: 5 }), 1);
+      assert.equal(outboxRepo.rows[0].channel, DeliveryChannel.Email);
+    });
+
     it('skips inactive subscriptions', async () => {
       subs.seed({ active: false });
       assert.equal(await service.enqueue('corpus.changed', {}), 0);
@@ -365,12 +392,81 @@ describe('OutboxService', () => {
       assert.equal(await service.enqueue('corpus.changed', {}), 1);
     });
 
+    it('scopes department channels to their own department', async () => {
+      subs.seed({ name: 'dept 1', workspaceId: 1 });
+      subs.seed({ name: 'dept 2', workspaceId: 2 });
+      subs.seed({ name: 'platform', workspaceId: null });
+
+      // Outside a department there is no department event to deliver: only the
+      // platform-wide channel hears it.
+      assert.equal(await service.enqueue('asset.created', { assetId: 1 }), 1);
+      assert.deepEqual(outboxRepo.rows.map((row) => row.subscriptionId), [3]);
+
+      outboxRepo.rows.length = 0;
+      await runWithTenant({ workspaceId: 1, dataSource: {} as never }, async () => {
+        assert.equal(await service.enqueue('asset.created', { assetId: 1 }), 2);
+      });
+      assert.deepEqual(
+        outboxRepo.rows.map((row) => row.subscriptionId).sort((a, b) => a - b),
+        [1, 3],
+        'the department channel and the platform channel, never the sibling department',
+      );
+    });
+
+    it('skips department channels when extension policy disables the capability', async () => {
+      const policy = {
+        view: async (workspaceId: number) => ({
+          workspaceId,
+          allowWebhook: workspaceId !== 1,
+          allowEmail: true,
+          allowTelegram: true,
+          allowAi: true,
+          source: 'stored' as const,
+          updatedAt: null,
+          updatedBy: null,
+        }),
+      };
+      const gated = new OutboxService(
+        configStub,
+        outboxRepo as unknown as Repository<DeliveryOutboxEntity>,
+        subs as unknown as SubRepo,
+        claimGuard as unknown as DataSource,
+        undefined,
+        emailSubs as unknown as Repository<EmailSubscriptionEntity>,
+        undefined,
+        policy as never,
+      );
+      subs.seed({ name: 'dept 1', workspaceId: 1 });
+      subs.seed({ name: 'platform', workspaceId: null });
+      outboxRepo.rows.length = 0;
+      await runWithTenant({ workspaceId: 1, dataSource: {} as never }, async () => {
+        assert.equal(await gated.enqueue('asset.created', { assetId: 1 }), 1);
+      });
+      assert.deepEqual(
+        outboxRepo.rows.map((row) => row.subscriptionId),
+        [2],
+        'policy-disabled department channel is skipped; platform channel still receives',
+      );
+    });
+
+    it('filters advisories by severity without hiding events that have none', async () => {
+      subs.seed({ name: 'criticals', events: ['vulnerability.created', 'asset.created'], severities: ['critical'] });
+
+      assert.equal(await service.enqueue('vulnerability.created', { severity: 'critical' }), 1);
+      outboxRepo.rows.length = 0;
+
+      assert.equal(await service.enqueue('vulnerability.created', { severity: 'low' }), 0);
+      assert.equal(await service.enqueue('asset.created', { assetId: 9 }), 1);
+    });
+
     it('gives every message a distinct id for receiver-side de-duplication', async () => {
       subs.seed({});
       await service.enqueue('corpus.changed', {});
       await service.enqueue('corpus.changed', {});
       const ids = outboxRepo.rows.map((r) => r.deliveryId);
+      const eventIds = outboxRepo.rows.map((r) => r.eventId);
       assert.equal(new Set(ids).size, 2);
+      assert.equal(new Set(eventIds).size, 2);
       for (const id of ids) {
         assert.match(id, /^[0-9a-f-]{36}$/);
       }

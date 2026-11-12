@@ -1,0 +1,115 @@
+# Production compose: image-only (no build step), healthchecked, no secrets in
+# this file. Everything sensitive comes from the environment (`.env` on the host
+# or your orchestrator's secret store).
+#
+#   CVEM_VERSION=1.2.3 docker compose -f docker-compose.prod.yml up -d
+#
+# Images are loaded from a release bundle (`docker load`) or pulled from a
+# registry. Never run this file with development defaults in a real deployment.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cvem-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cvem}
+      POSTGRES_USER: ${DB_USER:-cvem}
+      POSTGRES_PASSWORD: ${DB_PASS:?DB_PASS is required}
+    ports:
+      - "127.0.0.1:${DB_DOCKER_PORT:-5439}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cvem} -d ${DB_NAME:-cvem}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: cvem-app:${CVEM_VERSION:-latest}
+    container_name: cvem-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-cvem}
+      DB_PASS: ${DB_PASS:?DB_PASS is required}
+      DB_NAME: ${DB_NAME:-cvem}
+      DB_SYNC: "false"
+      TENANT_SCHEMA_ROUTING: ${TENANT_SCHEMA_ROUTING:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      AUTH_LOGIN_MAX_ATTEMPTS: ${AUTH_LOGIN_MAX_ATTEMPTS:-8}
+      AUTH_LOGIN_IP_MAX_ATTEMPTS: ${AUTH_LOGIN_IP_MAX_ATTEMPTS:-30}
+      AUTH_LOGIN_WINDOW_MS: ${AUTH_LOGIN_WINDOW_MS:-900000}
+      AUTH_LOGIN_LOCK_MS: ${AUTH_LOGIN_LOCK_MS:-900000}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:-}
+      TWO_FACTOR_ISSUER: ${TWO_FACTOR_ISSUER:-CVEM}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:?ADMIN_PASS is required}
+      CONSOLE_JWT_SECRET: ${CONSOLE_JWT_SECRET:-}
+      CONSOLE_JWT_EXPIRES_IN: ${CONSOLE_JWT_EXPIRES_IN:-8h}
+      CONSOLE_ADMIN_USER: ${CONSOLE_ADMIN_USER:-}
+      CONSOLE_ADMIN_PASS: ${CONSOLE_ADMIN_PASS:-}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+      NVD_DELAY_MS: ${NVD_DELAY_MS:-6500}
+      NVD_RESULTS_PER_PAGE: ${NVD_RESULTS_PER_PAGE:-2000}
+      NVD_TIMEOUT_MS: ${NVD_TIMEOUT_MS:-60000}
+      REDHAT_BASE_URL: ${REDHAT_BASE_URL:-https://access.redhat.com/hydra/rest/securitydata/cve.json}
+      REDHAT_TIMEOUT_MS: ${REDHAT_TIMEOUT_MS:-120000}
+      ENCRYPTION_SECRET_KEY: ${ENCRYPTION_SECRET_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_TIMEOUT_MS: ${DEEPSEEK_TIMEOUT_MS:-120000}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_TIMEOUT_MS: ${SMTP_TIMEOUT_MS:-10000}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_API_BASE: ${TELEGRAM_API_BASE:-https://api.telegram.org}
+      TELEGRAM_TIMEOUT_MS: ${TELEGRAM_TIMEOUT_MS:-10000}
+      WAPPALYZER_EXTENSION_PATH: ${WAPPALYZER_EXTENSION_PATH:-/opt/wappalyzer}
+      TECH_DETECTION_TIMEOUT_MS: ${TECH_DETECTION_TIMEOUT_MS:-45000}
+      TECH_DETECTION_SETTLE_MS: ${TECH_DETECTION_SETTLE_MS:-8000}
+      CHROME_PATH: /usr/bin/chromium
+    ports:
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 45s
+      retries: 3
+
+  site:
+    image: cvem-site:${CVEM_VERSION:-latest}
+    container_name: cvem-site
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      APP_ORIGIN: http://app:3000
+    ports:
+      - "127.0.0.1:${SITE_PORT:-3200}:8080"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 4s
+      start_period: 5s
+      retries: 3
+
+volumes:
+  pgdata:

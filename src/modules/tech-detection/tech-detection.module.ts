@@ -5,6 +5,7 @@ import { AssetEntity } from '../../core/entities/asset.entity';
 import { AssetTechEntity } from '../../core/entities/asset-tech.entity';
 import { AssetVulnEntity } from '../../core/entities/asset-vuln.entity';
 import { CpeEntity } from '../../core/entities/cpe.entity';
+import { CveEntity } from '../../core/entities/cve.entity';
 import { TechDetectService } from './tech-detect.service';
 import { TechMatchingRepository } from './tech-matching.repository';
 import { VulnerabilityMatcherService } from './vulnerability-matcher.service';
@@ -21,7 +22,7 @@ import { TechIconController } from './tech-icon.controller';
  */
 @Module({
   imports: [
-    TypeOrmModule.forFeature([AssetEntity, AssetTechEntity, AssetVulnEntity, CpeEntity]),
+    TypeOrmModule.forFeature([AssetEntity, AssetTechEntity, AssetVulnEntity, CpeEntity, CveEntity]),
   ],
   controllers: [TechIconController],
   providers: [

@@ -18,6 +18,12 @@ export enum DeliveryStatus {
   DEAD = 'dead',
 }
 
+export enum DeliveryChannel {
+  HttpWebhook = 'http-webhook',
+  Email = 'email',
+  Telegram = 'telegram',
+}
+
 /**
  * A durable delivery attempt. This table is the outbox.
  *
@@ -39,9 +45,10 @@ export enum DeliveryStatus {
  * why every payload carries a stable `deliveryId`: receivers are expected to de-duplicate
  * on it, which is strictly better than the alternative of losing the event outright.
  */
-@Entity('delivery_outbox')
+@Entity({ schema: 'public', name: 'delivery_outbox' })
 @Index('delivery_outbox_claim_idx', ['status', 'nextAttemptAt', 'id'])
 @Index('delivery_outbox_subscription_idx', ['subscriptionId', 'id'])
+@Index('delivery_outbox_channel_idx', ['channel', 'id'])
 export class DeliveryOutboxEntity {
   @PrimaryGeneratedColumn()
   id: number;
@@ -53,14 +60,30 @@ export class DeliveryOutboxEntity {
   @Column({ type: 'uuid', name: 'delivery_id' })
   deliveryId: string;
 
+  /** Domain occurrence shared by every subscription. Null only on legacy rows. */
+  @Column({ type: 'uuid', name: 'event_id', nullable: true })
+  eventId: string | null;
+
   @Column({ name: 'subscription_id', type: 'int' })
   subscriptionId: number;
+
+  /** Selects the subscription table and transport for this message. */
+  @Column({ type: 'text', default: DeliveryChannel.HttpWebhook })
+  channel: DeliveryChannel;
 
   @Column({ type: 'text', name: 'event' })
   event: string;
 
+  /** Contract version assigned when the message is queued, not when it is retried. */
+  @Column({ type: 'int', name: 'schema_version', default: 1 })
+  schemaVersion: number;
+
   @Column({ type: 'jsonb' })
   payload: Record<string, unknown>;
+
+  /** Time the domain occurrence was recorded. Null only on legacy rows. */
+  @Column({ name: 'occurred_at', type: 'timestamptz', nullable: true })
+  occurredAt: Date | null;
 
   @Column({ type: 'enum', enum: DeliveryStatus, default: DeliveryStatus.PENDING })
   status: DeliveryStatus;

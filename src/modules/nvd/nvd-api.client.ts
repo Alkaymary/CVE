@@ -15,6 +15,7 @@ export class NvdApiClient {
 
   async fetchPage(query: NvdQuery): Promise<NvdPage> {
     const delayMs = this.config.get<number>('nvd.delayMs') ?? 6500;
+    const timeoutMs = this.config.get<number>('nvd.timeoutMs') ?? 60_000;
 
     const url = new URL(BASE_URL);
     for (const [key, value] of Object.entries(query)) {
@@ -36,7 +37,7 @@ export class NvdApiClient {
       }
 
       try {
-        const response = await fetch(url, { headers, signal: AbortSignal.timeout(45000) });
+        const response = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
 
         if (RETRYABLE_STATUSES.has(response.status)) {
           const retryAfter = Number(response.headers.get('retry-after')) || 30;

@@ -5,8 +5,10 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AppConfig } from '../../config/configuration';
+import { currentTenant } from '../../core/tenancy/tenant-context';
 import { CveEntity } from '../../core/entities/cve.entity';
 import { CvesService } from '../cves/cves.service';
+import { WorkspaceAiSettingsService } from '../workspace-settings/workspace-ai-settings.service';
 import { CveVerifyPlan } from './cve-verify.service';
 
 export interface CveAiPoc {
@@ -202,18 +204,21 @@ export class AiService {
   constructor(
     private readonly config: ConfigService,
     private readonly cves: CvesService,
+    private readonly settings: WorkspaceAiSettingsService,
   ) {}
 
   private ds(): AppConfig['deepseek'] | undefined {
     return this.config.get<AppConfig['deepseek']>('deepseek');
   }
 
-  isConfigured(): boolean {
+  async isConfigured(): Promise<boolean> {
+    const tenant = currentTenant();
+    if (tenant) return Boolean(await this.settings.resolve(tenant.workspaceId));
     return Boolean(this.ds()?.apiKey);
   }
 
   async analyzeCve(cveId: string): Promise<CveAiResult> {
-    const ds = this.requireDs();
+    const ds = await this.requireDs();
     const cve = await this.cves.getById(cveId);
     const parsed = await this.callDeepSeek(ds, SYSTEM_PROMPT, this.buildUserPrompt(cve));
     return this.normalize(parsed, ds.model);
@@ -221,7 +226,7 @@ export class AiService {
 
   /** Standalone, ready-to-scan Python PoC script for lab verification. */
   async buildPythonPoc(cveId: string): Promise<CvePythonPoc> {
-    const ds = this.requireDs();
+    const ds = await this.requireDs('poc');
     const cve = await this.cves.getById(cveId);
     const parsed = (await this.callDeepSeek(
       ds,
@@ -245,7 +250,7 @@ export class AiService {
 
   /** Formal report body (concept, reproduction, capability, requirements). */
   async buildCveReport(cveId: string, lang: ReportLang): Promise<CveReport> {
-    const ds = this.requireDs();
+    const ds = await this.requireDs('report');
     const cve = await this.cves.getById(cveId);
     const parsed = (await this.callDeepSeek(
       ds,
@@ -276,7 +281,7 @@ export class AiService {
   }
 
   async buildVerificationPlan(cveId: string): Promise<CveVerifyPlan> {
-    const ds = this.requireDs();
+    const ds = await this.requireDs('verify');
     const cve = await this.cves.getById(cveId);
     const parsed = (await this.callDeepSeek(
       ds,
@@ -367,7 +372,23 @@ export class AiService {
     return out;
   }
 
-  private requireDs(): AppConfig['deepseek'] {
+  private async requireDs(
+    feature: 'report' | 'verify' | 'poc' | null = null,
+  ): Promise<AppConfig['deepseek']> {
+    const tenant = currentTenant();
+    if (tenant) {
+      if (feature) await this.settings.assertFeature(tenant.workspaceId, feature);
+      const resolved = await this.settings.resolve(tenant.workspaceId);
+      if (!resolved) {
+        throw new ServiceUnavailableException('AI is not configured for this department');
+      }
+      return {
+        apiKey: resolved.apiKey,
+        baseUrl: resolved.baseUrl,
+        model: resolved.model,
+        timeoutMs: resolved.timeoutMs,
+      };
+    }
     const ds = this.ds();
     if (!ds?.apiKey) {
       throw new ServiceUnavailableException(
@@ -382,6 +403,9 @@ export class AiService {
     system: string,
     user: string,
   ): Promise<unknown> {
+    const tenant = currentTenant();
+    // One provider request is one quota unit, counted where the request is made.
+    if (tenant) await this.settings.consume(tenant.workspaceId);
     let response: Response;
     try {
       response = await fetch(`${ds.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
@@ -473,6 +497,90 @@ export class AiService {
       }
     }
     throw new ServiceUnavailableException('Could not parse DeepSeek JSON response');
+  }
+
+  /**
+   * Behaviour review of a compact audit timeline for an authorized operator.
+   * Summarises patterns; does not invent events that are not in the input.
+   */
+  async analyseUserBehaviour(input: {
+    actor: { id: number; email?: string | null; displayName?: string | null };
+    period: { from: string | null; to: string | null };
+    counts: { actions: number; failures: number; reads: number };
+    events: Array<{
+      occurredAt: string;
+      action: string;
+      outcome: string;
+      integrity: string;
+      resourceType?: string | null;
+      resourceId?: string | null;
+      httpMethod?: string | null;
+      path?: string | null;
+      statusCode?: number | null;
+      summary?: string | null;
+    }>;
+    lang?: 'ar' | 'en';
+  }): Promise<{
+    summary: string;
+    patterns: string[];
+    anomalies: string[];
+    riskNotes: string[];
+    model: string;
+    generatedAt: string;
+    eventCount: number;
+  }> {
+    const ds = await this.requireDs();
+    const lang = input.lang === 'en' ? 'en' : 'ar';
+    const capped = input.events.slice(0, 80).map((e) => ({
+      at: e.occurredAt,
+      action: e.action,
+      outcome: e.outcome,
+      integrity: e.integrity,
+      resource: e.resourceType
+        ? `${e.resourceType}${e.resourceId ? ':' + e.resourceId : ''}`
+        : null,
+      http: e.httpMethod && e.path
+        ? `${e.httpMethod} ${e.path}${e.statusCode != null ? ' → ' + e.statusCode : ''}`
+        : null,
+      summary: e.summary ?? null,
+    }));
+    const system = `You are a security operations analyst reviewing an AUTHORIZED operator's audit timeline inside a private vulnerability-management console (CVEM).
+Rules:
+- Base every claim on the provided events only. Do not invent actions, resources, or times.
+- Focus on behaviour patterns: volume, failure clusters, unusual hours, sensitive resource access, rapid retries, scope hopping.
+- Do not accuse; describe evidence and residual uncertainty.
+- Respond with a SINGLE JSON object and nothing else:
+{
+  "summary": "3-6 sentence narrative of what the operator did in this period",
+  "patterns": ["short pattern bullets"],
+  "anomalies": ["short anomaly bullets, empty array if none"],
+  "riskNotes": ["operational follow-up notes, empty if none"]
+}
+Write all string values in ${lang === 'ar' ? 'Arabic' : 'English'}. Keep the whole response concise.`;
+    const userPrompt = [
+      'Operator audit timeline for behaviour review.',
+      JSON.stringify({
+        actor: input.actor,
+        period: input.period,
+        counts: input.counts,
+        events: capped,
+      }),
+      'Produce the JSON analysis described in the system instructions.',
+    ].join('\n');
+    const parsed = (await this.callDeepSeek(ds, system, userPrompt)) as Record<string, unknown>;
+    const list = (v: unknown): string[] =>
+      Array.isArray(v)
+        ? v.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).slice(0, 12)
+        : [];
+    return {
+      summary: typeof parsed.summary === 'string' ? parsed.summary : '',
+      patterns: list(parsed.patterns),
+      anomalies: list(parsed.anomalies),
+      riskNotes: list(parsed.riskNotes),
+      model: ds.model,
+      generatedAt: new Date().toISOString(),
+      eventCount: capped.length,
+    };
   }
 
   private normalize(raw: unknown, model: string): CveAiResult {

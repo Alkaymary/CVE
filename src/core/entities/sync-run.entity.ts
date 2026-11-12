@@ -9,6 +9,7 @@ import {
 export enum SyncSource {
   NVD = 'nvd',
   CVEFEED = 'cvefeed',
+  REDHAT = 'redhat',
 }
 
 export enum SyncRunKind {

@@ -1,4 +1,4 @@
-import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
+import { IsIP, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 
 export class CreateAssetDto {
   @IsString()
@@ -27,12 +27,26 @@ export class CreateAssetDto {
   url?: string;
 
   @IsOptional()
+  @IsIP()
+  ipAddress?: string;
+
+  @IsOptional()
   @IsInt()
   serviceId?: number | null;
 
   @IsOptional()
   @IsInt()
   taskId?: number | null;
+
+  /** Parent asset this host belongs to, for subdomains discovered under it. */
+  @IsOptional()
+  @IsInt()
+  parentAssetId?: number | null;
+
+  /** Assign the asset to a project of the same department. Omit for no project. */
+  @IsOptional()
+  @IsInt()
+  projectId?: number | null;
 
   @IsOptional()
   @IsIn(['low', 'medium', 'high', 'critical'])

@@ -2,7 +2,7 @@ import { Column, Entity, Index, OneToMany, PrimaryGeneratedColumn } from 'typeor
 import { CpeEntity } from './cpe.entity';
 import { ReferenceEntity } from './reference.entity';
 
-@Entity('cves')
+@Entity({ name: 'cves', schema: 'public' })
 export class CveEntity {
   @PrimaryGeneratedColumn()
   id: number;
@@ -37,6 +37,14 @@ export class CveEntity {
   @Index()
   @Column({ name: 'modified', type: 'timestamptz', nullable: true })
   modified: Date | null;
+
+  /**
+   * Which ingestion sources contributed to this record (nvd, cvefeed, redhat).
+   * Merging is additive: a source enriches fields it fills rather than replacing
+   * the record, and is recorded here so provenance is visible on the record.
+   */
+  @Column({ type: 'text', array: true, default: () => "'{}'::text[]" })
+  sources: string[];
 
   @OneToMany(() => CpeEntity, (cpe) => cpe.cve, { cascade: true })
   cpes: CpeEntity[];

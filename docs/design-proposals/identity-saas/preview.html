@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVEM identity SaaS - معاينة</title>
+  <link rel="stylesheet" href="identity.css" />
+  <link rel="icon" href="data:," />
+  <style>
+    /* Preview-only helpers. Not part of identity.css. */
+    .preview-banner {
+      margin-block-end: var(--sp-4);
+      padding: var(--sp-3) var(--sp-4);
+      border: 1px solid var(--accent-line);
+      border-radius: var(--r);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: var(--fs-sm);
+    }
+    .mt-section { margin-block-start: var(--sp-4); }
+    .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+    .state-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+    .state-item { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; }
+    .state-item .btn { width: 100%; }
+    .state-item .muted { font-size: var(--fs-xs); }
+    .toast-demo .toast,
+    .modal-demo .modal { position: static; inset: auto; width: 100%; max-width: var(--modal-w); margin: 0; }
+    .modal-demo .modal { max-height: none; }
+    .sev-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .row-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .asset-host { display: block; font-size: var(--fs-xs); color: var(--muted); }
+    @media (min-width: 640px) { .state-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) { .demo-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="n-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="n-assets" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+    <symbol id="n-shield" viewBox="0 0 24 24"><path d="M12 3 3 7v5c0 5 5 8 9 10 4-2 9-5 9-10V7zM12 8v5M12 17h.01"/></symbol>
+    <symbol id="n-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="n-report" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="n-tools" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="n-sync" viewBox="0 0 24 24"><path d="M20 7a9 9 0 0 0-15-2L3 7M3 3v4h4M4 17a9 9 0 0 0 15 2l2-2M21 21v-4h-4"/></symbol>
+    <symbol id="n-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="n-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="n-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="n-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="n-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="n-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+    <symbol id="n-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></symbol>
+    <symbol id="n-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="n-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="n-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M16 7l3 3M14 9l2 2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#view">انتقل إلى المحتوى</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <div class="sidebar-brand">
+        <span class="brand-mark"><img src="../../../public/logo.png" alt="" /></span>
+        <span class="brand-copy">
+          <strong title="International Smart Card QI">International Smart Card QI</strong>
+          <small>Xeander CVE Management</small>
+        </span>
+        <button class="icon-btn mobile-nav-close" type="button" aria-label="إغلاق القائمة"><svg><use href="#n-close"/></svg></button>
+      </div>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <details class="nav-section" open>
+          <summary><svg><use href="#n-dashboard"/></svg><span>نظرة عامة</span><svg class="nav-caret"><use href="#n-chevron"/></svg></summary>
+          <div class="nav-list">
+            <a class="nav-item" href="#main"><svg><use href="#n-dashboard"/></svg><span>الرئيسية</span></a>
+            <a class="nav-item active" href="#dashboard" aria-current="page"><svg><use href="#n-dashboard"/></svg><span>لوحة الأمان</span></a>
+          </div>
+        </details>
+
+        <details class="nav-section" open>
+          <summary><svg><use href="#n-assets"/></svg><span>الأصول</span><svg class="nav-caret"><use href="#n-chevron"/></svg></summary>
+          <div class="nav-list">
+            <a class="nav-item" href="#assets"><svg><use href="#n-assets"/></svg><span>أصولي</span></a>
+            <a class="nav-item" href="#topology"><svg><use href="#n-database"/></svg><span>البنية التحتية</span></a>
+          </div>
+        </details>
+
+        <details class="nav-section" open>
+          <summary><svg><use href="#n-shield"/></svg><span>الثغرات</span><svg class="nav-caret"><use href="#n-chevron"/></svg></summary>
+          <div class="nav-list">
+            <a class="nav-item" href="#cves"><svg><use href="#n-database"/></svg><span>قاعدة الثغرات</span></a>
+            <a class="nav-item" href="#exposure"><svg><use href="#n-shield"/></svg><span>الأصول المعرّضة</span></a>
+          </div>
+        </details>
+
+        <details class="nav-section">
+          <summary><svg><use href="#n-tools"/></svg><span>الإعدادات</span><svg class="nav-caret"><use href="#n-chevron"/></svg></summary>
+          <div class="nav-list">
+            <a class="nav-item" href="#settings"><svg><use href="#n-tools"/></svg><span>الإعدادات</span></a>
+            <a class="nav-item" href="#audit"><svg><use href="#n-shield"/></svg><span>سجل التدقيق</span></a>
+            <button class="nav-item" type="button" disabled aria-disabled="true"><svg><use href="#n-report"/></svg><span>SLA</span><small>غير مُعدّ</small></button>
+          </div>
+        </details>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sync-chip"><span class="pulse" aria-hidden="true"></span><span>آخر مزامنة: بيانات توضيحية</span></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar" aria-label="شريط الأدوات">
+        <div class="topbar-context">
+          <button class="icon-btn topbar-menu" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg><use href="#n-menu"/></svg></button>
+          <nav class="topbar-crumb" aria-label="مسار الصفحة">
+            <span>Xeander CVE Management</span>
+            <svg class="crumb-sep" aria-hidden="true"><use href="#n-chevron"/></svg>
+            <strong>لوحة الأمان</strong>
+          </nav>
+        </div>
+        <div class="global-search" role="search">
+          <svg aria-hidden="true"><use href="#n-search"/></svg>
+          <input type="search" aria-label="البحث في قاعدة الثغرات" placeholder="ابحث عن CVE أو تقنية" />
+          <kbd>Enter</kbd>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn notification-toggle" type="button" aria-label="الإشعارات، 3 غير مقروءة">
+            <svg><use href="#n-bell"/></svg><span class="notification-count">3</span>
+          </button>
+          <div class="user-chip"><span class="badge">مسؤول</span></div>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="preview-banner" role="note">معاينة هوية SaaS بخلفية بيضاء. البيانات توضيحية، ولم تُعتمد بعد، ولم تُربط بالتطبيق.</div>
+
+        <header class="page-head">
+          <div>
+            <h1 class="page-title"><svg><use href="#n-shield"/></svg>لوحة الأمان</h1>
+            <p class="page-sub">الأصول المعرّضة للخطر وأولويات المعالجة. الأرقام توضيحية.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button"><svg><use href="#n-download"/></svg>تصدير التقرير</button>
+            <button class="btn" type="button"><svg><use href="#n-sync"/></svg>مزامنة الآن</button>
+          </div>
+        </header>
+
+        <section class="kpi-grid" aria-label="المؤشرات">
+          <a class="kpi-card kpi-total" href="#exposure">
+            <div class="kpi-top"><span class="kpi-icon"><svg><use href="#n-shield"/></svg></span><span class="kpi-label">أصول معرّضة للخطر</span></div>
+            <span class="kpi-value">38</span>
+            <span class="kpi-share">من 120 أصلاً · 31.7%</span>
+          </a>
+          <div class="kpi-card kpi-critical">
+            <div class="kpi-top"><span class="kpi-icon"><svg><use href="#n-alert"/></svg></span><span class="kpi-label">حرِجة مفتوحة</span></div>
+            <span class="kpi-value">14</span>
+          </div>
+          <div class="kpi-card kpi-open">
+            <div class="kpi-top"><span class="kpi-icon"><svg><use href="#n-report"/></svg></span><span class="kpi-label">نتائج مفتوحة</span></div>
+            <span class="kpi-value">212</span>
+          </div>
+          <div class="kpi-card kpi-active">
+            <div class="kpi-top"><span class="kpi-icon"><svg><use href="#n-check"/></svg></span><span class="kpi-label">مطابقة بالإصدار</span></div>
+            <span class="kpi-value">1,284</span>
+          </div>
+        </section>
+
+        <div class="demo-grid mt-section">
+          <section class="panel" aria-labelledby="attention-title">
+            <div class="panel-head">
+              <h2 class="panel-title" id="attention-title"><svg><use href="#n-alert"/></svg>أصول تحتاج انتباهاً</h2>
+              <span class="muted small">مرتبة حسب الخطورة</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">الأصل</th>
+                    <th scope="col">الخطورة</th>
+                    <th scope="col">الحالة</th>
+                    <th scope="col" class="num">النتائج</th>
+                    <th scope="col"><span class="sr-only">إجراء</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span dir="auto">متجر الإلكتروني</span><span class="asset-host mono">shop.example.com</span></td>
+                    <td>
+                      <div class="meter" role="img" aria-label="حرِج 3، عالٍ 5، متوسط 2، منخفض 1">
+                        <span class="m-critical" style="flex-grow:3"></span><span class="m-high" style="flex-grow:5"></span><span class="m-medium" style="flex-grow:2"></span><span class="m-low" style="flex-grow:1"></span>
+                      </div>
+                    </td>
+                    <td><span class="badge open">مفتوحة</span></td>
+                    <td class="num">11</td>
+                    <td><a class="btn btn-ghost btn-sm" href="#asset">فتح</a></td>
+                  </tr>
+                  <tr>
+                    <td><span dir="auto">واجهة برمجة الدفع</span><span class="asset-host mono">api.example.net</span></td>
+                    <td>
+                      <div class="meter" role="img" aria-label="حرِج 2، عالٍ 1">
+                        <span class="m-critical" style="flex-grow:2"></span><span class="m-high" style="flex-grow:1"></span>
+                      </div>
+                    </td>
+                    <td><span class="badge triaged">قيد الفرز</span></td>
+                    <td class="num">3</td>
+                    <td><a class="btn btn-ghost btn-sm" href="#asset">فتح</a></td>
+                  </tr>
+                  <tr>
+                    <td><span dir="auto">بوابة المحتوى</span><span class="asset-host mono">cms.example.org</span></td>
+                    <td>
+                      <div class="meter" role="img" aria-label="متوسط 6">
+                        <span class="m-medium" style="flex-grow:6"></span>
+                      </div>
+                    </td>
+                    <td><span class="badge open">مفتوحة</span></td>
+                    <td class="num">6</td>
+                    <td><a class="btn btn-ghost btn-sm" href="#asset">فتح</a></td>
+                  </tr>
+                  <tr>
+                    <td><span dir="auto">الشبكة الداخلية</span><span class="asset-host mono">intranet.example.local</span></td>
+                    <td>
+                      <div class="meter" role="img" aria-label="منخفض 4">
+                        <span class="m-low" style="flex-grow:4"></span>
+                      </div>
+                    </td>
+                    <td><span class="badge mitigated">مُخفَّفة</span></td>
+                    <td class="num">4</td>
+                    <td><a class="btn btn-ghost btn-sm" href="#asset">فتح</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="stack">
+            <section class="panel" aria-labelledby="alert-title">
+              <div class="panel-head">
+                <h2 class="panel-title" id="alert-title"><svg><use href="#n-bell"/></svg>قواعد التنبيه</h2>
+              </div>
+              <form class="stack" onsubmit="return false">
+                <div class="field">
+                  <label for="ws-url">عنوان الـWebhook</label>
+                  <input id="ws-url" type="url" value="http://10.0.0.5/hook" aria-invalid="true" aria-describedby="ws-url-hint ws-url-error" dir="ltr" />
+                  <p class="hint" id="ws-url-hint">يُقبل عنوان عام فقط.</p>
+                  <p class="error-text" id="ws-url-error"><svg><use href="#n-alert"/></svg>العنوان يشير إلى شبكة خاصة ولن يُحفظ.</p>
+                </div>
+                <div class="field">
+                  <span class="field-label">الخطورات التي تُرسل</span>
+                  <div class="chips">
+                    <label class="chip"><input type="checkbox" checked /> حرِج</label>
+                    <label class="chip"><input type="checkbox" checked /> عالٍ</label>
+                    <label class="chip"><input type="checkbox" /> متوسط</label>
+                    <label class="chip"><input type="checkbox" /> منخفض</label>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <button class="btn" type="submit">حفظ القاعدة</button>
+                  <button class="btn btn-ghost" type="button">إلغاء</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel" aria-labelledby="sev-title">
+              <div class="panel-head">
+                <h2 class="panel-title" id="sev-title">الخطورة والحالة</h2>
+              </div>
+              <div class="sev-row">
+                <span class="badge critical">حرِج</span>
+                <span class="badge high">عالٍ</span>
+                <span class="badge medium">متوسط</span>
+                <span class="badge low">منخفض</span>
+              </div>
+              <div class="sev-row mt-section">
+                <span class="badge open">مفتوحة</span>
+                <span class="badge triaged">قيد الفرز</span>
+                <span class="badge mitigated">مُخفَّفة</span>
+                <span class="badge closed">مغلقة</span>
+              </div>
+              <p class="hint mt-section">اللون يرافقه نص دائماً، ولا يحمل الحالة وحده.</p>
+            </section>
+          </div>
+        </div>
+
+        <section class="panel mt-section" aria-labelledby="states-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="states-title">حالات الأزرار</h2>
+            <span class="muted small">الحالات على الزر نفسه</span>
+          </div>
+          <div class="state-grid">
+            <div class="state-item"><button class="btn" type="button">افتراضي</button><span class="muted">Default</span></div>
+            <div class="state-item"><button class="btn is-hover" type="button">تمرير</button><span class="muted">Hover</span></div>
+            <div class="state-item"><button class="btn is-focus" type="button">تركيز</button><span class="muted">Focus</span></div>
+            <div class="state-item"><button class="btn is-active" type="button">ضغط</button><span class="muted">Active</span></div>
+            <div class="state-item"><button class="btn" type="button" disabled>معطّل</button><span class="muted">Disabled</span></div>
+            <div class="state-item"><button class="btn is-loading" type="button" aria-busy="true">جارٍ الحفظ</button><span class="muted">Loading</span></div>
+            <div class="state-item"><button class="btn btn-ghost" type="button" aria-pressed="true">محدد</button><span class="muted">Selected</span></div>
+            <div class="state-item"><button class="btn btn-danger" type="button">حذف</button><span class="muted">Destructive</span></div>
+          </div>
+        </section>
+
+        <div class="demo-grid mt-section">
+          <section class="empty-state" aria-labelledby="empty-title">
+            <span class="empty-icon"><svg><use href="#n-key"/></svg></span>
+            <h2 class="empty-title" id="empty-title">لا توجد أصول بعد</h2>
+            <p class="hint">أضف أول أصل لبدء المطابقة مع قاعدة الثغرات.</p>
+            <a class="btn btn-sm" href="#assets"><svg><use href="#n-plus"/></svg>إضافة أصل</a>
+          </section>
+
+          <div class="stack">
+            <div class="toast-demo">
+              <div class="toast" role="status"><svg aria-hidden="true"><use href="#n-check"/></svg><span>تم حفظ القاعدة وتطبيقها على 4 أصول.</span></div>
+            </div>
+            <div class="modal-demo">
+              <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+                <div class="modal-head"><h3 id="modal-title">حذف الأصل؟</h3></div>
+                <div class="modal-body">
+                  <p class="hint">سيُحذف الأصل وسجل نتائجه. هذا الإجراء لا يُسترجع.</p>
+                </div>
+                <div class="modal-foot">
+                  <button class="btn btn-ghost" type="button">إلغاء</button>
+                  <button class="btn btn-danger" type="button">حذف الأصل</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

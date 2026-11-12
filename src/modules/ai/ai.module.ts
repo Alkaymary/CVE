@@ -6,6 +6,9 @@ import { AssetVulnEntity } from '../../core/entities/asset-vuln.entity';
 import { CpeEntity } from '../../core/entities/cpe.entity';
 import { CvesModule } from '../cves/cves.module';
 import { TechDetectionModule } from '../tech-detection/tech-detection.module';
+import { AuthModule } from '../auth/auth.module';
+import { AuditModule } from '../audit/audit.module';
+import { WorkspaceSettingsModule } from '../workspace-settings/workspace-settings.module';
 import { AiController } from './ai.controller';
 import { AiService } from './ai.service';
 import { CveVerifyService } from './cve-verify.service';
@@ -14,6 +17,9 @@ import { CveVerifyService } from './cve-verify.service';
   imports: [
     CvesModule,
     TechDetectionModule,
+    AuthModule,
+    AuditModule,
+    WorkspaceSettingsModule,
     TypeOrmModule.forFeature([AssetVulnEntity, AssetEntity, AssetTechEntity, CpeEntity]),
   ],
   controllers: [AiController],

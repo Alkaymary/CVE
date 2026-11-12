@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+dist
+*.log
+certs
+security-lab
+test-out.txt
+scripts/import-isc-prod-inventory.js

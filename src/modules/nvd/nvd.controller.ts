@@ -11,6 +11,7 @@ import { Body } from '@nestjs/common';
 import { BackfillDto } from './dto/backfill.dto';
 import { NvdSyncService, SyncStatus } from './nvd-sync.service';
 import { RunView, SyncAlreadyRunningError } from '../../core/sync/sync-run.service';
+import { Permissions } from '../auth/decorators';
 
 @Controller('sync')
 export class NvdController {
@@ -18,6 +19,7 @@ export class NvdController {
 
   constructor(private readonly sync: NvdSyncService) {}
 
+  @Permissions('sync:manage')
   @Post('run')
   @HttpCode(202)
   async runIncremental(): Promise<{ started: true }> {
@@ -26,6 +28,7 @@ export class NvdController {
     return { started: true };
   }
 
+  @Permissions('sync:manage')
   @Post('backfill')
   @HttpCode(202)
   async runBackfill(@Body() dto: BackfillDto): Promise<{ started: true }> {
@@ -34,12 +37,14 @@ export class NvdController {
     return { started: true };
   }
 
+  @Permissions('sync:view')
   @Get('status')
   getStatus(): Promise<SyncStatus> {
     return this.sync.getStatus();
   }
 
   /** Recent run history for this source, newest first. */
+  @Permissions('sync:view')
   @Get('runs')
   listRuns(@Query('limit') limit?: string): Promise<RunView[]> {
     const parsed = limit === undefined ? undefined : parseInt(limit, 10);

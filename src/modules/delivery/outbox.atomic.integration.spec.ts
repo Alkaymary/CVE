@@ -88,9 +88,21 @@ const reachable = ((): boolean => {
   }
 })();
 
+// The corpus entities are pinned to `public` (ADR-0016), so this suite TRUNCATEs
+// `public.cves`. That is only safe in a disposable database; against a real one it
+// would erase the whole corpus. The suite therefore refuses to run unless the
+// database name is clearly a throwaway.
+const testDatabase = /_itest$|_test$/.test(String(process.env.DB_NAME ?? ''));
+
 describe(
   'OutboxService.enqueue inside the ingest transaction (real PostgreSQL)',
-  { skip: reachable ? false : `no PostgreSQL listening on ${connection.host}:${connection.port}` },
+  {
+    skip: !reachable
+      ? `no PostgreSQL listening on ${connection.host}:${connection.port}`
+      : !testDatabase
+        ? `refusing to run against "${connection.database}" — it is not a disposable test database (name must end in _itest)`
+        : false,
+  },
   () => {
     let dataSource: DataSource;
     let service: OutboxService;
@@ -143,7 +155,7 @@ describe(
       await dataSource.query(
         `TRUNCATE TABLE "outbox_atomic_spec"."delivery_outbox",
                         "outbox_atomic_spec"."webhook_subscriptions",
-                        "outbox_atomic_spec"."cves" CASCADE`,
+                        "public"."cves" CASCADE`,
       );
       const sub = await dataSource.getRepository(WebhookSubscriptionEntity).save({
         name: `atomic-spec-${randomUUID().slice(0, 8)}`,
@@ -232,6 +244,13 @@ describe(
 
       assert.equal(await outboxRepo.count(), 2);
       assert.equal(await cveRepo.count(), 1);
+      const rows = await outboxRepo.find();
+      assert.equal(new Set(rows.map((row) => row.eventId)).size, 1);
+      assert.equal(new Set(rows.map((row) => row.deliveryId)).size, 2);
+      for (const row of rows) {
+        assert.equal(row.schemaVersion, 1);
+        assert.ok(row.occurredAt instanceof Date);
+      }
     });
   },
 );

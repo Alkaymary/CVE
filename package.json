@@ -7,6 +7,11 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --require ts-node/register/transpile-only --test src/**/*.spec.ts",
+    "migrate": "node dist/tools/migrate.js",
+    "migrate:local": "node --env-file=.env dist/tools/migrate.js",
+    "backup": "node scripts/backup-db.mjs",
+    "healthcheck": "node scripts/healthcheck.mjs",
+    "release": "node scripts/release.mjs",
     "start": "set NODE_EXTRA_CA_CERTS=./certs/http-debugger-ca.pem&& set NODE_OPTIONS=--tls-cipher-list=DEFAULT:@SECLEVEL=0&& node dist/main.js",
     "start:dev": "set NODE_EXTRA_CA_CERTS=./certs/http-debugger-ca.pem&& set NODE_OPTIONS=--tls-cipher-list=DEFAULT:@SECLEVEL=0&& ts-node -T src/main.ts"
   },
@@ -21,8 +26,10 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
     "docx": "^9.9.0",
+    "nodemailer": "^10.2.1",
     "pg": "^8.13.1",
     "playwright-core": "^1.63.0",
+    "qrcode": "^1.5.4",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "typeorm": "^0.3.20"
@@ -30,7 +37,20 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^20.17.10",
+    "@types/nodemailer": "^8.0.2",
+    "@types/qrcode": "^1.5.6",
+    "axe-core": "^4.14.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "body-parser": "1.20.9",
+    "multer": "2.5.0",
+    "lodash": "4.18.1",
+    "file-type": "21.3.4",
+    "glob": "14.0.5",
+    "minimatch": "11.0.8",
+    "qs": "6.17.1",
+    "uuid": "11.1.1"
   }
 }

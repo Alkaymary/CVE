@@ -8,6 +8,8 @@ import {
   SyncRunStatus,
   SyncSource,
 } from '../entities/sync-run.entity';
+import { DomainEvents } from '../events/domain-events';
+import { SYNC_STARTED, SYNC_SUCCEEDED, SYNC_FAILED, toSyncEvent } from '../events/operational-events';
 
 export interface RunCounts {
   processed?: number;
@@ -71,6 +73,7 @@ export class SyncRunService {
     private readonly config: ConfigService,
     @InjectRepository(SyncRunEntity)
     private readonly repo: Repository<SyncRunEntity>,
+    private readonly events: DomainEvents,
   ) {
     const staleMinutes = this.config.get<number>('sync.staleMinutes') ?? 30;
     this.staleMs = Math.max(staleMinutes, 1) * 60_000;
@@ -91,16 +94,19 @@ export class SyncRunService {
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const now = new Date();
       try {
-        const saved = await this.repo.save(
-          this.repo.create({
+        const saved = await this.repo.manager.transaction(async (manager) => {
+          const repo = manager.getRepository(SyncRunEntity);
+          const run = await repo.save(repo.create({
             source: input.source,
             kind: input.kind,
             status: SyncRunStatus.RUNNING,
             startedAt: now,
             heartbeatAt: now,
             meta: input.meta ?? null,
-          }),
-        );
+          }));
+          await this.events.emitDurable(SYNC_STARTED, toSyncEvent(run), manager);
+          return run;
+        });
         this.logger.log(`Run #${saved.id} started (${input.source}/${input.kind})`);
         return saved;
       } catch (error) {
@@ -163,6 +169,24 @@ export class SyncRunService {
     return (await this.findActive(source)) !== null;
   }
 
+  /**
+   * Reap a stale running row for `source`, if one exists. Returns true when a run
+   * was marked abandoned.
+   *
+   * Scheduled syncs must call this before their `isRunning()` guard: the guard
+   * otherwise skips forever on a stale row, and the reap inside `begin()` is never
+   * reached because the guard short-circuits before it.
+   */
+  async reapStale(source: SyncSource): Promise<boolean> {
+    const active = await this.findActive(source);
+    if (!active || !this.isStale(active)) return false;
+    this.logger.warn(
+      `Reaping abandoned run #${active.id} (${source}): no heartbeat since ` +
+        `${active.heartbeatAt.toISOString()}`,
+    );
+    return this.markAbandoned(active);
+  }
+
   async findActive(source: SyncSource): Promise<SyncRunEntity | null> {
     return this.repo.findOne({ where: { source, status: SyncRunStatus.RUNNING } });
   }
@@ -170,6 +194,14 @@ export class SyncRunService {
   /** Most recent run of any status, for a status endpoint. */
   async latest(source: SyncSource): Promise<SyncRunEntity | null> {
     return this.repo.findOne({ where: { source }, order: { startedAt: 'DESC' } });
+  }
+
+  /** Most recent completed success, used as the resume point for incremental syncs. */
+  async latestSuccessful(source: SyncSource): Promise<SyncRunEntity | null> {
+    return this.repo.findOne({
+      where: { source, status: SyncRunStatus.SUCCEEDED },
+      order: { startedAt: 'DESC' },
+    });
   }
 
   async history(
@@ -191,38 +223,41 @@ export class SyncRunService {
     counts: RunCounts,
     error: string | null,
   ): Promise<void> {
-    const run = await this.repo.findOne({ where: { id: runId } });
-    if (!run) {
-      this.logger.warn(`Cannot finish run #${runId}: row not found`);
-      return;
-    }
-    const finishedAt = new Date();
-    const durationMs = finishedAt.getTime() - run.startedAt.getTime();
-    // Guard on `running` so finishing is a compare-and-set: a row that was already
-    // reaped as abandoned (or otherwise closed) keeps its recorded outcome instead of
-    // being silently rewritten by a late completion from the original worker.
-    const result = await this.repo.update(
-      { id: runId, status: SyncRunStatus.RUNNING },
-      {
-        status,
-        finishedAt,
-        heartbeatAt: finishedAt,
-        durationMs,
+    await this.repo.manager.transaction(async (manager) => {
+      const repo = manager.getRepository(SyncRunEntity);
+      const run = await repo.findOne({ where: { id: runId } });
+      if (!run) {
+        this.logger.warn(`Cannot finish run #${runId}: row not found`);
+        return;
+      }
+      const finishedAt = new Date();
+      const durationMs = finishedAt.getTime() - run.startedAt.getTime();
+      // Guard on `running`: a late worker must not overwrite an already reaped run.
+      const patch = {
+        status, finishedAt, heartbeatAt: finishedAt, durationMs,
         processed: counts.processed ?? run.processed,
         added: counts.added === undefined ? run.added : counts.added,
         updated: counts.updated === undefined ? run.updated : counts.updated,
         error,
-      },
-    );
-    if ((result.affected ?? 0) === 0) {
-      this.logger.warn(
-        `Run #${runId} was already ${run.status}; ignoring ${status} completion`,
+      };
+      const result = await repo.update(
+        { id: runId, status: SyncRunStatus.RUNNING },
+        patch,
       );
-      return;
-    }
-    this.logger.log(
-      `Run #${runId} ${status} in ${durationMs}ms${error ? `: ${error}` : ''}`,
-    );
+      if ((result.affected ?? 0) === 0) {
+        this.logger.warn(
+          `Run #${runId} was already ${run.status}; ignoring ${status} completion`,
+        );
+        return;
+      }
+      await this.events.emitDurable(
+        status === SyncRunStatus.SUCCEEDED ? SYNC_SUCCEEDED : SYNC_FAILED,
+        toSyncEvent(Object.assign(run, patch)), manager,
+      );
+      this.logger.log(
+        `Run #${runId} ${status} in ${durationMs}ms${error ? `: ${error}` : ''}`,
+      );
+    });
   }
 
   /**
@@ -235,23 +270,28 @@ export class SyncRunService {
    * ledger exists to prevent, so the reap has to be a conditional write.
    */
   private async markAbandoned(run: SyncRunEntity): Promise<boolean> {
-    const finishedAt = new Date();
-    const staleBefore = new Date(finishedAt.getTime() - this.staleMs);
-    const result = await this.repo.update(
-      {
-        id: run.id,
-        status: SyncRunStatus.RUNNING,
-        heartbeatAt: LessThanOrEqual(staleBefore),
-      },
-      {
+    return this.repo.manager.transaction(async (manager) => {
+      const finishedAt = new Date();
+      const staleBefore = new Date(finishedAt.getTime() - this.staleMs);
+      const patch = {
         status: SyncRunStatus.FAILED,
         finishedAt,
         heartbeatAt: finishedAt,
         durationMs: finishedAt.getTime() - run.startedAt.getTime(),
         error: 'abandoned: worker died without completing the run',
-      },
-    );
-    return (result.affected ?? 0) > 0;
+      };
+      const result = await manager.getRepository(SyncRunEntity).update(
+        {
+          id: run.id,
+          status: SyncRunStatus.RUNNING,
+          heartbeatAt: LessThanOrEqual(staleBefore),
+        },
+        patch,
+      );
+      if ((result.affected ?? 0) === 0) return false;
+      await this.events.emitDurable(SYNC_FAILED, toSyncEvent(Object.assign(run, patch)), manager);
+      return true;
+    });
   }
 
   private isStale(run: SyncRunEntity): boolean {

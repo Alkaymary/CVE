@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { InjectTenantRepository } from '../../core/tenancy/tenant-repository';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { Repository } from 'typeorm';
 import { DiagramEntity } from '../../core/entities/diagram.entity';
@@ -30,14 +31,15 @@ export interface LiveVariable {
 @Injectable()
 export class DiagramsService {
   constructor(
-    @InjectRepository(DiagramEntity) private readonly repo: Repository<DiagramEntity>,
-    @InjectRepository(DiagramViewEntity) private readonly views: Repository<DiagramViewEntity>,
+    @InjectTenantRepository(DiagramEntity) private readonly repo: Repository<DiagramEntity>,
+    @InjectTenantRepository(DiagramViewEntity) private readonly views: Repository<DiagramViewEntity>,
     private readonly topology: TopologyService,
   ) {}
 
-  list(): Promise<DiagramEntity[]> {
+  list(workspaceId?: number | null): Promise<DiagramEntity[]> {
     return this.repo
       .find({
+        where: workspaceId != null ? { workspaceId } : {},
         select: [
           'id',
           'name',
@@ -54,8 +56,8 @@ export class DiagramsService {
       .then((rows) => rows.map((d) => this.stripSecret(d)));
   }
 
-  private async findOrFail(id: number): Promise<DiagramEntity> {
-    const diagram = await this.repo.findOne({ where: { id } });
+  private async findOrFail(id: number, workspaceId?: number | null): Promise<DiagramEntity> {
+    const diagram = await this.repo.findOne({ where: workspaceId != null ? { id, workspaceId } : { id } });
     if (!diagram) {
       throw new NotFoundException(`Diagram ${id} not found`);
     }
@@ -85,19 +87,19 @@ export class DiagramsService {
     }
   }
 
-  async get(id: number): Promise<DiagramEntity> {
-    return this.stripSecret(await this.findOrFail(id));
+  async get(id: number, workspaceId?: number | null): Promise<DiagramEntity> {
+    return this.stripSecret(await this.findOrFail(id, workspaceId));
   }
 
-  create(dto: SaveDiagramDto): Promise<DiagramEntity> {
+  create(dto: SaveDiagramDto, workspaceId?: number | null): Promise<DiagramEntity> {
     const name = (dto.name ?? '').trim() || 'Untitled';
     return this.repo
-      .save(this.repo.create({ name, data: dto.data ?? {}, publicId: null, published: false }))
+      .save(this.repo.create({ name, data: dto.data ?? {}, publicId: null, published: false, workspaceId: workspaceId ?? null }))
       .then((d) => this.stripSecret(d));
   }
 
-  async update(id: number, dto: SaveDiagramDto): Promise<DiagramEntity> {
-    const diagram = await this.findOrFail(id);
+  async update(id: number, dto: SaveDiagramDto, workspaceId?: number | null): Promise<DiagramEntity> {
+    const diagram = await this.findOrFail(id, workspaceId);
     if (dto.name !== undefined) {
       const name = (dto.name ?? '').trim();
       if (name) diagram.name = name;
@@ -108,15 +110,15 @@ export class DiagramsService {
     return this.stripSecret(await this.repo.save(diagram));
   }
 
-  async remove(id: number): Promise<void> {
-    const result = await this.repo.delete(id);
+  async remove(id: number, workspaceId?: number | null): Promise<void> {
+    const result = await this.repo.delete(workspaceId != null ? { id, workspaceId } : { id });
     if (!result.affected) {
       throw new NotFoundException(`Diagram ${id} not found`);
     }
   }
 
-  async publish(id: number): Promise<DiagramEntity> {
-    const diagram = await this.findOrFail(id);
+  async publish(id: number, workspaceId?: number | null): Promise<DiagramEntity> {
+    const diagram = await this.findOrFail(id, workspaceId);
     if (!diagram.publicId) {
       diagram.publicId = randomBytes(8).toString('hex');
     }
@@ -124,23 +126,23 @@ export class DiagramsService {
     return this.stripSecret(await this.repo.save(diagram));
   }
 
-  async unpublish(id: number): Promise<DiagramEntity> {
-    const diagram = await this.findOrFail(id);
+  async unpublish(id: number, workspaceId?: number | null): Promise<DiagramEntity> {
+    const diagram = await this.findOrFail(id, workspaceId);
     diagram.published = false;
     return this.stripSecret(await this.repo.save(diagram));
   }
 
   /** Set (or clear, when empty) the share-link password. */
-  async setPassword(id: number, password?: string): Promise<DiagramEntity> {
-    const diagram = await this.findOrFail(id);
+  async setPassword(id: number, password?: string, workspaceId?: number | null): Promise<DiagramEntity> {
+    const diagram = await this.findOrFail(id, workspaceId);
     const trimmed = (password ?? '').trim();
     diagram.sharePasswordHash = trimmed ? this.hashPassword(trimmed) : null;
     return this.stripSecret(await this.repo.save(diagram));
   }
 
   /** View statistics: totals plus a per-day breakdown for the chart. */
-  async getStats(id: number): Promise<DiagramStats> {
-    const diagram = await this.get(id);
+  async getStats(id: number, workspaceId?: number | null): Promise<DiagramStats> {
+    const diagram = await this.get(id, workspaceId);
     const rows = await this.views
       .createQueryBuilder('v')
       .select(`to_char(v.viewed_at, 'YYYY-MM-DD')`, 'day')

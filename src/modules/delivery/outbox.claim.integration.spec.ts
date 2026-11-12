@@ -411,10 +411,14 @@ describe(
 
     it('delivers a message whose subscription is still active', async () => {
       const queued = await queue();
+      let requestBody = '';
       // Replaces the throwing stub for this one test, which does expect the transport.
       worker.register({
         kind: 'http-webhook',
-        deliver: async () => ({ ok: true, status: 204 }),
+        deliver: async (request) => {
+          requestBody = request.body;
+          return { ok: true, status: 204 };
+        },
       });
 
       const [claimed] = await service.claim();
@@ -423,6 +427,18 @@ describe(
       const stored = await repo.findOneByOrFail({ id: queued.id });
       assert.equal(stored.status, DeliveryStatus.DELIVERED);
       assert.ok(stored.deliveredAt instanceof Date);
+      const envelope = JSON.parse(requestBody) as {
+        schemaVersion: number;
+        eventId: string;
+        deliveryId: string;
+        occurredAt: string;
+        data: Record<string, unknown>;
+      };
+      assert.equal(envelope.schemaVersion, 1);
+      assert.equal(envelope.eventId, claimed.deliveryId);
+      assert.equal(envelope.deliveryId, claimed.deliveryId);
+      assert.equal(envelope.occurredAt, claimed.createdAt.toISOString());
+      assert.deepEqual(envelope.data, {});
     });
 
     it('closes out the message instead of stranding it in flight forever', async () => {

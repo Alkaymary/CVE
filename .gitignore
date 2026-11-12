@@ -4,3 +4,6 @@ dist/
 *.log
   
 certs/  
+backups/
+site/.shots/
+releases/

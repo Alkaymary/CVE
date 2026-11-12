@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { InjectTenantRepository } from '../../core/tenancy/tenant-repository';
 import { In, Repository } from 'typeorm';
 import { parseTechQuery, versionMatches } from '../../common/version.util';
 import { AssetVulnEntity, VulnStatus } from '../../core/entities/asset-vuln.entity';
@@ -23,7 +24,7 @@ export class CvesRepository {
   constructor(
     @InjectRepository(CveEntity) private readonly cveRepo: Repository<CveEntity>,
     @InjectRepository(CpeEntity) private readonly cpeRepo: Repository<CpeEntity>,
-    @InjectRepository(AssetVulnEntity) private readonly assetVulnRepo: Repository<AssetVulnEntity>,
+    @InjectTenantRepository(AssetVulnEntity) private readonly assetVulnRepo: Repository<AssetVulnEntity>,
   ) {}
 
   async search(query: QueryCvesDto): Promise<{ items: CveEntity[]; total: number }> {

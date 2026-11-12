@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Xeander Platform</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2308090a'/%3E%3Cpath d='M12 4 18 6.6v4.8c0 3.5-2.4 5.9-6 7-3.6-1.1-6-3.5-6-7V6.6L12 4Z' fill='none' stroke='%237170ff' stroke-width='1.4'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@450;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css?v=105" />
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- Login -->
+<section class="auth" id="login-view">
+  <aside class="auth-side" aria-hidden="true">
+    <div class="auth-scene">
+      <div class="soc-radar"></div>
+      <div class="shield-glow"></div>
+      <div class="server">
+        <svg class="server-svg" viewBox="0 0 120 200" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rack-body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2c3d59" />
+              <stop offset="1" stop-color="#0b1322" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="4" width="108" height="192" rx="10" fill="url(#rack-body)" stroke="rgba(150,190,255,.3)" />
+          <rect x="10" y="8" width="100" height="184" rx="7" fill="none" stroke="rgba(255,255,255,.05)" />
+          <g stroke="rgba(120,160,220,.18)" fill="none">
+            <rect x="16" y="16" width="88" height="26" rx="4" />
+            <rect x="16" y="48" width="88" height="26" rx="4" />
+            <rect x="16" y="80" width="88" height="26" rx="4" />
+            <rect x="16" y="112" width="88" height="26" rx="4" />
+            <rect x="16" y="144" width="88" height="26" rx="4" />
+          </g>
+          <g class="server-leds">
+            <circle class="led" cx="26" cy="29" r="2.6" />
+            <circle class="led led-a" cx="37" cy="29" r="2.6" />
+            <circle class="led" cx="26" cy="61" r="2.6" />
+            <circle class="led led-g" cx="37" cy="61" r="2.6" />
+            <circle class="led" cx="26" cy="93" r="2.6" />
+            <circle class="led led-a" cx="37" cy="93" r="2.6" />
+            <circle class="led" cx="26" cy="125" r="2.6" />
+            <circle class="led led-g" cx="37" cy="125" r="2.6" />
+            <circle class="led" cx="26" cy="157" r="2.6" />
+            <circle class="led led-a" cx="37" cy="157" r="2.6" />
+          </g>
+        </svg>
+      </div>
+      <svg class="scene-attacks" viewBox="0 0 720 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="atk-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="2.2" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        <circle class="defense-ring" cx="500" cy="470" r="150" />
+        <circle class="defense-ring defense-ring--inner" cx="500" cy="470" r="168" />
+        <g class="scene-attack atk-1"><path class="track" d="M 24 195.2 Q 207.9 271.3 365.8 392.5" /><path class="track-rev" d="M 365.8 392.5 Q 207.9 271.3 24 195.2" /><circle class="projectile" r="3" /><circle class="burst" cx="365.8" cy="392.5" r="3" /><circle class="hit" cx="365.8" cy="392.5" r="2" /></g>
+        <g class="scene-attack atk-2"><path class="track" d="M 242.5 24 Q 355 166.9 422.5 335.8" /><path class="track-rev" d="M 422.5 335.8 Q 355 166.9 242.5 24" /><circle class="projectile" r="3" /><circle class="burst" cx="422.5" cy="335.8" r="3" /><circle class="hit" cx="422.5" cy="335.8" r="2" /></g>
+        <g class="scene-attack atk-3"><path class="track" d="M 500 24 Q 526 169.5 500 315" /><path class="track-rev" d="M 500 315 Q 526 169.5 500 24" /><circle class="projectile" r="3" /><circle class="burst" cx="500" cy="315" r="3" /><circle class="hit" cx="500" cy="315" r="2" /></g>
+        <g class="scene-attack atk-4"><path class="track" d="M 696 130.5 Q 659.3 246.1 577.5 335.8" /><path class="track-rev" d="M 577.5 335.8 Q 659.3 246.1 696 130.5" /><circle class="projectile" r="3" /><circle class="burst" cx="577.5" cy="335.8" r="3" /><circle class="hit" cx="577.5" cy="335.8" r="2" /></g>
+        <g class="scene-attack atk-5"><path class="track" d="M 696 356.8 Q 678.1 397.2 634.2 392.5" /><path class="track-rev" d="M 634.2 392.5 Q 678.1 397.2 696 356.8" /><circle class="projectile" r="3" /><circle class="burst" cx="634.2" cy="392.5" r="3" /><circle class="hit" cx="634.2" cy="392.5" r="2" /></g>
+        <g class="scene-attack atk-6"><path class="track" d="M 696 470 Q 675.5 496 655 470" /><path class="track-rev" d="M 655 470 Q 675.5 496 696 470" /><circle class="projectile" r="3" /><circle class="burst" cx="655" cy="470" r="3" /><circle class="hit" cx="655" cy="470" r="2" /></g>
+        <g class="scene-attack atk-7"><path class="track" d="M 696 583.2 Q 652.1 587.8 634.2 547.5" /><path class="track-rev" d="M 634.2 547.5 Q 652.1 587.8 696 583.2" /><circle class="projectile" r="3" /><circle class="burst" cx="634.2" cy="547.5" r="3" /><circle class="hit" cx="634.2" cy="547.5" r="2" /></g>
+        <g class="scene-attack atk-8"><path class="track" d="M 696 809.5 Q 614.2 719.9 577.5 604.2" /><path class="track-rev" d="M 577.5 604.2 Q 614.2 719.9 696 809.5" /><circle class="projectile" r="3" /><circle class="burst" cx="577.5" cy="604.2" r="3" /><circle class="hit" cx="577.5" cy="604.2" r="2" /></g>
+        <g class="scene-attack atk-9"><path class="track" d="M 500 876 Q 474 750.5 500 625" /><path class="track-rev" d="M 500 625 Q 474 750.5 500 876" /><circle class="projectile" r="3" /><circle class="burst" cx="500" cy="625" r="3" /><circle class="hit" cx="500" cy="625" r="2" /></g>
+        <g class="scene-attack atk-10"><path class="track" d="M 265.6 876 Q 321.5 727.1 422.5 604.2" /><path class="track-rev" d="M 422.5 604.2 Q 321.5 727.1 265.6 876" /><circle class="projectile" r="3" /><circle class="burst" cx="422.5" cy="604.2" r="3" /><circle class="hit" cx="422.5" cy="604.2" r="2" /></g>
+        <g class="scene-attack atk-11"><path class="track" d="M 24 744.8 Q 181.9 623.6 365.8 547.5" /><path class="track-rev" d="M 365.8 547.5 Q 181.9 623.6 24 744.8" /><circle class="projectile" r="3" /><circle class="burst" cx="365.8" cy="547.5" r="3" /><circle class="hit" cx="365.8" cy="547.5" r="2" /></g>
+        <g class="scene-attack atk-12"><path class="track" d="M 24 470 Q 184.5 444 345 470" /><path class="track-rev" d="M 345 470 Q 184.5 444 24 470" /><circle class="projectile" r="3" /><circle class="burst" cx="345" cy="470" r="3" /><circle class="hit" cx="345" cy="470" r="2" /></g>
+      </svg>
+      <div class="scene-nodes">
+        <span class="scene-node n-us"><b>US</b></span>
+        <span class="scene-node n-ca"><b>CA</b></span>
+        <span class="scene-node n-gb"><b>GB</b></span>
+        <span class="scene-node n-ru is-end"><b>RU</b></span>
+        <span class="scene-node n-cn is-end"><b>CN</b></span>
+        <span class="scene-node n-jp is-end"><b>JP</b></span>
+        <span class="scene-node n-au is-end"><b>AU</b></span>
+        <span class="scene-node n-in is-end"><b>IN</b></span>
+        <span class="scene-node n-sg"><b>SG</b></span>
+        <span class="scene-node n-za"><b>ZA</b></span>
+        <span class="scene-node n-br"><b>BR</b></span>
+        <span class="scene-node n-fr"><b>FR</b></span>
+      </div>
+      <div class="scene-shade"></div>
+    </div>
+    <div class="auth-side-top">
+      <span class="mark auth-side-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6.2c0 4.6-3.2 7.8-8 9.3-4.8-1.5-8-4.7-8-9.3V6l8-3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.1l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="auth-side-brand">
+        <b>Xeander</b>
+        <small data-i18n="brandTag">Platform</small>
+      </span>
+    </div>
+    <div class="auth-side-body">
+      <div class="auth-side-copy">
+        <span class="auth-kicker" data-i18n="loginKicker">Platform administration</span>
+        <p class="auth-claim" data-i18n="loginClaim">One console for every department.</p>
+        <p class="auth-note" data-i18n="loginNote">Create departments, govern their people and read the audit trail without leaving this console.</p>
+      </div>
+      <ul class="auth-points">
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="navDepartments">Departments</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="navUsers">Users</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="navAudit">Audit trail</span></li>
+      </ul>
+    </div>
+    <p class="auth-side-foot" data-i18n="loginAsideFoot">Xeander Platform</p>
+  </aside>
+  <div class="auth-panel">
+    <div class="auth-card">
+    <header class="auth-card-head">
+      <span class="auth-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6.2c0 4.6-3.2 7.8-8 9.3-4.8-1.5-8-4.7-8-9.3V6l8-3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.1l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="auth-card-title">
+        <h1 data-i18n="loginTitle">Sign in</h1>
+        <p class="auth-sub" data-i18n="loginSub">Departments and audit, for platform administrators only.</p>
+      </div>
+    </header>
+
+    <form id="login-form" novalidate>
+      <div class="auth-fields">
+        <label class="field auth-field">
+          <span data-i18n="username">Username</span>
+          <input id="username" name="username" autocomplete="username" maxlength="32" required />
+        </label>
+        <label class="field auth-field">
+          <span data-i18n="password">Password</span>
+          <span class="auth-password">
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required />
+            <button class="auth-reveal" id="password-reveal" type="button" aria-pressed="false" aria-label="Show password" data-i18n-aria="newShowPassword">
+              <svg class="eye" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l16 16M9.9 5.9A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 4M6.2 8.1A17 17 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.5 4.2-1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </span>
+        </label>
+      </div>
+      <div class="field auth-mfa" id="mfa-step" hidden>
+        <span data-i18n="mfaCode">Authenticator code</span>
+        <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000" />
+      </div>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <p class="form-hint" id="login-hint" hidden></p>
+      <button class="btn btn-primary btn-block auth-submit" id="login-submit" type="submit" data-i18n="signIn">Sign in</button>
+    </form>
+    <p class="auth-foot" data-i18n="loginFoot">The session ends when this tab closes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- App -->
+<div class="app" id="app-view" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation" data-i18n-aria="navigation">
+    <div class="sidebar-head">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6.2c0 4.6-3.2 7.8-8 9.3-4.8-1.5-8-4.7-8-9.3V6l8-3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.1l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="sidebar-brand">
+        <span class="brand-text">Xeander</span>
+        <span class="brand-tag" data-i18n="brandTag">Platform</span>
+      </span>
+      <button class="side-collapse" id="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true" data-i18n-aria="navCollapse" aria-label="Collapse sidebar">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <nav class="side-nav">
+      <a class="side-link" href="#/overview" data-nav="overview" data-tip="navOverview">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span data-i18n="navOverview">Overview</span>
+      </a>
+      <a class="side-link" href="#/departments" data-nav="departments" data-tip="navDepartments">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14M14 10h4a2 2 0 0 1 2 2v8M4 20h16M7 8h4M7 12h4M7 16h4M17 14h1M17 17h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="navDepartments">Departments</span>
+      </a>
+      <a class="side-link" href="#/users" data-nav="users" data-tip="navUsers">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M16 6.5a3 3 0 0 1 0 5.8M17 14.6c2 .5 3.2 2 3.6 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-i18n="navUsers">Users</span>
+      </a>
+      <a class="side-link" href="#/signups" data-nav="signups" data-tip="navSignups">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M17 6v6M14 9h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-i18n="navSignups">Signups</span>
+      </a>
+      <a class="side-link" href="#/plans" data-nav="plans" data-tip="navPlans">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 15v-3M12 15V8M16 15v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-i18n="navPlans">Plans</span>
+      </a>
+      <a class="side-link" href="#/accounts" data-nav="accounts" data-tip="navAccounts">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h8M8 13h5M8 17h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-i18n="navAccounts">Console accounts</span>
+      </a>
+      <a class="side-link" href="#/departments/new" data-nav="create" data-tip="navNew">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span data-i18n="navNew">New department</span>
+      </a>
+      <a class="side-link" href="#/audit" data-nav="audit" data-tip="navAudit">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="navAudit">Audit trail</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="app-body">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" type="button" aria-label="Menu" data-i18n-aria="menu" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="brand topbar-brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6.2c0 4.6-3.2 7.8-8 9.3-4.8-1.5-8-4.7-8-9.3V6l8-3.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <span class="brand-text">Xeander</span>
+        <span class="brand-tag" data-i18n="brandTag">Platform</span>
+      </div>
+      <div class="crumbs" id="crumbs">Overview</div>
+      <div class="acct" id="account-menu">
+        <button class="acct-trigger" id="account-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-panel" data-i18n-aria="accountMenu" aria-label="Account menu">
+          <span class="avatar" id="avatar">M</span>
+          <span class="acct-meta">
+            <b id="who-name"></b>
+            <small data-i18n="rolePlatform">Platform administrator</small>
+          </span>
+          <svg class="acct-caret" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="acct-panel" id="account-panel" role="menu" hidden>
+          <button class="acct-item" id="theme-toggle" type="button" role="menuitem" data-theme-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M5.8 5.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-theme-label>Night mode</span>
+          </button>
+          <button class="acct-item" id="lang-toggle" type="button" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 12h15M12 3.75c2.2 2.4 3.3 5.1 3.3 8.25S14.2 17.85 12 20.25M12 3.75C9.8 6.15 8.7 8.85 8.7 12s1.1 5.85 3.3 8.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span data-lang-label>Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</span>
+          </button>
+          <button class="acct-item is-danger" id="logout" type="button" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H10M14 8l4 4-4 4M9.5 12H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="signOut">Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="main"></main>
+  </div>
+  <div class="scrim" id="scrim" hidden></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./gsap.min.js" defer></script>
+<script src="./MotionPathPlugin.min.js" defer></script>
+<script src="./scene.js" defer></script>
+<script src="./app.js?v=96" defer></script>
+</body>
+</html>

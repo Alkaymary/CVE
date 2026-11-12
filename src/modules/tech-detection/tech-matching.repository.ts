@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { InjectTenantRepository } from '../../core/tenancy/tenant-repository';
+import { EntityManager, Repository } from 'typeorm';
 import { versionMatches } from '../../common/version.util';
 import { TechCriteria } from '../../core/contracts/tech.contracts';
 import { AssetEntity, AssetStatus } from '../../core/entities/asset.entity';
@@ -21,9 +22,9 @@ import { CpeEntity } from '../../core/entities/cpe.entity';
 @Injectable()
 export class TechMatchingRepository {
   constructor(
-    @InjectRepository(AssetEntity) private readonly assetRepo: Repository<AssetEntity>,
-    @InjectRepository(AssetTechEntity) private readonly techRepo: Repository<AssetTechEntity>,
-    @InjectRepository(AssetVulnEntity) private readonly assetVulnRepo: Repository<AssetVulnEntity>,
+    @InjectTenantRepository(AssetEntity) private readonly assetRepo: Repository<AssetEntity>,
+    @InjectTenantRepository(AssetTechEntity) private readonly techRepo: Repository<AssetTechEntity>,
+    @InjectTenantRepository(AssetVulnEntity) private readonly assetVulnRepo: Repository<AssetVulnEntity>,
     @InjectRepository(CpeEntity) private readonly cpeRepo: Repository<CpeEntity>,
   ) {}
 
@@ -76,10 +77,13 @@ export class TechMatchingRepository {
     const qb = this.cpeRepo.createQueryBuilder('cpe').where('cpe.vulnerable = TRUE');
 
     if (criteria.vendor) {
-      qb.andWhere('LOWER(cpe.vendor) = LOWER(:vendor)', { vendor: criteria.vendor });
+      // NVD CPE vendor/product values are canonical lowercase and the table has
+      // a (vendor, product) btree index. LOWER(column) prevents PostgreSQL from
+      // using it and turns each tuple lookup into a multi-million-row scan.
+      qb.andWhere('cpe.vendor = :vendor', { vendor: criteria.vendor.toLowerCase() });
     }
     if (criteria.product) {
-      qb.andWhere('LOWER(cpe.product) = LOWER(:product)', { product: criteria.product });
+      qb.andWhere('cpe.product = :product', { product: criteria.product.toLowerCase() });
     }
 
     const rows = await qb.getMany();
@@ -92,31 +96,56 @@ export class TechMatchingRepository {
     return [...ids];
   }
 
-  async insertVulns(assetId: number, cveIds: number[]): Promise<void> {
+  async insertVulns(
+    assetId: number,
+    cveIds: number[],
+    manager?: EntityManager,
+  ): Promise<AssetVulnEntity[]> {
+    const repo = this.vulnRepository(manager);
     if (cveIds.length === 0) {
-      return;
+      return [];
     }
-    const rows = cveIds.map((cveId) =>
-      this.assetVulnRepo.create({ assetId, cveId, status: VulnStatus.OPEN }),
+    const existing = await repo.find({ where: { assetId } });
+    const existingIds = new Set(existing.map((row) => row.cveId));
+    const newIds = [...new Set(cveIds)].filter((cveId) => !existingIds.has(cveId));
+    if (newIds.length === 0) {
+      return [];
+    }
+    const rows = newIds.map((cveId) =>
+      repo.create({ assetId, cveId, status: VulnStatus.OPEN }),
     );
-    await this.assetVulnRepo
+    await repo
       .createQueryBuilder()
       .insert()
       .values(rows)
       .orIgnore()
       .execute();
+    const current = await repo.find({ where: { assetId } });
+    const insertedIds = new Set(newIds);
+    return current.filter((row) => insertedIds.has(row.cveId));
   }
 
-  /** Returns how many open findings were removed, so callers can report it. */
-  async pruneStaleOpen(assetId: number, keepIds: number[]): Promise<number> {
-    const qb = this.assetVulnRepo
-      .createQueryBuilder()
-      .delete()
-      .where('asset_id = :assetId AND status = :status', { assetId, status: VulnStatus.OPEN });
-    if (keepIds.length > 0) {
-      qb.andWhere('cve_id NOT IN (:...keepIds)', { keepIds });
+  /** Return the exact open findings removed by a successful match. */
+  async pruneStaleOpen(
+    assetId: number,
+    keepIds: number[],
+    manager?: EntityManager,
+  ): Promise<{ count: number; rows: AssetVulnEntity[] }> {
+    const repo = this.vulnRepository(manager);
+    const keep = new Set(keepIds);
+    const open = await repo.find({ where: { assetId, status: VulnStatus.OPEN } });
+    const stale = open.filter((row) => !keep.has(row.cveId));
+    const rows: AssetVulnEntity[] = [];
+    for (const row of stale) {
+      const result = await repo.delete({ id: row.id, status: VulnStatus.OPEN });
+      if ((result.affected ?? 0) > 0) {
+        rows.push(row);
+      }
     }
-    const result = await qb.execute();
-    return result.affected ?? 0;
+    return { count: rows.length, rows };
+  }
+
+  private vulnRepository(manager?: EntityManager): Repository<AssetVulnEntity> {
+    return manager ? manager.getRepository(AssetVulnEntity) : this.assetVulnRepo;
   }
 }

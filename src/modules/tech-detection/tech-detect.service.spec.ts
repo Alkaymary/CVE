@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { AddressInfo } from 'node:net';
 import { it } from 'node:test';
-import { mapWappalyzerTechnologies, TechDetectService } from './tech-detect.service';
+import { collectFingerprintTechnologies, mapWappalyzerTechnologies, mergeDetectedTechs, parseHttpxOutput, TechDetectService } from './tech-detect.service';
 
 it('preserves the full inventory while only matching valid CPE identities', () => {
   const result = mapWappalyzerTechnologies([
@@ -14,7 +14,7 @@ it('preserves the full inventory while only matching valid CPE identities', () =
     { name: 'Wildcard', cpe: 'cpe:2.3:a:*:*:*:*:*:*:*:*:*:*', confidence: 100 },
   ]);
   assert.equal(result.length, 5);
-  assert.deepEqual(result[0], { name: 'nginx', vendor: 'nginx', product: 'nginx', version: '1.26.3', confidence: 'certain', matchable: true });
+  assert.deepEqual(result[0], { name: 'nginx', vendor: 'nginx', product: 'nginx', version: '1.26.3', confidence: 'certain', matchable: true, icon: null });
   assert.equal(result[1].vendor, 'php');
   assert.equal(result[2].vendor, 'facebook');
   assert.equal(result[3].matchable, false);
@@ -70,4 +70,87 @@ it('runs real headless Wappalyzer detection, including redirects and delayed Jav
   } finally {
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   }
+});
+it('detects server and runtime from response headers without the extension', () => {
+  const result = mapWappalyzerTechnologies(collectFingerprintTechnologies({
+    headers: { server: 'nginx/1.28.3 (Ubuntu)', 'x-powered-by': 'PHP/8.5.5', 'set-cookie': 'PHPSESSID=abc; path=/' },
+    html: '',
+  }));
+  assert.deepEqual(result.map((tech) => [tech.name, tech.version, tech.matchable]), [
+    ['Nginx', '1.28.3', true],
+    ['PHP', '8.5.5', true],
+  ]);
+});
+
+it('detects WordPress from the generator meta and markup', () => {
+  const result = mapWappalyzerTechnologies(collectFingerprintTechnologies({
+    headers: {},
+    html: '<link href="/wp-content/themes/x.css"><meta name="generator" content="WordPress 6.6.1">',
+  }));
+  const wordpress = result.find((tech) => tech.product === 'wordpress');
+  assert.equal(wordpress?.version, '6.6.1');
+  assert.equal(wordpress?.confidence, 'certain');
+  assert.equal(wordpress?.matchable, true);
+});
+
+it('detects frontend libraries from script sources', () => {
+  const result = mapWappalyzerTechnologies(collectFingerprintTechnologies({
+    headers: {},
+    html: '<script src="/js/jquery-3.7.1.min.js"></script><script src="/js/vue.min.js"></script>',
+  }));
+  assert.deepEqual(result.map((tech) => tech.name).sort(), ['Vue.js', 'jQuery']);
+  assert.equal(result.find((tech) => tech.name === 'jQuery')?.version, '3.7.1');
+});
+
+it('reads the version out of npm and CDN asset paths', () => {
+  const result = mapWappalyzerTechnologies(collectFingerprintTechnologies({
+    headers: {},
+    html: '<link rel="stylesheet" href="https://cdn.example/bootstrap@4.3.1/dist/css/bootstrap.min.css">'
+      + '<script src="https://cdn.example/jquery/3.6.4/jquery.min.js"></script>',
+  }));
+  assert.equal(result.find((tech) => tech.name === 'Bootstrap')?.version, '4.3.1');
+  assert.equal(result.find((tech) => tech.name === 'jQuery')?.version, '3.6.4');
+});
+
+it('leaves the version unset when the asset path carries none', () => {
+  // A version-less asset is a lead, so the detector must not invent a version
+  // from an unrelated number in the markup.
+  const result = mapWappalyzerTechnologies(collectFingerprintTechnologies({
+    headers: {},
+    html: '<link rel="stylesheet" href="/css/bootstrap.min.css">'
+      + '<script src="/js/jquery.min.js?ver=3.6.4"></script>',
+  }));
+  assert.equal(result.find((tech) => tech.name === 'Bootstrap')?.version, null);
+  assert.equal(result.find((tech) => tech.name === 'jQuery')?.version, null);
+});
+it('parses httpx tech-detect JSON output with versions', () => {
+  const parsed = parseHttpxOutput([
+    '{"tech":["Nginx:1.28.3","PHP:8.5.5","Bootstrap"]}',
+    '{"webserver":"nginx/1.28.3"}',
+    'not json',
+  ].join('\n'));
+  const mapped = mapWappalyzerTechnologies(parsed);
+  assert.deepEqual(mapped.map((tech) => [tech.name, tech.version]), [
+    ['Nginx', '1.28.3'],
+    ['PHP', '8.5.5'],
+    ['Bootstrap', null],
+  ]);
+});
+
+it('returns no technologies for empty httpx output', () => {
+  assert.deepEqual(parseHttpxOutput(''), []);
+  assert.deepEqual(parseHttpxOutput('\n\n'), []);
+});
+it('normalizes an httpx webserver string with a parenthetical suffix', () => {
+  const parsed = parseHttpxOutput('{"webserver":"nginx/1.28.3 (Ubuntu)"}');
+  const mapped = mapWappalyzerTechnologies(parsed);
+  assert.deepEqual(mapped.map((tech) => [tech.name, tech.version]), [['nginx', '1.28.3']]);
+});
+it('merges Wappalyzer and httpx inventories without losing versions', () => {
+  const wappalyzer = [{ name: 'Nginx', vendor: 'nginx', product: 'nginx', version: null, confidence: 'tentative' as const, matchable: true }];
+  const httpx = [{ name: 'Nginx', vendor: 'nginx', product: 'nginx', version: '1.28.3', confidence: 'certain' as const, matchable: true }];
+  const merged = mergeDetectedTechs(wappalyzer, httpx);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].version, '1.28.3');
+  assert.equal(merged[0].confidence, 'certain');
 });

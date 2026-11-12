@@ -48,9 +48,18 @@ the analyst never loses the raw CVSS signal.
 `1000 × (1 − e^(−Σweights / 120))`, rounded. Saturating, so an asset with 200 findings
 does not report 20,000, and the curve rewards dealing with the worst problems first.
 
+> **Amended by [ADR-0020](0020-confirmed-only-exposure-score.md):** the sum only includes
+> version-confirmed findings. `possible` findings keep their `0.4` weight for priority
+> ordering, but they do not raise an asset or portfolio exposure score.
+
 ### 4. Portfolio exposure score (0–1000) — the headline
 
-**The mean of the per-asset exposure scores of the at-risk assets.**
+**The mean of the per-asset exposure scores of the assets that hold at least one
+confirmed finding.**
+
+> **Amended by [ADR-0020](0020-confirmed-only-exposure-score.md):** the mean runs over
+> confirmed exposure only. Possible findings are still counted everywhere on the page,
+> but they no longer move this number.
 
 This is the metric that changed during implementation. The first version summed all weights
 in the estate; it reported `1000/1000` on the first real dataset and carried no information
@@ -66,7 +75,8 @@ Two consequences are accepted deliberately:
   headline only slightly. This is the intended trade: a stable, comparable headline over a
   dramatic one.
 
-Current live value on this deployment: **385 / medium**, with the worst host at 994.
+Current live value on this deployment, before ADR-0020 narrowed the headline to
+confirmed findings: **385 / medium**, with the worst host at 994.
 
 ## Consequences
 

@@ -34,6 +34,11 @@ export const TECH_DETECTOR = Symbol('TECH_DETECTOR');
 
 export interface TechDetector {
   detect(url: string): Promise<DetectedTech[]>;
+  /**
+   * Whether detection can run at all. When false, callers should skip the pass
+   * with a single clear message instead of failing once per asset.
+   */
+  isAvailable?(): boolean;
 }
 
 /** Outcome of matching one asset against the vulnerability corpus. */
@@ -42,6 +47,8 @@ export interface MatchResult {
   cveIds: number[];
   /** Findings removed because they no longer match. */
   pruned: number;
+  /** Ids of the findings this run inserted, for the owner alert. */
+  addedIds?: number[];
   /** True when the match step could not run; findings were left untouched. */
   skipped: boolean;
   reason?: string;

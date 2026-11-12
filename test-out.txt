@@ -1,0 +1,73 @@
+▶ requiredVariables
+  ✔ lists each referenced variable once, in first-use order (1.8282ms)
+✔ requiredVariables (2.5909ms)
+▶ conditional route validation
+  ✔ accepts a complete multi-route and nested route (0.327ms)
+  ✔ rejects orphaned markers, missing conditions and unclosed routes (0.3969ms)
+✔ conditional route validation (0.8801ms)
+▶ normalizeCaptureConfig
+  ✔ defaults to cookies only and rejects bad header names (0.395ms)
+✔ normalizeCaptureConfig (0.4879ms)
+▶ sanitizeRecordedStep
+  ✔ drops unknown actions and unknown fields, and caps lengths (0.228ms)
+✔ sanitizeRecordedStep (0.3002ms)
+▶ appendRecordedStep
+  ✔ collapses repeated input events on the same field into one fill (0.1598ms)
+  ✔ keeps fills on different fields and skips repeated navigations (0.0898ms)
+✔ appendRecordedStep (0.3834ms)
+▶ navigation caused by an action
+  ✔ does not record a goto that follows a click or Enter (0.1113ms)
+✔ navigation caused by an action (0.192ms)
+▶ moveItem
+  ✔ moves an item up or down without changing the others (0.1856ms)
+  ✔ does not mutate the input and rejects out-of-range positions (0.1591ms)
+✔ moveItem (0.4043ms)
+▶ describeStep
+  ✔ shows variable references, never resolved values (0.0986ms)
+✔ describeStep (0.1374ms)
+▶ browser engine (real browser)
+  ✔ records XPath, element text and typed values from real user input (198.0042ms)
+  ✔ replays a login by XPath, reads values back and passes the success check (178.4851ms)
+  ✔ fails on a wrong variable and names the step and XPath that failed (10158.4795ms)
+  ✔ discovers names after login, then keeps values only for the selected items (692.0492ms)
+  ✔ flags a rejected login when a failure XPath is present (158.7392ms)
+  ✔ runs only the selected IF / ELSE IF / ELSE route (101.3039ms)
+  ✔ "any" passes when one of several success XPaths exists, "all" fails when one is missing (20267.8001ms)
+  ✔ skips a recorded navigation that followed a click, so the typed value is not overwritten (148.7825ms)
+  ✔ fails clearly when a referenced variable is not set (66.0571ms)
+✔ browser engine (real browser) (32165.3604ms)
+✔ allows only the authorized origin and blocks mutating paths (1.8933ms)
+✔ rejects an unauthorized origin before a scan can start (0.6185ms)
+▶ parseVariableLines
+  ✔ parses key=value lines and keeps "=" inside values (1.2862ms)
+  ✔ rejects lines without a key or with an unsafe key (0.3678ms)
+✔ parseVariableLines (2.4789ms)
+▶ missingVariables
+  ✔ lists referenced variables that are not set (0.1825ms)
+  ✔ returns nothing when every reference is set (empty string counts as set) (0.0892ms)
+✔ missingVariables (0.3898ms)
+▶ sanitizeVariables
+  ✔ accepts string values with safe keys (0.1363ms)
+  ✔ rejects non-string values and unsafe keys (0.1242ms)
+✔ sanitizeVariables (0.3666ms)
+▶ readSuccessChecks
+  ✔ reads the list form and defaults to "all" (0.1996ms)
+  ✔ keeps reading the older single-XPath field (0.093ms)
+✔ readSuccessChecks (0.4073ms)
+▶ login rule
+  ✔ sanitizes a valid block rule and rejects bad ones (0.2374ms)
+  ✔ evaluates AND and OR over per-condition results (0.1519ms)
+  ✔ turns the older success-XPath fields into an equivalent rule (0.1321ms)
+✔ login rule (0.5955ms)
+▶ isExpired
+  ✔ treats null and future dates as not expired (0.0824ms)
+  ✔ treats past and equal dates as expired (0.0484ms)
+✔ isExpired (0.1729ms)
+ℹ tests 35
+ℹ suites 15
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32835.7417

@@ -2,24 +2,104 @@ services:
   db:
     image: postgres:16-alpine
     container_name: cvem-db
+    # Without this the database stays down after a host or Docker restart while
+    # the app (restart: unless-stopped) comes back up with nothing to connect to.
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: cvem
-      POSTGRES_USER: cvem
-      POSTGRES_PASSWORD: cvem
+      POSTGRES_DB: ${DB_NAME:-cvem}
+      POSTGRES_USER: ${DB_USER:-cvem}
+      POSTGRES_PASSWORD: ${DB_PASS:-cvem}
     ports:
-      - "${DB_PORT:-5432}:5432"
+      # Loopback only, matching app and site: the database must not be reachable
+      # from the network. It stays published for a local psql or a backup script.
+      - "127.0.0.1:${DB_DOCKER_PORT:-5439}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cvem} -d ${DB_NAME:-cvem}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
-  zap:
-    image: ghcr.io/zaproxy/zaproxy:stable
-    container_name: cvem-zap
-    command: zap.sh -daemon -host 0.0.0.0 -port 8090 -config api.key=${ZAP_API_KEY:-change-this-dast-key} -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cvem-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-cvem}
+      DB_PASS: ${DB_PASS:-cvem}
+      DB_NAME: ${DB_NAME:-cvem}
+      DB_SYNC: ${DB_SYNC:-false}
+      TENANT_SCHEMA_ROUTING: ${TENANT_SCHEMA_ROUTING:-false}
+      # Comma-separated browser origins allowed to call the API. Empty = same origin only.
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      # Express `trust proxy`. Set only when a real reverse proxy is in front of the app.
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      AUTH_LOGIN_MAX_ATTEMPTS: ${AUTH_LOGIN_MAX_ATTEMPTS:-8}
+      AUTH_LOGIN_IP_MAX_ATTEMPTS: ${AUTH_LOGIN_IP_MAX_ATTEMPTS:-30}
+      AUTH_LOGIN_WINDOW_MS: ${AUTH_LOGIN_WINDOW_MS:-900000}
+      AUTH_LOGIN_LOCK_MS: ${AUTH_LOGIN_LOCK_MS:-900000}
+      JWT_SECRET: ${JWT_SECRET:-cvem-local-only-insecure-change-before-exposure}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:-}
+      TWO_FACTOR_ISSUER: ${TWO_FACTOR_ISSUER:-CVEM}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-admin123}
+      CONSOLE_JWT_SECRET: ${CONSOLE_JWT_SECRET:-}
+      CONSOLE_JWT_EXPIRES_IN: ${CONSOLE_JWT_EXPIRES_IN:-8h}
+      CONSOLE_ADMIN_USER: ${CONSOLE_ADMIN_USER:-}
+      CONSOLE_ADMIN_PASS: ${CONSOLE_ADMIN_PASS:-}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+      NVD_DELAY_MS: ${NVD_DELAY_MS:-6500}
+      NVD_RESULTS_PER_PAGE: ${NVD_RESULTS_PER_PAGE:-2000}
+      NVD_TIMEOUT_MS: ${NVD_TIMEOUT_MS:-60000}
+      REDHAT_BASE_URL: ${REDHAT_BASE_URL:-https://access.redhat.com/hydra/rest/securitydata/cve.json}
+      REDHAT_TIMEOUT_MS: ${REDHAT_TIMEOUT_MS:-120000}
+      ENCRYPTION_SECRET_KEY: ${ENCRYPTION_SECRET_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_TIMEOUT_MS: ${DEEPSEEK_TIMEOUT_MS:-120000}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_TIMEOUT_MS: ${SMTP_TIMEOUT_MS:-10000}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_API_BASE: ${TELEGRAM_API_BASE:-https://api.telegram.org}
+      TELEGRAM_TIMEOUT_MS: ${TELEGRAM_TIMEOUT_MS:-10000}
+      WAPPALYZER_EXTENSION_PATH: ${WAPPALYZER_EXTENSION_PATH:-/opt/wappalyzer}
+      TECH_DETECTION_TIMEOUT_MS: ${TECH_DETECTION_TIMEOUT_MS:-45000}
+      TECH_DETECTION_SETTLE_MS: ${TECH_DETECTION_SETTLE_MS:-8000}
+      CHROME_PATH: /usr/bin/chromium
     ports:
-      - "127.0.0.1:${ZAP_PORT:-8090}:8090"
-    volumes:
-      - zapdata:/zap/wrk
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+
+  site:
+    build:
+      context: ./site
+      dockerfile: Dockerfile
+    container_name: cvem-site
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      APP_ORIGIN: http://app:3000
+    ports:
+      - "127.0.0.1:${SITE_PORT:-3200}:8080"
 
 volumes:
   pgdata:
-  zapdata:

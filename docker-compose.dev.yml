@@ -1,0 +1,27 @@
+# Second, isolated CVEM instance for development. It shares no container, port, network,
+# volume or signing secret with the main stack.
+#
+# Always run with an explicit project name, otherwise Compose targets the main stack:
+#   docker compose -p cvem-dev -f docker-compose.yml -f docker-compose.dev.yml up -d --build --wait
+#
+# The database starts empty on purpose. A copy of the production database would carry live
+# webhook, email and Telegram subscriptions, and this instance would deliver to them.
+services:
+  db:
+    container_name: cvem-dev-db
+    ports: !override
+      - "127.0.0.1:${DEV_DB_PORT:-5850}:5432"
+
+  app:
+    container_name: cvem-dev-app
+    environment:
+      DB_SYNC: "true"
+      JWT_SECRET: cvem-dev-local-only
+      CONSOLE_JWT_SECRET: cvem-dev-console-local-only
+    ports: !override
+      - "127.0.0.1:${DEV_APP_PORT:-4110}:3000"
+
+  site:
+    container_name: cvem-dev-site
+    ports: !override
+      - "127.0.0.1:${DEV_SITE_PORT:-4310}:8080"

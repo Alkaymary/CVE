@@ -13,11 +13,11 @@ export enum AssetStatus {
 }
 
 @Entity('assets')
+@Index('assets_workspace_name_uniq', ['workspaceId', 'name'], { unique: true })
 export class AssetEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Index({ unique: true })
   @Column({ type: 'varchar', length: 200 })
   name: string;
 
@@ -35,6 +35,10 @@ export class AssetEntity {
   @Column({ type: 'varchar', length: 500, nullable: true })
   url: string | null;
 
+  /** Supplied DNS/A-record address for inventory context; not necessarily verified live. */
+  @Column({ name: 'ip_address', type: 'varchar', length: 45, nullable: true })
+  ipAddress: string | null;
+
   @Index()
   @Column({ name: 'service_id', type: 'int', nullable: true })
   serviceId: number | null;
@@ -42,6 +46,20 @@ export class AssetEntity {
   @Index()
   @Column({ name: 'task_id', type: 'int', nullable: true })
   taskId: number | null;
+
+  /** Parent asset when this row is a subdomain of another asset. */
+  @Index()
+  @Column({ name: 'parent_asset_id', type: 'int', nullable: true })
+  parentAssetId: number | null;
+
+  /** Project inside the same department. Null means "not assigned yet". */
+  @Index()
+  @Column({ name: 'project_id', type: 'int', nullable: true })
+  projectId: number | null;
+
+  @Index()
+  @Column({ name: 'workspace_id', type: 'int', nullable: true })
+  workspaceId: number | null;
 
   @Column({ type: 'int', default: 0 })
   position: number;

@@ -9,12 +9,12 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Req,
 } from '@nestjs/common';
 import { IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
 import { DiagramEntity } from '../../core/entities/diagram.entity';
-import { Public } from '../auth/decorators';
+import { Public, Permissions } from '../auth/decorators';
 import { DiagramsService, DiagramStats, LiveVariable, SaveDiagramDto } from './diagrams.service';
-
 class SaveDiagramBody implements SaveDiagramDto {
   @IsOptional()
   @IsString()
@@ -33,13 +33,14 @@ class SharePasswordBody {
   password?: string;
 }
 
+@Permissions('topology:view')
 @Controller('diagrams')
 export class DiagramsController {
   constructor(private readonly diagrams: DiagramsService) {}
 
   @Get()
-  list(): Promise<DiagramEntity[]> {
-    return this.diagrams.list();
+  list(@Req() req: { user: { workspaceId?: number | null } }): Promise<DiagramEntity[]> {
+    return this.diagrams.list(req.user.workspaceId ?? null);
   }
 
   @Public()
@@ -53,50 +54,58 @@ export class DiagramsController {
   }
 
   @Get(':id/stats')
-  stats(@Param('id', ParseIntPipe) id: number): Promise<DiagramStats> {
-    return this.diagrams.getStats(id);
+  stats(@Req() req: { user: { workspaceId?: number | null } }, @Param('id', ParseIntPipe) id: number): Promise<DiagramStats> {
+    return this.diagrams.getStats(id, req.user.workspaceId ?? null);
   }
 
   @Get(':id')
-  get(@Param('id', ParseIntPipe) id: number): Promise<DiagramEntity> {
-    return this.diagrams.get(id);
+  get(@Req() req: { user: { workspaceId?: number | null } }, @Param('id', ParseIntPipe) id: number): Promise<DiagramEntity> {
+    return this.diagrams.get(id, req.user.workspaceId ?? null);
   }
 
+  @Permissions('topology:manage')
   @Post()
-  create(@Body() body: SaveDiagramBody): Promise<DiagramEntity> {
-    return this.diagrams.create(body);
+  create(@Req() req: { user: { workspaceId?: number | null } }, @Body() body: SaveDiagramBody): Promise<DiagramEntity> {
+    return this.diagrams.create(body, req.user.workspaceId ?? null);
   }
 
+  @Permissions('topology:manage')
   @Post(':id/publish')
-  publish(@Param('id', ParseIntPipe) id: number): Promise<DiagramEntity> {
-    return this.diagrams.publish(id);
+  publish(@Req() req: { user: { workspaceId?: number | null } }, @Param('id', ParseIntPipe) id: number): Promise<DiagramEntity> {
+    return this.diagrams.publish(id, req.user.workspaceId ?? null);
   }
 
+  @Permissions('topology:manage')
   @Post(':id/unpublish')
-  unpublish(@Param('id', ParseIntPipe) id: number): Promise<DiagramEntity> {
-    return this.diagrams.unpublish(id);
+  unpublish(@Req() req: { user: { workspaceId?: number | null } }, @Param('id', ParseIntPipe) id: number): Promise<DiagramEntity> {
+    return this.diagrams.unpublish(id, req.user.workspaceId ?? null);
   }
 
+  @Permissions('topology:manage')
   @Post(':id/password')
   @HttpCode(200)
   setPassword(
+    @Req() req: { user: { workspaceId?: number | null } },
     @Param('id', ParseIntPipe) id: number,
     @Body() body: SharePasswordBody,
   ): Promise<DiagramEntity> {
-    return this.diagrams.setPassword(id, body.password);
+    return this.diagrams.setPassword(id, body.password, req.user.workspaceId ?? null);
   }
 
+  @Permissions('topology:manage')
   @Patch(':id')
   update(
+    @Req() req: { user: { workspaceId?: number | null } },
     @Param('id', ParseIntPipe) id: number,
     @Body() body: SaveDiagramBody,
   ): Promise<DiagramEntity> {
-    return this.diagrams.update(id, body);
+    return this.diagrams.update(id, body, req.user.workspaceId ?? null);
   }
 
+  @Permissions('topology:manage')
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    return this.diagrams.remove(id);
+  remove(@Req() req: { user: { workspaceId?: number | null } }, @Param('id', ParseIntPipe) id: number): Promise<void> {
+    return this.diagrams.remove(id, req.user.workspaceId ?? null);
   }
 }

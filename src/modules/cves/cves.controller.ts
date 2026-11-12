@@ -3,7 +3,9 @@ import { PaginatedResult } from '../../common/paginated-result';
 import { CveEntity } from '../../core/entities/cve.entity';
 import { CvesService, CveStats } from './cves.service';
 import { QueryCvesDto } from './dto/query-cves.dto';
+import { Permissions } from '../auth/decorators';
 
+@Permissions('cves:view')
 @Controller('cves')
 export class CvesController {
   constructor(private readonly cves: CvesService) {}

@@ -32,11 +32,11 @@ export const CORPUS_CHANGED = 'corpus.changed';
 export interface CorpusChangedEvent {
   /** CVEs written during the run. */
   processed: number;
-  source: 'nvd' | 'cvefeed' | 'manual';
+  source: 'nvd' | 'cvefeed' | 'redhat' | 'manual';
 }
 
-type Handler = (event: CorpusChangedEvent) => void | Promise<void>;
-type DurableHandler = (event: CorpusChangedEvent, manager: EntityManager) => void | Promise<void>;
+type Handler<T = unknown> = (event: T) => void | Promise<void>;
+type DurableHandler<T = unknown> = (event: T, manager: EntityManager) => void | Promise<void>;
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -51,8 +51,9 @@ export class DomainEvents {
   /**
    * Subscribe a live listener. Returns an unsubscribe function.
    */
-  on(event: string, handler: Handler): () => void {
-    return this.add(this.handlers, event, handler);
+  on<T = CorpusChangedEvent>(event: string, handler: Handler<T>): () => void {
+    const registered: Handler = (payload) => handler(payload as T);
+    return this.add(this.handlers, event, registered);
   }
 
   /**
@@ -61,8 +62,9 @@ export class DomainEvents {
    * The handler receives the publisher's `EntityManager`, so every write it makes
    * joins that transaction instead of opening its own connection.
    */
-  onDurable(event: string, handler: DurableHandler): () => void {
-    return this.add(this.durableHandlers, event, handler);
+  onDurable<T = CorpusChangedEvent>(event: string, handler: DurableHandler<T>): () => void {
+    const registered: DurableHandler = (payload, manager) => handler(payload as T, manager);
+    return this.add(this.durableHandlers, event, registered);
   }
 
   /**
@@ -80,7 +82,7 @@ export class DomainEvents {
     }
     for (const handler of handlers) {
       try {
-        await handler(payload as CorpusChangedEvent);
+        await handler(payload);
       } catch (error) {
         this.logger.error(`Handler for "${event}" failed: ${errorMessage(error)}`);
       }
@@ -105,7 +107,7 @@ export class DomainEvents {
       return;
     }
     for (const handler of handlers) {
-      await handler(payload as CorpusChangedEvent, manager);
+      await handler(payload, manager);
     }
   }
 

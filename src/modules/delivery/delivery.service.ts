@@ -8,8 +8,10 @@ import {
   Optional,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { IsNull, Repository } from 'typeorm';
 import { WebhookSubscriptionEntity } from './webhook-subscription.entity';
+import { INTEGRATION_TEST } from './delivery-destination';
+import { DeliveryChannel } from './delivery-outbox.entity';
 import { OutboxService } from './outbox.service';
 import { generateSecret } from './webhook-signing';
 import {
@@ -20,11 +22,19 @@ import {
   type UrlPolicy,
 } from './webhook-url';
 import { CORPUS_CHANGED, DomainEvents } from '../../core/events/domain-events';
+import { RESOURCE_CRUD_EVENTS } from '../../core/events/resource-events';
+import { OPERATIONAL_EVENTS } from '../../core/events/operational-events';
+import { normalizeSubscriptionEvents } from './webhook-events';
+import { normalizeSeverities } from './severity-filter';
 
 export interface CreateSubscriptionInput {
   name: string;
   url: string;
   events?: string[];
+  /** Advisory severities to accept; empty means every severity. */
+  severities?: string[];
+  /** Omit for a platform-wide channel; set to scope it to one department. */
+  workspaceId?: number | null;
 }
 
 export interface CreatedSubscription {
@@ -87,7 +97,12 @@ export class DeliveryService implements OnModuleInit {
         manager,
       );
     });
-    this.logger.log('corpus.changed bridged to the delivery outbox inside the ingest transaction');
+    for (const event of [...RESOURCE_CRUD_EVENTS, ...OPERATIONAL_EVENTS]) {
+      this.events.onDurable(event, async (payload: Record<string, unknown>, manager) => {
+        await this.outbox.enqueue(event, payload, manager);
+      });
+    }
+    this.logger.log('corpus, resource and operational events bridged to the durable delivery outbox');
   }
 
   async create(input: CreateSubscriptionInput): Promise<CreatedSubscription> {
@@ -101,7 +116,9 @@ export class DeliveryService implements OnModuleInit {
         name: input.name.trim(),
         url: input.url,
         secret,
-        events: (input.events ?? []).map((event) => event.trim()).filter(Boolean),
+        events: normalizeSubscriptionEvents(input.events),
+        severities: normalizeSeverities(input.severities),
+        workspaceId: input.workspaceId ?? null,
         active: true,
         consecutiveFailures: 0,
         disabledAt: null,
@@ -112,30 +129,84 @@ export class DeliveryService implements OnModuleInit {
     return { subscription: this.redact(saved), secret };
   }
 
-  list(): Promise<Array<Omit<WebhookSubscriptionEntity, 'secret'>>> {
+  list(workspaceId?: number): Promise<Array<Omit<WebhookSubscriptionEntity, 'secret'>>> {
+    const scope = workspaceId === undefined ? IsNull() : workspaceId;
     return this.repo
-      .find({ order: { id: 'DESC' } })
+      .find({ where: { workspaceId: scope }, order: { id: 'DESC' } })
       .then((rows) => rows.map((row) => this.redact(row)));
   }
 
-  async get(id: number): Promise<Omit<WebhookSubscriptionEntity, 'secret'>> {
-    return this.redact(await this.mustFind(id));
+  async get(id: number, workspaceId?: number): Promise<Omit<WebhookSubscriptionEntity, 'secret'>> {
+    return this.redact(await this.mustFind(id, workspaceId));
   }
 
-  async setActive(id: number, active: boolean): Promise<Omit<WebhookSubscriptionEntity, 'secret'>> {
-    const row = await this.mustFind(id);
-    row.active = active;
-    if (active) {
-      // Re-enabling is also a re-arm: the consecutive-failure counter is what keeps a
-      // recovered endpoint from being disabled again on its first hiccup.
-      row.consecutiveFailures = 0;
-      row.disabledAt = null;
-      row.disabledReason = null;
+  async update(
+    id: number,
+    input: Partial<CreateSubscriptionInput>,
+    workspaceId?: number,
+  ): Promise<Omit<WebhookSubscriptionEntity, 'secret'>> {
+    const row = await this.mustFind(id, workspaceId);
+    if (input.name !== undefined) {
+      const name = input.name.trim();
+      if (!name) throw new BadRequestException('name is required');
+      row.name = name;
+    }
+    if (input.url !== undefined) {
+      this.assertValidUrl(input.url);
+      row.url = input.url;
+    }
+    if (input.events !== undefined) {
+      row.events = normalizeSubscriptionEvents(input.events);
+    }
+    if (input.severities !== undefined) {
+      row.severities = normalizeSeverities(input.severities);
     }
     return this.redact(await this.repo.save(row));
   }
 
-  async remove(id: number): Promise<{ deleted: boolean }> {
+  async rotateSecret(id: number, workspaceId?: number): Promise<CreatedSubscription> {
+    const row = await this.mustFind(id, workspaceId);
+    row.secret = generateSecret();
+    const saved = await this.repo.save(row);
+    return { subscription: this.redact(saved), secret: saved.secret };
+  }
+
+  async test(id: number, workspaceId?: number): Promise<{ queued: boolean; deliveryId: string }> {
+    const row = await this.mustFind(id, workspaceId);
+    if (!row.active) {
+      throw new BadRequestException('enable the subscription before sending a test');
+    }
+    const deliveryId = await this.outbox.enqueueTarget(
+      DeliveryChannel.HttpWebhook,
+      id,
+      INTEGRATION_TEST,
+      { test: true, requestedAt: new Date().toISOString() },
+    );
+    return { queued: true, deliveryId };
+  }
+
+  async setActive(
+    id: number,
+    active: boolean,
+    workspaceId?: number,
+  ): Promise<Omit<WebhookSubscriptionEntity, 'secret'>> {
+    const row = await this.mustFind(id, workspaceId);
+    if (!active) {
+      await this.outbox.disable(id, 'operator disabled');
+      return this.redact(await this.mustFind(id, workspaceId));
+    }
+    // Re-enabling is also a re-arm: the consecutive-failure counter is what keeps a
+    // recovered endpoint from being disabled again on its first hiccup.
+    row.active = true;
+    row.consecutiveFailures = 0;
+    row.disabledAt = null;
+    row.disabledReason = null;
+    return this.redact(await this.repo.save(row));
+  }
+
+  async remove(id: number, workspaceId?: number): Promise<{ deleted: boolean }> {
+    await this.mustFind(id, workspaceId);
+    await this.outbox.disable(id, 'subscription deleted');
     const result = await this.repo.delete({ id });
     if (!result.affected) {
       throw new NotFoundException(`subscription #${id} not found`);
@@ -143,8 +214,10 @@ export class DeliveryService implements OnModuleInit {
     return { deleted: true };
   }
 
-  private async mustFind(id: number): Promise<WebhookSubscriptionEntity> {
-    const row = await this.repo.findOne({ where: { id } });
+  private async mustFind(id: number, workspaceId?: number): Promise<WebhookSubscriptionEntity> {
+    const row = await this.repo.findOne({
+      where: workspaceId === undefined ? { id } : { id, workspaceId },
+    });
     if (!row) {
       throw new NotFoundException(`subscription #${id} not found`);
     }

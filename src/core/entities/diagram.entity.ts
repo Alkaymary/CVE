@@ -13,6 +13,9 @@ export class DiagramEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({ name: 'workspace_id', type: 'int', nullable: true })
+  workspaceId: number | null;
+
   @Column({ type: 'varchar', length: 200 })
   name: string;
 

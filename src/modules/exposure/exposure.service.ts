@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { InjectTenantRepository } from '../../core/tenancy/tenant-repository';
 import { In, Repository } from 'typeorm';
 import { PaginatedResult } from '../../common/paginated-result';
 import { versionMatches } from '../../common/version.util';
@@ -44,9 +45,10 @@ export interface ExposureFindingRow {
 }
 
 export interface ExposureSummary {
+  /** 0-1000, mean of the confirmed-only per-asset scores (ADR-0020). */
   exposureScore: number;
   band: RiskBand;
-  /** Mean risk weight carried by each at-risk asset — the raw input to the score. */
+  /** Mean confirmed risk weight per asset that has at least one confirmed finding. */
   exposurePerAsset: number;
   findings: {
     total: number;
@@ -62,12 +64,37 @@ export interface ExposureSummary {
   };
   newThisWeek: number;
   confirmedRate: number;
+  /** Open findings per asset, by severity, for the per-asset findings table. */
+  assetSeverity: Array<{
+    assetId: number;
+    name: string;
+    url: string | null;
+    critical: number;
+    high: number;
+    medium: number;
+    low: number;
+    total: number;
+    /** Version-confirmed findings on the asset; `total - confirmed` is possible. */
+    confirmed: number;
+    /**
+     * The confirmed findings split by severity. The totals above count every open
+     * finding; this breakdown counts only those whose version was proven, which is
+     * what the asset map prints (ADR-0020).
+     */
+    confirmedBySeverity: {
+      critical: number;
+      high: number;
+      medium: number;
+      low: number;
+    };
+  }>;
   topAssets: Array<{
     assetId: number;
     name: string;
     criticality: string;
     score: number;
     band: RiskBand;
+    /** Confirmed findings on the asset: the same rows the score is built from. */
     findings: number;
   }>;
   topVulnerabilities: Array<{
@@ -91,35 +118,109 @@ export class ExposureService {
   private readonly logger = new Logger(ExposureService.name);
 
   constructor(
-    @InjectRepository(AssetEntity) private readonly assetRepo: Repository<AssetEntity>,
-    @InjectRepository(AssetVulnEntity) private readonly findingRepo: Repository<AssetVulnEntity>,
-    @InjectRepository(AssetTechEntity) private readonly techRepo: Repository<AssetTechEntity>,
+    @InjectTenantRepository(AssetEntity) private readonly assetRepo: Repository<AssetEntity>,
+    @InjectTenantRepository(AssetVulnEntity) private readonly findingRepo: Repository<AssetVulnEntity>,
+    @InjectTenantRepository(AssetTechEntity) private readonly techRepo: Repository<AssetTechEntity>,
     @InjectRepository(CpeEntity) private readonly cpeRepo: Repository<CpeEntity>,
   ) {}
 
-  async summary(): Promise<ExposureSummary> {
-    const snapshot = await this.loadSnapshot();
+  /**
+   * Critical finding counts per asset, counted in SQL.
+   *
+   * The project rail needs one number per project. Going through `summary` per
+   * project loaded every finding row and its CVE only to count them, which cost
+   * roughly 300ms per project. This keeps the same filter set (active findings,
+   * critical severity, active assets) and returns just the counts.
+   */
+  async criticalCountsByAsset(
+    assetIds: number[],
+    workspaceId?: number | null,
+  ): Promise<Map<number, number>> {
+    const unique = [...new Set(assetIds)].filter((id) => Number.isInteger(id));
+    if (!unique.length) return new Map();
+    const query = this.findingRepo
+      .createQueryBuilder('finding')
+      .innerJoin('finding.cve', 'cve')
+      .innerJoin(AssetEntity, 'asset', 'asset.id = finding.asset_id')
+      .select('finding.asset_id', 'assetId')
+      .addSelect('COUNT(*)', 'count')
+      .where('finding.asset_id IN (:...assetIds)', { assetIds: unique })
+      .andWhere('finding.status IN (:...statuses)', { statuses: ACTIVE_STATUSES })
+      .andWhere('cve.severity = :severity', { severity: 'CRITICAL' })
+      .andWhere('asset.status = :active', { active: AssetStatus.ACTIVE });
+    if (workspaceId != null) {
+      query.andWhere('asset.workspace_id = :workspaceId', { workspaceId });
+    }
+    const rows = await query
+      .groupBy('finding.asset_id')
+      .getRawMany<{ assetId: number; count: string }>();
+    return new Map(rows.map((row) => [Number(row.assetId), Number(row.count)]));
+  }
+
+  async summary(allowedAssetIds?: number[] | null, workspaceId?: number | null): Promise<ExposureSummary> {
+    return this.buildSummary(await this.loadSnapshot(allowedAssetIds, workspaceId));
+  }
+
+  /**
+   * Summary and one page of findings from a single snapshot.
+   *
+   * The project exposure tab needs both; calling `summary` and `findings`
+   * separately loaded and confirmed the same rows twice.
+   */
+  async summaryAndFindings(
+    query: QueryFindingsDto,
+    allowedAssetIds?: number[] | null,
+    workspaceId?: number | null,
+  ): Promise<{ summary: ExposureSummary; findings: PaginatedResult<ExposureFindingRow> }> {
+    const snapshot = await this.loadSnapshot(allowedAssetIds, workspaceId);
+    return { summary: this.buildSummary(snapshot), findings: this.buildFindingsPage(snapshot, query) };
+  }
+
+  private buildSummary(snapshot: Snapshot): ExposureSummary {
     const { rows, assets, now } = snapshot;
 
     const bySeverity: Record<SeverityBand, number> = { critical: 0, high: 0, medium: 0, low: 0, none: 0 };
     const byStatus: Record<string, number> = { open: 0, triaged: 0, mitigated: 0, closed: 0 };
-    const assetWeights = new Map<number, number[]>();
+    const severityByAsset = new Map<number, Record<'critical' | 'high' | 'medium' | 'low', number>>();
+    const confirmedByAsset = new Map<number, number>();
+    // Confirmed findings split by severity, for the asset map's C/H/M/L counts.
+    const confirmedSeverityByAsset = new Map<number, Record<'critical' | 'high' | 'medium' | 'low', number>>();
     const assetCounts = new Map<number, number>();
+    const confirmedWeights = new Map<number, number[]>();
     const vulnAggregates = new Map<string, { severity: SeverityBand; cvssScore: number | null; count: number; priority: number }>();
 
     let confirmed = 0;
     let newThisWeek = 0;
-    let totalWeight = 0;
 
     for (const row of rows) {
-      totalWeight += row.weight;
       bySeverity[row.severity] += 1;
       byStatus[row.status] = (byStatus[row.status] ?? 0) + 1;
-      if (row.confirmed) confirmed += 1;
 
-      const weights = assetWeights.get(row.assetId) ?? [];
-      weights.push(row.weight);
-      assetWeights.set(row.assetId, weights);
+      // Only a version-confirmed match is proven exposure. A possible match is a
+      // lead: it stays visible in every count on this page, but it must not push
+      // the headline score up. Hundreds of unverified leads once painted a host
+      // with nothing confirmed as "drowning" (ADR-0020).
+      if (row.confirmed) {
+        confirmed += 1;
+        confirmedByAsset.set(row.assetId, (confirmedByAsset.get(row.assetId) ?? 0) + 1);
+        const weights = confirmedWeights.get(row.assetId) ?? [];
+        weights.push(row.weight);
+        confirmedWeights.set(row.assetId, weights);
+        if (row.severity !== 'none') {
+          const bucket = confirmedSeverityByAsset.get(row.assetId)
+            ?? { critical: 0, high: 0, medium: 0, low: 0 };
+          bucket[row.severity] += 1;
+          confirmedSeverityByAsset.set(row.assetId, bucket);
+        }
+      }
+
+      if (row.severity !== 'none') {
+        const bucket = severityByAsset.get(row.assetId)
+          ?? { critical: 0, high: 0, medium: 0, low: 0 };
+        bucket[row.severity] += 1;
+        severityByAsset.set(row.assetId, bucket);
+      }
+
       assetCounts.set(row.assetId, (assetCounts.get(row.assetId) ?? 0) + 1);
 
       const aggregate = vulnAggregates.get(row.cveId) ?? {
@@ -137,13 +238,17 @@ export class ExposureService {
       }
     }
 
-    const assetScores = [...assetWeights.values()].map((weights) => exposureScore(weights));
-    const score = meanExposureScore(assetScores);
-    const exposurePerAsset = assetCounts.size > 0 ? Number((totalWeight / assetCounts.size).toFixed(2)) : 0;
+    const confirmedScores = [...confirmedWeights.values()].map((weights) => exposureScore(weights));
+    const score = meanExposureScore(confirmedScores);
+    const confirmedWeight = [...confirmedWeights.values()]
+      .reduce((sum, weights) => sum + weights.reduce((inner, value) => inner + value, 0), 0);
+    const exposurePerAsset = confirmedWeights.size > 0
+      ? Number((confirmedWeight / confirmedWeights.size).toFixed(2))
+      : 0;
 
     const topAssets = assets
       .map((asset) => {
-        const weights = assetWeights.get(asset.id) ?? [];
+        const weights = confirmedWeights.get(asset.id) ?? [];
         const assetScore = exposureScore(weights);
         return {
           assetId: asset.id,
@@ -151,7 +256,7 @@ export class ExposureService {
           criticality: asset.criticality ?? 'medium',
           score: assetScore,
           band: exposureBand(assetScore),
-          findings: assetCounts.get(asset.id) ?? 0,
+          findings: weights.length,
         };
       })
       .filter((entry) => entry.findings > 0)
@@ -193,14 +298,40 @@ export class ExposureService {
       },
       newThisWeek,
       confirmedRate: rows.length ? Math.round((confirmed / rows.length) * 100) : 0,
+      assetSeverity: assets.map((asset) => {
+        const bucket = severityByAsset.get(asset.id) ?? { critical: 0, high: 0, medium: 0, low: 0 };
+        return {
+          assetId: asset.id,
+          name: asset.name,
+          url: asset.url ?? null,
+          critical: bucket.critical,
+          high: bucket.high,
+          medium: bucket.medium,
+          low: bucket.low,
+          total: bucket.critical + bucket.high + bucket.medium + bucket.low,
+          confirmed: confirmedByAsset.get(asset.id) ?? 0,
+          confirmedBySeverity: confirmedSeverityByAsset.get(asset.id)
+            ?? { critical: 0, high: 0, medium: 0, low: 0 },
+        };
+      }),
       topAssets,
       topVulnerabilities,
       trend: this.buildTrend(rows, now),
     };
   }
 
-  async findings(query: QueryFindingsDto): Promise<PaginatedResult<ExposureFindingRow>> {
-    const snapshot = await this.loadSnapshot();
+  async findings(
+    query: QueryFindingsDto,
+    allowedAssetIds?: number[] | null,
+    workspaceId?: number | null,
+  ): Promise<PaginatedResult<ExposureFindingRow>> {
+    return this.buildFindingsPage(await this.loadSnapshot(allowedAssetIds, workspaceId), query);
+  }
+
+  private buildFindingsPage(
+    snapshot: Snapshot,
+    query: QueryFindingsDto,
+  ): PaginatedResult<ExposureFindingRow> {
     let rows = snapshot.rows;
 
     if (query.status) {
@@ -287,12 +418,27 @@ export class ExposureService {
    * the `!asset` guard below then drops their findings — so one filter keeps the
    * summary, the findings list, the top-exposed table and the trend consistent.
    */
-  private async loadSnapshot(): Promise<Snapshot> {
+  private async loadSnapshot(allowedAssetIds?: number[] | null, workspaceId?: number | null): Promise<Snapshot> {
     const now = new Date();
+    const baseWhere = {
+      status: AssetStatus.ACTIVE,
+      ...(workspaceId != null ? { workspaceId } : {}),
+    };
     const [assets, findings] = await Promise.all([
-      this.assetRepo.find({ where: { status: AssetStatus.ACTIVE } }),
+      this.assetRepo.find({
+        where: allowedAssetIds
+          ? { ...baseWhere, id: In(allowedAssetIds) }
+          : baseWhere,
+      }),
       this.findingRepo.find({
-        where: { status: In(ACTIVE_STATUSES) },
+        // Scope the findings to the requested assets in SQL. Joining every
+        // active finding in the department and dropping the rest in memory made
+        // each summary cost proportionally to the whole corpus, which is what
+        // made the project sidebar take about a second for two projects.
+        where: {
+          status: In(ACTIVE_STATUSES),
+          ...(allowedAssetIds ? { assetId: In(allowedAssetIds) } : {}),
+        },
         relations: { cve: true },
         select: {
           id: true,
@@ -370,7 +516,10 @@ export class ExposureService {
     const result = new Map<number, Set<number>>();
     if (assets.length === 0) return result;
 
-    const techs = await this.techRepo.find({ where: { matchable: true } });
+    const techs = await this.techRepo.find({
+      // Only the assets in this snapshot can contribute a confirmation.
+      where: { matchable: true, assetId: In(assets.map((asset) => asset.id)) },
+    });
     const techsByAsset = new Map<number, AssetTechEntity[]>();
     for (const tech of techs) {
       if (!tech.version) continue;

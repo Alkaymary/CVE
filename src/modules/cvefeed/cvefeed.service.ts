@@ -5,6 +5,11 @@ import { DataSource, EntityManager, In, Repository } from 'typeorm';
 import { CveEntity } from '../../core/entities/cve.entity';
 import { SyncRunKind, SyncSource } from '../../core/entities/sync-run.entity';
 import { CORPUS_CHANGED, DomainEvents } from '../../core/events/domain-events';
+import {
+  VULNERABILITY_CREATED,
+  VULNERABILITY_UPDATED,
+  toVulnerabilityEvent,
+} from '../../core/events/resource-events';
 import { RunView, SyncRunService, toRunView } from '../../core/sync/sync-run.service';
 import { CveFeedClient, CveFeedResult } from './cvefeed.client';
 
@@ -36,6 +41,21 @@ function normalizeSeverity(value?: string): string | null {
 function parseYear(cveId: string): number {
   const match = /^CVE-(\d{4})-/.exec(cveId);
   return match ? Number(match[1]) : 0;
+}
+
+function parseFeedDate(value: string): Date | null {
+  const local = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}):(\d{2}))?$/.exec(value);
+  const date = local
+    ? new Date(
+      Number(local[1]),
+      Number(local[2]) - 1,
+      Number(local[3]),
+      Number(local[4] ?? 0),
+      Number(local[5] ?? 0),
+      Number(local[6] ?? 0),
+    )
+    : new Date(value);
+  return Number.isFinite(date.getTime()) ? date : null;
 }
 
 @Injectable()
@@ -76,6 +96,7 @@ export class CveFeedService {
 
   @Cron(CronExpression.EVERY_30_MINUTES)
   async scheduledFeedSync(): Promise<void> {
+    await this.runs.reapStale(SyncSource.CVEFEED);
     if (await this.isRunning()) {
       this.logger.warn('Scheduled cvefeed update skipped: previous run is still active');
       return;
@@ -88,15 +109,32 @@ export class CveFeedService {
   }
 
   async run(from?: string, to?: string): Promise<{ fetched: number; added: number; updated: number }> {
-    const startOfToday = new Date();
+    const now = new Date();
+    const startOfToday = new Date(now);
     startOfToday.setHours(0, 0, 0, 0);
-    const after = from ?? formatLocal(startOfToday);
-    const before = to ?? formatLocal(new Date(startOfToday.getTime() + 24 * 3600 * 1000 - 1000));
+    const explicitRange = Boolean(from || to);
+    let after = from ?? formatLocal(startOfToday);
+    if (!explicitRange) {
+      const previousRun = await this.runs.latestSuccessful(SyncSource.CVEFEED);
+      const previousEnd = previousRun?.meta?.before;
+      const checkpoint = typeof previousEnd === 'string'
+        ? previousEnd
+        : previousRun?.finishedAt
+          ? formatLocal(previousRun.finishedAt)
+          : null;
+      const checkpointDate = checkpoint ? parseFeedDate(checkpoint) : null;
+      if (checkpointDate && checkpoint) {
+        // Older runs used end-of-day as their upper bound. Clamp a future checkpoint
+        // to now so that upgrading cannot pause catch-up until midnight.
+        after = checkpointDate.getTime() > now.getTime() ? formatLocal(now) : checkpoint;
+      }
+    }
+    const before = to ?? formatLocal(now);
 
     const run = await this.runs.begin({
       source: SyncSource.CVEFEED,
       kind: SyncRunKind.DAILY,
-      meta: { after, before, explicitRange: Boolean(from || to) },
+      meta: { after, before, explicitRange },
     });
 
     try {
@@ -111,6 +149,20 @@ export class CveFeedService {
       // leave the corpus moved with no integration ever hearing about it.
       const { written, announced } = await this.dataSource.transaction(async (manager) => {
         const written = await this.upsert(results, manager);
+        for (const row of written.createdRows) {
+          await this.events.emitDurable(
+            VULNERABILITY_CREATED,
+            toVulnerabilityEvent(row, 'cvefeed'),
+            manager,
+          );
+        }
+        for (const row of written.updatedRows) {
+          await this.events.emitDurable(
+            VULNERABILITY_UPDATED,
+            toVulnerabilityEvent(row, 'cvefeed'),
+            manager,
+          );
+        }
         const announced =
           written.added > 0 ? ({ processed: written.added, source: 'cvefeed' } as const) : null;
         if (announced) {
@@ -150,21 +202,31 @@ export class CveFeedService {
   private async upsert(
     results: CveFeedResult[],
     manager?: EntityManager,
-  ): Promise<{ added: number; updated: number }> {
+  ): Promise<{
+    added: number;
+    updated: number;
+    createdRows: CveEntity[];
+    updatedRows: CveEntity[];
+  }> {
     if (results.length === 0) {
-      return { added: 0, updated: 0 };
+      return { added: 0, updated: 0, createdRows: [], updatedRows: [] };
     }
     const repo = manager ? manager.getRepository(CveEntity) : this.cveRepo;
-    const ids = results.map((r) => r.id);
+    // The API pages over a live dataset, so the same CVE can appear on two pages
+    // as the offset shifts. Dedupe the input before diffing, or a repeated id lands
+    // in `toInsert` twice and aborts the batch on the unique index.
+    const deduped = [...new Map(results.map((r) => [r.id, r])).values()];
+    const ids = deduped.map((r) => r.id);
     const existing = await repo.find({ where: { cveId: In(ids) } });
     const byId = new Map(existing.map((row) => [row.cveId, row]));
 
     const toInsert: Partial<CveEntity>[] = [];
     const toUpdate: CveEntity[] = [];
+    let createdRows: CveEntity[] = [];
     let added = 0;
     let updated = 0;
 
-    for (const result of results) {
+    for (const result of deduped) {
       const description = cleanDescription(result.description);
       const severity = normalizeSeverity(result.severity);
       const score = typeof result.cvss_score === 'number' ? result.cvss_score : null;
@@ -183,6 +245,7 @@ export class CveFeedService {
           cwe: null,
           published,
           modified,
+          sources: ['cvefeed'],
         });
         added += 1;
         continue;
@@ -209,6 +272,11 @@ export class CveFeedService {
         current.modified = modified;
         changed = true;
       }
+      const sources = current.sources ?? [];
+      if (!sources.includes('cvefeed')) {
+        current.sources = [...sources, 'cvefeed'];
+        changed = true;
+      }
       if (changed) {
         toUpdate.push(current);
         updated += 1;
@@ -216,12 +284,27 @@ export class CveFeedService {
     }
 
     if (toInsert.length > 0) {
-      await repo.insert(toInsert as CveEntity[]);
+      // `orIgnore` is the second line of defense after input dedup: a concurrent
+      // writer (the NVD sync shares this table) inserting the same cveId first
+      // turns into a no-op instead of a unique-violation.
+      const inserted = await repo
+        .createQueryBuilder()
+        .insert()
+        .into(repo.metadata.tableName)
+        .values(toInsert as object[])
+        .orIgnore()
+        .returning('id')
+        .updateEntity(false)
+        .execute();
+      const insertedIds = (inserted.raw as { id: number }[]).map((row) => row.id);
+      if (insertedIds.length > 0) {
+        createdRows = await repo.find({ where: { id: In(insertedIds) } });
+      }
     }
     if (toUpdate.length > 0) {
       await repo.save(toUpdate);
     }
-    return { added, updated };
+    return { added, updated, createdRows, updatedRows: toUpdate };
   }
 
   private errorMessage(error: unknown): string {

@@ -19,10 +19,17 @@ import {
  * the signature can be recomputed on every attempt, and never returned by any endpoint
  * after creation, because a secret served by an API is a secret in logs and screenshots.
  */
-@Entity('webhook_subscriptions')
+@Entity({ schema: 'public', name: 'webhook_subscriptions' })
 export class WebhookSubscriptionEntity {
   @PrimaryGeneratedColumn()
   id: number;
+
+  /**
+   * Owning department (ADR-0017). Null is a platform-wide channel that keeps
+   * receiving every event, including corpus and operational ones.
+   */
+  @Column({ name: 'workspace_id', type: 'int', nullable: true })
+  workspaceId: number | null;
 
   /** Operator-facing label, so a list of endpoints is identifiable. */
   @Column({ type: 'text' })
@@ -44,6 +51,10 @@ export class WebhookSubscriptionEntity {
    */
   @Column({ type: 'jsonb', default: () => `'[]'::jsonb` })
   events: string[];
+
+  /** Allowed advisory severities; empty means every severity. */
+  @Column({ type: 'jsonb', default: () => `'[]'::jsonb` })
+  severities: string[];
 
   @Column({ type: 'boolean', default: true })
   active: boolean;
