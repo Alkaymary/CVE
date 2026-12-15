@@ -5087,7 +5087,7 @@ async function renderBillingPage(main) {
                 <span class="plans-isc-hint">${esc(t('planLimitsSub'))}</span>
               </div>
             </div>
-            <div class="plans-isc-form-grid">${planLimitInputs(null)}</div>
+            <div class="plans-isc-form-grid plans-isc-form-grid--limits">${planLimitInputs(null)}</div>
           </section>
           <p class="form-error plans-isc-form-error" id="plan-form-error" hidden></p>
           <div class="plans-isc-form-actions">
@@ -5199,7 +5199,7 @@ async function renderBillingPage(main) {
                 <span class="plans-isc-hint">${esc(t('planLimitsSub'))}</span>
               </div>
             </div>
-            <div class="plans-isc-form-grid">${planLimitInputs(plan)}</div>
+            <div class="plans-isc-form-grid plans-isc-form-grid--limits">${planLimitInputs(plan)}</div>
           </section>
           <p class="form-error plans-isc-form-error" id="plan-form-error" hidden></p>
           <div class="plans-isc-form-actions">

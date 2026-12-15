@@ -3519,3 +3519,11 @@ ode --check).
 - **Files:** `src/modules/billing/{plans,billing.service,billing.service.spec}.ts`, `site/{app.js,styles.css,index.html}`, `.stitch/admin-redesign/plans{,-new,-edit,-legacy}.html`, `scripts/verify-plans-edit.mjs`, `docs/agent-memory.md`.
 - **Verification:** typecheck; billing.service.spec 21/21; docker app+site healthy; `node scripts/verify-plans-edit.mjs` ok (create 201, patch/toggle 200, UI new->edit, 7 table rows, no console errors).
 
+### 2026-12-15 - Plans create/edit fill page width
+
+- **Symptom:** `#/plans/new` and edit looked stacked/narrow instead of filling the content area.
+- **Root cause:** `.main` stayed at `max-width: 1180px` and form grids/inputs were still constrained; limits grid lacked the 3-col modifier class.
+- **Resolution:** `.main:has(.plans-isc){max-width:none}`, `.plans-isc--form{width:100%;max-width:none}`, inputs `max-width:none` / height 40px, limits use `plans-isc-form-grid--limits` (3 cols at 1200px+). Cache bump `styles.css?v=125-plans-fullwidth`, `app.js?v=110-plans-fullwidth`.
+- **Files:** `site/{styles.css,app.js,index.html}`, `scripts/verify-plans-fullwidth.mjs`, `docs/agent-memory.md`.
+- **Verification:** Docker `site` healthy; `node scripts/verify-plans-fullwidth.mjs` ok (`mainMaxWidth/formMaxWidth/inputMaxWidth=none`, fillRatio ~0.96, limits 3 columns at 1440px).
+

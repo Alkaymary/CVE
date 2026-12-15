@@ -6335,9 +6335,12 @@ html[data-theme="dark"] {
 
 /* ---- Plans ISC (Stitch /plans Redesigned) ---- */
 .plans-isc { display: grid; gap: 24px; }
+.main:has(.plans-isc) {
+  max-width: none;
+}
 .plans-isc--form {
-  width: min(100%, 56rem);
-  max-width: 56rem;
+  width: 100%;
+  max-width: none;
   margin-inline: 0;
 }
 .plans-isc--form .plans-isc-panel {
@@ -6626,15 +6629,19 @@ html[data-theme="dark"] {
   text-decoration: none;
 }
 .plans-isc-back:hover { color: var(--brand); }
-.plans-isc-form { display: grid; gap: 16px; }
+.plans-isc-form { display: grid; gap: 20px; width: 100%; }
 .plans-isc-form-grid {
   display: grid;
-  gap: 14px 24px;
-  padding: 16px 20px 20px;
+  gap: 16px 20px;
+  padding: 20px 24px 24px;
   grid-template-columns: minmax(0, 1fr);
+  width: 100%;
 }
 @media (min-width: 760px) {
   .plans-isc-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .plans-isc-form-grid--limits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .plans-isc-form-field { display: grid; gap: 6px; min-width: 0; align-content: start; }
 .plans-isc-form-field > span {
@@ -6647,18 +6654,18 @@ html[data-theme="dark"] {
   font-size: 11px;
   line-height: 1.4;
 }
-/* Compact flat fields: fixed control size, no depth, no full-bleed stretch. */
+/* Full-bleed flat fields that fill the grid column. */
 .plans-isc-form-field input,
 .plans-isc-price-wrap input {
   display: block;
   width: 100%;
-  max-width: 16rem;
-  height: 36px;
-  min-height: 36px;
+  max-width: none;
+  height: 40px;
+  min-height: 40px;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 14px;
   border: 1px solid #cbd5e1;
-  border-radius: 4px;
+  border-radius: 8px;
   background-color: #fff;
   background-image: none;
   color: var(--ink);
@@ -6668,13 +6675,13 @@ html[data-theme="dark"] {
   appearance: none !important;
   -webkit-appearance: none !important;
   -moz-appearance: textfield !important;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 36px;
+  line-height: 40px;
   vertical-align: middle;
 }
 .plans-isc-form-field input[data-limit] {
-  max-width: 10rem;
+  max-width: none;
   font-variant-numeric: tabular-nums;
 }
 html[data-theme="dark"] .plans-isc-form-field input,
@@ -6716,21 +6723,21 @@ html[data-theme="dark"] .plans-isc-price-wrap input:disabled {
   position: relative;
   display: block;
   width: 100%;
-  max-width: 10rem;
+  max-width: none;
 }
 .plans-isc-price-wrap > span {
   position: absolute;
-  inset-inline-start: 10px;
+  inset-inline-start: 14px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   pointer-events: none;
 }
 .plans-isc-price-wrap input {
-  max-width: 10rem;
-  padding-inline-start: 22px;
+  max-width: none;
+  padding-inline-start: 28px;
 }
 .plans-isc-checks {
   display: grid;
