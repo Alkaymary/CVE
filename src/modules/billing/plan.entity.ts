@@ -28,6 +28,10 @@ export class PlanEntity {
   @Column({ type: 'boolean', default: false })
   custom: boolean;
 
+  /** Free trial length applied when a workspace subscribes to this plan. */
+  @Column({ name: 'trial_days', type: 'int', default: 0 })
+  trialDays: number;
+
   @Column({ type: 'jsonb', default: () => "'[]'::jsonb" })
   features: string[];
 

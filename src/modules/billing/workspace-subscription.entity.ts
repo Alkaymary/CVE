@@ -46,6 +46,17 @@ export class WorkspaceSubscriptionEntity {
   @Column({ name: 'period_end', type: 'timestamptz', nullable: true })
   periodEnd: Date | null;
 
+  /** The immutable plan snapshot this subscription was sold on. */
+  @Column({ name: 'plan_version_id', type: 'int', nullable: true })
+  planVersionId: number | null;
+
+  /** Set while `status = 'trialing'`; the trial ends at this instant. */
+  @Column({ name: 'trial_ends_at', type: 'timestamptz', nullable: true })
+  trialEndsAt: Date | null;
+
+  @Column({ name: 'canceled_at', type: 'timestamptz', nullable: true })
+  canceledAt: Date | null;
+
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 

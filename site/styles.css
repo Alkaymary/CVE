@@ -6335,6 +6335,7 @@ html[data-theme="dark"] {
 
 /* ---- Plans ISC (Stitch /plans Redesigned) ---- */
 .plans-isc { display: grid; gap: 24px; }
+.plans-isc--form { max-width: 56rem; }
 .plans-isc-head {
   display: flex;
   flex-wrap: wrap;
@@ -6343,6 +6344,12 @@ html[data-theme="dark"] {
   gap: 16px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--rule);
+}
+.plans-isc-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 .plans-isc-title {
   margin: 0;
@@ -6359,6 +6366,23 @@ html[data-theme="dark"] {
   font-size: 14px;
   line-height: 1.4;
 }
+.plans-isc-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 12%, var(--sheet));
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.plans-isc-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 .plans-isc-refresh {
   min-height: 36px;
   padding: 0 14px;
@@ -6366,6 +6390,78 @@ html[data-theme="dark"] {
   border: 1px solid var(--rule);
   font-size: 12px;
   font-weight: 600;
+}
+.plans-isc-kpis {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .plans-isc-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.plans-isc-kpi {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+.plans-isc-kpi-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.plans-isc-kpi b {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.plans-isc-kpi b.is-ok { color: var(--ok); }
+.plans-isc-kpi b.is-warn { color: var(--warn); }
+.plans-isc-kpi small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.plans-isc-kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--rule);
+}
+.plans-isc-kpi-icon svg { width: 20px; height: 20px; display: block; }
+.plans-isc-kpi-icon.is-brand {
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 25%, var(--rule));
+}
+.plans-isc-kpi-icon.is-ok {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ok) 25%, var(--rule));
+}
+.plans-isc-kpi-icon.is-warn {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  border-color: color-mix(in srgb, var(--warn) 25%, var(--rule));
 }
 .plans-isc-panel {
   background: var(--sheet);
@@ -6398,128 +6494,6 @@ html[data-theme="dark"] {
   font-size: 12px;
   line-height: 1.4;
 }
-.plans-isc-new {
-  display: grid;
-  gap: 16px;
-  padding: 24px;
-  grid-template-columns: 1fr;
-  align-items: end;
-}
-@media (min-width: 900px) {
-  .plans-isc-new {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 2fr) minmax(0, 3fr);
-  }
-}
-.plans-isc-field { display: grid; gap: 6px; min-width: 0; }
-.plans-isc-field > span {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.plans-isc-field input {
-  width: 100%;
-  height: 36px;
-  min-height: 36px;
-  border-radius: 8px;
-  font-size: 13px;
-}
-.plans-isc-new-end {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-}
-.plans-isc-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.plans-isc-check input { width: 16px; height: 16px; }
-.plans-isc-new-end .btn {
-  min-height: 36px;
-  padding: 0 16px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.plans-isc-grid {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: minmax(0, 1fr);
-}
-@media (min-width: 760px) {
-  .plans-isc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1200px) {
-  .plans-isc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-.plans-isc-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-}
-.plans-isc-card-head {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--rule);
-}
-.plans-isc-card-head h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.plans-isc-card-head span {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.plans-isc-limits {
-  display: grid;
-  gap: 12px;
-  padding: 20px;
-  flex: 1 1 auto;
-}
-.plans-isc-limit {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.plans-isc-limit span {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.plans-isc-limit input {
-  width: 7rem;
-  height: 32px;
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: 8px;
-  text-align: end;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.plans-isc-card-foot {
-  padding: 8px 20px 20px;
-}
-.plans-isc-save {
-  width: 100%;
-  min-height: 36px;
-  font-size: 12px;
-  font-weight: 600;
-}
 .plans-isc-table { width: 100%; }
 .plans-isc-table thead th {
   background: color-mix(in srgb, var(--sheet-2) 70%, transparent);
@@ -6531,24 +6505,70 @@ html[data-theme="dark"] {
 }
 .plans-isc-table th,
 .plans-isc-table td { vertical-align: middle; }
-.plans-isc-ws {
-  display: flex;
-  flex-wrap: wrap;
+.plans-isc-table tbody tr { height: 64px; }
+.plans-isc-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.plans-isc-code {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.plans-isc-limits-cell {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 28rem;
+}
+.plans-isc-status {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  font-size: 12px;
+  font-weight: 600;
 }
-.plans-isc-ws b { font-size: 14px; font-weight: 600; }
-.plans-isc-switch {
-  display: flex;
+.plans-isc-status.is-active {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+  border-color: color-mix(in srgb, var(--ok) 28%, var(--rule));
+}
+.plans-isc-status.is-disabled {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  border-color: color-mix(in srgb, var(--warn) 28%, var(--rule));
+}
+.plans-isc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.plans-isc-actions-col { text-align: end; }
+.plans-isc-row-actions {
+  display: inline-flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
 }
-.plans-isc-switch-btn {
+.plans-isc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.plans-isc-link:hover { background: var(--sheet-2); color: var(--ink); }
+.plans-isc-toggle {
   appearance: none;
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid var(--rule);
   border-radius: 6px;
+  border: 1px solid var(--rule);
   background: var(--sheet);
   color: var(--ink);
   font: inherit;
@@ -6556,8 +6576,115 @@ html[data-theme="dark"] {
   font-weight: 500;
   cursor: pointer;
 }
-.plans-isc-switch-btn:hover { background: var(--sheet-2); }
-.plans-isc-switch-btn:disabled { opacity: .5; cursor: not-allowed; }
+.plans-isc-toggle.is-danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--rule));
+}
+.plans-isc-toggle.is-danger:hover {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+.plans-isc-toggle.is-primary {
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--rule));
+}
+.plans-isc-toggle.is-primary:hover {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+.plans-isc-toggle:disabled { opacity: .5; cursor: not-allowed; }
+.plans-isc-form-head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.plans-isc-form-head--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.plans-isc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.plans-isc-back:hover { color: var(--brand); }
+.plans-isc-form { display: grid; gap: 24px; }
+.plans-isc-form-grid {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 760px) {
+  .plans-isc-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.plans-isc-form-field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.plans-isc-form-field > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.plans-isc-form-field small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.plans-isc-form-field input {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.plans-isc-form-field input:disabled {
+  background: var(--sheet-2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.plans-isc-price-wrap {
+  position: relative;
+  display: block;
+}
+.plans-isc-price-wrap > span {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.plans-isc-price-wrap input { padding-inline-start: 28px; }
+.plans-isc-checks {
+  display: grid;
+  gap: 12px;
+  align-content: end;
+  padding-bottom: 4px;
+}
+.plans-isc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.plans-isc-check input { width: 16px; height: 16px; }
+.plans-isc-form-error {
+  margin: 0;
+  font-size: 12.5px;
+}
+.plans-isc-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
 .plans-isc-empty {
   padding: 24px 20px;
   color: var(--muted);

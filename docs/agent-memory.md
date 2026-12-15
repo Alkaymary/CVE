@@ -3511,3 +3511,11 @@ ode --check).
 - **Resolution:** Downloaded `.stitch/admin-redesign/plans.{html,png}` via Stitch API. Matched layout: Plan limits head + Refresh, New plan panel (code/name/price/custom/create), 4-col plan limit cards with compact right-aligned inputs + full-width Save, Workspace plans table with over-limit pills and switch chips. No KPI strip (not in Stitch).
 - **Files:** `site/{app.js,styles.css,index.html}`, `.stitch/admin-redesign/plans.*`, `docs/agent-memory.md`.
 - **Verification:** Docker `site` rebuild; browser `#/plans` visual check.
+### 2026-12-15 - Plans from Stitch project 5238049012482412136 (list + create + edit)
+
+- **Request:** Restore Plans create/edit from Stitch project `https://stitch.google.com/projects/5238049012482412136` (`/plans`, `/plans/new`, `/plans/edit` Redesigned).
+- **Resolution:** Downloaded `plans`, `plans-new`, `plans-edit` HTML. Console now: list with 3 KPIs + table (Edit / Disable|Activate); `#/plans/new` create form; `#/plans/:code/edit` edit form. Backend `Plan.active` exposed; `createPlan`/`updatePlan` accept `active`; `PATCH /billing/plans/:code` saves name/price/custom/limits/active and materializes catalog rows.
+- **Case matrix:** happy create+edit+toggle (API+UI); validation bad code/empty name (unit); unknown plan NotFound (unit); AuthZ still console-admin roles; catalog materialize on first edit. Not re-verified: concurrent toggle race, assign blocked for inactive in all UI surfaces beyond API assign path.
+- **Files:** `src/modules/billing/{plans,billing.service,billing.service.spec}.ts`, `site/{app.js,styles.css,index.html}`, `.stitch/admin-redesign/plans{,-new,-edit,-legacy}.html`, `scripts/verify-plans-edit.mjs`, `docs/agent-memory.md`.
+- **Verification:** typecheck; billing.service.spec 21/21; docker app+site healthy; `node scripts/verify-plans-edit.mjs` ok (create 201, patch/toggle 200, UI new->edit, 7 table rows, no console errors).
+

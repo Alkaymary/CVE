@@ -59,8 +59,51 @@
       kpiPlans: 'Plans',
       kpiCustomPlans: 'Custom price',
       plansHint: 'Leave a field empty for unlimited.',
-      planSave: 'Save limits',
+      planSave: 'Save',
       planSaved: 'Plan limits saved.',
+      planUpdated: 'Plan saved.',
+      planEditName: 'Name',
+      planEditPrice: 'Price / month',
+      planCreateHint: 'Code is permanent after create.',
+      planCountPill: '{n} plans',
+      planKpiTotal: 'Total Plans',
+      planKpiTotalSub: 'Configured subscription tiers',
+      planKpiActive: 'Active',
+      planKpiActiveSub: 'Available for workspace assignment',
+      planKpiDisabled: 'Disabled',
+      planKpiDisabledSub: 'Hidden from new subscriptions',
+      planAllTitle: 'All plans',
+      planAllHint: 'Select a plan to edit its limits or toggle availability.',
+      planColPlan: 'Plan',
+      planColPrice: 'Price',
+      planColLimits: 'Key Limits',
+      planColWorkspaces: 'Workspaces',
+      planColStatus: 'Status',
+      planColActions: 'Actions',
+      planStatusActive: 'Active',
+      planStatusDisabled: 'Disabled',
+      planDisable: 'Disable',
+      planActivate: 'Activate',
+      planEdit: 'Edit',
+      planBack: 'Back to plans',
+      planCreateTitle: 'Create new plan',
+      planCreateLede: 'Define plan identity, monthly pricing, and resource limits. Leave any limit field empty for unlimited.',
+      planDetailsTitle: 'Plan details',
+      planDetailsSub: 'Basic metadata and billing configuration.',
+      planCodeHint: 'Unique lowercase identifier used in billing and API.',
+      planCodeLocked: 'Plan code cannot be changed after creation.',
+      planNameHint: 'Display name shown to workspace administrators.',
+      planPriceUsd: 'Price / month (USD)',
+      planActiveOnCreate: 'Active on creation',
+      planLimitsTitle: 'Resource limits',
+      planLimitsSub: 'Set numeric quotas per workspace. Leave a field empty for unlimited.',
+      planCancel: 'Cancel',
+      planSaveChanges: 'Save changes',
+      planEditTitle: 'Edit plan: {name}',
+      planEditLede: 'Update pricing, availability, and resource limits for this tier.',
+      planUnlimitedAll: 'Unlimited across all resources',
+      planWsCount: '{n} workspaces',
+      planMonthPrice: '${n} / month',
       planUnlimited: 'Unlimited',
       planPerMonth: 'per month',
       planCustom: 'Custom price',
@@ -1104,6 +1147,49 @@
       plansHint: 'اترك الحقل فارغاً لبلا حدود.',
       planSave: 'حفظ ا�حد��د',
       planSaved: 'ت�& حفظ حد��د ا�با�ة.',
+      planUpdated: 'تم حفظ الباقة.',
+      planEditName: 'الاسم',
+      planEditPrice: 'السعر شهرياً',
+      planCreateHint: 'الرمز ثابت بعد الإنشاء.',
+      planCountPill: '{n} باقات',
+      planKpiTotal: 'إجمالي الباقات',
+      planKpiTotalSub: 'مستويات الاشتراك المضبوطة',
+      planKpiActive: 'نشطة',
+      planKpiActiveSub: 'متاحة لتعيين المساحات',
+      planKpiDisabled: 'معطّلة',
+      planKpiDisabledSub: 'مخفية عن الاشتراكات الجديدة',
+      planAllTitle: 'كل الباقات',
+      planAllHint: 'اختر باقة لتعديل حدودها أو تفعيلها.',
+      planColPlan: 'الباقة',
+      planColPrice: 'السعر',
+      planColLimits: 'الحدود',
+      planColWorkspaces: 'المساحات',
+      planColStatus: 'الحالة',
+      planColActions: 'إجراءات',
+      planStatusActive: 'نشطة',
+      planStatusDisabled: 'معطّلة',
+      planDisable: 'تعطيل',
+      planActivate: 'تفعيل',
+      planEdit: 'تعديل',
+      planBack: 'العودة للباقات',
+      planCreateTitle: 'إنشاء باقة جديدة',
+      planCreateLede: 'عرّف هوية الباقة والسعر الشهري والحدود. اترك أي حقل فارغاً لبلا حدود.',
+      planDetailsTitle: 'تفاصيل الباقة',
+      planDetailsSub: 'البيانات الأساسية وإعداد الفوترة.',
+      planCodeHint: 'معرّف صغير ثابت يُستخدم في الفوترة وواجهة البرمجة.',
+      planCodeLocked: 'لا يمكن تغيير رمز الباقة بعد الإنشاء.',
+      planNameHint: 'الاسم المعروض لمسؤولي المساحات.',
+      planPriceUsd: 'السعر شهرياً (USD)',
+      planActiveOnCreate: 'نشطة عند الإنشاء',
+      planLimitsTitle: 'حدود الموارد',
+      planLimitsSub: 'حصص رقمية لكل مساحة. اترك الحقل فارغاً لبلا حدود.',
+      planCancel: 'إلغاء',
+      planSaveChanges: 'حفظ التغييرات',
+      planEditTitle: 'تعديل الباقة: {name}',
+      planEditLede: 'حدّث التسعير والتوفر وحدود الموارد لهذا المستوى.',
+      planUnlimitedAll: 'بلا حدود على كل الموارد',
+      planWsCount: '{n} مساحات',
+      planMonthPrice: '${n} / شهر',
       planUnlimited: 'ب�ا حد��د',
       planPerMonth: 'ش�!ر�`ا�9',
       planCustom: 'سعر �&خصص',
@@ -3383,6 +3469,8 @@
       if (route.page === 'subscribers' && /^\d+$/.test(route.param)) return await renderSubscriberDetail(main, Number(route.param));
       if (route.page === 'subscribers') return await renderSubscribersPage(main);
       if (route.page === 'billing') return await renderBillingPage(main);
+      if (route.page === 'plans' && route.param === 'new') return await renderPlanCreatePage(main);
+      if (route.page === 'plans' && route.param && route.section === 'edit') return await renderPlanEditPage(main, route.param);
       if (route.page === 'plans') return await renderPlansPage(main);
       if (route.page === 'departments' && route.param === 'new') return await renderCreateWizard(main);
       await loadDepartments();
@@ -4760,193 +4848,419 @@ async function renderBillingPage(main) {
   await paint();
 }
 
-/* ------------------------------- plans ------------------------------- */
+  /* ------------------------------- plans ------------------------------- */
 
-  /** Editable per-plan limits: assets, scans, SMTP, email sends and the rest. */
+  const PLAN_LIMIT_FIELDS = [
+    ['maxWorkspaces', 'limitMaxWorkspaces'],
+    ['maxAssets', 'limitMaxAssets'],
+    ['maxFindings', 'limitMaxFindings'],
+    ['maxMembers', 'limitMaxMembers'],
+    ['maxScans', 'limitMaxScans'],
+    ['maxSmtpServers', 'limitMaxSmtpServers'],
+    ['maxEmailSends', 'limitMaxEmailSends'],
+  ];
+
+  function planLimitSummary(plan) {
+    const limits = plan.limits || {};
+    const keys = ['maxWorkspaces', 'maxAssets', 'maxMembers', 'maxScans'];
+    const allUnlimited = PLAN_LIMIT_FIELDS.every(([key]) => limits[key] == null);
+    if (allUnlimited) return t('planUnlimitedAll');
+    const bits = [];
+    if (limits.maxWorkspaces != null) bits.push(`${num(limits.maxWorkspaces)} ws`);
+    if (limits.maxAssets != null) bits.push(`${num(limits.maxAssets)} assets`);
+    if (limits.maxMembers != null) bits.push(`${num(limits.maxMembers)} members`);
+    if (limits.maxScans != null) bits.push(`${num(limits.maxScans)} scans/30d`);
+    return bits.join(' · ') || t('planUnlimitedAll');
+  }
+
+  function planPriceLabel(plan) {
+    if (plan.custom) return t('planCustom') || t('kpiCustomPlans');
+    return t('planMonthPrice', { n: num(plan.priceMonthly) });
+  }
+
+  function planStatusPill(active) {
+    if (active) {
+      return `<span class="plans-isc-status is-active"><span class="plans-isc-dot" aria-hidden="true"></span>${esc(t('planStatusActive'))}</span>`;
+    }
+    return `<span class="plans-isc-status is-disabled"><span class="plans-isc-dot" aria-hidden="true"></span>${esc(t('planStatusDisabled'))}</span>`;
+  }
+
+  function readPlanLimitsFrom(root) {
+    const limits = {};
+    root.querySelectorAll('[data-limit]').forEach((input) => {
+      limits[input.dataset.limit] = input.value.trim() === '' ? null : Number(input.value);
+    });
+    return limits;
+  }
+
+  function planLimitInputs(plan) {
+    return PLAN_LIMIT_FIELDS.map(([key, label]) => `
+      <label class="plans-isc-form-field">
+        <span>${esc(t(label))}</span>
+        <input type="number" min="0" step="1" inputmode="numeric" data-limit="${key}" value="${plan && plan.limits && plan.limits[key] != null ? plan.limits[key] : ''}" placeholder="${esc(t('planUnlimited'))}" />
+      </label>`).join('');
+  }
+
+  /** Stitch /plans (Redesigned): KPI strip + table + enable/disable. */
   async function renderPlansPage(main) {
-    const LIMITS = [
-      ['maxWorkspaces', 'limitMaxWorkspaces'],
-      ['maxAssets', 'limitMaxAssets'],
-      ['maxFindings', 'limitMaxFindings'],
-      ['maxMembers', 'limitMaxMembers'],
-      ['maxScans', 'limitMaxScans'],
-      ['maxSmtpServers', 'limitMaxSmtpServers'],
-      ['maxEmailSends', 'limitMaxEmailSends'],
-    ];
-
     main.innerHTML = `
       <div class="plans-isc">
         <header class="plans-isc-head">
           <div>
-            <h1 class="plans-isc-title">${esc(t('plansTitle'))}</h1>
+            <div class="plans-isc-title-row">
+              <h1 class="plans-isc-title">${esc(t('plansTitle'))}</h1>
+              <span class="plans-isc-pill" id="plans-count-pill">—</span>
+            </div>
             <p class="plans-isc-lede">${esc(t('plansSub'))}</p>
           </div>
-          <button class="btn plans-isc-refresh" id="plans-refresh" type="button">${esc(t('refresh'))}</button>
+          <div class="plans-isc-head-actions">
+            <button class="btn plans-isc-refresh" id="plans-refresh" type="button">${esc(t('refresh'))}</button>
+            <a class="btn btn-primary" href="#/plans/new">${esc(t('planNewTitle') || t('planCreate'))}</a>
+          </div>
         </header>
 
-        <section class="plans-isc-panel" aria-labelledby="plan-new-title">
-          <div class="plans-isc-panel-head">
-            <h2 id="plan-new-title">${esc(t('planNewTitle'))}</h2>
-          </div>
-          <div class="plans-isc-new">
-            <label class="plans-isc-field plans-isc-field--code"><span>${esc(t('planCode'))}</span><input id="plan-code" maxlength="31" placeholder="growth" /></label>
-            <label class="plans-isc-field plans-isc-field--name"><span>${esc(t('planName'))}</span><input id="plan-name" maxlength="60" placeholder="Growth" /></label>
-            <label class="plans-isc-field plans-isc-field--price"><span>${esc(t('planPrice'))}</span><input id="plan-price" type="number" min="0" step="1" value="0" /></label>
-            <div class="plans-isc-new-end">
-              <label class="plans-isc-check"><input id="plan-custom" type="checkbox" /><span>${esc(t('planCustomPrice'))}</span></label>
-              <button class="btn btn-primary" id="plan-create" type="button">${esc(t('planCreate'))}</button>
+        <section class="plans-isc-kpis" aria-label="${esc(t('plansTitle'))}">
+          <article class="plans-isc-kpi">
+            <div>
+              <span class="plans-isc-kpi-label">${esc(t('planKpiTotal'))}</span>
+              <b id="kpi-plans-total">—</b>
+              <small>${esc(t('planKpiTotalSub'))}</small>
             </div>
-          </div>
+            <span class="plans-isc-kpi-icon is-brand" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/><path d="M8 15v-3M12 15V8M16 15v-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>
+            </span>
+          </article>
+          <article class="plans-isc-kpi">
+            <div>
+              <span class="plans-isc-kpi-label">${esc(t('planKpiActive'))}</span>
+              <b class="is-ok" id="kpi-plans-active">—</b>
+              <small>${esc(t('planKpiActiveSub'))}</small>
+            </div>
+            <span class="plans-isc-kpi-icon is-ok" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+            </span>
+          </article>
+          <article class="plans-isc-kpi">
+            <div>
+              <span class="plans-isc-kpi-label">${esc(t('planKpiDisabled'))}</span>
+              <b class="is-warn" id="kpi-plans-disabled">—</b>
+              <small>${esc(t('planKpiDisabledSub'))}</small>
+            </div>
+            <span class="plans-isc-kpi-icon is-warn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>
+            </span>
+          </article>
         </section>
 
-        <div id="plans-body" class="plans-isc-grid"></div>
-        <div id="workspace-plans"></div>
+        <section class="plans-isc-panel" id="plans-body">
+          <div class="plans-isc-panel-head plans-isc-panel-head--row">
+            <h2>${esc(t('planAllTitle'))}</h2>
+            <span class="plans-isc-hint">${esc(t('planAllHint'))}</span>
+          </div>
+          <div class="dash-scroll">
+            <table class="dash-table plans-isc-table">
+              <thead><tr>
+                <th>${esc(t('planColPlan'))}</th>
+                <th>${esc(t('planColPrice'))}</th>
+                <th>${esc(t('planColLimits'))}</th>
+                <th>${esc(t('planColWorkspaces'))}</th>
+                <th>${esc(t('planColStatus'))}</th>
+                <th class="plans-isc-actions-col">${esc(t('planColActions'))}</th>
+              </tr></thead>
+              <tbody id="plans-table-body"></tbody>
+            </table>
+          </div>
+        </section>
       </div>`;
 
     async function paint() {
-      const body = $('#plans-body');
-      if (!body) return;
       let plans;
+      let subscriptions = [];
       try {
-        plans = await api('/billing/plans');
+        [plans, subscriptions] = await Promise.all([
+          api('/billing/plans'),
+          api('/billing/subscriptions').catch(() => []),
+        ]);
       } catch (failure) {
-        body.innerHTML = `<div class="plans-isc-panel"><div class="plans-isc-empty">${esc(failure.message)}</div></div>`;
+        $('#plans-table-body').innerHTML = `<tr><td colspan="6"><div class="plans-isc-empty">${esc(failure.message)}</div></td></tr>`;
         return;
       }
-      body.innerHTML = plans.map((plan) => `
-        <section class="plans-isc-card" data-plan="${esc(plan.code)}">
-          <div class="plans-isc-card-head">
-            <h2>${esc(plan.name)}</h2>
-            <span>${plan.custom ? esc(t('planCustom')) : `$${num(plan.priceMonthly)} ${esc(t('planPerMonth'))}`}</span>
-          </div>
-          <div class="plans-isc-limits">
-            ${LIMITS.map(([key, label]) => `<label class="plans-isc-limit">
-              <span>${esc(t(label))}</span>
-              <input type="number" min="0" step="1" inputmode="numeric" data-limit="${key}" value="${plan.limits[key] === null ? '' : plan.limits[key]}" placeholder="${esc(t('planUnlimited'))}" />
-            </label>`).join('')}
-          </div>
-          <div class="plans-isc-card-foot">
-            <button class="btn btn-primary plans-isc-save" type="button" data-save-plan="${esc(plan.code)}">${esc(t('planSave'))}</button>
-          </div>
-        </section>`).join('');
 
-      await paintWorkspacePlans(plans);
-      body.querySelectorAll('[data-save-plan]').forEach((button) => {
-        button.addEventListener('click', () => save(button));
-      });
-    }
-
-    async function paintWorkspacePlans(plans) {
-      const box = $('#workspace-plans');
-      if (!box) return;
-      let rows;
-      try {
-        rows = await api('/billing/subscriptions');
-      } catch (failure) {
-        box.innerHTML = `<div class="plans-isc-panel"><div class="plans-isc-empty">${esc(failure.message)}</div></div>`;
-        return;
+      const counts = new Map();
+      for (const row of subscriptions) {
+        counts.set(row.planCode, (counts.get(row.planCode) || 0) + 1);
       }
-      const usage = await api('/billing/usage').catch(() => null);
-      const violations = new Map((usage?.workspaces ?? []).map((item) => [item.workspaceId, item.violations.length]));
+      const activeCount = plans.filter((plan) => plan.active !== false).length;
+      const disabledCount = plans.length - activeCount;
+      $('#plans-count-pill').textContent = t('planCountPill', { n: plans.length });
+      $('#kpi-plans-total').textContent = String(plans.length);
+      $('#kpi-plans-active').textContent = String(activeCount);
+      $('#kpi-plans-disabled').textContent = String(disabledCount);
 
-      box.innerHTML = `<section class="plans-isc-panel" aria-labelledby="workspace-plans-title">
-        <div class="plans-isc-panel-head plans-isc-panel-head--row">
-          <h2 id="workspace-plans-title">${esc(t('planWorkspaceTitle'))}</h2>
-          <span class="plans-isc-hint">${esc(t('planWorkspaceSub'))}</span>
-        </div>
-        <div class="dash-scroll">
-          <table class="dash-table plans-isc-table">
-            <thead><tr>
-              <th>${esc(t('signupWorkspace'))}</th>
-              <th>${esc(t('planCurrent'))}</th>
-              <th>${esc(t('planChange'))}</th>
-            </tr></thead>
-            <tbody>
-              ${rows.map((row) => {
-                const over = violations.get(row.workspaceId) ?? 0;
-                return `<tr>
-                  <td>
-                    <div class="plans-isc-ws">
-                      <b>${esc(row.workspaceName)}</b>
-                      ${over ? `<span class="ws-over-pill">${esc(t('planOverLimit', { n: over }))}</span>` : ''}
-                    </div>
-                  </td>
-                  <td>${esc(row.planName)}${row.assigned ? '' : ` <span class="muted small">(${esc(t('planImplicit'))})</span>`}
-                  </td>
-                  <td>
-                    <div class="plans-isc-switch">
-                      ${plans.filter((plan) => plan.code !== row.planCode).map((plan) => `<button class="plans-isc-switch-btn" type="button" data-ws="${row.workspaceId}" data-plan="${esc(plan.code)}">${esc(plan.name)}</button>`).join('')}
-                    </div>
-                  </td>
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      </section>`;
+      $('#plans-table-body').innerHTML = plans.map((plan) => {
+        const active = plan.active !== false;
+        const ws = counts.get(plan.code) || 0;
+        return `<tr data-plan="${esc(plan.code)}" data-plan-active="${active ? 'true' : 'false'}">
+          <td>
+            <div class="plans-isc-name">${esc(plan.name)}</div>
+            <div class="plans-isc-code mono">${esc(plan.code)}</div>
+          </td>
+          <td>${esc(planPriceLabel(plan))}</td>
+          <td class="plans-isc-limits-cell">${esc(planLimitSummary(plan))}</td>
+          <td>${esc(t('planWsCount', { n: ws }))}</td>
+          <td>${planStatusPill(active)}</td>
+          <td class="plans-isc-actions-col">
+            <div class="plans-isc-row-actions">
+              <a class="plans-isc-link" href="#/plans/${encodeURIComponent(plan.code)}/edit">${esc(t('planEdit'))}</a>
+              <button class="plans-isc-toggle ${active ? 'is-danger' : 'is-primary'}" type="button" data-toggle-plan="${esc(plan.code)}" data-active="${active ? '1' : '0'}">${esc(active ? t('planDisable') : t('planActivate'))}</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
 
-      box.querySelectorAll('[data-ws]').forEach((button) => {
-        button.addEventListener('click', () => assignWorkspacePlan(button));
-      });
-    }
-
-    async function assignWorkspacePlan(button) {
-      button.disabled = true;
-      try {
-        await api('/billing/subscriptions', {
-          method: 'POST',
-          body: JSON.stringify({ workspaceId: Number(button.dataset.ws), planCode: button.dataset.plan }),
+      $('#plans-table-body').querySelectorAll('[data-toggle-plan]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const code = button.dataset.togglePlan;
+          const next = button.dataset.active !== '1';
+          button.disabled = true;
+          try {
+            await api(`/billing/plans/${encodeURIComponent(code)}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ active: next }),
+            });
+            toast(next ? t('planStatusActive') : t('planStatusDisabled'));
+            await paint();
+          } catch (failure) {
+            toast(failure.message);
+            button.disabled = false;
+          }
         });
-        toast(t('planAssigned'));
-        await paint();
-      } catch (failure) {
-        toast(failure.message);
-        button.disabled = false;
-      }
-    }
-
-    async function save(button) {
-      const card = button.closest('[data-plan]');
-      if (!card) return;
-      const code = button.dataset.savePlan;
-      const payload = {};
-      card.querySelectorAll('[data-limit]').forEach((input) => {
-        payload[input.dataset.limit] = input.value.trim() === '' ? null : Number(input.value);
       });
-      button.disabled = true;
-      try {
-        await api(`/billing/plans/${code}/limits`, { method: 'PATCH', body: JSON.stringify(payload) });
-        toast(t('planSaved'));
-        await paint();
-      } catch (failure) {
-        toast(failure.message);
-        button.disabled = false;
-      }
     }
 
     $('#plans-refresh').addEventListener('click', paint);
-    $('#plan-create').addEventListener('click', async () => {
-      const button = $('#plan-create');
+    await paint();
+  }
+
+  /** Stitch /plans/new (Redesigned). */
+  async function renderPlanCreatePage(main) {
+    main.innerHTML = `
+      <div class="plans-isc plans-isc--form">
+        <header class="plans-isc-form-head">
+          <a class="plans-isc-back" href="#/plans">${esc(t('planBack'))}</a>
+          <h1 class="plans-isc-title">${esc(t('planCreateTitle'))}</h1>
+          <p class="plans-isc-lede">${esc(t('planCreateLede'))}</p>
+        </header>
+        <form id="plan-create-form" class="plans-isc-form" novalidate>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planDetailsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planDetailsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid">
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planCode'))}</span>
+                <input id="plan-code" class="mono" maxlength="31" placeholder="growth" autocomplete="off" required />
+                <small>${esc(t('planCodeHint'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planName'))}</span>
+                <input id="plan-name" maxlength="60" placeholder="Growth" autocomplete="off" required />
+                <small>${esc(t('planNameHint'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planPriceUsd') || t('planPrice'))}</span>
+                <span class="plans-isc-price-wrap"><span aria-hidden="true">$</span><input id="plan-price" type="number" min="0" step="1" value="0" /></span>
+              </label>
+              <div class="plans-isc-checks">
+                <label class="plans-isc-check"><input id="plan-custom" type="checkbox" /><span>${esc(t('planCustomPrice'))}</span></label>
+                <label class="plans-isc-check"><input id="plan-active" type="checkbox" checked /><span>${esc(t('planActiveOnCreate'))}</span></label>
+              </div>
+            </div>
+          </section>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planLimitsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planLimitsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid">${planLimitInputs(null)}</div>
+          </section>
+          <p class="form-error plans-isc-form-error" id="plan-form-error" hidden></p>
+          <div class="plans-isc-form-actions">
+            <a class="btn" href="#/plans">${esc(t('planCancel'))}</a>
+            <button class="btn btn-primary" type="submit" id="plan-create-submit">${esc(t('planCreate'))}</button>
+          </div>
+        </form>
+      </div>`;
+
+    const custom = $('#plan-custom');
+    const price = $('#plan-price');
+    custom.addEventListener('change', () => {
+      price.disabled = custom.checked;
+      if (custom.checked) price.value = '0';
+    });
+
+    $('#plan-create-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const error = $('#plan-form-error');
+      const button = $('#plan-create-submit');
+      if (error) { error.hidden = true; error.textContent = ''; }
       button.disabled = true;
       try {
+        const code = $('#plan-code').value.trim();
         await api('/billing/plans', {
           method: 'POST',
           body: JSON.stringify({
-            code: $('#plan-code').value.trim(),
+            code,
             name: $('#plan-name').value.trim(),
-            priceMonthly: Number($('#plan-price').value || 0),
-            custom: $('#plan-custom').checked,
+            priceMonthly: custom.checked ? 0 : Number(price.value || 0),
+            custom: custom.checked,
+            active: $('#plan-active').checked,
+            limits: readPlanLimitsFrom($('#plan-create-form')),
           }),
         });
         toast(t('planCreated'));
-        await paint();
+        window.location.hash = `#/plans/${encodeURIComponent(code)}/edit`;
       } catch (failure) {
-        toast(failure.message || t('planCreateErr'));
-      } finally {
+        if (error) {
+          error.hidden = false;
+          error.textContent = failure.message || t('planCreateErr');
+        } else {
+          toast(failure.message);
+        }
         button.disabled = false;
       }
     });
-    await paint();
+  }
+
+  /** Stitch /plans/edit (Redesigned). */
+  async function renderPlanEditPage(main, code) {
+    main.innerHTML = `<div class="plans-isc plans-isc--form"><div class="plans-isc-empty">…</div></div>`;
+    let plan;
+    try {
+      const plans = await api('/billing/plans');
+      plan = plans.find((row) => row.code === code);
+      if (!plan) throw new Error(t('planCreateErr') || 'Plan not found');
+    } catch (failure) {
+      main.innerHTML = `<div class="plans-isc"><div class="plans-isc-panel"><div class="plans-isc-empty">${esc(failure.message)}</div><p><a href="#/plans">${esc(t('planBack'))}</a></p></div></div>`;
+      return;
+    }
+
+    const active = plan.active !== false;
+    main.innerHTML = `
+      <div class="plans-isc plans-isc--form">
+        <header class="plans-isc-form-head plans-isc-form-head--split">
+          <div>
+            <a class="plans-isc-back" href="#/plans">${esc(t('planBack'))}</a>
+            <div class="plans-isc-title-row">
+              <h1 class="plans-isc-title">${esc(t('planEditTitle', { name: plan.name }))}</h1>
+              <span id="plan-edit-status">${planStatusPill(active)}</span>
+            </div>
+            <p class="plans-isc-lede">${esc(t('planEditLede'))}</p>
+          </div>
+          <button class="btn plans-isc-toggle ${active ? 'is-danger' : 'is-primary'}" type="button" id="plan-toggle-active" data-active="${active ? '1' : '0'}">${esc(active ? t('planDisable') : t('planActivate'))}</button>
+        </header>
+        <form id="plan-edit-form" class="plans-isc-form" novalidate>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planDetailsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planDetailsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid">
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planCode'))}</span>
+                <input class="mono" value="${esc(plan.code)}" disabled />
+                <small>${esc(t('planCodeLocked'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planName'))}</span>
+                <input id="plan-name" maxlength="60" value="${esc(plan.name)}" required />
+                <small>${esc(t('planNameHint'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planPriceUsd') || t('planPrice'))}</span>
+                <span class="plans-isc-price-wrap"><span aria-hidden="true">$</span><input id="plan-price" type="number" min="0" step="1" value="${plan.custom ? 0 : num(plan.priceMonthly)}" ${plan.custom ? 'disabled' : ''} /></span>
+              </label>
+              <div class="plans-isc-checks">
+                <label class="plans-isc-check"><input id="plan-custom" type="checkbox" ${plan.custom ? 'checked' : ''} /><span>${esc(t('planCustomPrice'))}</span></label>
+              </div>
+            </div>
+          </section>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planLimitsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planLimitsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid">${planLimitInputs(plan)}</div>
+          </section>
+          <p class="form-error plans-isc-form-error" id="plan-form-error" hidden></p>
+          <div class="plans-isc-form-actions">
+            <a class="btn" href="#/plans">${esc(t('planCancel'))}</a>
+            <button class="btn btn-primary" type="submit" id="plan-edit-submit">${esc(t('planSaveChanges') || t('planSave'))}</button>
+          </div>
+        </form>
+      </div>`;
+
+    const custom = $('#plan-custom');
+    const price = $('#plan-price');
+    custom.addEventListener('change', () => {
+      price.disabled = custom.checked;
+      if (custom.checked) price.value = '0';
+    });
+
+    $('#plan-toggle-active').addEventListener('click', async () => {
+      const button = $('#plan-toggle-active');
+      const next = button.dataset.active !== '1';
+      button.disabled = true;
+      try {
+        const updated = await api(`/billing/plans/${encodeURIComponent(code)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ active: next }),
+        });
+        toast(next ? t('planStatusActive') : t('planStatusDisabled'));
+        await renderPlanEditPage(main, updated.code || code);
+      } catch (failure) {
+        toast(failure.message);
+        button.disabled = false;
+      }
+    });
+
+    $('#plan-edit-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const error = $('#plan-form-error');
+      const button = $('#plan-edit-submit');
+      if (error) { error.hidden = true; error.textContent = ''; }
+      button.disabled = true;
+      try {
+        await api(`/billing/plans/${encodeURIComponent(code)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            name: $('#plan-name').value.trim(),
+            priceMonthly: custom.checked ? 0 : Number(price.value || 0),
+            custom: custom.checked,
+            limits: readPlanLimitsFrom($('#plan-edit-form')),
+          }),
+        });
+        toast(t('planUpdated') || t('planSaved'));
+        await renderPlanEditPage(main, code);
+      } catch (failure) {
+        if (error) {
+          error.hidden = false;
+          error.textContent = failure.message;
+        } else {
+          toast(failure.message);
+        }
+        button.disabled = false;
+      }
+    });
   }
 
   /* ------------------------------ overview ------------------------------ */
