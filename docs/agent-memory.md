@@ -3527,6 +3527,15 @@ ode --check).
 - **Files:** `site/{styles.css,app.js,index.html}`, `scripts/verify-plans-fullwidth.mjs`, `docs/agent-memory.md`.
 - **Verification:** Docker `site` healthy; `node scripts/verify-plans-fullwidth.mjs` ok (`mainMaxWidth/formMaxWidth/inputMaxWidth=none`, fillRatio ~0.96, limits 3 columns at 1440px).
 
+### 2026-12-15 - Upload departments/11 pages to Stitch
+
+- **Request:** Upload all `#/departments/11` pages (overview, extensions, etc.) to Stitch.
+- **Routing note:** exact `#/departments/11` redirects to `#/workspaces/11` (billing/overview manage); other tabs stay under `#/departments/11/<section>`.
+- **Captured:** overview, assets, members, grants, extensions, settings, activity, reports — PNG + HTML into `.stitch/admin-redesign/departments-11/`.
+- **Uploaded:** 16 screens (8 PNG + 8 HTML) to project `5238049012482412136` (MIGRATED COPY of CVEM Admin Console), failures 0.
+- **Files:** `scripts/capture-dept-11-stitch.mjs`, `.stitch/upload_dept_11.py`, `.stitch/admin-redesign/departments-11/*`, `docs/agent-memory.md`.
+- **Verification:** upload script exit 0; Stitch screen instances labeled `/departments/11…`.
+
 ### 2026-12-15 - Subscriber detail ISC redesign (`#/subscribers/:id`)
 
 - **Request:** Redesign `#/subscribers/298` (and all subscriber detail pages).

@@ -1,0 +1,93 @@
+{
+  "deptId": "11",
+  "results": [
+    {
+      "key": "overview",
+      "title": "/departments/11",
+      "finalUrl": "http://127.0.0.1:4300/#/workspaces/11",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\overview.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\overview.html",
+      "notFound": false,
+      "heading": "Sign in"
+    },
+    {
+      "key": "assets",
+      "title": "/departments/11/assets",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/assets",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\assets.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\assets.html",
+      "notFound": false,
+      "heading": "Sign in"
+    },
+    {
+      "key": "members",
+      "title": "/departments/11/members",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/members",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\members.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\members.html",
+      "notFound": false,
+      "heading": "Sign in"
+    },
+    {
+      "key": "grants",
+      "title": "/departments/11/grants",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/grants",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\grants.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\grants.html",
+      "notFound": false,
+      "heading": "Sign in"
+    },
+    {
+      "key": "extensions",
+      "title": "/departments/11/extensions",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\extensions.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\extensions.html",
+      "notFound": false,
+      "heading": "Sign in"
+    },
+    {
+      "key": "settings",
+      "title": "/departments/11/settings",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/settings",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\settings.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\settings.html",
+      "notFound": false,
+      "heading": "Sign in"
+    },
+    {
+      "key": "activity",
+      "title": "/departments/11/activity",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/activity",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\activity.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\activity.html",
+      "notFound": false,
+      "heading": "Sign in"
+    },
+    {
+      "key": "reports",
+      "title": "/departments/11/reports",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/reports",
+      "pngPath": ".stitch\\admin-redesign\\departments-11\\reports.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11\\reports.html",
+      "notFound": false,
+      "heading": "Sign in"
+    }
+  ],
+  "errors": [
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-sxeeEAWfXjQliiVUNCb9bfkrlYgvmBnfRB4ZWpTVCIE='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-4dzR1IXAzI+eSg4t4RpYX7lc5DcbQx86VEuXDJQbMvQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-vI3XQHyP11gtsmlEOud6AYfZfqUe3O/P0gGr2MAwIkg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-4dzR1IXAzI+eSg4t4RpYX7lc5DcbQx86VEuXDJQbMvQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-vI3XQHyP11gtsmlEOud6AYfZfqUe3O/P0gGr2MAwIkg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-ki5cNamc9N5dsAg/EGseH5EJdj33m/z5s01HLZiM8F8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' https://fonts.googleapis.com 'unsafe-hashes' 'sha256-YYSr2JZw7F+VohT5T3bkbc2rmAEOGCUPCPFzLaxitMg=''. Either the 'unsafe-inline' keyword, a hash ('sha256-9+IWkQ4kAHvI9Vr8DK1UaHiwYHNZBk1uhdkKmh/i/GI='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+  ]
+}
