@@ -3527,3 +3527,12 @@ ode --check).
 - **Files:** `site/{styles.css,app.js,index.html}`, `scripts/verify-plans-fullwidth.mjs`, `docs/agent-memory.md`.
 - **Verification:** Docker `site` healthy; `node scripts/verify-plans-fullwidth.mjs` ok (`mainMaxWidth/formMaxWidth/inputMaxWidth=none`, fillRatio ~0.96, limits 3 columns at 1440px).
 
+### 2026-12-15 - Subscriber detail ISC redesign (`#/subscribers/:id`)
+
+- **Request:** Redesign `#/subscribers/298` (and all subscriber detail pages).
+- **Reference:** No Stitch `/subscribers/:id` screen; aligned to ISC `#/users/:id` (`uid-isc`) pattern.
+- **IA:** Back crumb → hero name + account/subscription pills → Preview/Edit/Suspend toolbar → billing summary strip → Profile panel + expandable Workspaces → dual Account changes / Activity history panels.
+- **Behavior preserved:** profile edit dialog, subscriber suspend/activate with reason, workspace transfer/suspend/resume, paginated audit histories, not-found empty state.
+- **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-subscriber-detail.mjs`, `docs/agent-memory.md`.
+- **Verification:** Docker `site` healthy; `node scripts/verify-subscriber-detail.mjs` ok for id 298 (`sid-isc`, fillRatio ~0.96, 2 workspaces, edit dialog opens, no overflow at 390px, 0 console errors). Not re-verified: suspend/transfer API mutations on this pass.
+

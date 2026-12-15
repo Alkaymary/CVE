@@ -4360,7 +4360,7 @@ async function renderSubscriberDetailLegacy(main, id) {
 async function renderSubscriberDetail(main, id) {
   const row = await api(`/billing/subscribers/${id}`).catch(() => null);
   if (!row) {
-    main.innerHTML = `<div class="dash subscriber-detail-view"><div class="subscriber-detail-empty"><p>${esc(t('subscriberNotFound'))}</p><a class="btn btn-sm" href="#/subscribers">${esc(t('subBack'))}</a></div></div>`;
+    main.innerHTML = `<div class="sid-isc"><div class="sid-isc-panel"><div class="sid-isc-panel-head"><h2>${esc(t('subscribersTitle'))}</h2></div><div class="sid-isc-empty-pad"><p class="sid-isc-empty">${esc(t('subscriberNotFound'))}</p><a class="btn btn-ghost" href="#/subscribers">${esc(t('subBack'))}</a></div></div></div>`;
     return;
   }
 
@@ -4368,12 +4368,20 @@ async function renderSubscriberDetail(main, id) {
     ? '<span class="muted">—</span>'
     : esc(input);
   const name = row.displayName || row.username;
-  const initials = String(name).trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toLocaleUpperCase();
   const memberships = Array.isArray(row.memberships) ? row.memberships : [];
   const canSuspendSubscriber = memberships.some((workspace) => !workspace.workspaceIsDefault && workspace.workspaceStatus === 'active');
-  const subscriptionStatus = row.status
-    ? subscriptionPill(row.status)
-    : `<span class="pill muted">${esc(t('subscribersNoPlan'))}</span>`;
+  const backIcon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
+  const accountPill = row.active
+    ? `<span class="sid-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>`
+    : `<span class="sid-isc-pill is-danger"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`;
+  const planPill = row.status
+    ? `<span class="sid-isc-pill ${row.status === 'past_due' ? 'is-warn' : row.status === 'canceled' ? '' : 'is-ok'}"><i aria-hidden="true"></i>${esc(t(SUB_LABEL[row.status] || 'statusActive'))}</span>`
+    : `<span class="sid-isc-pill">${esc(t('subscribersNoPlan'))}</span>`;
+  const subtitleParts = [
+    row.displayName && row.displayName !== row.username ? row.displayName : null,
+    row.email || null,
+    `@${row.username}`,
+  ].filter(Boolean);
   const historyFieldLabels = {
     username: t('signupUser'), displayName: t('subDisplayName'), email: t('signupEmail'), phone: t('subPhone'),
     firstName: t('subFirstName'), lastName: t('subLastName'), birthDate: t('subBirthDate'),
@@ -4388,24 +4396,24 @@ async function renderSubscriberDetail(main, id) {
   let activityLoading = false;
 
   const historyRows = (entries, isActivity = false) => entries.length
-    ? `<ol class="subscriber-history-list">${entries.map((entry) => {
+    ? `<ol class="sid-isc-history-list">${entries.map((entry) => {
       const action = entry.action || entry.eventName || t('subHistoryAction');
       const actor = entry.actorUsername || entry.actorDisplayName || t('subscribersNoPlan');
       const summary = entry.summary || action;
       const changes = Array.isArray(entry.changes) ? entry.changes : [];
-      return `<li class="subscriber-history-entry">
-        <div class="subscriber-history-entry-head">
+      return `<li class="sid-isc-history-entry">
+        <div class="sid-isc-history-entry-head">
           <time datetime="${esc(entry.occurredAt || entry.createdAt || '')}">${esc(fmtDate(entry.occurredAt || entry.createdAt))}</time>
-          <span class="subscriber-history-kind">${esc(isActivity && entry.historyKind === 'read' ? t('subHistoryRead') : entry.category || entry.eventCategory || t('subHistory'))}</span>
+          <span class="sid-isc-history-kind">${esc(isActivity && entry.historyKind === 'read' ? t('subHistoryRead') : entry.category || entry.eventCategory || t('subHistory'))}</span>
         </div>
         <h3>${esc(action)}</h3>
-        <p class="subscriber-history-summary">${esc(summary)}</p>
-        <dl class="subscriber-history-meta">
+        <p class="sid-isc-history-summary">${esc(summary)}</p>
+        <dl class="sid-isc-history-meta">
           <div><dt>${esc(t('subHistoryActor'))}</dt><dd dir="auto">${esc(actor)}</dd></div>
           ${entry.outcome ? `<div><dt>${esc(t('subHistoryOutcome'))}</dt><dd>${esc(entry.outcome)}</dd></div>` : ''}
-          ${entry.reason ? `<div class="subscriber-history-reason"><dt>${esc(t('subHistoryReason'))}</dt><dd>${esc(entry.reason)}</dd></div>` : ''}
+          ${entry.reason ? `<div class="sid-isc-history-reason"><dt>${esc(t('subHistoryReason'))}</dt><dd>${esc(entry.reason)}</dd></div>` : ''}
         </dl>
-          ${changes.length ? `<details class="subscriber-history-changes"><summary>${esc(t('subHistoryChanges'))}</summary><dl>${changes.map((change) => `<div><dt>${esc(historyFieldLabels[change.field] || change.field || t('subHistoryAction'))}</dt><dd><span>${esc(t('subChangedFrom'))}: ${esc(change.before === null || change.before === undefined ? t('subValueEmpty') : String(change.before))}</span><span>${esc(t('subChangedTo'))}: ${esc(change.after === null || change.after === undefined ? t('subValueEmpty') : String(change.after))}</span></dd></div>`).join('')}</dl></details>` : ''}
+          ${changes.length ? `<details class="sid-isc-history-changes"><summary>${esc(t('subHistoryChanges'))}</summary><dl>${changes.map((change) => `<div><dt>${esc(historyFieldLabels[change.field] || change.field || t('subHistoryAction'))}</dt><dd><span>${esc(t('subChangedFrom'))}: ${esc(change.before === null || change.before === undefined ? t('subValueEmpty') : String(change.before))}</span><span>${esc(t('subChangedTo'))}: ${esc(change.after === null || change.after === undefined ? t('subValueEmpty') : String(change.after))}</span></dd></div>`).join('')}</dl></details>` : ''}
       </li>`;
     }).join('')}</ol>`
     : '';
@@ -4427,129 +4435,136 @@ async function renderSubscriberDetail(main, id) {
     } else if (loading) {
       list.innerHTML = '';
       status.textContent = t('subHistoryLoading');
-    } else if (error) {
-      list.innerHTML = '';
-      status.innerHTML = `${esc(t('subHistoryError'))} <button class="btn btn-sm" type="button" data-history-retry>${esc(t('subHistoryRetry'))}</button>`;
     } else {
       list.innerHTML = '';
       status.textContent = t('subHistoryEmpty');
     }
   };
 
-  main.innerHTML = `
-    <div class="dash subscriber-detail-view">
-      <div class="subscriber-detail-nav">
-        <a class="subscriber-back" href="#/subscribers"><span aria-hidden="true">‹</span>${esc(t('subBack'))}</a>
-        <span class="subscriber-detail-kicker">${esc(t('subDetailEyebrow'))}</span>
-      </div>
+  const workspaceCards = memberships.length
+    ? memberships.map((item) => {
+      const roleKey = `role_${item.role}`;
+      const role = t(roleKey) === roleKey ? item.role : t(roleKey);
+      const workspaceStatusKey = item.workspaceStatus === 'archived'
+        ? 'subWorkspaceArchived'
+        : item.workspaceStatus === 'suspended' ? 'statusSuspended' : 'statusActive';
+      const possibleOwners = (item.eligibleOwners || []).filter((candidate) => candidate.id !== item.ownerUserId);
+      const workspacePill = item.workspaceStatus === 'active'
+        ? `<span class="sid-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t(workspaceStatusKey))}</span>`
+        : `<span class="sid-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t(workspaceStatusKey))}</span>`;
+      const meta = [
+        role,
+        item.planName || null,
+        item.status ? t(SUB_LABEL[item.status] || 'statusActive') : null,
+      ].filter(Boolean).join(' · ');
+      return `<details class="sid-isc-mem" open>
+          <summary>
+            <b>${esc(item.workspaceName)}</b>
+            <span class="sid-isc-mem-meta">${esc(meta)}</span>
+          </summary>
+          <div class="sid-isc-mem-body">
+            <dl class="sid-isc-facts">
+              <div><dt>${esc(t('subWorkspaceStatus'))}</dt><dd>${workspacePill}</dd></div>
+              <div><dt>${esc(t('subWorkspaceOwner'))}</dt><dd>${item.ownerDisplayName ? `${esc(item.ownerDisplayName)} <span class="muted" dir="ltr">@${esc(item.ownerUsername)}</span>` : `<span class="muted">${esc(t('subWorkspaceNoOwner'))}</span>`}</dd></div>
+              <div><dt>${esc(t('signupPlan'))}</dt><dd>${esc(item.planName || t('subscribersNoPlan'))}</dd></div>
+              <div><dt>${esc(t('subStatus'))}</dt><dd>${subscriptionPill(item.status)}</dd></div>
+              <div><dt>${esc(t('subscriberMonthly'))}</dt><dd dir="ltr">$${num(item.monthly)}</dd></div>
+              <div><dt>${esc(t('subPeriodEnd'))}</dt><dd dir="ltr">${item.periodEnd ? esc(fmtDate(item.periodEnd)) : '<span class="muted">—</span>'}</dd></div>
+            </dl>
+            <div class="sid-isc-contact">
+              <h3>${esc(t('subWorkspaceContact'))}</h3>
+              <dl class="sid-isc-facts">
+                <div><dt>${esc(t('subAddress'))}</dt><dd>${value(item.address)}</dd></div>
+                <div><dt>${esc(t('subWebsite'))}</dt><dd dir="ltr">${value(item.website)}</dd></div>
+                <div><dt>${esc(t('subPhone'))}</dt><dd dir="ltr">${value(item.phone)}</dd></div>
+              </dl>
+            </div>
+            ${item.workspaceIsDefault && item.workspaceStatus === 'active' ? `<p class="sid-isc-note">${esc(t('subDefaultWorkspaceHint'))}</p>` : ''}
+            ${possibleOwners.length === 0 ? `<p class="sid-isc-note">${esc(t('subTransferNoTarget'))}</p>` : ''}
+            <div class="sid-isc-mem-actions">
+              <a class="btn btn-sm" href="#/workspaces/${item.workspaceId}">${esc(t('subManageWorkspace'))}</a>
+              <button class="btn btn-sm" type="button" data-workspace-action="transfer" data-workspace-id="${item.workspaceId}" ${possibleOwners.length ? '' : 'disabled'}>${esc(t('subTransferOwner'))}</button>
+              ${item.workspaceStatus === 'active' && !item.workspaceIsDefault ? `<button class="btn btn-sm btn-danger" type="button" data-workspace-action="suspend" data-workspace-id="${item.workspaceId}">${esc(t('subWorkspaceSuspend'))}</button>` : ''}
+              ${item.workspaceStatus === 'suspended' ? `<button class="btn btn-sm btn-primary" type="button" data-workspace-action="resume" data-workspace-id="${item.workspaceId}">${esc(t('subWorkspaceResume'))}</button>` : ''}
+            </div>
+          </div>
+        </details>`;
+    }).join('')
+    : `<p class="sid-isc-empty">${esc(t('subNoWorkspaces'))}</p>`;
 
-      <div class="subscriber-admin-toolbar" aria-label="${esc(t('subAccountStatus'))}">
+  main.innerHTML = `
+    <div class="sid-isc">
+      <a class="sid-isc-back" href="#/subscribers">${backIcon}<span>${esc(t('subBack'))}</span></a>
+      <header class="sid-isc-hero">
+        <div class="sid-isc-hero-copy">
+          <h1 class="sid-isc-title" id="subscriber-detail-name">${esc(name)}</h1>
+          <p class="sid-isc-sub" dir="auto">${subtitleParts.map((part) => esc(part)).join(' · ')}</p>
+        </div>
+        <div class="sid-isc-pills">${accountPill}${planPill}</div>
+      </header>
+
+      <div class="sid-isc-toolbar" aria-label="${esc(t('subAccountStatus'))}">
         <button class="btn" id="subscriber-preview-button" type="button">${esc(t('subPreview'))}</button>
         <button class="btn btn-primary" id="subscriber-edit-button" type="button">${esc(t('subEditAccount'))}</button>
-        <button class="btn ${row.active ? 'btn-danger' : ''}" id="subscriber-status-button" type="button" ${row.active && !canSuspendSubscriber ? 'disabled' : ''} ${row.active && !canSuspendSubscriber ? `title="${esc(t('subNoSuspendableWorkspaces'))}"` : ''}>${esc(t(row.active ? 'subSuspendAccount' : 'subActivateAccount'))}</button>
+        <button class="btn ${row.active ? 'btn-danger' : 'btn-ghost'}" id="subscriber-status-button" type="button" ${row.active && !canSuspendSubscriber ? 'disabled' : ''} ${row.active && !canSuspendSubscriber ? `title="${esc(t('subNoSuspendableWorkspaces'))}"` : ''}>${esc(t(row.active ? 'subSuspendAccount' : 'subActivateAccount'))}</button>
       </div>
 
-      <section class="subscriber-identity-panel" aria-labelledby="subscriber-detail-name">
-        <span class="subscriber-detail-avatar" aria-hidden="true">${esc(initials || '?')}</span>
-        <div class="subscriber-detail-identity">
-          <h1 id="subscriber-detail-name">${esc(name)}</h1>
-          <p dir="ltr">@${esc(row.username)}</p>
-          <div class="subscriber-detail-contacts">
-            ${row.email ? `<span dir="ltr">${esc(row.email)}</span>` : ''}
-            ${row.phone ? `<span dir="ltr">${esc(row.phone)}</span>` : ''}
-          </div>
-        </div>
-        <div class="subscriber-detail-statuses">
-          <span class="subscriber-state-label">${esc(t('subAccountStatus'))}</span>
-          <span class="pill ${row.active ? 'ok' : 'warn'}">${esc(t(row.active ? 'statusActive' : 'statusSuspended'))}</span>
-          <span class="subscriber-state-label">${esc(t('subStatus'))}</span>
-          ${subscriptionStatus}
-        </div>
-      </section>
-
-      <section class="subscriber-detail-summary" aria-label="${esc(t('subsTitle'))}">
-        <div class="subscriber-summary-monthly">
+      <section class="sid-isc-summary" aria-label="${esc(t('subsTitle'))}">
+        <div class="sid-isc-summary-lead">
           <span>${esc(t('subscriberMonthly'))}</span>
           <strong dir="ltr">$${num(row.monthly)}</strong>
         </div>
-        <dl class="subscriber-summary-facts">
+        <dl class="sid-isc-summary-facts">
           <div><dt>${esc(t('subscriberWorkspaces'))}</dt><dd>${num(row.workspaces)}</dd></div>
           <div><dt>${esc(t('signupPlan'))}</dt><dd>${esc(row.planName || t('subscribersNoPlan'))}</dd></div>
           <div><dt>${esc(t('subStatus'))}</dt><dd>${row.status ? esc(t(SUB_LABEL[row.status] || 'statusActive')) : esc(t('subscribersNoPlan'))}</dd></div>
         </dl>
       </section>
 
-      <div class="subscriber-detail-columns">
-        <section class="subscriber-detail-card subscriber-profile-card" id="subscriber-preview" tabindex="-1" aria-labelledby="subscriber-profile-title">
-          <div class="subscriber-detail-card-head"><h2 id="subscriber-profile-title">${esc(t('subProfile'))}</h2></div>
-          <dl class="subscriber-profile-fields">
+      <div class="sid-isc-columns">
+        <section class="sid-isc-panel" id="subscriber-preview" tabindex="-1" aria-labelledby="subscriber-profile-title">
+          <div class="sid-isc-panel-head"><h2 id="subscriber-profile-title">${esc(t('subProfile'))}</h2></div>
+          <dl class="sid-isc-profile">
             <div><dt>${esc(t('signupUser'))}</dt><dd dir="ltr">@${esc(row.username)}</dd></div>
             <div><dt>${esc(t('signupEmail'))}</dt><dd dir="ltr">${value(row.email)}</dd></div>
             <div><dt>${esc(t('subPhone'))}</dt><dd dir="ltr">${value(row.phone)}</dd></div>
             <div><dt>${esc(t('subBirthDate'))}</dt><dd dir="ltr">${value(row.birthDate)}</dd></div>
             <div><dt>${esc(t('subNationality'))}</dt><dd>${value(row.nationality)}</dd></div>
-            <div class="subscriber-profile-address"><dt>${esc(t('subAddress'))}</dt><dd>${value(row.addressLine)}</dd></div>
+            <div class="sid-isc-profile-wide"><dt>${esc(t('subAddress'))}</dt><dd>${value(row.addressLine)}</dd></div>
           </dl>
         </section>
 
-        <section class="subscriber-workspaces-section" aria-labelledby="subscriber-workspaces-title">
-          <div class="subscriber-detail-section-head">
-            <div><h2 id="subscriber-workspaces-title">${esc(t('subscriberWorkspaces'))}</h2><p>${num(memberships.length)}</p></div>
+        <section class="sid-isc-panel" aria-labelledby="subscriber-workspaces-title">
+          <div class="sid-isc-panel-head sid-isc-panel-head--split">
+            <h2 id="subscriber-workspaces-title">${esc(t('subscriberWorkspaces'))}</h2>
+            <span class="sid-isc-count">${num(memberships.length)}</span>
           </div>
-          ${memberships.length ? `<div class="subscriber-workspace-list">${memberships.map((item) => {
-            const roleKey = `role_${item.role}`;
-            const role = t(roleKey) === roleKey ? item.role : t(roleKey);
-            const workspaceInitial = String(item.workspaceName || '?').trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toLocaleUpperCase();
-            const workspaceStatusKey = item.workspaceStatus === 'archived'
-              ? 'subWorkspaceArchived'
-              : item.workspaceStatus === 'suspended' ? 'statusSuspended' : 'statusActive';
-            const possibleOwners = (item.eligibleOwners || []).filter((candidate) => candidate.id !== item.ownerUserId);
-            const workspaceStateClass = item.workspaceStatus === 'active' ? 'ok' : 'warn';
-            return `<article class="subscriber-workspace-card">
-              <header class="subscriber-workspace-head">
-                <div class="subscriber-workspace-identity"><span class="subscriber-workspace-monogram" aria-hidden="true">${esc(workspaceInitial)}</span><div><span class="subscriber-workspace-kicker">${esc(t('signupWorkspace'))}</span><h3>${esc(item.workspaceName)}</h3><span class="subscriber-workspace-role">${esc(role)}</span></div></div>
-                <div class="subscriber-workspace-actions">
-                  <a class="btn btn-sm" href="#/workspaces/${item.workspaceId}">${esc(t('subManageWorkspace'))}</a>
-                  <button class="btn btn-sm" type="button" data-workspace-action="transfer" data-workspace-id="${item.workspaceId}" ${possibleOwners.length ? '' : 'disabled'}>${esc(t('subTransferOwner'))}</button>
-                  ${item.workspaceStatus === 'active' && !item.workspaceIsDefault ? `<button class="btn btn-sm btn-danger" type="button" data-workspace-action="suspend" data-workspace-id="${item.workspaceId}">${esc(t('subWorkspaceSuspend'))}</button>` : ''}
-                  ${item.workspaceStatus === 'suspended' ? `<button class="btn btn-sm btn-primary" type="button" data-workspace-action="resume" data-workspace-id="${item.workspaceId}">${esc(t('subWorkspaceResume'))}</button>` : ''}
-                </div>
-              </header>
-              <dl class="subscriber-workspace-facts">
-                <div><dt>${esc(t('subWorkspaceStatus'))}</dt><dd><span class="pill ${workspaceStateClass}">${esc(t(workspaceStatusKey))}</span></dd></div>
-                <div><dt>${esc(t('subWorkspaceOwner'))}</dt><dd>${item.ownerDisplayName ? `${esc(item.ownerDisplayName)} <span class="muted" dir="ltr">@${esc(item.ownerUsername)}</span>` : `<span class="muted">${esc(t('subWorkspaceNoOwner'))}</span>`}</dd></div>
-                <div><dt>${esc(t('signupPlan'))}</dt><dd>${esc(item.planName)}</dd></div>
-                <div><dt>${esc(t('subStatus'))}</dt><dd>${subscriptionPill(item.status)}</dd></div>
-                <div><dt>${esc(t('subscriberMonthly'))}</dt><dd dir="ltr">$${num(item.monthly)}</dd></div>
-                <div><dt>${esc(t('subPeriodEnd'))}</dt><dd dir="ltr">${item.periodEnd ? esc(fmtDate(item.periodEnd)) : '<span class="muted">—</span>'}</dd></div>
-              </dl>
-              ${item.workspaceIsDefault && item.workspaceStatus === 'active' ? `<p class="subscriber-workspace-note">${esc(t('subDefaultWorkspaceHint'))}</p>` : ''}
-              ${possibleOwners.length === 0 ? `<p class="subscriber-workspace-note">${esc(t('subTransferNoTarget'))}</p>` : ''}
-              <div class="subscriber-workspace-contact">
-                <h4>${esc(t('subWorkspaceContact'))}</h4>
-                <dl>
-                  <div><dt>${esc(t('subAddress'))}</dt><dd>${value(item.address)}</dd></div>
-                  <div><dt>${esc(t('subWebsite'))}</dt><dd dir="ltr">${value(item.website)}</dd></div>
-                  <div><dt>${esc(t('subPhone'))}</dt><dd dir="ltr">${value(item.phone)}</dd></div>
-                </dl>
-              </div>
-            </article>`;
-          }).join('')}</div>` : `<div class="subscriber-detail-empty"><p>${esc(t('subNoWorkspaces'))}</p></div>`}
+          <div class="sid-isc-members">${workspaceCards}</div>
         </section>
       </div>
 
-      <div class="subscriber-history-grid">
-        <section class="subscriber-history-section" data-history="target" aria-labelledby="subscriber-account-history-title" aria-busy="true">
-          <header><div><h2 id="subscriber-account-history-title">${esc(t('subAccountChanges'))}</h2><p>${esc(t('subHistoryTargetHint'))}</p></div></header>
-          <p class="subscriber-history-status" data-history-status role="status" aria-live="polite">${esc(t('subHistoryLoading'))}</p>
-          <div data-history-list></div>
-          <button class="btn subscriber-history-more" data-history-more type="button" hidden>${esc(t('subHistoryMore'))}</button>
+      <div class="sid-isc-history-grid">
+        <section class="sid-isc-panel sid-isc-history" data-history="target" aria-labelledby="subscriber-account-history-title" aria-busy="true">
+          <div class="sid-isc-panel-head">
+            <h2 id="subscriber-account-history-title">${esc(t('subAccountChanges'))}</h2>
+            <p class="sid-isc-panel-hint">${esc(t('subHistoryTargetHint'))}</p>
+          </div>
+          <div class="sid-isc-history-body">
+            <p class="sid-isc-history-status" data-history-status role="status" aria-live="polite">${esc(t('subHistoryLoading'))}</p>
+            <div data-history-list></div>
+            <button class="btn sid-isc-history-more" data-history-more type="button" hidden>${esc(t('subHistoryMore'))}</button>
+          </div>
         </section>
-        <section class="subscriber-history-section" data-history="activity" aria-labelledby="subscriber-activity-history-title" aria-busy="true">
-          <header><div><h2 id="subscriber-activity-history-title">${esc(t('subActivityHistory'))}</h2><p>${esc(t('subHistoryActivityHint'))}</p></div></header>
-          <p class="subscriber-history-status" data-history-status role="status" aria-live="polite">${esc(t('subHistoryLoading'))}</p>
-          <div data-history-list></div>
-          <button class="btn subscriber-history-more" data-history-more type="button" hidden>${esc(t('subHistoryMore'))}</button>
+        <section class="sid-isc-panel sid-isc-history" data-history="activity" aria-labelledby="subscriber-activity-history-title" aria-busy="true">
+          <div class="sid-isc-panel-head">
+            <h2 id="subscriber-activity-history-title">${esc(t('subActivityHistory'))}</h2>
+            <p class="sid-isc-panel-hint">${esc(t('subHistoryActivityHint'))}</p>
+          </div>
+          <div class="sid-isc-history-body">
+            <p class="sid-isc-history-status" data-history-status role="status" aria-live="polite">${esc(t('subHistoryLoading'))}</p>
+            <div data-history-list></div>
+            <button class="btn sid-isc-history-more" data-history-more type="button" hidden>${esc(t('subHistoryMore'))}</button>
+          </div>
         </section>
       </div>
 
