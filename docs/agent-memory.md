@@ -3636,4 +3636,7 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - **Fix:** Restored dedicated `#/departments/:id/extensions/webhook/new` ISC form with `extEventChips` from the extensions event catalog, Select all/Clear, severity chips, and sticky summary.
 - **Files:** `site/{app.js,index.html}`, `scripts/verify-dept-extensions-isc.mjs`.
 - **Verification:** Playwright checks `#wh-events .chip` on webhook/new.
-
+### 2026-12-16 — Admin webhook Events: grouped cards like platform
+- Symptom: site webhook/new showed flat name chips only; user asked why only that.
+- Fix: `extEventGroups` with category headers + name/description cards; extensions API now returns `category`.
+- Verify: `node scripts/verify-dept-extensions-isc.mjs` expects `#wh-events .ext-event-card small`.

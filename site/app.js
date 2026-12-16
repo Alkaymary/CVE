@@ -957,6 +957,15 @@
       extSubscriptionNotFound: 'Subscription not found.',
       extEventsChipsHint: 'No selection means every event.',
       extEventsUnavailable: 'Event catalog unavailable.',
+      extEventCategoryVulnerability: 'Vulnerability',
+      extEventCategoryAsset: 'Asset',
+      extEventCategoryFinding: 'Finding',
+      extEventCategorySync: 'Synchronization',
+      extEventCategoryAuth: 'Authentication',
+      extEventCategoryUser: 'User account',
+      extEventCategoryCorpus: 'Vulnerability corpus',
+      extEventCategoryIntegration: 'Integration',
+      extEventCategoryOther: 'Other',
       settingsSubDept: 'Name, logo, status and removal.',
       renameTitle: 'Name',
       savedToast: 'Saved.',
@@ -2058,6 +2067,16 @@
       extSubscriptionNotFound: 'ا�اشترا� غ�`ر �&��ج��د.',
       extEventsChipsHint: 'ب�ا تحد�`د تع� �` �� ا�أحداث.',
       extEventsUnavailable: 'كتالوج الأحداث غير متاح.',
+      extEventCategoryVulnerability: 'الثغرات',
+      extEventCategoryAsset: 'الأصول',
+      extEventCategoryFinding: 'الاكتشافات',
+      extEventCategorySync: 'المزامنة',
+      extEventCategoryAuth: 'المصادقة',
+      extEventCategoryUser: 'حساب المستخدم',
+      extEventCategoryCorpus: 'مستودع الثغرات',
+      extEventCategoryIntegration: 'التكامل',
+      extEventCategoryOther: 'أخرى',
+
       settingsSubDept: 'ا�اس�& ��ا�شعار ��ا�حا�ة ��ا�حذف.',
       renameTitle: 'ا�اس�&',
       savedToast: 'حُفظ.',
@@ -8050,10 +8069,75 @@ async function renderBillingPage(main) {
     </div>`;
   }
 
+  function extEventCategoryLabel(category) {
+    const keys = {
+      vulnerability: 'extEventCategoryVulnerability',
+      asset: 'extEventCategoryAsset',
+      finding: 'extEventCategoryFinding',
+      sync: 'extEventCategorySync',
+      auth: 'extEventCategoryAuth',
+      user: 'extEventCategoryUser',
+      corpus: 'extEventCategoryCorpus',
+      integration: 'extEventCategoryIntegration',
+    };
+    const key = keys[category];
+    return key ? t(key) : (t('extEventCategoryOther') || category || 'other');
+  }
+
+  function extEventCategoryOf(event) {
+    if (event && event.category) return String(event.category);
+    const name = String(event?.name || '');
+    const dot = name.indexOf('.');
+    return dot > 0 ? name.slice(0, dot) : 'other';
+  }
+
+  /** Flat chips — still used by email/telegram create forms. */
   function extEventChips(id, events, selected) {
     return `<div class="chips dd-isc-chips" id="${id}">
       ${events.map((event) => `<label class="chip"><input type="checkbox" value="${esc(event.name)}" ${selected.includes(event.name) ? 'checked' : ''} /><span>${esc(event.name)}</span></label>`).join('')}
     </div>`;
+  }
+
+  /**
+   * Grouped event cards (name + description) matching the department console
+   * webhook create page — not bare name chips.
+   */
+  function extEventGroups(id, events, selected) {
+    const selectedSet = new Set(selected || []);
+    const categories = [];
+    const byCategory = new Map();
+    for (const event of events) {
+      const category = extEventCategoryOf(event);
+      if (!byCategory.has(category)) {
+        byCategory.set(category, []);
+        categories.push(category);
+      }
+      byCategory.get(category).push(event);
+    }
+    const groups = categories.map((category) => {
+      const items = byCategory.get(category) || [];
+      const picked = items.filter((event) => selectedSet.has(event.name)).length;
+      return `<section class="ext-event-group" data-category="${esc(category)}">
+        <header class="ext-event-group-head">
+          <h3>${esc(extEventCategoryLabel(category))}</h3>
+          <span class="ext-event-group-count"><span data-group-count>${picked}</span>/${items.length}</span>
+        </header>
+        <div class="ext-event-cards">
+          ${items.map((event) => {
+            const desc = event.description ? String(event.description) : '';
+            return `<label class="ext-event-card" title="${esc(desc)}">
+              <input type="checkbox" value="${esc(event.name)}" ${selectedSet.has(event.name) ? 'checked' : ''} />
+              <span class="ext-event-card-mark" aria-hidden="true"></span>
+              <span class="ext-event-card-text">
+                <code dir="ltr">${esc(event.name)}</code>
+                ${desc ? `<small>${esc(desc)}</small>` : ''}
+              </span>
+            </label>`;
+          }).join('')}
+        </div>
+      </section>`;
+    }).join('');
+    return `<div class="ext-event-groups" id="${id}">${groups}</div>`;
   }
 
   const SUBSCRIPTION_SEVERITIES = ['critical', 'high', 'medium', 'low'];
@@ -8399,7 +8483,7 @@ async function renderBillingPage(main) {
                   <button class="btn btn-ghost btn-sm" type="button" id="wh-events-clear">${esc(t('extClearEvents'))}</button>
                 </div>
                 ${catalog.length
-                  ? extEventChips('wh-events', catalog, sub ? (sub.events || []) : [])
+                  ? extEventGroups('wh-events', catalog, sub ? (sub.events || []) : [])
                   : `<p class="muted">${esc(t('extEventsUnavailable') || 'Event catalog unavailable.')}</p>`}
                 <small class="hint">${esc(t('extEventsChipsHint'))}</small>
                 <div class="field ext-field-block">
@@ -8453,6 +8537,12 @@ async function renderBillingPage(main) {
       set('#wh-events-pill', selected
         ? `${selected} / ${eventTotal}`
         : `${t('extEventsAll')}${eventTotal ? ` (${eventTotal})` : ''}`);
+      content.querySelectorAll('#wh-events .ext-event-group').forEach((group) => {
+        const count = group.querySelectorAll('input:checked').length;
+        const node = group.querySelector('[data-group-count]');
+        if (node) node.textContent = String(count);
+        group.dataset.state = count ? 'has-selection' : '';
+      });
     }
     updateSummary();
 

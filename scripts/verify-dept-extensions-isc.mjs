@@ -94,7 +94,7 @@ const formRoutes = [
   },
   {
     hash: '#/departments/11/extensions/webhook/new',
-    need: ['.ext-isc-form-page', '#wh-name', '#wh-url', '#wh-save', '.ext-isc-summary', '#wh-events .chip'],
+    need: ['.ext-isc-form-page', '#wh-name', '#wh-url', '#wh-save', '.ext-isc-summary', '#wh-events .ext-event-group', '#wh-events .ext-event-card', '#wh-events .ext-event-card small'],
     shot: 'webhook-new',
   },
 ];
