@@ -289,6 +289,17 @@
       subHistoryActivityHint: 'Actions and recorded reads performed by this subscriber.',
       subValueEmpty: 'Empty',
       deptOverviewTitle: 'Department overview',
+      ddDeptLabel: 'Department #{id}',
+      ddOpenFindings: 'Open Findings',
+      ddFindingsHint: '{critical} critical · {closed} closed',
+      ddFindingsTitle: 'Findings & risk breakdown',
+      ddFindingsSub: '{open} open findings across {assets} monitored assets',
+      ddViewAssets: 'View assets',
+      ddManageMembers: 'Manage members',
+      ddChangePlan: 'Change plan',
+      ddUsageQuotas: 'Usage & quotas',
+      ddQuotaUnlimited: 'Unlimited quota',
+      ddQuotaOf: 'Quota {n}',
       ovLedeSubscribers: 'Subscriber health, workspace load and plan revenue at a glance.',
       ovStatusSub: 'Share of subscribers by subscription state.',
       ovSubscribers: 'Newest subscribers',
@@ -1293,6 +1304,17 @@
       subWebsite: 'الموقع',
       subPhone: 'الهاتف',
       deptOverviewTitle: 'نظرة عامة على القسم',
+      ddDeptLabel: 'القسم #{id}',
+      ddOpenFindings: 'الثغرات المفتوحة',
+      ddFindingsHint: '{critical} حرجة · {closed} مغلقة',
+      ddFindingsTitle: 'تفصيل الثغرات والمخاطر',
+      ddFindingsSub: '{open} ثغرة مفتوحة عبر {assets} أصول مراقبة',
+      ddViewAssets: 'عرض الأصول',
+      ddManageMembers: 'إدارة الأعضاء',
+      ddChangePlan: 'تغيير الباقة',
+      ddUsageQuotas: 'الاستخدام والحصص',
+      ddQuotaUnlimited: 'حصة بلا حدود',
+      ddQuotaOf: 'الحصة {n}',
       ovLedeSubscribers: 'صحة ا��&شترْ�`�  ��ضغط ا��&ساحات ��إ�`راد ا�با�ات ف�` �&ْا�  ��احد.',
       ovStatusSub: 'ت��ز�`ع ا��&شترْ�`�  حسب حا�ة ا�اشتراْ.',
       ovSubscribers: 'أحدث ا��&شترْ�`� ',
@@ -3476,16 +3498,12 @@
       await loadDepartments();
       if (token !== routeToken) return;
       if (route.page === 'audit') return await renderAuditPage(main, route);
-      if (route.page === 'departments' && /^\d+$/.test(route.param) && route.parts.length === 2) {
-        window.location.hash = `#/workspaces/${route.param}`;
-        return;
-      }
       if (route.page === 'departments' && /^\d+$/.test(route.param)) {
         const [, , third, fourth, fifth] = route.parts;
         if (third === 'members' && fourth) {
           return await renderMemberDetail(main, Number(route.param), Number(fourth), fifth || 'overview');
         }
-        return await renderDepartmentDetail(main, Number(route.param), route.section, route.parts[3] || '', route.parts[4] || '');
+        return await renderDepartmentDetail(main, Number(route.param), route.section || 'overview', route.parts[3] || '', route.parts[4] || '');
       }
       if (route.page === 'departments') return renderDepartmentsPage(main);
       return await renderOverview(main);
@@ -3740,10 +3758,10 @@ async function renderWorkspacesHub(main) {
   await paint();
 }
 
-function deptTabs(id) {
+function deptTabs(id, active = '') {
   return `<nav class="section-nav" aria-label="${esc(t('deptSections'))}">${DEPT_SECTIONS.map((key) => {
-    const href = key === 'overview' ? `#/workspaces/${id}` : `#/departments/${id}/${key}`;
-    return `<a href="${href}">${SECTION_ICONS[key]}<span>${esc(t(SECTION_LABELS[key]))}</span></a>`;
+    const href = `#/departments/${id}${key === 'overview' ? '' : `/${key}`}`;
+    return `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${SECTION_ICONS[key]}<span>${esc(t(SECTION_LABELS[key]))}</span></a>`;
   }).join('')}</nav>`;
 }
 
@@ -3788,7 +3806,7 @@ async function renderWorkspaceManage(main, id) {
           <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('wsPlanBilling'))}</h2></div>
           <div class="dash-card-body adm-form">
             <p class="muted small">${esc(t('planCurrent'))}: <b>${esc(row.planName)}</b> · $${num(row.monthly)}</p>
-            <p class="muted small">${esc(t('subPeriodEnd'))}: ${row.periodEnd ? esc(fmtDate(row.periodEnd)) : '�'}${row.trialEndsAt ? ` · ${esc(t('subTrialEnds'))} ${esc(fmtDate(row.trialEndsAt))}` : ''}</p>
+            <p class="muted small">${esc(t('subPeriodEnd'))}: ${row.periodEnd ? esc(fmtDate(row.periodEnd)) : '—'}${row.trialEndsAt ? ` · ${esc(t('subTrialEnds'))} ${esc(fmtDate(row.trialEndsAt))}` : ''}</p>
             <div class="row row--tight">
               ${plans.filter((plan) => plan.code !== row.planCode).map((plan) => `
                 <button class="btn btn-sm" type="button" data-ws-assign="${row.id}" data-plan="${esc(plan.code)}">${esc(plan.name)}</button>`).join('')}
@@ -3820,14 +3838,7 @@ async function renderWorkspaceManage(main, id) {
           </table></div>
         </section>
       </div>
-      <section class="dash-card">
-        <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('deptOverviewTitle'))}</h2></div>
-        <div class="dash-card-body" id="dept-overview"></div>
-      </section>
     </div>`;
-
-  const dept = state.departments.find((item) => item.id === id);
-  if (dept) void renderDeptOverview($('#dept-overview'), dept);
 
   const reload = async () => {
     main.innerHTML = '';
@@ -5665,7 +5676,7 @@ async function renderBillingPage(main) {
       </tr></thead>
       <tbody>${rows.map((row) => {
         const crit = Number(row.criticalOpen ?? 0);
-        const href = `#/workspaces/${row.id}`;
+        const href = `#/departments/${row.id}`;
         return `<tr class="dept-isc-row" data-href="${esc(href)}" tabindex="0">
           <td>
             <div class="dept-isc-name">
@@ -5760,39 +5771,68 @@ async function renderBillingPage(main) {
       return;
     }
     const active = DEPT_SECTIONS.includes(section) ? section : 'overview';
+    const billing = await api(`/billing/workspaces/${row.id}`).catch(() => null);
+    const planName = billing?.planName || '';
+    const statusClass = row.status === 'active' ? 'is-ok' : row.status === 'archived' ? 'is-muted' : 'is-warn';
+    const statusLabel = row.status === 'active' ? t('statusActive') : row.status === 'archived' ? t('statusArchived') : t('statusSuspended');
+    const suspendLabel = row.status === 'active' ? t('deptSuspend') : t('deptActivate');
+    const suspendAction = row.status === 'active' ? 'suspend' : 'activate';
+    const chevron = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const backIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>';
+
     main.innerHTML = `
-      <nav class="crumb-line" aria-label="${esc(t('titleDepartments'))}">
-        <a href="#/departments">${esc(t('navDepartments'))}</a>
-        <span aria-hidden="true">/</span>
-        <span>${esc(row.name)}</span>
-      </nav>
+      <div class="dd-isc">
+        <nav class="dd-isc-crumb" aria-label="${esc(t('titleDepartments'))}">
+          <span>${esc(t('brandTag'))}</span>
+          ${chevron}
+          <a href="#/workspaces">${esc(t('navWorkspaces'))}</a>
+          ${chevron}
+          <span>${esc(t('ddDeptLabel', { id: row.id }))}</span>
+        </nav>
 
-      <header class="dept-hero">
-        <span class="dept-logo" aria-hidden="true">${logoMarkup(row, 56)}</span>
-        <div class="dept-hero-copy">
-          <h1 class="dept-title">${esc(row.name)}</h1>
-          <div class="dept-meta">
-            <span class="schema mono">${esc(row.schemaName || t('noSchema'))}</span>
-            ${statusPill(row)}
-            ${row.isDefault ? `<span class="pill muted">${esc(t('deptDefault'))}</span>` : ''}
-            <span class="dept-meta-text">${esc(t('deptLastActivity'))}: ${fmtDate(row.lastActivityAt)}</span>
+        <a class="dd-isc-back" href="#/workspaces">${backIcon}<span>${esc(t('wsBack'))}</span></a>
+
+        <header class="dd-isc-hero">
+          <div class="dd-isc-hero-main">
+            <span class="dd-isc-logo" aria-hidden="true">${logoMarkup(row, 56)}</span>
+            <div class="dd-isc-hero-copy">
+              <div class="dd-isc-title-row">
+                <h1 class="dd-isc-title">${esc(row.name)}</h1>
+                <span class="dd-isc-pill ${statusClass}" id="dept-status-badge"><i aria-hidden="true"></i>${esc(statusLabel)}</span>
+                ${planName ? `<span class="dd-isc-pill is-plan">${esc(planName)}</span>` : ''}
+                ${row.isDefault ? `<span class="dd-isc-pill is-muted">${esc(t('deptDefault'))}</span>` : ''}
+              </div>
+              <p class="dd-isc-sub">
+                <span class="mono" dir="ltr">${esc(row.schemaName || t('noSchema'))}</span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('ddDeptLabel', { id: row.id }))}</span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('rvCreated'))} ${fmtDate(row.createdAt)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('deptLastActivity'))} ${fmtDate(row.lastActivityAt)}</span>
+              </p>
+            </div>
           </div>
-        </div>
-        <div class="dept-actions">
-          <button class="btn btn-sm" id="dept-refresh" type="button">${esc(t('refresh'))}</button>
-          <a class="btn btn-sm btn-primary" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
-        </div>
-      </header>
+          <div class="dd-isc-actions">
+            <button class="btn btn-sm${row.status === 'active' ? ' btn-danger' : ''}" data-detail-action="${suspendAction}" type="button" ${row.isDefault && row.status === 'active' ? 'disabled' : ''}>${esc(suspendLabel)}</button>
+            <button class="btn btn-sm" id="dept-refresh" type="button">${esc(t('refresh'))}</button>
+            <a class="btn btn-sm btn-primary" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
+          </div>
+        </header>
 
-      <nav class="section-nav" aria-label="${esc(t('deptSections'))}">
-        ${DEPT_SECTIONS.map((key) => `<a href="#/departments/${row.id}${key === 'overview' ? '' : `/${key}`}" ${key === active ? 'aria-current="page"' : ''}>
-          ${SECTION_ICONS[key]}<span>${esc(t(SECTION_LABELS[key]))}</span>
-        </a>`).join('')}
-      </nav>
+        <nav class="dd-isc-nav" aria-label="${esc(t('deptSections'))}">
+          ${DEPT_SECTIONS.map((key) => `<a class="dd-isc-tab" href="#/departments/${row.id}${key === 'overview' ? '' : `/${key}`}" ${key === active ? 'aria-current="page"' : ''}>
+            ${SECTION_ICONS[key]}<span>${esc(t(SECTION_LABELS[key]))}</span>
+          </a>`).join('')}
+        </nav>
 
-      <div class="dept-content" id="dept-content"></div>`;
+        <div class="dd-isc-body" id="dept-content"></div>
+      </div>`;
 
     $('#dept-refresh')?.addEventListener('click', () => void reloadDepartments());
+    main.querySelectorAll('[data-detail-action]').forEach((button) => {
+      button.addEventListener('click', () => departmentAction(button.dataset.detailAction, row.id, button));
+    });
     const content = $('#dept-content');
     if (active === 'assets' && /^\d+$/.test(subSection)) {
       return renderAssetAudit(content, row, Number(subSection), `#/departments/${row.id}/assets`);
@@ -5813,7 +5853,7 @@ async function renderBillingPage(main) {
     if (active === 'settings') return renderDeptSettings(content, row);
     if (active === 'activity') return renderDeptActivity(content, row);
     if (active === 'reports') return renderDeptReports(content, row);
-    return renderDeptOverview(content, row);
+    return renderDeptOverview(content, row, billing);
   }
 
   function deptActivityBuckets(entries, start) {
@@ -5838,132 +5878,178 @@ async function renderBillingPage(main) {
     return days;
   }
 
-  async function renderDeptOverview(content, row) {
-    const total = Math.max(Number(row.findings ?? 0), 0);
-    const open = Math.max(Number(row.openFindings ?? 0), 0);
+  async function renderDeptOverview(content, row, billingHint = null) {
+    const billing = billingHint || await api(`/billing/workspaces/${row.id}`).catch(() => null);
+    const plans = await api('/billing/plans').catch(() => []);
+    const usage = billing?.usage || {};
+    const limits = billing?.limits || {};
+    const members = Array.isArray(billing?.membersList) ? billing.membersList : [];
+
+    const assets = Number(usage.assets ?? row.assetCount ?? 0);
+    const open = Math.max(Number(row.openFindings ?? usage.findings ?? 0), 0);
+    const total = Math.max(Number(row.findings ?? open), open);
     const critical = Math.max(Number(row.criticalOpen ?? 0), 0);
     const closed = Math.max(total - open, 0);
     const otherOpen = Math.max(open - critical, 0);
-    const share = open ? Math.round((critical / open) * 100) : 0;
+    const memberCount = Number(usage.members ?? row.userCount ?? members.length);
+    const scans = Number(usage.scans ?? 0);
 
-    const start = new Date();
-    start.setUTCHours(0, 0, 0, 0);
-    start.setUTCDate(start.getUTCDate() - 13);
-    const from = start.toISOString();
+    const roleCounts = new Map();
+    for (const member of members) {
+      const role = String(member.role || 'member').toLowerCase();
+      roleCounts.set(role, (roleCounts.get(role) || 0) + 1);
+    }
+    const roleNote = [...roleCounts.entries()]
+      .map(([role, count]) => `${num(count)} ${role}`)
+      .join(' · ') || t('wsNoMembers');
 
-    const [audit, users] = await Promise.all([
-      api(`/audit?workspaceId=${row.id}&from=${encodeURIComponent(from)}&limit=500`).catch(() => ({ entries: [] })),
-      api('/users').catch(() => []),
-    ]);
-    const entries = Array.isArray(audit?.entries) ? audit.entries : [];
-    const days = deptActivityBuckets(entries, start);
-    const eventCount = days.reduce((sum, day) => sum + day.count, 0);
-    const max = Math.max(1, ...days.map((day) => day.count));
-    const members = (Array.isArray(users) ? users : [])
-      .map((user) => {
-        const membership = (user.memberships || []).find((item) => item.workspaceId === row.id);
-        return membership ? { user, membership } : null;
-      })
-      .filter(Boolean);
-    const recent = entries.slice(0, 6);
-    const criticalWidth = total ? Math.max(critical ? 2 : 0, Math.round((critical / total) * 100)) : 0;
-    const otherWidth = total ? Math.max(otherOpen ? 1 : 0, Math.round((otherOpen / total) * 100)) : 0;
-    const closedWidth = Math.max(100 - criticalWidth - otherWidth, 0);
-    const provision = String(row.provisionStatus || '�');
+    const quotaNote = (limit) => (limit == null ? t('ddQuotaUnlimited') : t('ddQuotaOf', { n: num(limit) }));
+    const quotaValue = (used, limit) => `${num(used)} / ${limit == null ? t('planUnlimited') : num(limit)}`;
+
+    const riskRows = [
+      { key: 'critical', label: t('statCritical'), count: critical, tone: 'is-crit' },
+      { key: 'other', label: t('ovOtherOpen'), count: otherOpen, tone: 'is-open' },
+      { key: 'closed', label: t('deptClosed'), count: closed, tone: 'is-closed' },
+    ].filter((item) => item.count > 0 || item.key === 'critical');
+    const riskBase = open || total || 1;
 
     content.innerHTML = `
-      <section class="dept-risk" aria-label="${esc(t('statCritical'))}">
-        <div class="dept-risk-copy">
-          <span class="dept-kicker">${esc(t('statCritical'))}</span>
-          <strong class="dept-risk-figure">${num(critical)}</strong>
-          <span class="dept-risk-share">${esc(t('deptRiskShare', { share: num(share), open: num(open) }))}</span>
-        </div>
-        <div class="dept-risk-chart">
-          <svg class="dept-risk-bar" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${esc(t('deptRiskBarAria'))}">
-            <rect x="0" y="0" width="100" height="10" class="risk-rest" />
-            ${criticalWidth ? `<rect x="0" y="0" width="${criticalWidth}" height="10" class="risk-crit" />` : ''}
-            ${otherWidth ? `<rect x="${criticalWidth}" y="0" width="${otherWidth}" height="10" class="risk-open" />` : ''}
-            ${closedWidth ? `<rect x="${criticalWidth + otherWidth}" y="0" width="${closedWidth}" height="10" class="risk-closed" />` : ''}
-          </svg>
-          <div class="dept-risk-legend">
-            <span><b>${num(critical)}</b> ${esc(t('statCritical'))}</span>
-            <span><b>${num(otherOpen)}</b> ${esc(t('ovOtherOpen'))}</span>
-            <span><b>${num(closed)}</b> ${esc(t('deptClosed'))}</span>
-          </div>
-        </div>
-        <dl class="dept-risk-facts">
-          <div><dt>${esc(t('deptAssets'))}</dt><dd>${num(row.assetCount)}</dd></div>
-          <div><dt>${esc(t('deptMembers'))}</dt><dd>${num(row.userCount)}</dd></div>
-          <div><dt>${esc(t('kpiOpen'))}</dt><dd>${num(open)}</dd></div>
-        </dl>
+      <section class="dd-isc-kpis" aria-label="${esc(t('deptOverviewTitle'))}">
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('kpiAssets'))}</span>
+          <b class="dd-isc-kpi-value" dir="ltr">${num(assets)}</b>
+          <small>${esc(quotaNote(limits.maxAssets ?? null))}</small>
+        </article>
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('ddOpenFindings'))}</span>
+          <b class="dd-isc-kpi-value is-crit" dir="ltr">${num(open)}</b>
+          <small>${esc(t('ddFindingsHint', { critical: num(critical), closed: num(closed) }))}</small>
+        </article>
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('kpiMembers'))}</span>
+          <b class="dd-isc-kpi-value" dir="ltr">${num(memberCount)}</b>
+          <small>${esc(roleNote)}</small>
+        </article>
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('kpiScans'))}</span>
+          <b class="dd-isc-kpi-value" dir="ltr">${num(scans)}</b>
+          <small>${esc(quotaNote(limits.maxScans ?? null))}</small>
+        </article>
       </section>
 
-      <div class="dept-grid">
-        <section class="ov-panel" aria-labelledby="dept-chart-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-chart-title">${esc(t('deptChartTitle'))}</h2>
-            <span class="reg-count">${esc(t('deptChartMeta', { n: num(eventCount) }))}</span>
-          </div>
-          <div class="dept-chart" dir="ltr">
-            ${eventCount ? `<svg viewBox="0 0 224 72" role="img" aria-label="${esc(t('deptChartAria'))}">
-              <line x1="0" y1="68" x2="224" y2="68" class="chart-axis-line" />
-              ${days.map((day, index) => {
-                const height = day.count ? Math.max(3, Math.round((day.count / max) * 58)) : 2;
-                return `<rect x="${index * 16 + 3}" y="${68 - height}" width="10" height="${height}" rx="2" class="chart-bar"><title>${esc(day.key)} · ${num(day.count)}</title></rect>`;
+      <div class="dd-isc-grid">
+        <div class="dd-isc-col dd-isc-col-main">
+          <section class="dd-isc-panel" aria-labelledby="dd-findings-title">
+            <div class="dd-isc-panel-head">
+              <div>
+                <h2 class="dd-isc-panel-title" id="dd-findings-title">${esc(t('ddFindingsTitle'))}</h2>
+                <p class="dd-isc-panel-sub">${esc(t('ddFindingsSub', { open: num(open), assets: num(assets) }))}</p>
+              </div>
+              <a class="dd-isc-link" href="#/departments/${row.id}/assets">${esc(t('ddViewAssets'))}</a>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-risk">
+              ${riskRows.map((item) => {
+                const pct = Math.round((item.count / riskBase) * 100);
+                const step = item.count ? Math.max(5, Math.round(pct / 5) * 5) : 0;
+                return `<div class="dd-isc-risk-row">
+                  <div class="dd-isc-risk-meta">
+                    <span class="dd-isc-risk-label ${item.tone}">${esc(item.label)}</span>
+                    <span class="dd-isc-risk-count" dir="ltr">${num(item.count)} <span class="muted">(${num(pct)}%)</span></span>
+                  </div>
+                  <div class="dd-isc-risk-track" aria-hidden="true"><span class="dd-isc-risk-fill ${item.tone} w-${step}"></span></div>
+                </div>`;
               }).join('')}
-            </svg>
-            <div class="dept-chart-axis"><span>${days[0].display}</span><span>${days[4].display}</span><span>${days[8].display}</span><span>${days[13].display}</span></div>`
-            : `<p class="ov-empty">${esc(t('deptChartEmpty'))}</p>`}
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="ov-panel" aria-labelledby="dept-members-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-members-title">${esc(t('deptMembers'))}</h2>
-            <a class="ov-panel-link" href="#/departments/${row.id}/members">${esc(t('deptAllMembers'))}</a>
-          </div>
-          ${members.length ? `<ul class="dept-members">${members.slice(0, 5).map(({ user, membership }) => `<li>
-            <span class="dept-member-avatar" aria-hidden="true">${esc((user.displayName || user.username || '?').slice(0, 1).toUpperCase())}</span>
-            <span class="dept-member-copy"><b>${esc(user.displayName || user.username)}</b><span dir="ltr">@${esc(user.username)}</span></span>
-            <span class="dept-member-role">${esc(membership.role || '')}</span>
-            <span class="pill ${membership.isActive === false ? 'muted' : 'ok'}">${esc(membership.isActive === false ? t('statusSuspended') : t('statusActive'))}</span>
-          </li>`).join('')}</ul>` : `<p class="ov-empty">${esc(t('deptNoMembers'))}</p>`}
-        </section>
+          <section class="dd-isc-panel" aria-labelledby="dd-members-title">
+            <div class="dd-isc-panel-head">
+              <div class="dd-isc-panel-title-row">
+                <h2 class="dd-isc-panel-title" id="dd-members-title">${esc(t('deptMembers'))}</h2>
+                <span class="dd-isc-count">${num(memberCount)}</span>
+              </div>
+              <a class="dd-isc-link" href="#/departments/${row.id}/members">${esc(t('ddManageMembers'))}</a>
+            </div>
+            ${members.length ? `<div class="dd-isc-table-wrap"><table class="dd-isc-table">
+              <thead><tr>
+                <th>${esc(t('signupUser'))}</th>
+                <th>${esc(t('wsRole'))}</th>
+                <th class="num">${esc(t('statusTitle'))}</th>
+              </tr></thead>
+              <tbody>${members.map((member) => {
+                const active = member.active !== false;
+                return `<tr>
+                  <td>
+                    <b>${esc(member.displayName || member.username || '—')}</b>
+                    <small class="muted" dir="ltr">@${esc(member.username || '')}</small>
+                  </td>
+                  <td>${esc(member.role || '—')}</td>
+                  <td class="num"><span class="dd-isc-pill ${active ? 'is-ok' : 'is-warn'}"><i aria-hidden="true"></i>${esc(active ? t('statusActive') : t('statusSuspended'))}</span></td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table></div>` : `<p class="dd-isc-empty">${esc(t('deptNoMembers'))}</p>`}
+          </section>
+        </div>
 
-        <section class="ov-panel" aria-labelledby="dept-recent-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-recent-title">${esc(t('recentActivity'))}</h2>
-            <a class="ov-panel-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
-          </div>
-          ${recent.length ? `<ul class="ov-activity">${recent.map((entry) => {
-            const severity = String(entry.severity || 'info');
-            const when = entry.occurredAt || entry.createdAt;
-            return `<li>
-              <span class="ov-act-dot is-${esc(severity)}" aria-hidden="true"></span>
-              <span class="ov-act-main">
-                <span class="ov-act-summary">${esc(entry.summary || entry.action)}</span>
-                <span class="ov-act-meta"><b>${esc(entry.actorUsername || t('ovUnknownActor'))}</b><span>${esc(ovSeverityLabel(severity))}</span></span>
-              </span>
-              <time class="ov-act-time" datetime="${esc(when || '')}">${esc(ovTime(when))}</time>
-            </li>`;
-          }).join('')}</ul>` : `<p class="ov-empty">${esc(t('noActivity'))}</p>`}
-        </section>
+        <div class="dd-isc-col dd-isc-col-side">
+          <section class="dd-isc-panel" aria-labelledby="dd-plan-title">
+            <div class="dd-isc-panel-head">
+              <h2 class="dd-isc-panel-title" id="dd-plan-title">${esc(t('wsPlanBilling'))}</h2>
+              <span class="dd-isc-plan-badge">${esc(billing?.planName || t('planCurrent'))}${billing ? ` · $${num(billing.monthly ?? 0)}/mo` : ''}</span>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-plan">
+              <div class="dd-isc-fact"><span>${esc(t('subPeriodEnd'))}</span><b dir="ltr">${billing?.periodEnd ? fmtDate(billing.periodEnd) : '—'}</b></div>
+              <div class="dd-isc-fact"><span>${esc(t('subTrialEnds'))}</span><b dir="ltr">${billing?.trialEndsAt ? fmtDate(billing.trialEndsAt) : '—'}</b></div>
+              <div class="dd-isc-plan-chooser">
+                <span class="dd-isc-chooser-label" id="dd-plan-label">${esc(t('ddChangePlan'))}</span>
+                <div class="dd-isc-chips" role="radiogroup" aria-labelledby="dd-plan-label">
+                  ${(Array.isArray(plans) ? plans : []).map((plan) => `
+                    <label class="chip">
+                      <input type="radio" name="dd-plan" value="${esc(plan.code)}" ${plan.code === billing?.planCode ? 'checked' : ''} />
+                      <span>${esc(plan.name)} ($${num(plan.priceMonthly ?? 0)}/mo)</span>
+                    </label>`).join('') || `<p class="dd-isc-empty">${esc(t('wsNoSubscription'))}</p>`}
+                </div>
+                <button class="btn btn-sm btn-primary" id="dd-apply-plan" type="button" ${billing ? '' : 'disabled'}>${esc(t('apply'))}</button>
+              </div>
+            </div>
+          </section>
 
-        <section class="ov-panel" aria-labelledby="dept-ops-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-ops-title">${esc(t('deptOperations'))}</h2>
-          </div>
-          <div class="card-pad">
-            <dl class="kv">
-              <div><dt>${esc(t('rvId'))}</dt><dd class="mono">#${row.id}</dd></div>
-              <div><dt>${esc(t('rvSchema'))}</dt><dd class="mono">${esc(row.schemaName || '�')}</dd></div>
-              <div><dt>${esc(t('rvProvision'))}</dt><dd><span class="pill ${provision === 'ready' ? 'ok' : provision === 'error' ? 'warn' : 'muted'}">${esc(provision)}</span></dd></div>
-              <div><dt>${esc(t('rvCreated'))}</dt><dd>${fmtDate(row.createdAt)}</dd></div>
-              <div><dt>${esc(t('deptLastActivity'))}</dt><dd>${fmtDate(row.lastActivityAt)}</dd></div>
+          <section class="dd-isc-panel" aria-labelledby="dd-usage-title">
+            <div class="dd-isc-panel-head">
+              <h2 class="dd-isc-panel-title" id="dd-usage-title">${esc(t('ddUsageQuotas'))}</h2>
+            </div>
+            <dl class="dd-isc-quotas">
+              ${USAGE_METRICS.map(([metric, labelKey, limitKey]) => `
+                <div>
+                  <dt>${esc(t(labelKey))}</dt>
+                  <dd dir="ltr">${esc(quotaValue(Number(usage[metric] ?? 0), limits[limitKey] ?? null))}</dd>
+                </div>`).join('')}
             </dl>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>`;
+
+    $('#dd-apply-plan')?.addEventListener('click', async () => {
+      const selected = content.querySelector('input[name="dd-plan"]:checked');
+      if (!selected || !billing) return;
+      if (selected.value === billing.planCode) {
+        toast(t('planAssigned'));
+        return;
+      }
+      const button = $('#dd-apply-plan');
+      button.disabled = true;
+      try {
+        await api('/billing/subscriptions', {
+          method: 'POST',
+          body: JSON.stringify({ workspaceId: row.id, planCode: selected.value }),
+        });
+        toast(t('planAssigned'));
+        await renderRoute();
+      } catch (failure) {
+        toast(failure.message, 'error');
+        button.disabled = false;
+      }
+    });
   }
 
   async function renderDeptAssets(content, row) {

@@ -3536,6 +3536,14 @@ ode --check).
 - **Files:** `scripts/capture-dept-11-stitch.mjs`, `.stitch/upload_dept_11.py`, `.stitch/admin-redesign/departments-11/*`, `docs/agent-memory.md`.
 - **Verification:** upload script exit 0; Stitch screen instances labeled `/departments/11…`.
 
+### 2026-12-16 - Upload departments/11 Extensions subpages to Stitch
+
+- **Request:** Capture and upload the Extensions tabs/forms for department 11.
+- **Captured tabs:** policy, transports, webhook, email, telegram, ai, health; plus `telegram/new` and `email/new` forms. No existing subscription edit IDs on this department.
+- **Uploaded:** 18 screens (9 PNG + 9 HTML) to project `5238049012482412136`, failures 0.
+- **Files:** `scripts/capture-dept-11-extensions-stitch.mjs`, `.stitch/upload_dept_11_extensions.py`, `.stitch/admin-redesign/departments-11-extensions/*`, `docs/agent-memory.md`.
+- **Verification:** upload script exit 0.
+
 ### 2026-12-15 - Subscriber detail ISC redesign (`#/subscribers/:id`)
 
 - **Request:** Redesign `#/subscribers/298` (and all subscriber detail pages).
@@ -3545,3 +3553,16 @@ ode --check).
 - **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-subscriber-detail.mjs`, `docs/agent-memory.md`.
 - **Verification:** Docker `site` healthy; `node scripts/verify-subscriber-detail.mjs` ok for id 298 (`sid-isc`, fillRatio ~0.96, 2 workspaces, edit dialog opens, no overflow at 390px, 0 console errors). Not re-verified: suspend/transfer API mutations on this pass.
 
+
+### 2026-12-16 - Department detail overview ISC (Stitch slice)
+
+- **Request:** Apply Stitch redesign for department detail OVERVIEW only (shell + overview).
+- **Reference:** .stitch/admin-redesign/departments-11-redesigned/overview.html (main content; ignore Tailwind sidebar chrome).
+- **Routing:** Removed #/departments/:id ? #/workspaces/:id redirect so #/departments/11 renders department detail overview. Department list rows and deptTabs overview now link to #/departments/:id.
+- **Shell (dd-isc):** Crumb, back link, hero (logo/name/schema/status/plan/actions), section nav for overview/assets/members/grants/extensions/settings/activity/reports. Suspend/refresh/audit preserved.
+- **Overview:** 4 KPI cards (Assets, Open Findings, Members, Scans/30d); left findings breakdown + members table; right plan/billing (chip radio chooser, no native select) + usage/quotas. Data from department row + /billing/workspaces/:id (+ /billing/plans for chooser). Plan assign still POST /billing/subscriptions.
+- **Findings bars:** Critical / Other open / Closed only (department summary has no high/medium/low split).
+- **Files:** site/{app.js,styles.css,index.html}, scripts/verify-dept-detail-overview.mjs, docs/agent-memory.md.
+- **Verification:** 
+ode --check site/app.js; docker compose up -d --build --wait --wait-timeout 120 site healthy; 
+ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no native select, hash #/departments/11, 0 console errors). Not redesigned: assets/members/extensions/settings/activity/reports content.
