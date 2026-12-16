@@ -24,6 +24,21 @@ const STR = {
     uiCloseMenu: 'إغلاق القائمة',
     uiDashSub: 'اعرف ما يحتاج إلى انتباهك، ثم ابدأ بالمعالجة.',
     uiSecurity: 'إدارة الثغرات الأمنية',
+    uiCollapseSidebar: 'طيّ القائمة',
+    uiPin: 'تثبيت',
+    uiPinHint: 'إبقاء الشريط الجانبي مفتوحًا',
+    uiAutoHide: 'إخفاء تلقائي',
+    uiAutoHideHint: 'إخفاء الشريط الجانبي عند خروج المؤشر',
+    uiClose: 'إغلاق',
+    wsPanelTitle: 'قسم جديد',
+    joinHint: 'اطلب من مدير القسم معرّفه ورمز الوصول، ثم أدخلهما هنا.',
+    wsQuotaNote: 'الخطة المجانية: استُخدم {used} من {limit} قسم.',
+    wsLimitReached: 'قسمك المجاني مستخدم بالفعل. انضم إلى قسم موجود أدناه، أو رقِّ قسمك الحالي.',
+    uiThemeInk: 'الحبر',
+    uiThemeRail: 'الشريط',
+    appearance: 'المظهر',
+    appearanceDesc: 'سمة الشريط الجانبي والألوان.',
+    workspacesAllSub: 'بدون قسم محدد',
     uiNext: 'خطوتك التالية',
     uiStep1: 'أضف الأصل',
     uiStep1Sub: 'اسم الموقع ورابطه يكفيان للبدء.',
@@ -40,6 +55,33 @@ const STR = {
     uiRiskSub: 'ابدأ بالأصول الأعلى خطورة.',
     dashSecurityOverview: 'مركز العمليات الأمنية',
     dashAtRiskLead: 'أصول تحتاج إلى مراجعة',
+    dashExposureTitle: 'التعرّض',
+    dashProjectsStatus: 'حالة المشاريع',
+    dashMailStatus: 'حالة البريد',
+    dashReportsWeek: 'تقارير هذا الأسبوع',
+    dashProjectsActive: 'مشروع نشط',
+    dashProjectsArchived: 'مشروع مؤرشف',
+    dashNoProjects: 'لا مشاريع بعد',
+    dashMailReady: 'خادم البريد جاهز',
+    dashMailOff: 'خادم البريد غير مُعد',
+    dashMailDelivered: 'تم التسليم',
+    dashMailPending: 'بالانتظار',
+    dashMailFailed: 'فشل',
+    dashMailPlatform: 'تسليم البريد يديره مسؤول المنصة.',
+    dashReportsIssued: 'تقريرًا صدر هذا الأسبوع',
+    dashReportsLast: 'آخر إصدار',
+    dashReportsNone: 'لم يصدر تقرير بعد',
+    dashSeverityTitle: 'النتائج حسب الخطورة',
+    dashStatusTitle: 'النتائج حسب الحالة',
+    dashAssetsTitle: 'أصول تحتاج انتباهًا',
+    dashFreshnessTitle: 'حداثة البيانات',
+    dashOfAssets: 'من أصل',
+    dashAtRiskShort: 'تحتاج مراجعة',
+    dashNoFindings: 'لا توجد نتائج بعد',
+    dashStatusOpen: 'مفتوحة',
+    dashStatusTriaged: 'قيد الفحص',
+    dashStatusClosed: 'مغلقة',
+    dashAdvisories: 'استشاريًا في القاعدة',
     dashMonitoredBasis: 'من الأصول المسجلة',
     dashRiskDistribution: 'توزيع الشدة على الأصول',
     dashAssetsRequiringAction: 'الأصول الأعلى أولوية',
@@ -181,7 +223,7 @@ const STR = {
     navExposure: 'الاستجابة للتعرّض',
     navSection: 'القائمة الرئيسية',
     sidebarToggle: 'طي/فتح القائمة',
-    loginTitle: 'تسجيل الدخول',
+    loginTitle: 'الدخول إلى مساحتك',
     loginSub: 'سجّل الدخول للوصول إلى منصة إدارة الثغرات',
     loginUser: 'اسم المستخدم',
     loginPass: 'كلمة المرور',
@@ -194,7 +236,7 @@ const STR = {
     signupName: 'اسمك',
     signupEmail: 'البريد الإلكتروني للعمل',
     signupUser: 'اسم المستخدم',
-    signupPass: 'كلمة المرور (10 خانات على الأقل)',
+    signupPass: 'كلمة المرور',
     signupWorkspace: 'اسم مساحة العمل',
     signupBtn: 'إنشاء الحساب',
     signupWorking: 'جارٍ إنشاء حسابك…',
@@ -208,16 +250,76 @@ const STR = {
     signupVerifyGo: 'المتابعة لتسجيل الدخول',
     signupVerifyMissing: 'لا يحتوي هذا الرابط على رمز تحقق.',
     signupVerifyErr: 'رابط التحقق غير صالح أو منتهي الصلاحية.',
-    signupStepPersonal: 'البيانات الشخصية',
-    signupStepAccount: 'الحساب',
-    signupStepBusiness: 'النشاط التجاري والباقة',
+    signupStepPersonal: 'إنشاء الحساب',
+    signupStepAccount: 'المؤسسة',
+    signupStepBusiness: 'الأصول المتوقع مراقبتها',
+    signupSubPersonal: 'اسمك وبريدك وكلمة مرور تحفظها.',
+    signupSubAccount: 'أين تعمل المؤسسة وما مجال عملها.',
+    signupSubBusiness: 'ما نتوقع مراقبته، وهل أنت مخوّل بذلك.',
+    signupFullName: 'الاسم الكامل',
+    signupPassConfirm: 'تأكيد كلمة المرور',
+    signupPassHint: '10 أحرف على الأقل.',
+    signupEmailVerifyNote: 'سنرسل رابط تحقق إلى بريدك قبل إنشاء الحساب.',
+    signupTerms: 'أوافق على شروط الاستخدام وسياسة الخصوصية.',
+    signupTermsRequired: 'يجب الموافقة على الشروط وسياسة الخصوصية.',
+    signupPassShort: 'كلمة المرور يجب أن تكون 10 أحرف على الأقل.',
+    signupPassMismatch: 'كلمتا المرور غير متطابقتين.',
+    signupAssetTypesRequired: 'اختر نوعًا واحدًا على الأقل من الأصول.',
+    signupOwnershipRequired: 'حدد إن كانت الأصول مسجلة باسم المؤسسة.',
+    signupAuthorizationRequired: 'حدد حالة التفويض.',
+    signupCountry: 'البلد',
+    signupCity: 'المدينة (اختياري)',
+    signupIndustry: 'نوع المؤسسة',
+    signupChoose: 'اختر…',
+    signupAssetCount: 'العدد التقريبي للأصول',
+    signupAssetTypes: 'أنواع الأصول',
+    signupAssetTypesHint: 'اختر كل ما يخص مؤسستك.',
+    signupOwnership: 'هل الأصول مسجلة باسم المؤسسة؟',
+    signupOwnershipHint: 'التسجيل يختلف عن التفويض؛ أجب بما تعرفه.',
+    signupAuthorization: 'هل لديك تفويض لمراقبتها؟',
+    signupAuthorizationHint: 'المراقبة تبدأ بعد مراجعة الطلب، وليست تلقائية.',
+    signupUsername: 'اسم المستخدم',
+    signupType_domains: 'مواقع ونطاقات',
+    signupType_ips: 'عناوين IP',
+    signupType_apps: 'تطبيقات',
+    signupType_repos: 'مستودعات برمجية',
+    signupType_cloud: 'خدمات سحابية',
+    'signupCount_1-10': '1 - 10',
+    'signupCount_11-50': '11 - 50',
+    'signupCount_51-200': '51 - 200',
+    'signupCount_201-1000': '201 - 1000',
+    'signupCount_1000+': 'أكثر من 1000',
+    signupOwn_all: 'نعم، كلها',
+    signupOwn_some: 'بعضها',
+    signupOwn_none: 'لا',
+    signupOwn_unsure: 'غير متأكد',
+    signupAuth_authorized: 'نعم، أنا مخوّل',
+    signupAuth_needs_confirmation: 'أحتاج إلى تأكيد الصلاحية',
+    signupIndustry_technology: 'تقنية المعلومات',
+    signupIndustry_finance: 'الخدمات المالية',
+    signupIndustry_healthcare: 'الرعاية الصحية',
+    signupIndustry_government: 'القطاع الحكومي',
+    signupIndustry_education: 'التعليم',
+    signupIndustry_manufacturing: 'التصنيع',
+    signupIndustry_retail: 'التجزئة',
+    signupIndustry_energy: 'الطاقة',
+    signupIndustry_telecom: 'الاتصالات',
+    signupIndustry_services: 'الخدمات المهنية',
+    signupIndustry_other: 'أخرى',
     signupFirstName: 'الاسم الأول',
     signupLastName: 'الاسم الأخير',
     signupBirth: 'تاريخ الميلاد',
     signupNationality: 'الجنسية',
     signupAddress: 'عنوان السكن',
     signupPhone: 'رقم الهاتف',
-    signupBusinessName: 'اسم النشاط التجاري',
+    signupPhoneCode: 'رمز الدولة',
+    signupEmailInvalid: 'أدخل بريدًا إلكترونيًا صالحًا.',
+    signupEmailOk: 'البريد صالح.',
+    signupPhoneChars: 'استخدم الأرقام فقط (ويمكن المسافات والشرطة).',
+    signupPhoneShort: 'الرقم قصير جدًا.',
+    signupPhoneLong: 'الرقم أطول من الحد الدولي.',
+    signupPhoneOk: 'الرقم صالح:',
+    signupBusinessName: 'اسم المؤسسة',
     signupBusinessAddress: 'عنوان النشاط',
     signupBusinessWebsite: 'الموقع الإلكتروني',
     signupBusinessPhone: 'هاتف النشاط',
@@ -236,6 +338,8 @@ const STR = {
     wsEmpty: 'لا تنتمي إلى أي مساحة بعد. أنشئ واحدة للبدء.',
     wsCreated: 'تم إنشاء المساحة.',
     accountHomeTitle: 'مساحاتك',
+    accContinue: 'متابعة إلى {name}',
+    wsOpening: 'جارٍ فتح {name}',
     accountHomeSub: 'اختر مساحة لفتحها، أو أنشئ واحدة جديدة.',
     loginMfaTitle: 'خطوة تحقق إضافية',
     loginMfaSub: 'أدخل الرمز المكوّن من ستة أرقام من تطبيق المصادقة، أو رمز استرداد.',
@@ -269,8 +373,8 @@ const STR = {
     roleManager: 'مسؤول قسم',
     roleAuditor: 'مدقق',
     readOnly: 'قراءة فقط',
-    usersTitle: 'إدارة المستخدمين',
-    usersSub: 'أنشئ الحسابات وحدّد صلاحياتها وأصولها المسموحة',
+    usersTitle: 'أعضاء المنصة',
+    usersSub: 'حسابات تدخل هذه المنصة. كل منصة لها حساب أساسي واحد.',
     projectsTitle: 'المشاريع',
     projTab_overview: 'نظرة عامة',
     projTab_owners: 'المالكون',
@@ -309,6 +413,38 @@ const STR = {
     agendaNextTitle: 'التالي',
     agendaNextSub: 'الأقرب استحقاقًا أولًا',
     agendaNextEmpty: 'لا يوجد عمل قادم مجدول.',
+    agendaLeadTitle: 'الخطوة التالية',
+    agendaLeadClear: 'لا يوجد عمل مفتوح',
+    agendaLeadClearSub: 'كل بنود الجدول مغلقة. أضف بنداً عندما يبدأ عمل جديد.',
+    agendaOpenItem: 'فتح البند',
+    agendaClosedOf: '{done} من {total} مغلق',
+    agendaQueueTitle: 'قائمة العمل',
+    agendaQueueSub: 'مجموعة حسب قرب الاستحقاق',
+    agendaFilterLabel: 'تصفية قائمة العمل',
+    agendaBucket_overdue: 'متأخر',
+    agendaBucket_week: 'خلال سبعة أيام',
+    agendaBucket_later: 'لاحقاً',
+    agendaBucket_unscheduled: 'بلا موعد',
+    agendaBucket_closed: 'مغلق',
+    agendaDueToday: 'يستحق اليوم',
+    agendaDueInOne: 'يستحق غداً',
+    agendaDueIn: 'يستحق بعد {count} أيام',
+    agendaOverdueOne: 'متأخر يوماً واحداً',
+    agendaOverdueBy: 'متأخر {count} يوماً',
+    agendaWasDue: 'كان يستحق {date}',
+    agendaUpcomingTitle: 'الأحداث القادمة',
+    agendaUpcomingSub: 'أقرب المواعيد في هذا المشروع بالترتيب.',
+    agendaUpcomingEmpty: 'لا أحداث قادمة مجدولة.',
+    agendaUpcomingPrev: 'الأقرب',
+    agendaUpcomingNext: 'الأبعد',
+    agendaCalTitle: 'التقويم',
+    agendaCalSub: 'البنود المجدولة شهراً بشهر',
+    agendaCalPrev: 'الشهر السابق',
+    agendaCalNext: 'الشهر التالي',
+    agendaCalToday: 'هذا الشهر',
+    agendaCalEmpty: 'لا بنود مجدولة في هذا الشهر.',
+    agendaCalCount: '{count} بند مجدول',
+    agendaNoDateShort: 'بلا موعد',
     agendaAllTitle: 'كل البنود',
     agendaEmptyTitle: 'لا يوجد بند في جدول الأعمال',
     agendaEmptyHint: 'أضف معلمًا أو مهمة أو اجتماعًا أو متابعة معالجة، ليظهر موعدها هنا.',
@@ -527,12 +663,29 @@ const STR = {
     projKpiRemediation: 'تقدم المعالجة',
     projKpiOpenFindings: 'مفتوحة',
     projNotTracked: 'غير متاح بعد',
+    projRiskLead: 'الوضع الأمني',
+    projRiskLeadSub: 'نتائج مفتوحة على أصول هذا المشروع',
+    projOpenFindings: 'نتائج مفتوحة',
+    projFollowup: 'متابعة أعمال المشروع',
+    projFollowupSub: 'الأعمال المتأخرة والمستحقة والتقييمات التي تحتاج متابعة',
+    projWorkItems: 'بنود تحتاج متابعة',
+    projWorkClear: 'لا توجد أعمال مفتوحة تحتاج متابعة.',
+    projAssessmentFollowup: 'التقييمات والتصاريح',
+    projAssessmentClear: 'لا توجد تقييمات معلّقة أو تصاريح تحتاج متابعة.',
+    projOverviewFailed: 'تعذّر تحميل ملخص المشروع.',
+    projSeverityBands: 'توزيع النتائج حسب الخطورة',
+    projCvss: 'CVSS',
+    projCertainty: 'التأكيد',
+    projNotTrackedList: 'غير متتبّعة: {items}',
+    projAssessmentsCount: '{count} فحصًا',
     assetMapTitle: 'خريطة الأصول',
     assetMapSub: 'تسلسل الأصل والأصول التابعة له كما هو مسجّل في المشروع.',
     assetMapCount: '{count} أصلًا في {groups} مجموعة',
     assetMapEmpty: 'لا أصول لرسمها بعد.',
     assetMapMore: '+{count} أخرى في تبويب الأصول',
     assetMapGroup: '{count} أصلًا',
+    assetMapRisk: 'الخطورة',
+    agRiskNone: 'بدون',
     agZoom: 'تكبير الخريطة',
     agZoomOut: 'تصغير',
     agZoomIn: 'تكبير',
@@ -669,6 +822,50 @@ const STR = {
     ownerSaved: 'تم حفظ المالك.',
     ownerNoRole: 'بلا مسمى',
     ownerPrefers: 'يفضّل',
+    ownerOther: 'مالكون آخرون',
+    ownerAlerts: 'تنبيهات النتائج',
+    ownerAlertsOn: 'مفعّلة',
+    ownerAlertsOff: 'متوقفة',
+    ownerActiveAccount: 'حساب نشط',
+    ownerInactiveAccount: 'حساب موقوف',
+    ownerContactInfo: 'بيانات التواصل',
+    ownerDialogSub: 'يُحفظ الشخص في جهات الاتصال ثم يُضاف كمالك لهذا المشروع.',
+    ownerRoleSection: 'الدور في المشروع',
+    ownerSaveOwner: 'حفظ المالك',
+    ownerEdit: 'تعديل',
+    ownerEditTitle: 'تعديل المالك',
+    ownerEditSub: 'حدّث بيانات هذا المالك؛ تسري التغييرات على كل مكان يُستخدم فيه.',
+    ownerSaveChanges: 'حفظ التغييرات',
+    ownerRequiredNote: 'حقل مطلوب',
+    ownerResponsibilityHint: 'ما يتابعه هذا الشخص في المشروع.',
+    ownerAdditionalContacts: 'جهات اتصال إضافية',
+    ownerPrefix: 'اللقب',
+    ownerPrefixNone: 'بلا',
+    ownerFirstName: 'الاسم الأول',
+    ownerLastName: 'اسم العائلة',
+    ownerFirstNameRequired: 'الاسم الأول مطلوب.',
+    ownerLastNameRequired: 'اسم العائلة مطلوب.',
+    ownerWorkEmail: 'بريد العمل',
+    ownerPersonalEmail: 'البريد الشخصي',
+    ownerAddEmail: 'إضافة بريد آخر',
+    ownerAddPhone: 'إضافة هاتف آخر',
+    ownerContactType: 'النوع',
+    contact_other: 'أخرى',
+    ownerTypeIt: 'تقنية المعلومات',
+    ownerTypeSecurityStaff: 'طاقم الأمن',
+    ownerPhoto: 'الصورة الشخصية',
+    ownerPhotoUpload: 'رفع صورة',
+    ownerDialogClose: 'إغلاق',
+    ownerPhotoRemove: 'إزالة الصورة',
+    ownerPhotoHint: 'PNG أو JPEG أو WebP. تُصغّر إلى 128 بكسل.',
+    ownerImageInvalid: 'اختر صورة PNG أو JPEG أو WebP صحيحة.',
+    ownerImageTooLarge: 'الصورة ما زالت كبيرة بعد التصغير.',
+    ownerImageReading: 'جارٍ تجهيز الصورة…',
+    ownerEmailRequired: 'البريد الإلكتروني مطلوب عند اختيار التواصل بالبريد.',
+    ownerEmailInvalid: 'أدخل بريدًا إلكترونيًا صحيحًا، مثل name@company.com.',
+    ownerPhoneRequired: 'أدخل هاتف العمل أو الهاتف الشخصي عند اختيار التواصل بالهاتف.',
+    ownerPhoneInvalid: 'أدخل رقم هاتف صحيحًا من 7 إلى 15 رقمًا.',
+    ownerValidationFix: 'صحّح الحقول المعلّمة قبل الحفظ.',
     ownerNameRequired: 'الاسم الثلاثي مطلوب.',
     projectNew: 'مشروع جديد',
     projectKey: 'الرمز',
@@ -694,6 +891,65 @@ const STR = {
     folderRenamed: 'تمت إعادة تسمية المجلد.',
     folderCreated: 'تم إنشاء المجلد.',
     projectLogoHint: 'صورة مربعة صغيرة PNG أو JPEG أو WebP، تُقصّ إلى 128 بكسل.',
+    setNavLabel: 'أقسام إعدادات المشروع',
+    setNavTitle: 'الإعدادات',
+    setNavGeneral: 'بيانات المشروع',
+    setNavOwner: 'المالك',
+    setNavBrand: 'الشعار',
+    setNavNotify: 'الإشعارات',
+    setNavReports: 'التقارير الآلية',
+    setReportPrimary: 'المالك الأساسي',
+    setCardOn: 'مفعّل',
+    setCardOff: 'متوقف',
+    setReportMasterHint: 'عند الإغلاق يتوقف إرسال كل الأنواع دون فقدان الإعدادات.',
+    setReportActiveKinds: 'الأنواع المفعّلة: {count}',
+    setReportNoEmail: 'لا يملك بريداً',
+    setReportNoOwners: 'لا يوجد أصحاب بعد. أضفهم من تبويب الأصحاب.',
+    setReportsTitle: 'التقارير الآلية',
+    setReportsSub: 'تقرير أسبوعي يُولَّد ويُرسل من تلقاء نفسه في الموعد المحدد.',
+    setReportEnable: 'إرسال التقرير تلقائياً',
+    setReportKind: 'نوع التقرير',
+    setReportKindWeekly: 'الحالة الأسبوعية',
+    setReportKindIntegrity: 'سلامة الإصدارات',
+    setReportDay: 'اليوم',
+    setReportTime: 'الوقت (بغداد)',
+    setReportRecipients: 'المستقبلون',
+    setReportRecipientsHint: 'اختر العناوين التي تستلم التقرير. بلا اختيار يصل إلى البريد الأول لكل صاحب.',
+    setReportSave: 'حفظ الجدول',
+    setReportSaved: 'تم حفظ جدول التقرير',
+    setReportNext: 'التشغيل القادم',
+    setReportLast: 'آخر تشغيل',
+    setReportNever: 'لم يُشغَّل بعد',
+    setDaySun: 'الأحد',
+    setDayMon: 'الاثنين',
+    setDayTue: 'الثلاثاء',
+    setDayWed: 'الأربعاء',
+    setDayThu: 'الخميس',
+    setDayFri: 'الجمعة',
+    setDaySat: 'السبت',
+    setNavLifecycle: 'الأرشفة والحذف',
+    setGeneralTitle: 'بيانات المشروع',
+    setGeneralSub: 'الاسم والوصف والمجلد، وتظهر في الشريط والبطاقات.',
+    setKeyLocked: 'المفتاح ثابت بعد الإنشاء ويُستخدم في معرّفات المشروع.',
+    setOwnerTitle: 'المالك المسؤول',
+    setOwnerSub: 'عضو القسم الذي يُسأل عن هذا المشروع.',
+    setOwnerEmpty: 'لا يوجد أعضاء فعّالون في هذا القسم.',
+    setOwnerUnset: 'لا مالك محدد لهذا المشروع.',
+    setOwnerOrphan: 'المالك المسجّل (المعرّف {id}) ليس ضمن الأعضاء الفعّالين؛ اختر مالكاً من القائمة.',
+    setOwnerSave: 'حفظ المالك',
+    setOwnerSaved: 'حُفظ مالك المشروع.',
+    setBrandTitle: 'شعار المشروع',
+    setBrandSub: 'صورة صغيرة تظهر في الشريط وترويسة المشروع.',
+    setNotifyTitle: 'الإشعارات والتسليم',
+    setNotifySub: 'من يستلم تنبيهات النتائج وأي مرحّل بريد يرسلها.',
+    setLifecycleTitle: 'الأرشفة والحذف',
+    setLifecycleSub: 'الأرشفة تحفظ الأصول والنتائج وتوقف العمل الجديد.',
+    setArchiveTitle: 'أرشفة المشروع',
+    setArchiveHint: 'يصبح المشروع للقراءة فقط: لا أصول جديدة ولا فرز حتى إعادة التفعيل.',
+    setActivateTitle: 'إعادة تفعيل المشروع',
+    setActivateHint: 'يعود المشروع قابلاً للعمل عليه بأصوله ونتائجه المحفوظة.',
+    setDeleteTitle: 'حذف المشروع',
+    setDeleteHint: 'الحذف نهائي، ولا يعمل ما دام المشروع يحتوي أصولاً. أرشِفه بدلاً من ذلك.',
     notifyTitle: 'إشعارات البريد',
     notifySub: 'اختر خادم SMTP المضبوط لهذا القسم من المنصة، ليُرسل منه بريد اكتشاف الثغرة لهذا المشروع.',
     notifyRecipientsTitle: 'مستلمو اكتشاف الثغرة',
@@ -870,7 +1126,7 @@ const STR = {
     accessExpires: 'ينتهي',
     accessApproverNote: 'لا يمكنك الموافقة على طلبك؛ يحتاج مسؤول منصة آخر أو مسؤول القسم',
     accessRequired: 'قراءة هذا القسم تحتاج موافقة وصول موثّقة',
-    usersNew: 'حساب جديد',
+    usersNew: 'إضافة عضو',
     usersAccess: 'الصلاحيات والنطاق',
     usersPermissions: 'الصلاحيات',
     usersScope: 'نطاق الأصول',
@@ -885,6 +1141,70 @@ const STR = {
     usersTopology: 'الهيكل التنظيمي',
     usersNoAssets: 'لا توجد أصول متاحة.',
     usersNoTopology: 'لا يوجد هيكل متاح.',
+    usersAddMember: 'إضافة عضو',
+    usersCreateAccount: 'إنشاء حساب',
+    usersCreateAccountHint: 'حساب دخول جديد يصبح عضواً في هذه المنصة.',
+    usersLinkAccount: 'ربط حساب موجود',
+    usersLinkAccountHint: 'أدخل اسم مستخدم لحساب قائم ثم امنحه عضوية هنا.',
+    usersPrimaryAccount: 'الحساب الأساسي',
+    usersPrimaryBadge: 'أساسي',
+    usersPrimaryOf: 'حساب أساسي لهذه المنصة',
+    usersPlatforms: 'المنصات',
+    usersPlatformsHint: 'كل منصة يدخلها هذا الحساب مع دوره وحالته.',
+    usersTransferOwner: 'نقل الحساب الأساسي',
+    usersTransferOwnerHelp: 'أنت المالك فقط من يستطيع النقل. اختر مديراً نشطاً آخر في هذه المنصة؛ يُسجَّل النقل في سجل التدقيق.',
+    usersTransferOwnerOnly: 'نقل الحساب الأساسي متاح للمالك فقط.',
+    usersTransferOwnerConfirm: 'نقل الملكية',
+    usersTransferOwnerDone: 'تم نقل الحساب الأساسي.',
+    usersTransferNoTarget: 'أضف مديراً نشطاً آخر قبل نقل الحساب الأساسي.',
+    usersOwnerBanner: 'الحساب الأساسي للمنصة',
+    usersLookupPh: 'اسم المستخدم',
+    usersLookupBtn: 'بحث',
+    usersAlreadyMember: 'هذا الحساب عضو نشط في هذه المنصة مسبقاً.',
+    usersMembershipActive: 'عضوية نشطة',
+    usersMembershipSuspended: 'عضوية معلّقة',
+    usersAddMembership: 'إضافة إلى منصة',
+    usersRemoveMembership: 'إزالة من المنصة',
+    usersSuspendMembership: 'تعليق العضوية',
+    usersActivateMembership: 'تفعيل العضوية',
+    usersNoPlatformSelected: 'اختر منصة نشطة أولاً لإدارة أعضائها.',
+    usersChoosePath: 'كيف تريد إضافة العضو؟',
+    usersLinkResult: 'الحساب الموجود',
+    usersMembershipsEmpty: 'لا توجد عضويات منصات بعد.',
+    usersOwnedPlatforms: 'منصات يملك حسابها الأساسي',
+    usersCannotDemoteOwner: 'انقل الحساب الأساسي قبل تغيير أو إزالة هذه العضوية.',
+    usersManageInvite: 'دعوة انضمام',
+    usersManageInviteSub: 'أدخل البريد ثم حدّد الدور والمدة والصلاحيات والمشاريع. يُرسل الرمز للمستلم لينضم عبر صفحة الحساب.',
+    usersManageInviteDays: 'مدة الدعوة',
+    usersManageInviteDay: '{n} يوم',
+    usersManageInviteCreated: 'تم إنشاء الدعوة. انسخ الرمز الآن؛ لن يظهر لاحقاً.',
+    usersManageInviteCode: 'رمز الانضمام',
+    usersManageInviteCopy: 'نسخ',
+    usersManageInviteCopied: 'تم النسخ',
+    usersManageInviteList: 'دعوات الانضمام',
+    usersManageInviteEmpty: 'لا توجد دعوات.',
+    usersManageInviteRevoke: 'إلغاء الدعوة',
+    usersManageInviteRevoked: 'أُلغيت الدعوة',
+    usersManageInviteActive: 'نشطة',
+    usersManageInviteUsed: 'مستخدمة',
+    usersManageInviteExpired: 'منتهية',
+    usersManageInviteUntil: 'حتى',
+    usersInviteRole: 'الدور',
+    usersInvitePermissions: 'الصلاحيات',
+    usersInviteProjects: 'المشاريع',
+    usersInviteProjectsAll: 'كل المنصة',
+    usersInviteProjectsSelected: 'مشاريع محددة',
+    usersInviteProjectsEmpty: 'لا توجد مشاريع في هذه المنصة.',
+    usersInviteProjectsHint: 'بدون اختيار تبقى الدعوة على مستوى المنصة بالكامل.',
+    usersInvitePermsHint: 'اترك الصلاحيات كما في الدور، أو عدّلها قبل الإرسال.',
+    usersInviteScopeProjects: 'مشاريع',
+    usersInviteEmail: 'البريد الإلكتروني',
+    usersInviteEmailPh: 'name@example.com',
+    usersInviteEmailHint: 'يُرسل رمز الانضمام لمرة واحدة إلى هذا البريد عبر SMTP المنصة.',
+    usersInviteEmailRequired: 'أدخل بريداً إلكترونياً صالحاً.',
+    usersInviteEmailSent: 'أُرسلت الدعوة إلى {email}.',
+    usersInviteEmailFailed: 'أُنشئت الدعوة لكن تعذّر إرسال البريد: {detail}. انسخ الرمز يدوياً.',
+    usersManageInviteCreate: 'إرسال الدعوة',
     workspace: 'مساحة العمل',
     workspacesAll: 'كل المساحات',
     workspaceSelectToCreate: 'اختر مساحة عمل قبل إضافة أصل',
@@ -895,6 +1215,12 @@ const STR = {
     deniedNoMembership: 'هذا الحساب لم يعد عضوًا فعّالًا في أي مساحة عمل.',
     deniedExpired: 'انتهت مدة الوصول إلى مساحة العمل هذه. اطلب كود وصول جديدًا من مدير القسم.',
     deniedRevoked: 'تم إلغاء وصولك إلى مساحة العمل هذه.',
+    deniedAccountSuspended: 'تم تعليق هذا الحساب، ولذلك لا يمكن تسجيل الدخول.',
+    deniedAccountMembershipSuspended: 'هذا الحساب معلّق في هذه المساحة، وتم منع الوصول إليه.',
+    deniedWorkspaceSuspended: 'هذه المساحة مقفلة، وتم منع الوصول إليها.',
+    deniedWorkspaceArchived: 'هذه المساحة مؤرشفة، وتم منع الوصول إليها.',
+    deniedReasonLabel: 'السبب',
+    deniedReasonUnavailable: 'لم يُسجل سبب التعليق.',
     deniedSignIn: 'الدخول بحساب آخر',
     deniedHelp: 'إذا كنت تعتقد أن هذا خطأ، تواصل مع مدير القسم.',
     templatesTitle: 'قوالب الرسائل',
@@ -940,6 +1266,34 @@ const STR = {
     joinSubmit: 'انضمام',
     joinRequired: 'أدخل معرّف مساحة العمل وكود الوصول.',
     joinSuccess: 'انضممت إلى {name}.',
+    joinClaimTitle: 'مراجعة الدعوة',
+    joinClaimWorking: 'جارٍ تحميل الدعوة…',
+    joinClaimNeedLogin: 'سجّل الدخول لإكمال الدعوة.',
+    joinClaimInvalid: 'رابط الدعوة غير صالح.',
+    joinClaimNotFound: 'الصفحة غير موجودة',
+    joinClaimNotFoundCode: 'خطأ 404',
+    joinClaimNotFoundBody: 'مسار الدعوة الذي طلبته غير موجود أو غير متاح لهذا الحساب.',
+    joinClaimNotFoundStatus: 'غير موجود',
+    joinClaimNotFoundFoot: 'Xeander · إدارة الثغرات',
+    joinClaimNotFoundStatusLink: 'حالة النظام',
+    joinClaimNotFoundSecurityLink: 'الأمان',
+    joinClaimNotFoundPrivacyLink: 'الخصوصية',
+    joinClaimHeading: 'الانضمام إلى {name}',
+    joinClaimInvitedBy: 'دعاك {name} للانضمام بدور {role}.',
+    joinClaimInvitedAnon: 'دُعيت للانضمام بدور {role}.',
+    joinClaimRole: 'الدور',
+    joinClaimTeam: 'أعضاء المنصة',
+    joinClaimInviter: 'الدعوة من',
+    joinClaimScope: 'النطاق',
+    joinClaimScopeAll: 'كل المنصة',
+    joinClaimScopeProjects: '{n} مشروع',
+    joinClaimExpires: 'تنتهي خلال {n} ساعة',
+    joinClaimExpiresSoon: 'تنتهي قريباً',
+    joinClaimAccept: 'قبول والانضمام',
+    joinClaimDecline: 'رفض',
+    joinClaimDeclined: 'لم تُقبل الدعوة. يمكنك إغلاق الصفحة.',
+    joinClaimAlready: 'حسابك عضو في هذه المنصة مسبقاً.',
+    joinClaimAccepting: 'جارٍ تفعيل الوصول…',
     workspaceUntil: 'حتى {date}',
     workspacesSub: 'اعزل الأصول والمستخدمين والبنية لكل مساحة عمل',
     workspaceCreate: 'إنشاء مساحة',
@@ -1000,6 +1354,10 @@ const STR = {
     userName: 'الاسم المعروض',
     userRole: 'الدور',
     userActive: 'نشط',
+    userSuspendReasonTitle: 'تعليق هذا الحساب المحلي',
+    userSuspendReasonHint: 'أدخل 3 أحرف على الأقل. يظهر هذا السبب عند منع صاحب الحساب من الدخول.',
+    userSuspendReasonLabel: 'سبب التعليق',
+    userSuspendReasonConfirm: 'تعليق الحساب',
     userActions: 'إجراءات',
     userAdd: 'إضافة مستخدم',
     userResetPw: 'كلمة مرور جديدة (8 أحرف فأكثر):',
@@ -1081,6 +1439,184 @@ const STR = {
     publishAction: 'نشر',
     unpublishAction: 'إيقاف النشر',
     integrationsTitle: 'التنبيهات الصادرة',
+    mailRelayTitle: 'المرحّل المستخدم',
+    policyAllowed: 'مسموح بالسياسة',
+    policyBlocked: 'محجوب بالسياسة',
+    policyChannelBlocked: 'هذه القناة محجوبة بسياسة القسم: لا يمكن الإضافة أو التعديل أو الحذف أو تدوير السرّ. تُدار من وحدة التحكم.',
+    integWebhookBack: 'Webhooks',
+    integNewWebhookTitle: 'قناة webhook جديدة',
+    integNewWebhookIntro: 'أرسل أحداث القسم والنتائج وتحديثات المزامنة إلى نقطة نهاية HTTPS.',
+    integWhSecName: 'اسم القناة',
+    integWhSecEndpoint: 'نقطة النهاية والتوقيع',
+    integWhSecretLabel: 'مفتاح التوقيع (HMAC-SHA256)',
+    integWhSecretPlaceholder: 'whsec_auto_generated_on_save',
+    integWhSecretHint: 'يُولَّد تلقائياً عند الحفظ ويُعرض مرة واحدة بعد الإنشاء. تُوقَّع الحمولات بـ HMAC-SHA256.',
+    integWhSelectAll: 'تحديد الكل',
+    integWhClearEvents: 'مسح',
+    integWhEventsEmptyNote: 'ترك كل الأحداث بلا تحديد يشترك في كل أحداث القسم.',
+    integWhSeverity: 'تصفية الشدة (الثغرات)',
+    integWhSeverityHint: 'تُطبَّق على أحداث الثغرات فقط. بلا تحديد تعني كل الشدات.',
+    integWhSummary: 'الملخص',
+    integWhSumEndpoint: 'نقطة النهاية',
+    integWhSumSigning: 'التوقيع',
+    integWhSumRetries: 'إعادة المحاولة',
+    integWhSigningAlgo: 'HMAC-SHA256',
+    integWhRetriesValue: '3 مرات متصاعدة',
+    sevCritical: 'حرجة',
+    sevHigh: 'عالية',
+    sevMedium: 'متوسطة',
+    sevLow: 'منخفضة',
+    whCreateAction: 'إنشاء الويب هوك',
+    whCreateUrlLabel: 'رابط الاستقبال',
+    enewAction: 'إنشاء اشتراك',
+    enewSave: 'حفظ الاشتراك',
+    enewSaveReady: 'جاهز للحفظ',
+    enewSteps: 'خطوات الإنشاء',
+    enewStepRecipients: 'المستلمون',
+    enewStepEvents: 'الأحداث',
+    enewStepReview: 'المراجعة',
+    enewRecipients: 'المستلمون',
+    enewRecipientsHint: 'من يستلم البريد، وبأي اسم يظهر في القائمة.',
+    enewNamePh: 'مثال: فريق العمليات',
+    enewNameHint: 'اسم يظهر في سجل التسليم.',
+    enewAddressHint: 'اكتب عنوانًا واضغط Enter أو «إضافة» — عنوان واحد في كل مرة.',
+    enewAddressPh: 'ops@example.com',
+    enewAddressAdd: 'إضافة',
+    enewRemoveRecipient: 'إزالة المستلم',
+    enewBadAddress: 'عنوان غير صالح:',
+    enewRecipientsCount: 'مستلم',
+    enewRecipientOne: 'مستلم',
+    tgCreateSteps: 'خطوات الإنشاء',
+    tgCreateDestination: 'الوجهة',
+    tgCreateDestinationHint: 'إلى أين تصل الرسائل، وأي بوت يرسلها.',
+    tgCreateDestinationPending: 'أكمل الاسم والمعرّفات والبوت',
+    tgCreateChatHint: 'اكتب معرّف المحادثة واضغط Enter — واحد في كل مرة.',
+    tgCreateCheckName: 'اسم واضح',
+    tgCreateCheckChats: 'معرّفات محادثات صالحة',
+    tgCreateCheckBot: 'بوت موثّق مختار',
+    tgChatResolving: 'جارٍ جلب الاسم…',
+    tgChatUnresolved: 'تعذّر الجلب',
+    tgSubscriptionNotFound: 'هذا الاشتراك غير موجود في هذا القسم.',
+    userNotFound: 'هذا الحساب غير موجود.',
+    usersPermissionsHint: 'ما يستطيع هذا الحساب فعله داخل المنصة.',
+    usersSearch: 'ابحث بالاسم أو اسم المستخدم',
+    usersCountLabel: 'أعضاء',
+    usersEmpty: 'لا يوجد أعضاء في هذه المنصة بعد. أضف أول عضو من الزر أعلاه.',
+    smtpCreateAction: 'إضافة خادم SMTP',
+    smtpSteps: 'خطوات إضافة الخادم',
+    smtpStepServer: 'الخادم',
+    smtpStepSender: 'المرسِل',
+    smtpServerHint: 'المضيف والمنفذ ونوع التشفير.',
+    smtpNamePh: 'مثال: خادم الشركة',
+    smtpNameHint: 'اسم يظهر في قائمة المرحّلات.',
+    smtpHostHint: 'اسم مضيف SMTP، بلا منفذ.',
+    smtpHostInvalid: 'اكتب اسم مضيف صالحًا مثل smtp.example.com',
+    smtpPort: 'المنفذ',
+    smtpSecurity: 'التشفير',
+    smtpStarttlsHint: 'اتصال يبدأ عاديًا ثم يُشفَّر.',
+    smtpTlsHint: 'اتصال مشفّر من البداية.',
+    smtpCheckAddress: 'مضيف صالح',
+    smtpCheckPort: 'منفذ صالح',
+    smtpCheckName: 'اسم للخادم',
+    smtpServerPending: 'أكمل الاسم والمضيف والمنفذ',
+    smtpSenderHint: 'من يظهر كمرسل، وبيانات الدخول إن تطلّبها الخادم.',
+    smtpFromHint: 'عنوان المرسل الذي يراه المستلم.',
+    smtpFromInvalid: 'عنوان بريد غير صالح.',
+    smtpUsername: 'اسم المستخدم',
+    smtpUsernameHint: 'اتركه فارغًا إن كان الخادم لا يطلب مصادقة.',
+    smtpPassword: 'كلمة المرور',
+    smtpPasswordHint: 'تُخزَّن مشفّرة ولا تُعرض مرة أخرى.',
+    smtpSenderPending: 'أكمل عنوان المرسل',
+    smtpReviewHint: 'هذا ما سيُضاف كمرحّل جديد.',
+    smtpExisting: 'يوجد {n} مرحّل مُسمّى حاليًا.',
+    smtpCreated: 'أُضيف الخادم.',
+    smtpDeleteConfirm: 'حذف هذا المرحّل؟ الاشتراكات التي تستخدمه تعود إلى المرحّل الافتراضي.',
+    smtpStepProtocol: 'الاتصال',
+    smtpProtocolHint: 'كيف يتصل الخادم: TLS مباشر، أو STARTTLS، أو بدون تشفير لمرحّل داخلي.',
+    smtpSecTls: 'TLS مباشر',
+    smtpSecStarttls: 'STARTTLS',
+    smtpSecPlain: 'بدون تشفير',
+    smtpPlainHint: 'للمرحّلات الداخلية فقط؛ البيانات تمرّ صريحة.',
+    smtpAuthLabel: 'المصادقة',
+    smtpAuthAuto: 'تلقائي',
+    smtpAuthNone: 'بلا مصادقة',
+    smtpStrictCert: 'التحقق من الشهادة',
+    smtpStrictCertHint: 'يرفض الشهادات غير الموثوقة.',
+    smtpAllowInvalid: 'السماح بشهادة غير موثوقة',
+    smtpAllowInvalidHint: 'تخفيض متعمّد؛ استخدمه فقط مع مرحّل تملكه.',
+    smtpTimeout: 'مهلة الاتصال (ms)',
+    smtpTimeoutHint: 'بين 1000 و120000؛ الافتراضي 10000.',
+    smtpCheckEncryption: 'تشفير مناسب',
+    smtpCheckAuth: 'مصادقة متسقة',
+    smtpCheckTimeout: 'مهلة صالحة',
+    smtpSceneSeal: 'مغلق من أول بايت',
+    smtpSceneSealHint: 'TLS مباشر: القناة مشفّرة قبل أي أمر.',
+    smtpSceneUpgrade: 'ترقية وسط الاتصال',
+    smtpSceneUpgradeHint: 'STARTTLS: يبدأ صريحًا ثم يُشفَّر قبل الإرسال.',
+    smtpSceneAuth: 'مفتاح المرحّل',
+    smtpSceneAuthHint: 'المصادقة تحدّد كيف يُقدَّم المفتاح للخادم.',
+    usersRoleDefaultNote: 'ترك كل الصلاحيات فارغة يعني صلاحيات الدور الافتراضية.',
+    usersSelfLockNote: 'لا يمكنك تغيير دورك أو تعطيل حسابك من هنا.',
+    enewRecipientsPending: 'أكمل الاسم والعناوين',
+    enewRelayLabel: 'المرحّل',
+    enewRelayDefaultHint: 'المرحّل المُختار تلقائيًا لهذا القسم.',
+    enewCheckAddresses: 'عناوين بريد صالحة',
+    enewCheckRelay: 'مرحّل محدّد للإرسال',
+    enewCheckDelivery: 'جاهز للإرسال',
+    enewEventsHint: 'اختر ما يجب أن يصل إلى هؤلاء المستلمين.',
+    enewEventsNote: 'بدون حدث مختار لا يُرسل شيء؛ الرسائل الاختبارية تصل دائمًا.',
+    enewReviewHint: 'هذا ما سيُنشأ.',
+    whCreateCheckPublic: 'عنوان عام قابل للوصول',
+    whCreateCheckTls: 'اتصال مشفّر بـ HTTPS',
+    whCreateCheckSignature: 'إرسال موقّع بمفتاحك',
+    whUrlMalformed: 'اكتب رابطًا كاملًا مثل https://receiver.example/hook',
+    whUrlProtocol: 'البروتوكول يجب أن يكون http أو https',
+    whUrlCredentials: 'لا تضع اسم مستخدم أو كلمة مرور داخل الرابط',
+    whUrlPrivate: 'هذا عنوان داخلي (loopback أو شبكة خاصة) — الخادم يرفضه، استخدم عنوانًا عامًا.',
+    whUrlInsecure: 'HTTP غير مشفّر؛ يعمل لكن الأفضل HTTPS.',
+    whCreateSteps: 'خطوات الإنشاء',
+    whCreateStepEndpoint: 'الوجهة',
+    whCreateStepEvents: 'الأحداث',
+    whCreateStepReview: 'المراجعة',
+    whCreateWaiting: 'بانتظار الخطوة السابقة',
+    whCreateEndpoint: 'الوجهة',
+    whCreateEndpointHint: 'إلى أين يُرسل الحدث، وبأي اسم يظهر في القائمة.',
+    whCreateNamePh: 'مثال: وكيل الخادمات',
+    whCreateNameHint: 'اسم يظهر في سجل التسليم.',
+    whCreateUrlHint: 'رابط HTTPS يستقبل الطلب الموقّع.',
+    whCreateEvents: 'الأحداث',
+    whCreateEventsHint: 'اختر ما يجب أن يصل إلى هذا الرابط. بلا اختيار لا يُرسل شيء.',
+    whCreateSelected: 'محدد',
+    whCreateAllEventsNote: 'ترك كل الأحداث فارغة يعني اشتراكًا بكل شيء — لكن الصفحة تطلب اختيارًا صريحًا حتى لا يُشغّل أحد استقبالًا بلا قصد.',
+    whCreateEndpointDone: 'الاسم والرابط صالحان',
+    whCreateEndpointPending: 'أكمل الاسم والرابط',
+    whCreateEventsPending: 'اختر حدثًا واحدًا على الأقل',
+    whCreateReviewReady: 'جاهز للإنشاء',
+    whCreateReviewPending: 'ينتظر الوجهة والأحداث',
+    whCreateReview: 'المراجعة',
+    whCreateReviewHint: 'هذا ما سيُنشأ، والسرّ يظهر مرة واحدة بعد الحفظ.',
+    whCreateSecretNote: 'بعد الإنشاء يظهر المفتاح السرّي مرة واحدة فقط؛ احفظه في جهة الاستقبال.',
+    whCreateNeedEvent: 'اختر حدثًا واحدًا على الأقل.',
+    policyFromDepartment: 'مضبوطة لهذا القسم',
+    policyFromDefault: 'الافتراضي',
+    policyUnknown: 'السياسة غير متاحة',
+    mailRelayDepartment: 'مرحّل القسم',
+    mailRelayPlatform: 'مرحّل المنصة',
+    mailRelayServer: 'مرحّل مُسمّى',
+    mailRelayNone: 'لا يوجد مرحّل مهيّأ',
+    mailTestOnlyNote: 'المرحّلات وخوادم SMTP تُدار من وحدة التحكم؛ الاشتراكات تُدار من هنا.',
+    mailServersNote: 'الخادم المُسمّى يُستخدم عندما يُختار صراحةً في الاشتراك.',
+    mailDeliveredNote: '{rate} من {total} تسليمًا',
+    integChannelsTitle: 'قنوات هذا القسم',
+    integChannelsSub: 'ثلاث قنوات خارجية. لكل واحدة اشتراكاتها وسجلها ومفتاحها.',
+    integStatusUnknown: 'الحالة غير متاحة',
+    integSmtpReadyShort: 'المرحّل جاهز',
+    integSmtpMissingShort: 'لا يوجد مرحّل',
+    whPanelActive: 'نشط',
+    tgSubsShort: 'اشتراكات',
+    tgBotsShort: 'بوتات',
+    tgBotsOne: 'بوت',
+    whNoSubs: 'لا اشتراكات',
     integrationsSub: 'قنوات هذا القسم: بريد، Webhook وTelegram. القنوات العامة تبقى للمنصة فقط.',
     integConsoleOnlyTitle: 'حدود القنوات',
     integConsoleOnlyBody: 'عرض القنوات متاح لك. الإدارة تحتاج صلاحية integrations:manage (مدير القسم).',
@@ -1172,6 +1708,7 @@ const STR = {
     tgMenuTemplates: 'القوالب',
     tgMenuTemplatesDesc: 'استعرض عقود الأحداث المتاحة للإرسال.',
     tgMenuSubscriptions: 'الاشتراكات',
+    tgSubscriptionOne: 'اشتراك',
     tgMenuSubscriptionsDesc: 'أدر المحادثات وقواعد الاشتراك.',
     tgMenuAddBot: 'إضافة Bot جديد',
     tgMenuAddBotDesc: 'أنشئ قناة Telegram جديدة واربطها بالمحادثات.',
@@ -1191,6 +1728,12 @@ const STR = {
     tgMetricAwaiting: 'بانتظار المعالجة',
     tgMetricAttention: 'تحتاج إلى مراجعة',
     tgTemplatesEyebrow: 'عقود الأحداث',
+    tgTemplateSource: 'النص المصدر (MarkdownV2)',
+    tgSendSamples: 'إرسال النماذج',
+    tgSamplesQueued: 'تم إرسال {n} نموذجًا إلى المحادثة.',
+    tgSamplesNeedActive: 'لا يوجد اشتراك نشط لإرسال النماذج إليه.',
+    tgTemplatesHint: 'كل حدث له شكل رسالة. المعاينة كما تُقرأ في المحادثة؛ التنسيق يُطبَّق عند الإرسال.',
+    tgTemplatesEmpty: 'لا توجد قوالب.',
     tgTemplatesDesc: 'الأحداث التي يمكن توجيهها إلى محادثات Telegram.',
     tgEventsCount: 'أحداث',
     tgMessageTemplates: 'قوالب رسائل Telegram',
@@ -1214,11 +1757,30 @@ const STR = {
     tgFlowBot: 'Telegram Bot API',
     tgFlowChat: 'المحادثة المستهدفة',
     integWebhookManager: 'إدارة Webhook',
+    integrationsKicker: 'التكاملات',
+    whSubscriptions: 'الاشتراكات',
+    whEditShort: 'تعديل',
+    whTestShort: 'اختبار',
+    whLogShort: 'السجل',
+    whSecretShort: 'السر',
+    whTestHint: 'يرسل حمولة تجريبية الآن',
+    whDeliveryLog: 'سجل التسليم',
+    whDeliveries: 'عمليات التسليم',
+    whNoDeliveries: 'لم يحدث تسليم بعد. يمتلئ هذا السجل عند وقوع حدث مشترك به.',
+    whEmptyTitle: 'لا توجد نقاط نهاية بعد',
+    whEmptyLead: 'الويب هوك يدفع الأحداث إلى نظامك أنت: عند اكتشاف ثغرة جديدة أو تغيّر حالة أصل، يرسل CVEM طلب POST موقّعًا إلى رابطك.',
+    whStep1Title: 'جهّز المستقبِل',
+    whStep1Body: 'رابط HTTPS يقبل POST ويردّ 2xx بسرعة قبل أن يعالج الحمولة.',
+    whStep2Title: 'اختر الأحداث',
+    whStep2Body: 'كل اشتراك يحدد الأحداث التي يريدها، أو كلها. الأحداث غير المطلوبة لا تُرسل.',
+    whStep3Title: 'تحقّق من التوقيع',
+    whStep3Body: 'الترويسة x-cvem-signature تحمل طابعًا زمنيًا وتوقيع HMAC-SHA256 على الطابع والحمولة الخام. ارفض أي طلب خارج نافذة الزمن أو لا يطابق توقيعه.',
+    whSignNote: 'لكل اشتراك سرّ خاص يمكن تدويره من عمود الإجراءات دون إنشاء اشتراك جديد.',
     integEmailManager: 'إدارة البريد الإلكتروني',
     integWebhookHint: 'أضف نقاط نهاية موقعة، ثم اختبرها وراجع كل محاولة تسليم.',
     integEmailHint: 'أدر مجموعات المستلمين واختبر إرسال البريد عبر SMTP.',
     integAddWebhook: 'إضافة Webhook',
-    integAddEmail: 'إضافة مجموعة بريد',
+    integAddEmail: 'إضافة اشتراك',
     integEditWebhook: 'تعديل Webhook',
     integEditEmail: 'تعديل مجموعة البريد',
     integEvents: 'الأحداث',
@@ -1361,6 +1923,34 @@ const STR = {
     setIntegrations: 'التكاملات',
     setPlatform: 'المنصة',
     setIdentity: 'الهوية',
+    profileTitle: 'ملفي',
+    profileSub: 'اسمك ووسائل الاتصال ووظيفتك. الدور واسم المستخدم يُداران من الإدارة.',
+    profileName: 'الاسم',
+    profileJob: 'المسمى الوظيفي',
+    profileJobHint: 'أو الرقم الوظيفي إن كان هذا ما تعرفه.',
+    profileEmail: 'البريد الإلكتروني',
+    profilePhone: 'رقم الهاتف',
+    profileDepartment: 'القسم',
+    profileEdit: 'تعديل',
+    profileEmpty: 'لم يُضبط',
+    profileRole: 'الدور',
+    profileUsername: 'اسم المستخدم',
+    profileReadonlyHint: 'لا يمكن تعديله من هنا.',
+    profileSave: 'حفظ الملف',
+    profileSaving: 'جارٍ الحفظ…',
+    profileSaved: 'تم حفظ ملفك.',
+    profileFailed: 'تعذّر حفظ الملف.',
+    photoAdd: 'إضافة صورة',
+    photoMenu: 'صورة الحساب — خيارات',
+    photoClickHint: 'اضغط الصورة لإضافة صورة أو تغييرها أو إزالتها.',
+    photoChange: 'تغيير الصورة',
+    photoRemove: 'إزالة',
+    photoHint: 'PNG أو JPEG، تُصغَّر تلقائيًا إلى 256 بكسل.',
+    photoSaved: 'تم تحديث صورتك.',
+    photoRemoved: 'أُزيلت الصورة.',
+    photoFailed: 'تعذّر تحديث الصورة.',
+    photoTooLarge: 'الصورة كبيرة جدًا حتى بعد التصغير.',
+    photoUnreadable: 'تعذّرت قراءة ملف الصورة.',
     setIdentitySub: 'الحساب الذي دخلت به.',
     setDepartments: 'مساحات العمل',
     setDepartmentsSub: 'أين يعمل هذا الحساب وإلى متى.',
@@ -1400,6 +1990,16 @@ const STR = {
     settingsAiConfigured: 'مفتاح DeepSeek مهيّأ — التحليل الذكي مفعّل.',
     settingsAiNotConfigured: 'غير مهيّأ — أضف DEEPSEEK_API_KEY لتشغيل التحليل الذكي.',
     settingsDeptIdentity: 'هوية القسم',
+    setPacksetPackage: 'الباقة',
+    setDeptName: 'اسم مساحة العمل',
+    setDeptOwner: 'المالك',
+    setDeptStart: 'تاريخ البداية',
+    setDeptEnd: 'تاريخ الانتهاء',
+    setPackage: 'Package',
+    setDeptName: 'اسم مساحة العمل',
+    setDeptOwner: 'المالك',
+    setDeptStart: 'تاريخ البداية',
+    setDeptEnd: 'تاريخ الانتهاء',
     settingsDeptIdentitySub: 'شعار القسم يظهر في اللوحة المركزية وبطاقات الأقسام.',
     deptLogoChange: 'تغيير الشعار',
     deptLogoRemove: 'إزالة الشعار',
@@ -1422,6 +2022,7 @@ const STR = {
     settingsMfaPassword: 'كلمة المرور الحالية',
     settingsMfaStart: 'بدء الإعداد',
     settingsMfaScan: 'امسح رمز QR بتطبيق المصادقة.',
+    setPasswordLastChanged: 'آخر تغيير لكلمة المرور',
     settingsMfaConfirm: 'تأكيد وتفعيل',
     settingsMfaDisable: 'تعطيل المصادقة الثنائية',
     settingsMfaDisableDesc: 'يتطلب كلمة المرور الحالية ورمزاً صالحاً.',
@@ -1431,6 +2032,46 @@ const STR = {
     settingsMfaEnabledToast: 'تم تفعيل المصادقة الثنائية.',
     settingsMfaDisabledToast: 'تم تعطيل المصادقة الثنائية.',
     settingsMfaCodesStored: 'حفظت الرموز',
+    setPasskeyTitle: 'مفاتيح المرور',
+    setPasskeyDesc: 'ادخل بالبصمة أو بوجهك أو برمز الجهاز بدل كلمة المرور. المفتاح يبقى على جهازك، ونحفظ نحن المفتاح العام فقط.',
+    setPasskeyAdd: 'إضافة مفتاح مرور',
+    setPasskeyEmpty: 'لا يوجد مفتاح مرور بعد.',
+    setPasskeyDevice: 'مفتاح على هذا الجهاز',
+    setPasskeySynced: 'مفتاح متزامن',
+    setPasskeyPassword: 'كلمة المرور الحالية',
+    setPasskeyLabel: 'اسم الجهاز',
+    setPasskeyLabelHint: 'مثال: حاسوب العمل — بصمة',
+    setPasskeyRegister: 'تسجيل المفتاح',
+    setPasskeyCancel: 'إلغاء',
+    setPasskeyAdded: 'تم تسجيل مفتاح المرور.',
+    setPasskeyRemoved: 'تم حذف مفتاح المرور.',
+    setPasskeyRemove: 'حذف',
+    setPasskeyRemoveConfirm: 'حذف مفتاح المرور هذا؟ لن يعمل بعد الآن على هذا الحساب.',
+    setPasskeyCreated: 'أُضيف',
+    setPasskeyLastUsed: 'آخر استخدام',
+    setPasskeyNever: 'لم يُستخدم بعد',
+    setPasskeyUnsupported: 'هذا المتصفح لا يدعم مفاتيح المرور. استخدم Chrome أو Edge أو Safari حديثاً.',
+    setPasskeyFailed: 'تعذر إكمال العملية.',
+    loginPasskeyOr: 'أو',
+    loginPasskeyBtn: 'الدخول بمفتاح المرور',
+    loginPasskeyHint: 'بصمة الإصبع، أو الوجه، أو رمز الجهاز.',
+    loginPasskeyCancelled: 'أُلغي طلب مفتاح المرور أو انتهت مهلته.',
+    loginPasskeyNone: 'لا يوجد مفتاح مرور مسجّل لهذا الموقع على هذا الجهاز.',
+    loginPasskeyFailed: 'تعذر الدخول بمفتاح المرور.',
+    loginAuthTop: 'إدارة الثغرات',
+    loginIdentityKicker: 'إدارة الثغرات',
+    loginIdentityTagline: 'إدارة الثغرات و CVE',
+    loginPillarTriage: 'فرز الثغرات',
+    loginPillarExposure: 'تقييم التعرّض',
+    loginPillarAudit: 'سجل تدقيق',
+    loginFootLeft: 'Xeander · إدارة الثغرات',
+    loginFootRight: 'Passkeys · TOTP',
+    loginFootSources: 'NVD 2.0 · Red Hat Security Data',
+    loginFootTrust: 'CVE · CVSS',
+    loginForgot: 'نسيت كلمة المرور؟',
+    loginForgotNote: 'إعادة تعيين كلمة المرور تصدر من مسؤول مساحتك.',
+    loginShowPassword: 'إظهار كلمة المرور',
+    loginHidePassword: 'إخفاء كلمة المرور',
     open: 'فتح',
     connecting: 'جارٍ الاتصال…',
     connected: 'متصل — كل الأنظمة تعمل',
@@ -1587,6 +2228,30 @@ const STR = {
     assetsTitle: 'الأصول',
     assetsSub: 'سجّل أنظمتك وسيطابقها النظام تلقائياً مع قاعدة الثغرات',
     addAsset: 'إضافة أصل جديد',
+    assetNameHint: 'أي اسم تتعرّف عليه لاحقًا، مثل «المتجر الرئيسي».',
+    assetIdentity: 'هوية الأصل',
+    assetSummary: 'الملخص',
+    assetImportTitle: 'استيراد من Excel',
+    assetImportHint: 'نزّل القالب، املأ صفًا لكل أصل، ثم ارفع الملف. الصفوف غير الصالحة تُرفض وحدها ولا توقف الباقي. الصفوف التي تحمل رابطًا تحتاج وقتًا أطول لأن كشف التقنيات يعمل عليها.',
+    assetTemplate: 'تنزيل القالب',
+    assetImportChoose: 'اختر ملف Excel أو اسحبه هنا',
+    assetImportRun: 'استيراد الصفوف',
+    assetImportPreview: 'معاينة {count} صفًا',
+    assetImportInvalid: '{count} صفًا يحتاج تصحيحًا',
+    assetImportProgress: 'جارٍ الاستيراد {done} من {total}',
+    assetImportDone: 'النتيجة: {created} أُنشئ، {failed} فشل',
+    assetImportEmpty: 'الملف لا يحوي صفوفًا قابلة للقراءة.',
+    assetImportUnreadable: 'تعذّرت قراءة الملف. استخدم قالب CVEM أو ملف xlsx صالحًا.',
+    assetRowNoName: 'الاسم مطلوب',
+    assetRowCreated: 'أُنشئ',
+    assetPlacement: 'الموضع',
+    assetNoPlacement: 'بدون موضع',
+    assetNextTitle: 'ما يحدث بعد الإضافة',
+    assetNext1: 'يُشغَّل كشف التقنيات على الرابط.',
+    assetNext2: 'تُطابَق الإصدارات المكتشفة مع التحذيرات.',
+    assetNext3: 'يظهر الأصل في الجرد مع نتائجه.',
+    assetIpHint: 'قيمة جرد تقدّمها أنت؛ لا يتحقق CVEM منها تلقائيًا.',
+    assetPlacementHint: 'اختياري: ضع الأصل تحت خدمة أو مهمة ليرث موقعه في البنية.',
     name: 'الاسم',
     version: 'الإصدار',
     criticality: 'الأهمية',
@@ -1674,6 +2339,10 @@ const STR = {
     assetTechMore: 'تقنيات إضافية',
     assetVendorProduct: 'المورّد / المنتج',
     assetIpAddress: 'عنوان IP',
+    assetIpEdit: 'تعديل عنوان IP',
+    assetIpSaved: 'تم حفظ عنوان IP.',
+    assetIpInvalid: 'أدخل عنوان IPv4 أو IPv6 صحيحًا.',
+    assetIpEmpty: 'غير محدد',
     assetHistoryEmpty: 'لا يتوفر سجل نشاط لهذا الأصل حتى الآن.',
     assetReportsHint: 'تُدار التقارير من مركز التقارير.',
     assetViewReports: 'فتح مركز التقارير',
@@ -2063,6 +2732,8 @@ const STR = {
     topoContent: 'النص',
     topoTextPlaceholder: 'اكتب محتوى العنصر…',
     topoFit: 'ملاءمة المحتوى',
+    topoAutoLayout: 'ترتيب هرمي',
+    topoLayoutApplied: 'تم ترتيب اللوحة هرمياً',
     topoGrid: 'إظهار الشبكة',
     topoSelectTool: 'تحديد وتحريك',
     topoConnectTool: 'رسم اتصال',
@@ -2158,6 +2829,22 @@ const STR = {
     structureTitle: 'إدارة الهيكل',
     structureSub: 'كل عملية مستقلة: إضافة، إعادة تسمية، نقل، ترتيب، حذف',
     containersTitle: 'الحاويات',
+    containerNotFound: 'الحاوية غير موجودة',
+    containerNotFoundSub: 'ربما حُذفت، أو أن الرابط يشير إلى حاوية في قسم آخر.',
+    backToContainers: 'العودة إلى الحاويات',
+    containerSub: 'حاوية رئيسية وخدماتها وأصولها.',
+    cdFindingsTitle: 'النتائج على أصول هذه الحاوية',
+    cdNoFindings: 'لا نتائج مسجّلة على أصول هذه الحاوية.',
+    cdNoTasks: 'لا مهام داخل هذه الخدمة.',
+    cdOpenService: 'فتح الخدمة',
+    taskNotFound: 'المهمة غير موجودة',
+    assetIp: 'عنوان IP',
+    assetStatus: 'الحالة',
+    statusHealthy: 'يعمل',
+    statusDown: 'متوقف',
+    statusUnknown: 'غير معروف',
+    statusNoUrl: 'لا يوجد رابط لفحصه.',
+    taskNotFoundSub: 'ربما حُذفت، أو أن الرابط يشير إلى مهمة في قسم آخر.',
     navContainers: 'الحاويات',
     contSub: 'إنشاء وإدارة الحاويات الرئيسية وخدماتها',
     contServices: 'الخدمات',
@@ -2237,6 +2924,10 @@ const STR = {
     expTopAssets: 'أعلى الأصول تعرضاً',
     expTopVulns: 'أخطر الثغرات',
     expTrend: 'الاتجاه',
+    expAny: 'أي تصنيف',
+    expSort: 'الترتيب',
+    expReset: 'إزالة عوامل التصفية',
+    expTrendEmpty: 'لا نتائج جديدة في هذه المدة، فلا شيء لرسمه.',
     expAllFindings: 'كل النتائج',
     expNoFindings: 'لا توجد نتائج مطابقة',
     expConfirmedOnly: 'المؤكدة فقط',
@@ -2263,7 +2954,6 @@ const STR = {
     expPerAsset: 'متوسط العبء لكل أصل',
     repTitle: 'التقارير',
     repSub: 'أنشئ مستنداً صادراً من بيانات هذا المشروع.',
-    repKicker: 'مستندات صادرة',
     repKindSections: '{count} أقسام',
     repArchiveTitle: 'التقارير الصادرة',
     repArchiveSub: 'كل ملف أُصدر محفوظ ببايتاته وبصمة SHA-256؛ التنزيل يقرأ النسخة المحفوظة لا يُعيد توليدها.',
@@ -2274,6 +2964,20 @@ const STR = {
     repArchiveDownload: 'تنزيل',
     repArchiveIssued: 'أُصدر',
     repArchiveBy: 'بواسطة',
+    repArchiveEmptyHint: 'كل تقرير تصدره يظهر هنا بملفه وبصمته، ويمكن تنزيل النسخة المحفوظة نفسها في أي وقت.',
+    repArchiveFilterLegend: 'تصفية حسب الصيغة',
+    repArchiveAll: 'الكل',
+    repArchiveCopy: 'نسخ',
+    repArchiveCopied: 'نُسخت البصمة',
+    repArchiveCopyFailed: 'تعذّر نسخ البصمة',
+    repArchiveDownloading: 'جارٍ التنزيل…',
+    repArchiveSummary: '{count} ملفاً · {size}',
+    repArchiveLastIssued: 'آخر إصدار {when}',
+    repArchiveRetry: 'إعادة المحاولة',
+    repArchiveToday: 'اليوم',
+    repArchiveYesterday: 'أمس',
+    repArchiveNoMatch: 'لا ملفات بهذه الصيغة.',
+    repArchiveShowAll: 'عرض كل الملفات ({count})',
     docTitle: 'المستندات',
     docSub: 'ملفات المشروع الرسمية: عقود وأدلة وسياسات ومخرجات',
     docAdd: 'رفع مستند',
@@ -2351,6 +3055,21 @@ const STR = {
     uiCloseMenu: 'Close navigation',
     uiDashSub: 'See what needs your attention. Know where to start.',
     uiSecurity: 'Vulnerability management',
+    uiCollapseSidebar: 'Collapse',
+    uiPin: 'Pin',
+    uiPinHint: 'Keep the sidebar open',
+    uiAutoHide: 'Auto-hide',
+    uiAutoHideHint: 'Hide the sidebar when the pointer leaves',
+    uiClose: 'Close',
+    wsPanelTitle: 'New workspace',
+    joinHint: 'Ask the department manager for its identifier and access code, then enter them here.',
+    wsQuotaNote: 'Free plan: {used} of {limit} workspace used.',
+    wsLimitReached: 'Your free workspace is already in use. Join an existing workspace below, or upgrade the one you own.',
+    uiThemeInk: 'Ink',
+    uiThemeRail: 'Rail',
+    appearance: 'Appearance',
+    appearanceDesc: 'Sidebar and colour treatment.',
+    workspacesAllSub: 'No acting department',
     uiNext: 'Your next step',
     uiStep1: 'Add an asset',
     uiStep1Sub: 'Start with a website name and URL.',
@@ -2367,6 +3086,33 @@ const STR = {
     uiRiskSub: 'Start with your highest-risk assets.',
     dashSecurityOverview: 'Security operations',
     dashAtRiskLead: 'Assets needing review',
+    dashExposureTitle: 'Exposure',
+    dashProjectsStatus: 'Projects status',
+    dashMailStatus: 'Mail status',
+    dashReportsWeek: 'Reports this week',
+    dashProjectsActive: 'active projects',
+    dashProjectsArchived: 'archived',
+    dashNoProjects: 'No projects yet',
+    dashMailReady: 'Mail relay is ready',
+    dashMailOff: 'Mail relay is not configured',
+    dashMailDelivered: 'Delivered',
+    dashMailPending: 'Pending',
+    dashMailFailed: 'Failed',
+    dashMailPlatform: 'Mail delivery is managed by the platform administrator.',
+    dashReportsIssued: 'reports issued this week',
+    dashReportsLast: 'last issued',
+    dashReportsNone: 'No report issued yet',
+    dashSeverityTitle: 'Findings by severity',
+    dashStatusTitle: 'Findings by status',
+    dashAssetsTitle: 'Assets needing attention',
+    dashFreshnessTitle: 'Intelligence freshness',
+    dashOfAssets: 'of',
+    dashAtRiskShort: 'need review',
+    dashNoFindings: 'No findings yet',
+    dashStatusOpen: 'Open',
+    dashStatusTriaged: 'Triaged',
+    dashStatusClosed: 'Closed',
+    dashAdvisories: 'advisories in the corpus',
     dashMonitoredBasis: 'of registered assets',
     dashRiskDistribution: 'Severity across assets',
     dashAssetsRequiringAction: 'Highest-priority assets',
@@ -2508,7 +3254,7 @@ const STR = {
     navExposure: 'Exposure Response',
     navSection: 'Main menu',
     sidebarToggle: 'Toggle sidebar',
-    loginTitle: 'Sign in',
+    loginTitle: 'Sign in to workspace',
     loginSub: 'Sign in to access the vulnerability management platform',
     loginUser: 'Username',
     loginPass: 'Password',
@@ -2521,7 +3267,7 @@ const STR = {
     signupName: 'Your name',
     signupEmail: 'Work email',
     signupUser: 'Username',
-    signupPass: 'Password (10+ characters)',
+    signupPass: 'Password',
     signupWorkspace: 'Workspace name',
     signupBtn: 'Create account',
     signupWorking: 'Creating your account…',
@@ -2535,16 +3281,76 @@ const STR = {
     signupVerifyGo: 'Continue to sign in',
     signupVerifyMissing: 'This link has no verification token.',
     signupVerifyErr: 'This verification link is invalid or has expired.',
-    signupStepPersonal: 'Personal details',
-    signupStepAccount: 'Account',
-    signupStepBusiness: 'Business & plan',
+    signupStepPersonal: 'Create your account',
+    signupStepAccount: 'Organization',
+    signupStepBusiness: 'Assets to monitor',
+    signupSubPersonal: 'Your name, your email and a password you keep.',
+    signupSubAccount: 'Where the organization operates and what it does.',
+    signupSubBusiness: 'What we should expect to monitor, and whether you are allowed to.',
+    signupFullName: 'Full name',
+    signupPassConfirm: 'Confirm password',
+    signupPassHint: 'At least 10 characters.',
+    signupEmailVerifyNote: 'We email a verification link before the account is created.',
+    signupTerms: 'I agree to the terms of use and the privacy policy.',
+    signupTermsRequired: 'Accept the terms of use and the privacy policy to continue.',
+    signupPassShort: 'Use at least 10 characters for the password.',
+    signupPassMismatch: 'The two passwords do not match.',
+    signupAssetTypesRequired: 'Select at least one asset type.',
+    signupOwnershipRequired: 'Say whether the assets are registered to the organization.',
+    signupAuthorizationRequired: 'Say whether you are authorized to monitor them.',
+    signupCountry: 'Country',
+    signupCity: 'City (optional)',
+    signupIndustry: 'Organization type',
+    signupChoose: 'Select…',
+    signupAssetCount: 'Approximate number of assets',
+    signupAssetTypes: 'Asset types',
+    signupAssetTypesHint: 'Select every type that applies.',
+    signupOwnership: 'Are the assets registered to the organization?',
+    signupOwnershipHint: 'Registration is not authorization; answer what you know.',
+    signupAuthorization: 'Are you authorized to monitor them?',
+    signupAuthorizationHint: 'Monitoring starts after the request is reviewed, never automatically.',
+    signupUsername: 'Username',
+    signupType_domains: 'Websites and domains',
+    signupType_ips: 'IP addresses',
+    signupType_apps: 'Applications',
+    signupType_repos: 'Code repositories',
+    signupType_cloud: 'Cloud services',
+    'signupCount_1-10': '1 - 10',
+    'signupCount_11-50': '11 - 50',
+    'signupCount_51-200': '51 - 200',
+    'signupCount_201-1000': '201 - 1000',
+    'signupCount_1000+': 'More than 1000',
+    signupOwn_all: 'Yes, all of them',
+    signupOwn_some: 'Some of them',
+    signupOwn_none: 'No',
+    signupOwn_unsure: 'Not sure',
+    signupAuth_authorized: 'Yes, I am authorized',
+    signupAuth_needs_confirmation: 'I need my authority confirmed',
+    signupIndustry_technology: 'Technology',
+    signupIndustry_finance: 'Financial services',
+    signupIndustry_healthcare: 'Healthcare',
+    signupIndustry_government: 'Government',
+    signupIndustry_education: 'Education',
+    signupIndustry_manufacturing: 'Manufacturing',
+    signupIndustry_retail: 'Retail',
+    signupIndustry_energy: 'Energy',
+    signupIndustry_telecom: 'Telecommunications',
+    signupIndustry_services: 'Professional services',
+    signupIndustry_other: 'Other',
     signupFirstName: 'First name',
     signupLastName: 'Last name',
     signupBirth: 'Date of birth',
     signupNationality: 'Nationality',
     signupAddress: 'Home address',
     signupPhone: 'Phone number',
-    signupBusinessName: 'Business name',
+    signupPhoneCode: 'Country calling code',
+    signupEmailInvalid: 'Enter a valid email address.',
+    signupEmailOk: 'Email looks valid.',
+    signupPhoneChars: 'Use digits only (spaces and dashes are fine).',
+    signupPhoneShort: 'That number is too short.',
+    signupPhoneLong: 'That number is longer than the international limit.',
+    signupPhoneOk: 'Number looks valid:',
+    signupBusinessName: 'Organization name',
     signupBusinessAddress: 'Business address',
     signupBusinessWebsite: 'Website',
     signupBusinessPhone: 'Business phone',
@@ -2563,6 +3369,8 @@ const STR = {
     wsEmpty: 'You do not belong to a workspace yet. Create one to get started.',
     wsCreated: 'Workspace created.',
     accountHomeTitle: 'Your workspaces',
+    accContinue: 'Continue to {name}',
+    wsOpening: 'Opening {name}',
     accountHomeSub: 'Choose a workspace to open it, or create a new one.',
     loginMfaTitle: 'Additional verification',
     loginMfaSub: 'Enter the six-digit code from your authenticator app or a recovery code.',
@@ -2596,8 +3404,8 @@ const STR = {
     roleManager: 'Department admin',
     roleAuditor: 'Auditor',
     readOnly: 'Read only',
-    usersTitle: 'User management',
-    usersSub: 'Create accounts with explicit permissions and asset scope',
+    usersTitle: 'Platform members',
+    usersSub: 'Accounts that belong to this platform. Every platform has one primary account.',
     projectsTitle: 'Projects',
     projTab_overview: 'Overview',
     projTab_owners: 'Owners',
@@ -2636,6 +3444,38 @@ const STR = {
     agendaNextTitle: 'Next up',
     agendaNextSub: 'Closest due date first',
     agendaNextEmpty: 'No upcoming work is scheduled.',
+    agendaLeadTitle: 'Next move',
+    agendaLeadClear: 'Nothing is open',
+    agendaLeadClearSub: 'Every item on the agenda is closed. Add one when new work starts.',
+    agendaOpenItem: 'Open item',
+    agendaClosedOf: '{done} of {total} closed',
+    agendaQueueTitle: 'Work queue',
+    agendaQueueSub: 'grouped by when it comes due',
+    agendaFilterLabel: 'Filter the work queue',
+    agendaBucket_overdue: 'Overdue',
+    agendaBucket_week: 'Due within seven days',
+    agendaBucket_later: 'Later',
+    agendaBucket_unscheduled: 'No date',
+    agendaBucket_closed: 'Closed',
+    agendaDueToday: 'Due today',
+    agendaDueInOne: 'Due tomorrow',
+    agendaDueIn: 'Due in {count} days',
+    agendaOverdueOne: 'Overdue by one day',
+    agendaOverdueBy: 'Overdue by {count} days',
+    agendaWasDue: 'Was due {date}',
+    agendaUpcomingTitle: 'Upcoming events',
+    agendaUpcomingSub: 'The next dates on this project, in order.',
+    agendaUpcomingEmpty: 'No upcoming dated events.',
+    agendaUpcomingPrev: 'Nearer',
+    agendaUpcomingNext: 'Later',
+    agendaCalTitle: 'Calendar',
+    agendaCalSub: 'Dated items, month by month',
+    agendaCalPrev: 'Previous month',
+    agendaCalNext: 'Next month',
+    agendaCalToday: 'This month',
+    agendaCalEmpty: 'No dated items this month.',
+    agendaCalCount: '{count} dated items',
+    agendaNoDateShort: 'No date',
     agendaAllTitle: 'All items',
     agendaEmptyTitle: 'The agenda is empty',
     agendaEmptyHint: 'Add a milestone, task, meeting or remediation follow-up so its date appears here.',
@@ -2854,12 +3694,29 @@ const STR = {
     projKpiRemediation: 'Remediation progress',
     projKpiOpenFindings: 'open',
     projNotTracked: 'not tracked yet',
+    projRiskLead: 'Security posture',
+    projRiskLeadSub: 'Open findings across this project\'s assets',
+    projOpenFindings: 'Open findings',
+    projFollowup: 'Project follow-up',
+    projFollowupSub: 'Overdue work, upcoming deadlines, and assessments needing attention',
+    projWorkItems: 'Items needing follow-up',
+    projWorkClear: 'No open work needs follow-up.',
+    projAssessmentFollowup: 'Assessments and authorizations',
+    projAssessmentClear: 'No pending assessments or authorizations need follow-up.',
+    projOverviewFailed: 'The project summary could not be loaded.',
+    projSeverityBands: 'Findings by severity',
+    projCvss: 'CVSS',
+    projCertainty: 'Certainty',
+    projNotTrackedList: 'Not tracked: {items}',
+    projAssessmentsCount: '{count} assessments',
     assetMapTitle: 'Asset map',
     assetMapSub: 'Parent and child assets as recorded on this project.',
     assetMapCount: '{count} assets in {groups} groups',
     assetMapEmpty: 'No assets to map yet.',
     assetMapMore: '+{count} more in Assets',
     assetMapGroup: '{count} assets',
+    assetMapRisk: 'Risk',
+    agRiskNone: 'None',
     agZoom: 'Map zoom',
     agZoomOut: 'Zoom out',
     agZoomIn: 'Zoom in',
@@ -2996,6 +3853,50 @@ const STR = {
     ownerSaved: 'Owner saved.',
     ownerNoRole: 'No role set',
     ownerPrefers: 'prefers',
+    ownerOther: 'Other owners',
+    ownerAlerts: 'Finding alerts',
+    ownerAlertsOn: 'On',
+    ownerAlertsOff: 'Off',
+    ownerActiveAccount: 'Active account',
+    ownerInactiveAccount: 'Inactive account',
+    ownerContactInfo: 'Contact details',
+    ownerDialogSub: 'Saved to contacts, then attached to this project as an owner.',
+    ownerRoleSection: 'Role in this project',
+    ownerSaveOwner: 'Save owner',
+    ownerEdit: 'Edit',
+    ownerEditTitle: 'Edit owner',
+    ownerEditSub: 'Update this owner. The change applies wherever the contact is used.',
+    ownerSaveChanges: 'Save changes',
+    ownerRequiredNote: 'Required field',
+    ownerResponsibilityHint: 'What this person follows up on this project.',
+    ownerAdditionalContacts: 'Additional contacts',
+    ownerPrefix: 'Prefix',
+    ownerPrefixNone: 'None',
+    ownerFirstName: 'First name',
+    ownerLastName: 'Last name',
+    ownerFirstNameRequired: 'First name is required.',
+    ownerLastNameRequired: 'Last name is required.',
+    ownerWorkEmail: 'Work email',
+    ownerPersonalEmail: 'Personal email',
+    ownerAddEmail: 'Add another email',
+    ownerAddPhone: 'Add another phone',
+    ownerContactType: 'Type',
+    contact_other: 'Other',
+    ownerTypeIt: 'IT',
+    ownerTypeSecurityStaff: 'Security staff',
+    ownerPhoto: 'Profile photo',
+    ownerPhotoUpload: 'Upload image',
+    ownerDialogClose: 'Close',
+    ownerPhotoRemove: 'Remove image',
+    ownerPhotoHint: 'PNG, JPEG or WebP. Resized to 128px.',
+    ownerImageInvalid: 'Choose a valid PNG, JPEG or WebP image.',
+    ownerImageTooLarge: 'The image is still too large after resizing.',
+    ownerImageReading: 'Preparing the image…',
+    ownerEmailRequired: 'Email is required when contact preference is email.',
+    ownerEmailInvalid: 'Enter a valid email address, for example name@company.com.',
+    ownerPhoneRequired: 'Enter a work or personal phone when contact preference is phone.',
+    ownerPhoneInvalid: 'Use a valid phone number with 7-15 digits.',
+    ownerValidationFix: 'Fix the highlighted fields before saving.',
     ownerNameRequired: 'Full name is required.',
     projectNew: 'New project',
     projectKey: 'Key',
@@ -3021,6 +3922,65 @@ const STR = {
     folderRenamed: 'Folder renamed.',
     folderCreated: 'Folder created.',
     projectLogoHint: 'A small square PNG, JPEG or WebP; cropped to 128px.',
+    setNavLabel: 'Project settings sections',
+    setNavTitle: 'Settings',
+    setNavGeneral: 'Project details',
+    setNavOwner: 'Owner',
+    setNavBrand: 'Mark',
+    setNavNotify: 'Notifications',
+    setNavReports: 'Automated report',
+    setReportPrimary: 'Primary',
+    setCardOn: 'On',
+    setCardOff: 'Off',
+    setReportMasterHint: 'Turning this off stops every report without losing the setup.',
+    setReportActiveKinds: 'Active reports: {count}',
+    setReportNoEmail: 'No email on record',
+    setReportNoOwners: 'No owners yet. Add them from the owners tab.',
+    setReportsTitle: 'Automated report',
+    setReportsSub: 'The weekly sheet is generated and sent on its own at the time you set.',
+    setReportEnable: 'Send the report automatically',
+    setReportKind: 'Report',
+    setReportKindWeekly: 'Weekly status',
+    setReportKindIntegrity: 'Release integrity',
+    setReportDay: 'Day',
+    setReportTime: 'Time (Baghdad)',
+    setReportRecipients: 'Recipients',
+    setReportRecipientsHint: 'Choose the addresses that receive the report. With none selected, each owner gets it at their first address.',
+    setReportSave: 'Save schedule',
+    setReportSaved: 'Schedule saved',
+    setReportNext: 'Next run',
+    setReportLast: 'Last run',
+    setReportNever: 'Not run yet',
+    setDaySun: 'Sunday',
+    setDayMon: 'Monday',
+    setDayTue: 'Tuesday',
+    setDayWed: 'Wednesday',
+    setDayThu: 'Thursday',
+    setDayFri: 'Friday',
+    setDaySat: 'Saturday',
+    setNavLifecycle: 'Archive and delete',
+    setGeneralTitle: 'Project details',
+    setGeneralSub: 'Name, description and folder; they show in the rail and the cards.',
+    setKeyLocked: 'The key is fixed after creation and is used in project identifiers.',
+    setOwnerTitle: 'Accountable owner',
+    setOwnerSub: 'The department member accountable for this project.',
+    setOwnerEmpty: 'No active members in this department.',
+    setOwnerUnset: 'No owner is set for this project.',
+    setOwnerOrphan: 'The recorded owner (id {id}) is not an active member; choose an owner below.',
+    setOwnerSave: 'Save owner',
+    setOwnerSaved: 'Project owner saved.',
+    setBrandTitle: 'Project mark',
+    setBrandSub: 'A small image shown in the rail and the project header.',
+    setNotifyTitle: 'Notifications and delivery',
+    setNotifySub: 'Who receives finding alerts, and which relay sends them.',
+    setLifecycleTitle: 'Archive and delete',
+    setLifecycleSub: 'Archiving keeps assets and findings and stops new work.',
+    setArchiveTitle: 'Archive this project',
+    setArchiveHint: 'The project becomes read-only: no new assets or triage until it is reactivated.',
+    setActivateTitle: 'Reactivate this project',
+    setActivateHint: 'The project returns to work with its assets and findings intact.',
+    setDeleteTitle: 'Delete this project',
+    setDeleteHint: 'Deletion is permanent, and it is refused while the project still holds assets. Archive it instead.',
     notifyTitle: 'Email notifications',
     notifySub: 'Pick which platform-managed SMTP server for this department sends finding-alert mail for this project.',
     notifyRecipientsTitle: 'Finding alert recipients',
@@ -3197,7 +4157,7 @@ const STR = {
     accessExpires: 'Expires',
     accessApproverNote: 'You cannot approve your own request; it needs another platform admin or the department manager',
     accessRequired: 'Reading this department needs an approved access grant',
-    usersNew: 'New account',
+    usersNew: 'Add member',
     usersAccess: 'Permissions & scope',
     usersPermissions: 'Permissions',
     usersScope: 'Asset scope',
@@ -3212,6 +4172,70 @@ const STR = {
     usersTopology: 'Topology',
     usersNoAssets: 'No assets available.',
     usersNoTopology: 'No topology available.',
+    usersAddMember: 'Add member',
+    usersCreateAccount: 'Create account',
+    usersCreateAccountHint: 'A new login account that becomes a member of this platform.',
+    usersLinkAccount: 'Link existing account',
+    usersLinkAccountHint: 'Enter an existing username and grant membership here.',
+    usersPrimaryAccount: 'Primary account',
+    usersPrimaryBadge: 'Primary',
+    usersPrimaryOf: 'Primary account for this platform',
+    usersPlatforms: 'Platforms',
+    usersPlatformsHint: 'Every platform this account belongs to, with role and status.',
+    usersTransferOwner: 'Transfer primary account',
+    usersTransferOwnerHelp: 'Only you, as the primary account, can transfer ownership. Choose another active manager in this platform; the change is audited.',
+    usersTransferOwnerOnly: 'Only the primary account can transfer ownership.',
+    usersTransferOwnerConfirm: 'Transfer ownership',
+    usersTransferOwnerDone: 'Primary account transferred.',
+    usersTransferNoTarget: 'Add another active manager before transferring the primary account.',
+    usersOwnerBanner: 'Platform primary account',
+    usersLookupPh: 'Username',
+    usersLookupBtn: 'Look up',
+    usersAlreadyMember: 'This account is already an active member of this platform.',
+    usersMembershipActive: 'Active membership',
+    usersMembershipSuspended: 'Suspended membership',
+    usersAddMembership: 'Add to platform',
+    usersRemoveMembership: 'Remove from platform',
+    usersSuspendMembership: 'Suspend membership',
+    usersActivateMembership: 'Activate membership',
+    usersNoPlatformSelected: 'Select an active platform first to manage its members.',
+    usersChoosePath: 'How do you want to add the member?',
+    usersLinkResult: 'Existing account',
+    usersMembershipsEmpty: 'No platform memberships yet.',
+    usersOwnedPlatforms: 'Platforms this account owns',
+    usersCannotDemoteOwner: 'Transfer the primary account before changing or removing this membership.',
+    usersManageInvite: 'Join invite',
+    usersManageInviteSub: 'Enter the email, then choose role, duration, permissions and projects. The code is emailed so an existing account can join from Account.',
+    usersManageInviteDays: 'Invite duration',
+    usersManageInviteDay: '{n} days',
+    usersManageInviteCreated: 'Invite created. Copy the code now; it will not be shown again.',
+    usersManageInviteCode: 'Join code',
+    usersManageInviteCopy: 'Copy',
+    usersManageInviteCopied: 'Copied',
+    usersManageInviteList: 'Join invites',
+    usersManageInviteEmpty: 'No invites yet.',
+    usersManageInviteRevoke: 'Revoke invite',
+    usersManageInviteRevoked: 'Invite revoked',
+    usersManageInviteActive: 'Active',
+    usersManageInviteUsed: 'Used',
+    usersManageInviteExpired: 'Expired',
+    usersManageInviteUntil: 'Until',
+    usersInviteRole: 'Role',
+    usersInvitePermissions: 'Permissions',
+    usersInviteProjects: 'Projects',
+    usersInviteProjectsAll: 'Whole platform',
+    usersInviteProjectsSelected: 'Selected projects',
+    usersInviteProjectsEmpty: 'No projects in this platform.',
+    usersInviteProjectsHint: 'Leaving projects empty keeps the invite platform-wide.',
+    usersInvitePermsHint: 'Keep the role preset, or narrow the permissions before sending.',
+    usersInviteScopeProjects: 'projects',
+    usersInviteEmail: 'Email',
+    usersInviteEmailPh: 'name@example.com',
+    usersInviteEmailHint: 'The one-time join code is emailed through this platform SMTP relay.',
+    usersInviteEmailRequired: 'Enter a valid email address.',
+    usersInviteEmailSent: 'Invite emailed to {email}.',
+    usersInviteEmailFailed: 'Invite created but email failed: {detail}. Copy the code manually.',
+    usersManageInviteCreate: 'Send invite',
     workspace: 'Workspace',
     workspacesAll: 'All workspaces',
     workspaceSelectToCreate: 'Select a workspace before adding an asset',
@@ -3222,6 +4246,12 @@ const STR = {
     deniedNoMembership: 'This account is no longer an active member of any workspace.',
     deniedExpired: 'The access window for this workspace has ended. Ask the department administrator for a new access code.',
     deniedRevoked: 'Your access to this workspace was revoked.',
+    deniedAccountSuspended: 'This account is suspended. Sign-in is blocked.',
+    deniedAccountMembershipSuspended: 'This account is suspended in this workspace. Access is blocked.',
+    deniedWorkspaceSuspended: 'This workspace is locked. Access has been denied.',
+    deniedWorkspaceArchived: 'This workspace is archived. Access has been denied.',
+    deniedReasonLabel: 'Reason',
+    deniedReasonUnavailable: 'No suspension reason was recorded.',
     deniedSignIn: 'Sign in with another account',
     deniedHelp: 'If you believe this is a mistake, contact the department administrator.',
     templatesTitle: 'Message templates',
@@ -3267,6 +4297,34 @@ const STR = {
     joinSubmit: 'Join',
     joinRequired: 'Enter the workspace ID and the access code.',
     joinSuccess: 'You joined {name}.',
+    joinClaimTitle: 'Invitation review',
+    joinClaimWorking: 'Loading invitation…',
+    joinClaimNeedLogin: 'Sign in to finish claiming this invitation.',
+    joinClaimInvalid: 'This invitation link is not valid.',
+    joinClaimNotFound: 'Page not found',
+    joinClaimNotFoundCode: 'Error 404',
+    joinClaimNotFoundBody: 'The invitation route you requested does not exist or is not available for this account.',
+    joinClaimNotFoundStatus: 'Not Found',
+    joinClaimNotFoundFoot: 'Xeander · Vulnerability management',
+    joinClaimNotFoundStatusLink: 'System Status',
+    joinClaimNotFoundSecurityLink: 'Security',
+    joinClaimNotFoundPrivacyLink: 'Privacy',
+    joinClaimHeading: 'Join {name}',
+    joinClaimInvitedBy: '{name} invited you to collaborate as {role}.',
+    joinClaimInvitedAnon: 'You were invited to join as {role}.',
+    joinClaimRole: 'Assigned role',
+    joinClaimTeam: 'Workspace team',
+    joinClaimInviter: 'Invited by',
+    joinClaimScope: 'Access scope',
+    joinClaimScopeAll: 'Whole platform',
+    joinClaimScopeProjects: '{n} projects',
+    joinClaimExpires: 'Expires {n}h',
+    joinClaimExpiresSoon: 'Expires soon',
+    joinClaimAccept: 'Accept & join',
+    joinClaimDecline: 'Decline',
+    joinClaimDeclined: 'Invitation declined. You can close this page.',
+    joinClaimAlready: 'This account is already a member of this platform.',
+    joinClaimAccepting: 'Provisioning your access…',
     workspaceUntil: 'until {date}',
     workspacesSub: 'Isolate assets, users and topology per workspace',
     workspaceCreate: 'Create workspace',
@@ -3327,6 +4385,10 @@ const STR = {
     userName: 'Display name',
     userRole: 'Role',
     userActive: 'Active',
+    userSuspendReasonTitle: 'Suspend this local account',
+    userSuspendReasonHint: 'Enter at least 3 characters. This reason appears when the account holder is denied access.',
+    userSuspendReasonLabel: 'Suspension reason',
+    userSuspendReasonConfirm: 'Suspend account',
     userActions: 'Actions',
     userAdd: 'Add user',
     userResetPw: 'New password (8+ characters):',
@@ -3408,6 +4470,184 @@ const STR = {
     publishAction: 'Publish',
     unpublishAction: 'Unpublish',
     integrationsTitle: 'Outbound notifications',
+    mailRelayTitle: 'Relay in use',
+    policyAllowed: 'Allowed by policy',
+    policyBlocked: 'Blocked by policy',
+    policyChannelBlocked: 'This channel is blocked by the department policy: it cannot be added, edited, deleted or have its secret rotated. Manage it from the console.',
+    integWebhookBack: 'Webhooks',
+    integNewWebhookTitle: 'New webhook channel',
+    integNewWebhookIntro: 'Stream department security events, findings, and sync updates to an HTTPS endpoint.',
+    integWhSecName: 'Channel name',
+    integWhSecEndpoint: 'Endpoint & signing',
+    integWhSecretLabel: 'Signing secret (HMAC-SHA256)',
+    integWhSecretPlaceholder: 'whsec_auto_generated_on_save',
+    integWhSecretHint: 'Generated automatically when you save. Shown once after creation. Payloads are signed with HMAC-SHA256.',
+    integWhSelectAll: 'Select all',
+    integWhClearEvents: 'Clear',
+    integWhEventsEmptyNote: 'Leaving all events unchecked subscribes this webhook to every department event.',
+    integWhSeverity: 'Severity filter (advisories)',
+    integWhSeverityHint: 'Applies to vulnerability events only. No selection means every severity.',
+    integWhSummary: 'Summary',
+    integWhSumEndpoint: 'Endpoint',
+    integWhSumSigning: 'Signing',
+    integWhSumRetries: 'Retries',
+    integWhSigningAlgo: 'HMAC-SHA256',
+    integWhRetriesValue: '3x exponential',
+    sevCritical: 'Critical',
+    sevHigh: 'High',
+    sevMedium: 'Medium',
+    sevLow: 'Low',
+    whCreateAction: 'Create webhook',
+    whCreateUrlLabel: 'Receiver URL',
+    enewAction: 'Create subscription',
+    enewSave: 'Save subscription',
+    enewSaveReady: 'Ready to save',
+    enewSteps: 'Create steps',
+    enewStepRecipients: 'Recipients',
+    enewStepEvents: 'Events',
+    enewStepReview: 'Review',
+    enewRecipients: 'Recipients',
+    enewRecipientsHint: 'Who receives the mail, and the name it carries in the list.',
+    enewNamePh: 'For example: operations team',
+    enewNameHint: 'The name shown in the delivery log.',
+    enewAddressHint: 'Type an address and press Enter or Add - one at a time.',
+    enewAddressPh: 'ops@example.com',
+    enewAddressAdd: 'Add',
+    enewRemoveRecipient: 'Remove recipient',
+    enewBadAddress: 'Not a valid address:',
+    enewRecipientsCount: 'recipients',
+    enewRecipientOne: 'recipient',
+    tgCreateSteps: 'Create steps',
+    tgCreateDestination: 'Destination',
+    tgCreateDestinationHint: 'Where the messages go, and which bot sends them.',
+    tgCreateDestinationPending: 'Complete the name, IDs and bot',
+    tgCreateChatHint: 'Type a chat ID and press Enter - one at a time.',
+    tgCreateCheckName: 'A clear name',
+    tgCreateCheckChats: 'Valid chat IDs',
+    tgCreateCheckBot: 'A verified bot chosen',
+    tgChatResolving: 'Looking up…',
+    tgChatUnresolved: 'Lookup failed',
+    tgSubscriptionNotFound: 'This subscription does not exist in this department.',
+    userNotFound: 'This account does not exist.',
+    usersPermissionsHint: 'What this account may do inside the platform.',
+    usersSearch: 'Search by name or username',
+    usersCountLabel: 'members',
+    usersEmpty: 'No members in this platform yet. Add the first one from the button above.',
+    smtpCreateAction: 'Add SMTP server',
+    smtpSteps: 'Add server steps',
+    smtpStepServer: 'Server',
+    smtpStepSender: 'Sender',
+    smtpServerHint: 'The host, the port and the encryption.',
+    smtpNamePh: 'For example: company relay',
+    smtpNameHint: 'The name shown in the relay list.',
+    smtpHostHint: 'An SMTP host name, without the port.',
+    smtpHostInvalid: 'Enter a valid host such as smtp.example.com',
+    smtpPort: 'Port',
+    smtpSecurity: 'Encryption',
+    smtpStarttlsHint: 'Starts plain, then upgrades.',
+    smtpTlsHint: 'Encrypted from the first byte.',
+    smtpCheckAddress: 'A valid host',
+    smtpCheckPort: 'A valid port',
+    smtpCheckName: 'A name for the server',
+    smtpServerPending: 'Complete the name, host and port',
+    smtpSenderHint: 'Who the mail comes from, and the credentials the server wants.',
+    smtpFromHint: 'The sender address the recipient sees.',
+    smtpFromInvalid: 'Not a valid email address.',
+    smtpUsername: 'User name',
+    smtpUsernameHint: 'Leave empty when the server does not require authentication.',
+    smtpPassword: 'Password',
+    smtpPasswordHint: 'Stored encrypted; never shown again.',
+    smtpSenderPending: 'Complete the sender address',
+    smtpReviewHint: 'This is what will be added as a relay.',
+    smtpExisting: '{n} named relays exist today.',
+    smtpCreated: 'The server was added.',
+    smtpDeleteConfirm: 'Delete this relay? Subscriptions using it fall back to the default relay.',
+    smtpStepProtocol: 'Connection',
+    smtpProtocolHint: 'How it connects: implicit TLS, STARTTLS, or plain for an internal relay.',
+    smtpSecTls: 'Implicit TLS',
+    smtpSecStarttls: 'STARTTLS',
+    smtpSecPlain: 'No encryption',
+    smtpPlainHint: 'Internal relays only; the bytes travel in the clear.',
+    smtpAuthLabel: 'Authentication',
+    smtpAuthAuto: 'Automatic',
+    smtpAuthNone: 'No authentication',
+    smtpStrictCert: 'Verify the certificate',
+    smtpStrictCertHint: 'Refuses untrusted certificates.',
+    smtpAllowInvalid: 'Allow an untrusted certificate',
+    smtpAllowInvalidHint: 'A deliberate weakening; use only on a relay you own.',
+    smtpTimeout: 'Connection timeout (ms)',
+    smtpTimeoutHint: 'Between 1000 and 120000; 10000 by default.',
+    smtpCheckEncryption: 'Encryption fits the choice',
+    smtpCheckAuth: 'Authentication is consistent',
+    smtpCheckTimeout: 'A valid timeout',
+    smtpSceneSeal: 'Sealed from the first byte',
+    smtpSceneSealHint: 'Implicit TLS: the channel is encrypted before any command.',
+    smtpSceneUpgrade: 'Upgraded mid-stream',
+    smtpSceneUpgradeHint: 'STARTTLS: it starts clear, then encrypts before sending.',
+    smtpSceneAuth: 'The relay key',
+    smtpSceneAuthHint: 'The mechanism decides how the key is presented to the server.',
+    usersRoleDefaultNote: 'Leaving every permission unchecked means the role defaults apply.',
+    usersSelfLockNote: 'You cannot change your own role or deactivate your own account here.',
+    enewRecipientsPending: 'Complete the name and the addresses',
+    enewRelayLabel: 'Relay',
+    enewRelayDefaultHint: 'The relay this department uses by default.',
+    enewCheckAddresses: 'Valid email addresses',
+    enewCheckRelay: 'A relay selected for sending',
+    enewCheckDelivery: 'Ready to send',
+    enewEventsHint: 'Choose what should reach these recipients.',
+    enewEventsNote: 'With no event chosen nothing is sent; test messages always arrive.',
+    enewReviewHint: 'This is what will be created.',
+    whCreateCheckPublic: 'A public, reachable address',
+    whCreateCheckTls: 'An encrypted HTTPS connection',
+    whCreateCheckSignature: 'Signed with your key',
+    whUrlMalformed: 'Enter a full address such as https://receiver.example/hook',
+    whUrlProtocol: 'The scheme must be http or https',
+    whUrlCredentials: 'Do not embed a user name or password in the address',
+    whUrlPrivate: 'This is an internal address (loopback or a private network); the server refuses it. Use a public address.',
+    whUrlInsecure: 'HTTP is not encrypted; it works, but HTTPS is the right choice.',
+    whCreateSteps: 'Create steps',
+    whCreateStepEndpoint: 'Endpoint',
+    whCreateStepEvents: 'Events',
+    whCreateStepReview: 'Review',
+    whCreateWaiting: 'Waiting for the previous step',
+    whCreateEndpoint: 'Endpoint',
+    whCreateEndpointHint: 'Where the event goes, and the name it carries in the list.',
+    whCreateNamePh: 'For example: server agent',
+    whCreateNameHint: 'The name shown in the delivery log.',
+    whCreateUrlHint: 'An HTTPS address that receives the signed request.',
+    whCreateEvents: 'Events',
+    whCreateEventsHint: 'Choose what should reach this address. With nothing chosen, nothing is sent.',
+    whCreateSelected: 'selected',
+    whCreateAllEventsNote: 'Sending every event is expressed by choosing them; the page asks for an explicit choice so nobody starts receiving traffic by accident.',
+    whCreateEndpointDone: 'Name and URL are valid',
+    whCreateEndpointPending: 'Complete the name and the URL',
+    whCreateEventsPending: 'Choose at least one event',
+    whCreateReviewReady: 'Ready to create',
+    whCreateReviewPending: 'Waiting for the endpoint and the events',
+    whCreateReview: 'Review',
+    whCreateReviewHint: 'This is what will be created; the secret appears once after saving.',
+    whCreateSecretNote: 'The signing secret is shown once after creation. Store it on the receiving side.',
+    whCreateNeedEvent: 'Choose at least one event.',
+    policyFromDepartment: 'set for this department',
+    policyFromDefault: 'platform default',
+    policyUnknown: 'Policy unavailable',
+    mailRelayDepartment: 'Department relay',
+    mailRelayPlatform: 'Platform relay',
+    mailRelayServer: 'Named relay',
+    mailRelayNone: 'No relay configured',
+    mailTestOnlyNote: 'Relays and SMTP servers are managed in the console; the subscriptions below are managed here.',
+    mailServersNote: 'A named relay is used when a subscription selects it explicitly.',
+    mailDeliveredNote: '{rate} of {total} delivered',
+    integChannelsTitle: 'Channels in this department',
+    integChannelsSub: 'Three outbound channels, each with its own subscriptions, log and key.',
+    integStatusUnknown: 'Status unavailable',
+    integSmtpReadyShort: 'Relay ready',
+    integSmtpMissingShort: 'No relay',
+    whPanelActive: 'active',
+    tgSubsShort: 'subscriptions',
+    tgBotsShort: 'bots',
+    tgBotsOne: 'bot',
+    whNoSubs: 'No subscriptions',
     integrationsSub: 'This department’s email, webhook and Telegram channels. Platform-wide channels stay platform-admin only.',
     integConsoleOnlyTitle: 'Channel boundaries',
     integConsoleOnlyBody: 'You can view channels. Managing them requires integrations:manage (department manager).',
@@ -3499,6 +4739,7 @@ const STR = {
     tgMenuTemplates: 'Templates',
     tgMenuTemplatesDesc: 'Browse event contracts available for delivery.',
     tgMenuSubscriptions: 'Subscriptions',
+    tgSubscriptionOne: 'subscription',
     tgMenuSubscriptionsDesc: 'Manage chats and subscription rules.',
     tgMenuAddBot: 'Add Telegram Bot',
     tgMenuAddBotDesc: 'Create a new Telegram channel for your chats.',
@@ -3518,6 +4759,12 @@ const STR = {
     tgMetricAwaiting: 'awaiting processing',
     tgMetricAttention: 'needs review',
     tgTemplatesEyebrow: 'Event contracts',
+    tgTemplateSource: 'Source (MarkdownV2)',
+    tgSendSamples: 'Send examples',
+    tgSamplesQueued: '{n} examples queued for delivery.',
+    tgSamplesNeedActive: 'There is no active subscription to send examples to.',
+    tgTemplatesHint: 'Every event has a message shape. The preview is how it reads in the chat; formatting is applied on send.',
+    tgTemplatesEmpty: 'No templates.',
     tgTemplatesDesc: 'Events that can be routed to Telegram chats.',
     tgEventsCount: 'events',
     tgMessageTemplates: 'Telegram Message Templates',
@@ -3541,11 +4788,30 @@ const STR = {
     tgFlowBot: 'Telegram Bot API',
     tgFlowChat: 'Target chat',
     integWebhookManager: 'Webhook management',
+    integrationsKicker: 'Integrations',
+    whSubscriptions: 'Subscriptions',
+    whEditShort: 'Edit',
+    whTestShort: 'Test',
+    whLogShort: 'Log',
+    whSecretShort: 'Secret',
+    whTestHint: 'Sends a test payload now',
+    whDeliveryLog: 'Delivery log',
+    whDeliveries: 'Deliveries',
+    whNoDeliveries: 'Nothing delivered yet. This log fills as subscribed events occur.',
+    whEmptyTitle: 'No endpoints yet',
+    whEmptyLead: 'A webhook pushes events to your system: when a finding appears or an asset changes state, CVEM sends a signed POST to your URL.',
+    whStep1Title: 'Prepare the receiver',
+    whStep1Body: 'An HTTPS URL that accepts POST and answers 2xx quickly, before it processes the payload.',
+    whStep2Title: 'Choose the events',
+    whStep2Body: 'Each subscription names the events it wants, or all of them. Unsubscribed events are never sent.',
+    whStep3Title: 'Verify the signature',
+    whStep3Body: 'The x-cvem-signature header carries a timestamp and an HMAC-SHA256 signature over that timestamp and the raw body. Reject any request outside your time window whose signature does not match.',
+    whSignNote: 'Each subscription has its own secret, rotatable from the actions column without recreating it.',
     integEmailManager: 'Email management',
     integWebhookHint: 'Register signed endpoints, test them, and inspect every delivery attempt.',
     integEmailHint: 'Manage recipient groups and test SMTP delivery.',
     integAddWebhook: 'Add webhook',
-    integAddEmail: 'Add email group',
+    integAddEmail: 'Add subscription',
     integEditWebhook: 'Edit webhook',
     integEditEmail: 'Edit email group',
     integEvents: 'Events',
@@ -3688,6 +4954,34 @@ const STR = {
     setIntegrations: 'Integrations',
     setPlatform: 'Platform',
     setIdentity: 'Identity',
+    profileTitle: 'My profile',
+    profileSub: 'Your name, contact details and job. Role and username are governed by administration.',
+    profileName: 'Name',
+    profileJob: 'Job title',
+    profileJobHint: 'Or your staff number, if that is what you know.',
+    profileEmail: 'Email',
+    profilePhone: 'Phone',
+    profileDepartment: 'Department',
+    profileEdit: 'Edit',
+    profileEmpty: 'Not set',
+    profileRole: 'Role',
+    profileUsername: 'Username',
+    profileReadonlyHint: 'Not editable here.',
+    profileSave: 'Save profile',
+    profileSaving: 'Saving…',
+    profileSaved: 'Your profile was saved.',
+    profileFailed: 'The profile could not be saved.',
+    photoAdd: 'Add photo',
+    photoMenu: 'Account photo options',
+    photoClickHint: 'Click the picture to add, change or remove it.',
+    photoChange: 'Change photo',
+    photoRemove: 'Remove',
+    photoHint: 'PNG or JPEG; resized to 256px automatically.',
+    photoSaved: 'Your photo was updated.',
+    photoRemoved: 'Photo removed.',
+    photoFailed: 'The photo could not be updated.',
+    photoTooLarge: 'The image is too large even after resizing.',
+    photoUnreadable: 'The image file could not be read.',
     setIdentitySub: 'The account you signed in with.',
     setDepartments: 'Departments',
     setDepartmentsSub: 'Where this account can work, and until when.',
@@ -3749,6 +5043,7 @@ const STR = {
     settingsMfaPassword: 'Current password',
     settingsMfaStart: 'Start setup',
     settingsMfaScan: 'Scan the QR code with an authenticator app.',
+    setPasswordLastChanged: 'Password last changed',
     settingsMfaConfirm: 'Confirm and enable',
     settingsMfaDisable: 'Disable two-factor authentication',
     settingsMfaDisableDesc: 'Requires your current password and a valid code.',
@@ -3758,6 +5053,46 @@ const STR = {
     settingsMfaEnabledToast: 'Two-factor authentication is enabled.',
     settingsMfaDisabledToast: 'Two-factor authentication is disabled.',
     settingsMfaCodesStored: 'I saved the codes',
+    setPasskeyTitle: 'Passkeys',
+    setPasskeyDesc: 'Sign in with your fingerprint, face or device PIN instead of a password. The key stays on your device; only the public key is stored here.',
+    setPasskeyAdd: 'Add a passkey',
+    setPasskeyEmpty: 'No passkey yet.',
+    setPasskeyDevice: 'Passkey on this device',
+    setPasskeySynced: 'Synced passkey',
+    setPasskeyPassword: 'Current password',
+    setPasskeyLabel: 'Device name',
+    setPasskeyLabelHint: 'For example: Work laptop - fingerprint',
+    setPasskeyRegister: 'Register passkey',
+    setPasskeyCancel: 'Cancel',
+    setPasskeyAdded: 'Passkey registered.',
+    setPasskeyRemoved: 'Passkey removed.',
+    setPasskeyRemove: 'Remove',
+    setPasskeyRemoveConfirm: 'Remove this passkey? It will no longer sign in to this account.',
+    setPasskeyCreated: 'Added',
+    setPasskeyLastUsed: 'Last used',
+    setPasskeyNever: 'Never used',
+    setPasskeyUnsupported: 'This browser does not support passkeys. Use a current Chrome, Edge or Safari.',
+    setPasskeyFailed: 'The operation could not be completed.',
+    loginPasskeyOr: 'or',
+    loginPasskeyBtn: 'Sign in with a passkey',
+    loginPasskeyHint: 'Fingerprint, face, or your device PIN.',
+    loginPasskeyCancelled: 'The passkey request was cancelled or expired.',
+    loginPasskeyNone: 'No passkey for this site is registered on this device.',
+    loginPasskeyFailed: 'Passkey sign-in failed.',
+    loginAuthTop: 'CVE management',
+    loginIdentityKicker: 'Vulnerability management',
+    loginIdentityTagline: 'Vulnerability & CVE management',
+    loginPillarTriage: 'CVE triage',
+    loginPillarExposure: 'Exposure scoring',
+    loginPillarAudit: 'Audit trail',
+    loginFootLeft: 'Xeander · Vulnerability management',
+    loginFootRight: 'Passkeys · TOTP',
+    loginFootSources: 'NVD 2.0 · Red Hat Security Data',
+    loginFootTrust: 'CVE · CVSS',
+    loginForgot: 'Forgot password?',
+    loginForgotNote: 'Password resets are issued by your workspace administrator.',
+    loginShowPassword: 'Show password',
+    loginHidePassword: 'Hide password',
     open: 'Open',
     connecting: 'Connecting…',
     connected: 'Connected — all systems operational',
@@ -3914,6 +5249,30 @@ const STR = {
     assetsTitle: 'Assets',
     assetsSub: 'Register your systems; they are matched automatically against the CVE database',
     addAsset: 'Add new asset',
+    assetNameHint: 'Any label you will recognise later, such as "Main store".',
+    assetIdentity: 'Asset identity',
+    assetSummary: 'Summary',
+    assetImportTitle: 'Import from Excel',
+    assetImportHint: 'Download the template, add one row per asset, then upload the file. A bad row is rejected on its own and the rest still run. Rows with a URL take longer because technology detection runs on them.',
+    assetTemplate: 'Download template',
+    assetImportChoose: 'Choose an Excel file or drop it here',
+    assetImportRun: 'Import rows',
+    assetImportPreview: 'Preview of {count} rows',
+    assetImportInvalid: '{count} rows need fixing',
+    assetImportProgress: 'Importing {done} of {total}',
+    assetImportDone: 'Result: {created} created, {failed} failed',
+    assetImportEmpty: 'The file has no readable rows.',
+    assetImportUnreadable: 'The file could not be read. Use the CVEM template or a valid xlsx file.',
+    assetRowNoName: 'Name is required',
+    assetRowCreated: 'created',
+    assetPlacement: 'Placement',
+    assetNoPlacement: 'Not placed',
+    assetNextTitle: 'What happens next',
+    assetNext1: 'Technology detection runs against the URL.',
+    assetNext2: 'Detected versions are matched with advisories.',
+    assetNext3: 'The asset appears in the inventory with its findings.',
+    assetIpHint: 'Provided inventory value; CVEM does not resolve or verify it automatically.',
+    assetPlacementHint: 'Optional: place the asset under a service or task so it inherits its position in the topology.',
     name: 'Name',
     version: 'Version',
     criticality: 'Criticality',
@@ -4001,6 +5360,10 @@ const STR = {
     assetTechMore: 'more technologies',
     assetVendorProduct: 'Vendor / Product',
     assetIpAddress: 'IP address',
+    assetIpEdit: 'Edit IP address',
+    assetIpSaved: 'IP address saved.',
+    assetIpInvalid: 'Enter a valid IPv4 or IPv6 address.',
+    assetIpEmpty: 'Not set',
     assetHistoryEmpty: 'No activity history is available for this asset yet.',
     assetReportsHint: 'Manage and export reports from the Reports Center.',
     assetViewReports: 'Open Reports Center',
@@ -4244,6 +5607,8 @@ const STR = {
     topoContent: 'Text',
     topoTextPlaceholder: 'Enter element text…',
     topoFit: 'Fit content',
+    topoAutoLayout: 'Pyramid layout',
+    topoLayoutApplied: 'Canvas arranged as a pyramid',
     topoGrid: 'Show grid',
     topoSelectTool: 'Select and move',
     topoConnectTool: 'Draw connection',
@@ -4339,6 +5704,22 @@ const STR = {
     structureTitle: 'Structure Manager',
     structureSub: 'Every operation is independent: add, rename, move, reorder, delete',
     containersTitle: 'Master Containers',
+    containerNotFound: 'Container not found',
+    containerNotFoundSub: 'It may have been deleted, or the link points at a container from another department.',
+    backToContainers: 'Back to containers',
+    containerSub: 'A master container with its services and assets.',
+    cdFindingsTitle: 'Findings across the assets of this container',
+    cdNoFindings: 'No findings recorded on the assets of this container.',
+    cdNoTasks: 'No tasks inside this service.',
+    cdOpenService: 'Open service',
+    taskNotFound: 'Task not found',
+    assetIp: 'IP address',
+    assetStatus: 'Status',
+    statusHealthy: 'Healthy',
+    statusDown: 'Down',
+    statusUnknown: 'Unknown',
+    statusNoUrl: 'There is no URL to check.',
+    taskNotFoundSub: 'It may have been deleted, or the link points at a task from another department.',
     navContainers: 'Containers',
     contSub: 'Create and manage master containers and their services',
     contServices: 'Services',
@@ -4418,6 +5799,10 @@ const STR = {
     expTopAssets: 'Most Exposed Assets',
     expTopVulns: 'Highest-Risk Vulnerabilities',
     expTrend: 'Trend',
+    expAny: 'Any criticality',
+    expSort: 'Sort',
+    expReset: 'Clear filters',
+    expTrendEmpty: 'No new findings in this window, so there is nothing to plot.',
     expAllFindings: 'All Findings',
     expNoFindings: 'No matching findings',
     expConfirmedOnly: 'Confirmed only',
@@ -4590,7 +5975,6 @@ const STR = {
     urlsApplied: 'URLs applied successfully',
     repTitle: 'Reports',
     repSub: 'Produce an issued document from the data in this project.',
-    repKicker: 'Issued documents',
     repKindSections: '{count} sections',
     repArchiveTitle: 'Issued reports',
     repArchiveSub: 'Every issued file is stored with its bytes and a SHA-256 hash; a download reads the stored copy instead of re-rendering it.',
@@ -4601,6 +5985,20 @@ const STR = {
     repArchiveDownload: 'Download',
     repArchiveIssued: 'Issued',
     repArchiveBy: 'by',
+    repArchiveEmptyHint: 'Every report you issue appears here with its file and hash; the stored copy can be downloaded at any time.',
+    repArchiveFilterLegend: 'Filter by format',
+    repArchiveAll: 'All',
+    repArchiveCopy: 'Copy',
+    repArchiveCopied: 'Hash copied',
+    repArchiveCopyFailed: 'The hash could not be copied',
+    repArchiveDownloading: 'Downloading…',
+    repArchiveSummary: '{count} files · {size}',
+    repArchiveLastIssued: 'Last issued {when}',
+    repArchiveRetry: 'Retry',
+    repArchiveToday: 'Today',
+    repArchiveYesterday: 'Yesterday',
+    repArchiveNoMatch: 'No files in this format.',
+    repArchiveShowAll: 'Show all {count} files',
     docTitle: 'Documents',
     docSub: 'Official project files: contracts, evidence, policies and deliverables',
     docAdd: 'Upload document',
@@ -4696,10 +6094,44 @@ function restoreLoginLanguage() {
   applyStaticTexts();
 }
 
+/**
+ * The sidebar pin is a mode, not a state of the same label: "Auto-hide" parks
+ * the rail at 76px until it is touched, "Pin" keeps it docked. The visible word
+ * is also the accessible name (WCAG 2.5.3), and the tooltip carries the detail.
+ */
+function paintPinControl() {
+  const button = $('#sidebar-collapse');
+  if (!button) return;
+  const pinned = document.documentElement.getAttribute('data-pin') === 'on';
+  const labelKey = pinned ? 'uiPin' : 'uiAutoHide';
+  const hintKey = pinned ? 'uiPinHint' : 'uiAutoHideHint';
+  button.setAttribute('aria-label', t(labelKey));
+  button.setAttribute('title', t(hintKey));
+  const label = $('#sidebar-collapse-label');
+  if (label) label.textContent = t(labelKey);
+  document.querySelectorAll('.sidebar-collapse').forEach((el) => {
+    el.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+  });
+}
+
+document.addEventListener('cvem:pinchange', () => {
+  paintPinControl();
+});
+
 function applyStaticTexts() {
   $('#doc-title').textContent = t('docTitle');
   const logoSub = $('#logo-sub');
   if (logoSub) logoSub.textContent = t('uiSecurity');
+  const shellLabels = [];
+  for (const [selector, key] of shellLabels) {
+    const el = $(selector);
+    if (el) el.textContent = t(key);
+  }
+  paintPinControl();
+  for (const [selector, key] of [['[data-theme-set="ink"]', 'uiThemeInk'], ['[data-theme-set="rail"]', 'uiThemeRail']]) {
+    const btn = $(selector);
+    if (btn) btn.setAttribute('title', t(key));
+  }
   const navMain = $('#nav-main');
   if (navMain) navMain.textContent = t('navMain');
   $('#nav-dashboard').textContent = t('navMainDashboard');
@@ -4806,6 +6238,8 @@ const I = {
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
   linkIcon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>',
   telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.8 11.2c-.9.3-.9 1.5 0 1.8l4.6 1.5 1.7 4.9c.3.8 1.3 1 1.9.4l2.5-2.4 4.4 3.2c.7.5 1.7.1 1.9-.7l3.3-14.4c.2-.9-.7-1.6-1.6-1.3Z"/><path d="m7.4 14.5 11-8.2-8.6 9.1"/></svg>',
   telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#n-telegram"/></svg>',
   chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
@@ -4816,15 +6250,29 @@ const I = {
   folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
   folderPlus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6M9 13h6"/></svg>',
   plusSquare: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>',
   globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L8 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4l-1.5-2Z"/><circle cx="12" cy="13" r="4"/></svg>',
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><path d="M14.12 14.12A3 3 0 1 1 9.88 9.88"/><path d="m2 2 20 20"/></svg>',
   layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.5-9 4.5L3 6.5 12 2Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 17.5 9 4.5 9-4.5"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
   mouse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg>',
   gauge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
+  fingerprint: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>',
 };
+
+/** One mark per report kind, shared by the builder cards and the issued list. */
+const REPORT_KIND_ICONS = {
+  release_integrity: I.check,
+  vulnerability_alert: I.bug,
+  weekly_status: I.calendar,
+  assessment_alert: I.shield,
+  inventory_detail: I.file,
+};
+const reportKindIcon = (value) => REPORT_KIND_ICONS[value] || I.file;
 
 function esc(value) {
   return String(value ?? '')
@@ -5025,6 +6473,14 @@ async function api(path, options) {
     const error = new Error(message);
     error.status = response.status;
     error.body = body;
+    const accessDenial = response.status === 403 && [
+      'ACCOUNT_SUSPENDED', 'ACCOUNT_MEMBERSHIP_SUSPENDED', 'WORKSPACE_SUSPENDED', 'WORKSPACE_ARCHIVED',
+    ].includes(body?.code);
+    if (accessDenial && (window.location.hash || '') !== '#login' && (window.location.hash || '') !== '#denied') {
+      try { sessionStorage.setItem('cvem-denied', JSON.stringify({ code: body.code, reason: body.reason || '' })); } catch { /* ignore */ }
+      clearAuth();
+      window.location.hash = '#denied';
+    }
     // A department read blocked by break-glass is a workflow, not a dead end.
     if (response.status === 403 && /break-glass/i.test(message) && (window.location.hash || '') !== '#access') {
       window.location.hash = '#access';
@@ -5127,45 +6583,79 @@ function expKpiSkeleton() {
 }
 
 function expApplySeverity(sev) {
-  const boxes = $$('#exp-facets input[data-sev]');
-  if (!boxes.length) return;
   expState.filters.severity = sev ? [sev] : [];
   expState.page = 1;
-  boxes.forEach((cb) => { cb.checked = sev ? cb.dataset.sev === sev : false; });
+  paintFacets();
   loadExposureFindings();
 }
 
 function expApplyDays(days) {
-  const sel = $('#exp-days');
   expState.filters.days = days;
   expState.page = 1;
-  if (sel) sel.value = String(days);
+  paintFacets();
   loadExposureFindings();
 }
 
+/* The score leads; the four figures sit next to it as one cluster. */
 function paintExposureKpis(summary) {
   const sev = summary.findings.bySeverity;
   const box = $('#exp-kpis');
   if (!box) return;
-  paintKpiStrip('#exp-kpis', [
-    { cls: 'total', label: t('expScore'), value: summary.exposureScore, sub: `${t('expPerAsset')} ${fmtNum(summary.exposurePerAsset)} · ${t('expScoreScope')}` },
-    { cls: 'info', label: t('expFindings'), value: summary.findings.total, sub: `<span class="exp-pick risk-crit" data-sev="critical">${fmtNum(sev.critical)}</span> · <span class="exp-pick risk-high" data-sev="high">${fmtNum(sev.high)}</span> · <span class="exp-pick risk-med" data-sev="medium">${fmtNum(sev.medium)}</span> · <span class="exp-pick risk-low" data-sev="low">${fmtNum(sev.low)}</span>` },
-    { cls: 'critical', label: t('expAssetsAtRisk'), value: summary.assets.atRisk, sub: `${t('dashOfTotal')} ${fmtNum(summary.assets.total)}`, href: '#assets' },
-    { cls: 'low', label: t('expConfirmed'), value: summary.confirmedRate, sub: `${fmtNum(summary.findings.confirmed)} / ${fmtNum(summary.findings.total)}` },
-    { cls: 'total', label: t('expNewWeek'), value: summary.newThisWeek, sub: t('expDays7'), pick: 'days:7' },
-  ], (pick) => {
-    if (String(pick).indexOf('days:') === 0) { expApplyDays(Number(pick.slice(5)) || 0); return; }
-    expApplySeverity(pick);
+  box.innerHTML = `
+    <div class="exp-score-card">
+      <span class="exp-score-label">${esc(t('expScore'))}</span>
+      <strong class="exp-score-value">${fmtNum(summary.exposureScore)}</strong>
+      <span class="exp-score-note">${esc(t('expPerAsset'))} ${fmtNum(summary.exposurePerAsset)} · ${esc(t('expScoreScope'))}</span>
+    </div>
+    <div class="exp-figures">
+      <div class="exp-figure">
+        <span class="exp-figure-label">${esc(t('expFindings'))}</span>
+        <strong class="exp-figure-value">${fmtNum(summary.findings.total)}</strong>
+        <span class="exp-dist" role="img" aria-label="${esc(EXP_BANDS.map((band) => `${t(band)} ${fmtNum(sev[band] || 0)}`).join(', '))}">
+          ${(() => {
+            const total = EXP_BANDS.reduce((sum, band) => sum + Number(sev[band] || 0), 0) || 1;
+            return EXP_BANDS.map((band) => `<span class="exp-dist-seg sev-${band}" style="--w:${((Number(sev[band] || 0) / total) * 100).toFixed(2)}%"></span>`).join('');
+          })()}
+        </span>
+      </div>
+      <a class="exp-figure is-link" href="#assets">
+        <span class="exp-figure-label">${esc(t('expAssetsAtRisk'))}</span>
+        <strong class="exp-figure-value">${fmtNum(summary.assets.atRisk)}</strong>
+        <span class="exp-figure-note">${esc(t('dashOfTotal'))} ${fmtNum(summary.assets.total)}</span>
+      </a>
+      <div class="exp-figure">
+        <span class="exp-figure-label">${esc(t('expConfirmed'))}</span>
+        <strong class="exp-figure-value">${fmtNum(summary.confirmedRate)}</strong>
+        <span class="exp-figure-note">${fmtNum(summary.findings.confirmed)} / ${fmtNum(summary.findings.total)}</span>
+      </div>
+      <button type="button" class="exp-figure is-link" data-days="7">
+        <span class="exp-figure-label">${esc(t('expNewWeek'))}</span>
+        <strong class="exp-figure-value">${fmtNum(summary.newThisWeek)}</strong>
+        <span class="exp-figure-note">${esc(t('expDays7'))}</span>
+      </button>
+    </div>`;
+
+  box.querySelectorAll('[data-sev]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const band = button.dataset.sev;
+      const next = expState.filters.severity.includes(band)
+        ? expState.filters.severity.filter((item) => item !== band)
+        : [...expState.filters.severity, band];
+      expApplySeverity(next.length === 1 ? next[0] : null);
+      if (next.length > 1) {
+        expState.filters.severity = next;
+        paintFacets();
+        loadExposureFindings();
+      }
+    });
   });
-  box.querySelectorAll('[data-sev]').forEach((s) => {
-    s.addEventListener('click', (e) => { e.stopPropagation(); expApplySeverity(s.dataset.sev); });
-  });
+  box.querySelector('[data-days]')?.addEventListener('click', () => expApplyDays(7));
 }
 
 async function renderExposure() {
   const view = $('#view');
   view.innerHTML = `
-    <div class="page-head">
+    <div class="page-head exp-head">
       <div>
         <div class="dash-kicker">${t('expKicker')}</div>
         <h2 class="page-title">${t('exposureTitle')}</h2>
@@ -5175,13 +6665,13 @@ async function renderExposure() {
         <a class="btn btn-ghost btn-sm" href="#assets">${t('navAssets')}</a>
       </div>
     </div>
-    <div class="dash-kpis kpis-row" id="exp-kpis">${expKpiSkeleton()}</div>
-    <div class="card exp-facets exp-facets-h" id="exp-facets">${skeleton(6)}</div>
-    <div class="card exp-toolbar" id="exp-toolbar">${skeleton(2)}</div>
-    <div class="card exp-grid-card">
-      <div class="table-wrap"><div id="exp-grid">${skeleton(6)}</div></div>
+    <section class="exp-band" id="exp-kpis">${expKpiSkeleton()}</section>
+    <section class="panel exp-filters" id="exp-facets">${skeleton(3)}</section>
+    <div class="exp-toolbar" id="exp-toolbar">${skeleton(2)}</div>
+    <section class="panel exp-table-card">
+      <div class="exp-table-scroll"><div id="exp-grid">${skeleton(6)}</div></div>
       <div class="pagination" id="exp-pager"></div>
-    </div>
+    </section>
     <div class="exp-lower">
       <div class="panel" id="exp-top-assets">${skeleton(4)}</div>
       <div class="panel" id="exp-top-vulns">${skeleton(4)}</div>
@@ -5202,68 +6692,123 @@ async function loadExposureSummary() {
     paintExposureKpis(summary);
     return summary;
   } catch (error) {
-    $('#exp-kpis').innerHTML = `<p class="muted">${t('loadErr')} ${esc(error.message)}</p>`;
+    const box = $('#exp-kpis');
+    if (box) box.innerHTML = `<p class="muted">${t('loadErr')} ${esc(error.message)}</p>`;
     return null;
   }
 }
 
+const EXP_BANDS = ['critical', 'high', 'medium', 'low'];
+const EXP_DAYS = [0, 7, 30, 90, 365];
+
+/* Filters are chips, segments and menus: no native select, and every control
+   announces its own state instead of relying on the browser. */
 function paintFacets() {
   const sev = expState.summary ? expState.summary.findings.bySeverity : {};
   const f = expState.filters;
-  $('#exp-facets').innerHTML = `
-    <div class="facet-block">
-      <span class="facet-title">${t('expFilterSeverity')}</span>
-      ${['critical', 'high', 'medium', 'low'].map((band) => `
-        <label class="facet-item">
-          <input type="checkbox" data-sev="${band}" ${f.severity.includes(band) ? 'checked' : ''} />
-          <span class="sev-dot sev-${band}"></span>
-          <span class="facet-name">${esc(t(band))}</span>
-          <span class="facet-count">${fmtNum(sev[band] || 0)}</span>
-        </label>`).join('')}
+  const box = $('#exp-facets');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="exp-filter">
+      <span class="exp-filter-label" id="exp-lbl-sev">${t('expFilterSeverity')}</span>
+      <div class="exp-chips" role="group" aria-labelledby="exp-lbl-sev">
+        ${EXP_BANDS.map((band) => `
+          <button type="button" class="exp-chip sev-${band}" data-sev="${band}" aria-pressed="${f.severity.includes(band)}">
+            <span class="exp-chip-dot" aria-hidden="true"></span>
+            <span>${esc(t(band))}</span>
+            <span class="exp-chip-count">${fmtNum(sev[band] || 0)}</span>
+          </button>`).join('')}
+      </div>
     </div>
-    <div class="facet-block">
-      <span class="facet-title">${t('expCertainty')}</span>
-      <label class="facet-item"><input type="radio" name="exp-conf" value="" ${f.confirmed === '' ? 'checked' : ''} /><span class="facet-name">${t('expAllFindings')}</span></label>
-      <label class="facet-item"><input type="radio" name="exp-conf" value="true" ${f.confirmed === 'true' ? 'checked' : ''} /><span class="facet-name">${t('expConfirmedOnly')}</span></label>
-      <label class="facet-item"><input type="radio" name="exp-conf" value="false" ${f.confirmed === 'false' ? 'checked' : ''} /><span class="facet-name">${t('expPossibleOnly')}</span></label>
+
+    <div class="exp-filter">
+      <span class="exp-filter-label" id="exp-lbl-certainty">${t('expCertainty')}</span>
+      <div class="exp-seg" role="group" aria-labelledby="exp-lbl-certainty">
+        ${[['', 'expAllFindings'], ['true', 'expConfirmedOnly'], ['false', 'expPossibleOnly']].map(([value, label]) => `
+          <button type="button" class="exp-seg-btn" data-conf="${value}" aria-pressed="${f.confirmed === value}">${esc(t(label))}</button>`).join('')}
+      </div>
     </div>
-    <div class="facet-block">
-      <span class="facet-title">${t('expCriticality')}</span>
-      <select id="exp-crit">
-        <option value="">—</option>
-        ${['critical', 'high', 'medium', 'low'].map((band) => `<option value="${band}" ${f.criticality === band ? 'selected' : ''}>${esc(t(band))}</option>`).join('')}
-      </select>
+
+    <div class="exp-filter">
+      <span class="exp-filter-label" id="exp-lbl-crit">${t('expCriticality')}</span>
+      <details class="ac-select exp-menu" data-exp-menu="criticality">
+        <summary><span class="sr-only">${t('expCriticality')}</span><span data-exp-label="criticality">${f.criticality ? esc(t(f.criticality)) : '—'}</span>${I.down}</summary>
+        <div class="ac-select-options">
+          <button type="button" data-exp-option="criticality" data-value="" aria-pressed="${f.criticality === ''}">${esc(t('expAny'))}</button>
+          ${EXP_BANDS.map((band) => `
+            <button type="button" data-exp-option="criticality" data-value="${band}" aria-pressed="${f.criticality === band}">${esc(t(band))}</button>`).join('')}
+        </div>
+      </details>
     </div>
-    <div class="facet-block">
-      <span class="facet-title">${t('expLastDays')}</span>
-      <select id="exp-days">
-        <option value="0" ${f.days === 0 ? 'selected' : ''}>${t('expAllTime')}</option>
-        <option value="7" ${f.days === 7 ? 'selected' : ''}>${t('expDays7')}</option>
-        <option value="30" ${f.days === 30 ? 'selected' : ''}>${t('expDays30')}</option>
-        <option value="90" ${f.days === 90 ? 'selected' : ''}>${t('expDays90')}</option>
-        <option value="365" ${f.days === 365 ? 'selected' : ''}>${t('expDays365')}</option>
-      </select>
-    </div>`;
+
+    <div class="exp-filter">
+      <span class="exp-filter-label" id="exp-lbl-days">${t('expLastDays')}</span>
+      <details class="ac-select exp-menu" data-exp-menu="days">
+        <summary><span class="sr-only">${t('expLastDays')}</span><span data-exp-label="days">${expDaysLabel(f.days)}</span>${I.down}</summary>
+        <div class="ac-select-options">
+          ${EXP_DAYS.map((days) => `
+            <button type="button" data-exp-option="days" data-value="${days}" aria-pressed="${f.days === days}">${expDaysLabel(days)}</button>`).join('')}
+        </div>
+      </details>
+    </div>
+
+    ${(f.severity.length || f.confirmed || f.criticality || f.days)
+      ? `<button type="button" class="exp-reset" id="exp-reset">${t('expReset')}</button>`
+      : ''}`;
+}
+
+function expDaysLabel(days) {
+  if (!days) return t('expAllTime');
+  if (days === 7) return t('expDays7');
+  if (days === 30) return t('expDays30');
+  if (days === 90) return t('expDays90');
+  if (days === 365) return t('expDays365');
+  return String(days);
 }
 
 function wireFacets() {
-  $('#exp-facets').addEventListener('change', (event) => {
+  const box = $('#exp-facets');
+  if (!box) return;
+  box.addEventListener('click', (event) => {
     const f = expState.filters;
-    const target = event.target;
-    if (target.dataset.sev) {
-      const band = target.dataset.sev;
-      f.severity = target.checked ? [...new Set([...f.severity, band])] : f.severity.filter((item) => item !== band);
-    } else if (target.name === 'exp-conf') {
-      f.confirmed = target.value;
-    } else if (target.id === 'exp-crit') {
-      f.criticality = target.value;
-    } else if (target.id === 'exp-days') {
-      f.days = Number(target.value);
-    } else {
+    const chip = event.target.closest('[data-sev]');
+    if (chip) {
+      const band = chip.dataset.sev;
+      expState.filters.severity = f.severity.includes(band)
+        ? f.severity.filter((item) => item !== band)
+        : [...f.severity, band];
+      expState.page = 1;
+      paintFacets();
+      loadExposureFindings();
       return;
     }
-    expState.page = 1;
-    loadExposureFindings();
+    const seg = event.target.closest('[data-conf]');
+    if (seg) {
+      f.confirmed = seg.dataset.conf;
+      expState.page = 1;
+      paintFacets();
+      loadExposureFindings();
+      return;
+    }
+    const option = event.target.closest('[data-exp-option]');
+    if (option) {
+      const menu = option.closest('details');
+      const kind = option.dataset.expOption;
+      const value = option.dataset.value;
+      if (kind === 'criticality') f.criticality = value;
+      if (kind === 'days') f.days = Number(value) || 0;
+      expState.page = 1;
+      menu?.removeAttribute('open');
+      paintFacets();
+      loadExposureFindings();
+      return;
+    }
+    if (event.target.closest('#exp-reset')) {
+      expState.filters = { severity: [], days: 0, confirmed: '', criticality: '', q: '', sort: expState.filters.sort };
+      expState.page = 1;
+      paintFacets();
+      loadExposureFindings();
+    }
   });
 }
 
@@ -5276,28 +6821,36 @@ async function loadExposureFindings() {
   if (f.days) params.set('days', String(f.days));
   if (f.q) params.set('q', f.q);
 
-  $('#exp-toolbar').innerHTML = `
-    <div class="exp-toolbar-row">
-      <input id="exp-q" type="search" placeholder="${t('searchPh')}" value="${esc(f.q)}" />
-      <select id="exp-sort">
-        <option value="priority" ${f.sort === 'priority' ? 'selected' : ''}>${t('expSortPriority')}</option>
-        <option value="severity" ${f.sort === 'severity' ? 'selected' : ''}>${t('expSortSeverity')}</option>
-        <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>${t('expSortNewest')}</option>
-        <option value="asset" ${f.sort === 'asset' ? 'selected' : ''}>${t('expSortAsset')}</option>
-      </select>
-    </div>`;
+  const toolbar = $('#exp-toolbar');
+  if (toolbar) {
+    toolbar.innerHTML = `
+      <div class="exp-search">
+        ${I.search || ''}
+        <input id="exp-q" type="search" placeholder="${t('searchPh')}" value="${esc(f.q)}" aria-label="${t('searchPh')}" />
+      </div>
+      <details class="ac-select exp-menu exp-sort" data-exp-menu="sort">
+        <summary><span class="exp-sort-label">${t('expSort')}:</span> <span data-exp-label="sort">${esc(expSortLabel(f.sort))}</span>${I.down}</summary>
+        <div class="ac-select-options">
+          ${[['priority', 'expSortPriority'], ['severity', 'expSortSeverity'], ['newest', 'expSortNewest'], ['asset', 'expSortAsset']].map(([value, label]) => `
+            <button type="button" data-sort="${value}" aria-pressed="${f.sort === value}">${esc(t(label))}</button>`).join('')}
+        </div>
+      </details>`;
 
-  $('#exp-q').addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter') return;
-    expState.filters.q = event.target.value.trim();
-    expState.page = 1;
-    loadExposureFindings();
-  });
-  $('#exp-sort').addEventListener('change', (event) => {
-    expState.filters.sort = event.target.value;
-    expState.page = 1;
-    loadExposureFindings();
-  });
+    toolbar.querySelector('#exp-q').addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      expState.filters.q = event.target.value.trim();
+      expState.page = 1;
+      loadExposureFindings();
+    });
+    toolbar.querySelectorAll('[data-sort]').forEach((button) => {
+      button.addEventListener('click', () => {
+        expState.filters.sort = button.dataset.sort;
+        expState.page = 1;
+        button.closest('details')?.removeAttribute('open');
+        loadExposureFindings();
+      });
+    });
+  }
 
   let data;
   try {
@@ -5312,28 +6865,35 @@ async function loadExposureFindings() {
   paintPager();
 }
 
+function expSortLabel(sort) {
+  if (sort === 'severity') return t('expSortSeverity');
+  if (sort === 'newest') return t('expSortNewest');
+  if (sort === 'asset') return t('expSortAsset');
+  return t('expSortPriority');
+}
+
 function paintFindingsGrid(items) {
   if (!items.length) {
-    $('#exp-grid').innerHTML = `<p class="muted">${t('expNoFindings')}</p>`;
+    $('#exp-grid').innerHTML = `<p class="muted exp-empty">${t('expNoFindings')}</p>`;
     return;
   }
   $('#exp-grid').innerHTML = `
     <table class="exp-table">
       <thead>
         <tr>
-          <th>${t('expPriority')}</th>
-          <th>${t('expFinding')}</th>
-          <th>${t('expAsset')}</th>
-          <th>${t('expCertainty')}</th>
-          <th>${t('expCriticality')}</th>
-          <th>${t('expPublished')}</th>
-          <th>${t('expStatus')}</th>
+          <th scope="col" class="exp-col-prio">${t('expPriority')}</th>
+          <th scope="col">${t('expFinding')}</th>
+          <th scope="col">${t('expAsset')}</th>
+          <th scope="col">${t('expCertainty')}</th>
+          <th scope="col">${t('expCriticality')}</th>
+          <th scope="col">${t('expPublished')}</th>
+          <th scope="col">${t('expStatus')}</th>
         </tr>
       </thead>
       <tbody>
         ${items.map((row) => `
           <tr>
-            <td><span class="prio ${prioClass(row.priority)}">${row.priority}</span></td>
+            <td class="exp-col-prio"><span class="prio ${prioClass(row.priority)}">${row.priority}</span></td>
             <td>
               <div class="exp-finding">
                 <a class="mono" href="#cve/${esc(row.cveId)}">${esc(row.cveId)}</a>
@@ -5342,14 +6902,13 @@ function paintFindingsGrid(items) {
               </div>
               ${row.cwe ? `<div class="mono exp-cwe">${esc(row.cwe)}</div>` : ''}
             </td>
-            <td><a href="#asset/${row.assetId}">${esc(row.assetName)}</a></td>
-            <td>
-              <span class="conf-dot ${row.confirmed ? 'certain' : 'tentative'}"
-                    title="${row.confirmed ? t('certain') : t('tentative')}"></span>
-              <span class="small muted">${row.confirmed ? t('expConfirmedOnly') : t('expPossibleOnly')}</span>
+            <td class="exp-asset-cell"><a href="#asset/${row.assetId}">${esc(row.assetName)}</a></td>
+            <td class="exp-certainty-cell">
+              <span class="conf-dot ${row.confirmed ? 'certain' : 'tentative'}" aria-hidden="true"></span>
+              <span class="small">${row.confirmed ? t('expConfirmedOnly') : t('expPossibleOnly')}</span>
             </td>
             <td>${levelPill(row.criticality, true)}</td>
-            <td class="mono">${row.published ? esc(fmtDate(row.published)) : '—'}</td>
+            <td class="mono exp-date">${row.published ? esc(fmtDate(row.published)) : '—'}</td>
             <td>${statusBadge(row.status)}</td>
           </tr>`).join('')}
       </tbody>
@@ -5395,16 +6954,23 @@ function paintExposureLower(summary) {
       </tbody>
     </table>`;
 
-  const max = Math.max(1, ...summary.trend.map((point) => point.findings));
+  const trend = summary.trend || [];
+  const max = Math.max(1, ...trend.map((point) => point.findings));
+  const peak = trend.reduce((best, point) => (point.findings > (best ? best.findings : -1) ? point : best), null);
   $('#exp-trend').innerHTML = `
-    <div class="panel-head"><h3 class="panel-title">${t('expTrend')}</h3></div>
-    <div class="exp-trend">
-      ${summary.trend.map((point) => `
-        <div class="trend-col" title="${point.date}: ${point.findings}">
-          <span class="trend-bar" style="height:${Math.max(4, Math.round((point.findings / max) * 100))}%"></span>
-          <span class="trend-day mono">${point.date.slice(8)}</span>
-        </div>`).join('')}
-    </div>`;
+    <div class="panel-head">
+      <h3 class="panel-title">${t('expTrend')}</h3>
+      ${peak ? `<span class="exp-trend-peak">${esc(peak.date.slice(5))} · ${fmtNum(peak.findings)}</span>` : ''}
+    </div>
+    ${trend.some((point) => point.findings > 0)
+      ? `<div class="exp-trend" role="img" aria-label="${esc(trend.map((point) => `${point.date}: ${point.findings}`).join(', '))}">
+          ${trend.map((point) => `
+            <div class="trend-col" title="${point.date}: ${point.findings}">
+              <span class="trend-bar" style="height:${Math.max(4, Math.round((point.findings / max) * 100))}%"></span>
+              <span class="trend-day mono">${point.date.slice(8)}</span>
+            </div>`).join('')}
+        </div>`
+      : `<p class="exp-trend-empty">${t('expTrendEmpty')}</p>`}`;
 }
 
 function animateCount(el, target, duration) {
@@ -5649,8 +7215,15 @@ function projectWorkspaceSkeleton() {
       </div>
     </div>
     <div class="proj-sk-tabs">${Array.from({ length: 6 }, () => '<span class="proj-sk-block proj-sk-tab"></span>').join('')}</div>
-    <div class="proj-sk-kpis">${Array.from({ length: 4 }, () => '<span class="proj-sk-block proj-sk-kpi"></span>').join('')}</div>
-    <div class="proj-sk-grid">
+    <div class="proj-sk-followup">
+      <span class="proj-sk-block proj-sk-heading"></span>
+      <div class="proj-sk-kpis">${Array.from({ length: 4 }, () => '<span class="proj-sk-block proj-sk-kpi"></span>').join('')}</div>
+      <div class="proj-sk-grid">
+        <div class="proj-sk-block proj-sk-panel">${Array.from({ length: 4 }, () => '<span class="proj-sk-block proj-sk-row"></span>').join('')}</div>
+        <div class="proj-sk-block proj-sk-panel">${Array.from({ length: 4 }, () => '<span class="proj-sk-block proj-sk-row"></span>').join('')}</div>
+      </div>
+    </div>
+    <div class="proj-sk-grid proj-sk-lower">
       <span class="proj-sk-block proj-sk-panel"></span>
       <span class="proj-sk-block proj-sk-panel"></span>
     </div>
@@ -6599,6 +8172,7 @@ async function renderProjectCreate() {
 
 
 async function renderProjects() {
+  document.querySelector('.proj-workspace')?.setAttribute('aria-busy', 'true');
   const parts = (window.location.hash.replace(/^#\/?/, '') || '').split('/');
   const requested = Number(parts[1]) || null;
   const tab = PROJECT_TABS.includes(parts[2]) ? parts[2] : 'overview';
@@ -6623,7 +8197,8 @@ async function renderProjects() {
   let overview = null;
   let exposure = null;
   let owners = [];
-  let people = [];
+  let ownerCandidates = [];
+  let reportSchedule = null;
   try {
     // The rail endpoint carries the counts the list needs, so the page no longer
     // downloads every asset just to render project names.
@@ -6638,7 +8213,13 @@ async function renderProjects() {
       : (projects[0]?.id ?? null);
     if (targetId) {
       if (tab === 'overview') {
-        overview = await api(`/api/projects/${targetId}/overview`).catch(() => null);
+        // The overview leads with real work, not only summary counters. These
+        // payloads are independent so one failed source cannot blank the others.
+        [overview, agenda, assessments] = await Promise.all([
+          api(`/api/projects/${targetId}/overview`),
+          api(`/api/projects/${targetId}/agenda`),
+          api(`/api/projects/${targetId}/assessments`),
+        ].map((request) => request.catch(() => null)));
       } else {
         // The rail row is thin; keep the header complete on every other tab.
         const detail = await api(`/api/projects/${targetId}`).catch(() => null);
@@ -6674,6 +8255,10 @@ async function renderProjects() {
         // Recipients are project-scoped; SMTP servers come from the platform channel snapshot.
         notifyOwners = await api(`/api/projects/${targetId}/owners`).catch(() => []);
         if (!Array.isArray(notifyOwners)) notifyOwners = [];
+        ownerCandidates = await api('/api/projects/owner-candidates').catch(() => []);
+        if (!Array.isArray(ownerCandidates)) ownerCandidates = [];
+        // The automatic report schedule: when the sheet goes out on its own.
+        reportSchedule = await api(`/api/projects/${targetId}/report-schedule`).catch(() => null);
         const workspaceId = activeWorkspaceId();
         if (workspaceId && (can('integrations:view') || can('settings:view'))) {
           const [smtp, channels] = await Promise.all([
@@ -6701,12 +8286,8 @@ async function renderProjects() {
         ).catch(() => null);
       }
       if (tab === 'owners') {
-        const [ownerRows, peopleRows] = await Promise.all([
-          api(`/api/projects/${targetId}/owners`).catch(() => []),
-          api('/api/people').catch(() => []),
-        ]);
+        const ownerRows = await api(`/api/projects/${targetId}/owners`).catch(() => []);
         owners = Array.isArray(ownerRows) ? ownerRows : [];
-        people = Array.isArray(peopleRows) ? peopleRows : [];
       }
     }
   } catch (error) {
@@ -6732,7 +8313,8 @@ async function renderProjects() {
   const tabs = `
     <nav class="proj-tabs" role="tablist" aria-label="${esc(selected ? selected.name : t('projectsTitle'))}">
       ${PROJECT_TABS.map((key) => `
-        <a class="proj-tab${key === tab ? ' is-active' : ''}" role="tab" aria-selected="${key === tab}"
+        <a class="proj-tab${key === tab ? ' is-active' : ''}" role="tab" aria-selected="${key === tab}" tabindex="${key === tab ? '0' : '-1'}"
+          id="proj-tab-${key}" aria-controls="proj-tabpanel"
           ${selected ? `href="#projects/${selected.id}/${key}"` : 'aria-disabled="true" tabindex="-1"'} data-project-tab="${key}">
           ${I[PROJECT_TAB_ICONS[key]] || I.sliders}<span>${esc(projectTabLabel(key))}</span>
         </a>`).join('')}
@@ -6756,11 +8338,17 @@ async function renderProjects() {
       ${tabs}
     </header>` : '';
 
-  $('#view').innerHTML = `<div class="proj-shell">${rail}<section class="proj-workspace">${header}${selected ? projectTabBody(selected, tab, { projectAssets, projectFindings, severityCounts, assets, canManage, overview, owners, people, exposure, history, agenda, assessments, reports, documents, smtpSettings, emailServers, notifyOwners, findingsTotal, folders, findingsBySeverity, findingsAssetSeverity }) : ''}</section></div>`;
+  const panel = selected
+    ? `<div class="proj-tabpanel" id="proj-tabpanel" role="tabpanel" aria-labelledby="proj-tab-${tab}" tabindex="0">
+        ${projectTabBody(selected, tab, { projectAssets, projectFindings, severityCounts, assets, canManage, overview, owners, exposure, history, agenda, assessments, reports, documents, smtpSettings, emailServers, notifyOwners, findingsTotal, folders, findingsBySeverity, findingsAssetSeverity, ownerCandidates, reportSchedule })}
+      </div>`
+    : '';
+
+  $('#view').innerHTML = `<div class="proj-shell">${rail}<section class="proj-workspace" aria-busy="false">${header}${panel}</section></div>`;
 
   bindProjectRail(() => renderProjects());
 
-  if (selected) bindProjectTab(selected, tab, { projectAssets, assets, canManage, projects, exposure, agenda, assessments, reports, documents, smtpSettings, emailServers, notifyOwners, folders });
+  if (selected) bindProjectTab(selected, tab, { projectAssets, assets, canManage, projects, exposure, agenda, assessments, reports, documents, smtpSettings, emailServers, notifyOwners, folders, owners, ownerCandidates, reportSchedule });
 }
 
 function projectTabBody(project, tab, data) {
@@ -6788,6 +8376,69 @@ function projectKpi(label, value, hint, tone) {
     <span class="proj-kpi-label">${esc(label)}</span>
     ${hint ? `<span class="proj-kpi-hint">${esc(hint)}</span>` : ''}
   </article>`;
+}
+
+function projectInlineFailure(message) {
+  return `<div class="proj-inline-error" role="alert">
+    <span class="proj-state-icon" aria-hidden="true">${I.alert}</span>
+    <span>${esc(message)}</span>
+    <button class="btn btn-sm proj-ghost" type="button" data-project-refresh>${I.refresh} ${esc(t('retry'))}</button>
+  </div>`;
+}
+
+function projectLoadFailure(message) {
+  return `<div class="proj-body"><div class="proj-empty-state proj-load-error">${projectInlineFailure(message)}</div></div>`;
+}
+
+function projectFollowupRow(item) {
+  const date = agendaDate(item.dueAt);
+  const people = agendaNameList(item.assignees, 2);
+  const assets = agendaNameList(item.assets, 1);
+  const meta = [agendaLabel('Kind', item.kind), people || t('agendaUnassigned'), assets].filter(Boolean);
+  const due = date
+    ? `<time class="po-work-date${item.overdue ? ' is-overdue' : ''}" datetime="${esc(agendaDateInput(item.dueAt))}" aria-label="${esc(`${t('agendaColDue')}: ${date.full}`)}"><b>${esc(date.day)}</b><small>${esc(date.month)}</small></time>`
+    : `<span class="po-work-date is-unscheduled"><small>${esc(t('agendaUnscheduled'))}</small></span>`;
+  return `<li class="po-work-row${item.overdue ? ' is-overdue' : ''}">
+    ${due}
+    <div class="po-work-copy">
+      <div class="po-work-title">
+        <a href="#projects/${item.projectId}/agenda">${esc(item.title)}</a>
+        <span class="proj-status ${agendaStatusTone(item.status)}">${esc(agendaLabel('Status', item.status))}</span>
+        ${item.overdue ? `<span class="proj-flag">${I.alert}${esc(t('agendaOverdueFlag'))}</span>` : ''}
+      </div>
+      <p class="po-work-meta">${meta.map((value) => esc(value)).join(' · ')}</p>
+    </div>
+    <span class="proj-sev is-${esc(item.priority)}">${esc(agendaLabel('Priority', item.priority))}</span>
+  </li>`;
+}
+
+function projectAssessmentFollowupRow(item) {
+  const from = agendaDate(item.validFrom);
+  const to = agendaDate(item.validTo);
+  const window = from && to
+    ? `${from.full} – ${to.full}`
+    : from
+      ? from.full
+      : to
+        ? to.full
+        : t('assessNoWindow');
+  const flag = item.expiredAuthorization
+    ? t('assessExpiredFlag')
+    : item.expiringSoon
+      ? t('assessExpiringFlag')
+      : '';
+  const scope = `${fmtNum(Number(item.assetCount) || 0)} ${t('projKpiAssets')}`;
+  return `<li class="po-assess-row${item.expiredAuthorization ? ' is-expired' : ''}">
+    <div class="po-assess-copy">
+      <a href="#projects/${item.projectId}/assessments">${esc(item.name)}</a>
+      <p>${esc(assessmentLabel('Kind', item.kind))} · ${esc(scope)}</p>
+    </div>
+    <div class="po-assess-state">
+      <span class="proj-status ${assessmentStatusTone(item.status)}">${esc(assessmentLabel('Status', item.status))}</span>
+      <small class="mono">${esc(window)}</small>
+    </div>
+    ${flag ? `<span class="proj-flag${item.expiringSoon ? ' is-soon' : ''}">${item.expiredAuthorization ? I.alert : I.clock}${esc(flag)}</span>` : ''}
+  </li>`;
 }
 
 /**
@@ -6821,17 +8472,17 @@ function projectAssetMap(project, nodes) {
         <h2>${esc(t('assetMapTitle'))}</h2>
         <p class="proj-card-sub">${esc(t('assetMapSub'))}</p>
       </div>
-      <div class="ag-head-tools">
+    </header>
+    <div class="asset-graph" id="asset-graph">
+      <div class="ag-controls">
         <span class="proj-muted">${esc(t('assetMapCount', { count: total, groups: nodes.length }))}</span>
         <div class="ag-tools" role="group" aria-label="${esc(t('agZoom'))}">
-          <button type="button" class="ag-tool" data-ag-zoom="out" aria-label="${esc(t('agZoomOut'))}" title="${esc(t('agZoomOut'))}">−</button>
+          <button type="button" class="ag-tool" data-ag-zoom="out" aria-label="${esc(t('agZoomOut'))}" title="${esc(t('agZoomOut'))}">${I.minus}</button>
           <output class="ag-zoom" id="ag-zoom-value" aria-live="polite">${Math.round(assetGraphZoom * 100)}%</output>
-          <button type="button" class="ag-tool" data-ag-zoom="in" aria-label="${esc(t('agZoomIn'))}" title="${esc(t('agZoomIn'))}">+</button>
+          <button type="button" class="ag-tool" data-ag-zoom="in" aria-label="${esc(t('agZoomIn'))}" title="${esc(t('agZoomIn'))}">${I.plus}</button>
           <button type="button" class="ag-tool is-text" data-ag-zoom="fit" aria-label="${esc(t('agZoomFit'))}" title="${esc(t('agZoomFit'))}">${esc(t('agZoomFit'))}</button>
         </div>
       </div>
-    </header>
-    <div class="asset-graph" id="asset-graph">
       <div class="ag-canvas-wrap" id="ag-canvas-wrap">
         <div class="ag-canvas" id="ag-canvas" style="--ag-zoom: ${assetGraphZoom}">
           ${roots.map((root) => assetGraphGroup(project, root, MAX_CHILDREN)).join('')}
@@ -6846,10 +8497,10 @@ function projectAssetMap(project, nodes) {
 
 /** Geometry of one node, in the SVG's own coordinate space. */
 const GRAPH = {
-  nodeWidth: 180,
-  nodeHeight: 48,
-  rowGap: 8,
-  columnGap: 40,
+  nodeWidth: 236,
+  nodeHeight: 76,
+  rowGap: 10,
+  columnGap: 44,
 };
 
 /** Lays a root's subtree out: leaves take the next row, a parent sits mid-children. */
@@ -6918,22 +8569,26 @@ function assetGraphGroup(project, root, maxChildren) {
     const clip = `clip-${root.id}-${node.id}`;
     const counts = node.confirmedBySeverity || { critical: 0, high: 0, medium: 0, low: 0 };
     const total = Number(node.confirmed || 0);
+    const riskKey = ['critical', 'high', 'medium', 'low'].find((key) => Number(counts[key]) > 0) || 'none';
+    const riskLabel = riskKey === 'none' ? t('agRiskNone') : t(riskKey);
     const severityCells = ['critical', 'high', 'medium', 'low'].map((key, index) => {
       const value = Number(counts[key] || 0);
-      const gap = index === 0 ? '' : ' dx="5"';
+      const gap = index === 0 ? '' : ' dx="7"';
       return `<tspan class="ag-c"${gap}>${key.charAt(0).toUpperCase()}</tspan><tspan class="ag-n${value ? ` is-${key}` : ' is-zero'}">${value}</tspan>`;
     }).join('');
-    return `<a class="ag-link" href="#asset/${node.id}" aria-label="${esc(`${node.name}, ${total} confirmed findings: ${counts.critical} critical, ${counts.high} high, ${counts.medium} medium, ${counts.low} low`)}">
+    return `<a class="ag-link is-risk-${riskKey}${suspended ? ' is-suspended' : ''}" href="#asset/${node.id}" aria-label="${esc(`${node.name}, ${t('assetMapRisk')} ${riskLabel}, ${total} confirmed findings: ${counts.critical} critical, ${counts.high} high, ${counts.medium} medium, ${counts.low} low`)}">
       <title>${esc(node.name)}</title>
-      <rect class="ag-node${suspended ? ' is-suspended' : ''}" x="${x}" y="${y}" width="${GRAPH.nodeWidth}" height="${GRAPH.nodeHeight}" rx="9" />
-      <rect class="ag-mark" x="${x + 9}" y="${y + 10}" width="20" height="20" rx="6" />
-      <g class="ag-icon" transform="translate(${x + 12}, ${y + 13})">${I.server.replace('<svg ', '<svg width="13" height="13" ')}</g>
-      <clipPath id="${clip}"><rect x="${x + 36}" y="${y + 4}" width="${GRAPH.nodeWidth - 74}" height="${GRAPH.nodeHeight - 8}" /></clipPath>
+      <rect class="ag-node${suspended ? ' is-suspended' : ''}" x="${x}" y="${y}" width="${GRAPH.nodeWidth}" height="${GRAPH.nodeHeight}" rx="12" />
+      <rect class="ag-mark" x="${x + 10}" y="${y + 12}" width="32" height="32" rx="9" />
+      <g class="ag-icon" transform="translate(${x + 17}, ${y + 19})">${I.server.replace('<svg ', '<svg width="18" height="18" ')}</g>
+      <clipPath id="${clip}"><rect x="${x + 52}" y="${y + 6}" width="${GRAPH.nodeWidth - 64}" height="40" /></clipPath>
       <g clip-path="url(#${clip})">
-        <text class="ag-name" x="${x + 36}" y="${y + 16}">${esc(node.name)}</text>
-        <text class="ag-host" x="${x + 36}" y="${y + 27}">${esc((node.url ? hostOf(node.url) : '') || t('assetNoAddress'))}</text>
+        <text class="ag-name" x="${x + 52}" y="${y + 24}">${esc(node.name)}</text>
+        <text class="ag-host" x="${x + 52}" y="${y + 40}">${esc((node.url ? hostOf(node.url) : '') || t('assetNoAddress'))}</text>
       </g>
-      <text class="ag-counts" x="${x + 36}" y="${y + 41}" xml:space="preserve">${severityCells}</text>
+      <text class="ag-counts" x="${x + 52}" y="${y + 66}" xml:space="preserve">${severityCells}</text>
+      <rect class="ag-risk-badge" x="${x + GRAPH.nodeWidth - 88}" y="${y + 48}" width="76" height="22" rx="11" />
+      <text class="ag-risk-text" x="${x + GRAPH.nodeWidth - 50}" y="${y + 63}">${esc(riskLabel)}</text>
       ${suspended ? `<circle class="ag-paused" cx="${x + GRAPH.nodeWidth - 10}" cy="${y + 9}" r="3" />` : ''}
     </a>`;
   }).join('');
@@ -6948,67 +8603,173 @@ function assetGraphGroup(project, root, maxChildren) {
 }
 
 function projectOverview(project, data) {
-  const counts = data.overview?.findings?.bySeverity ?? data.severityCounts;
-  const recent = data.overview?.recent ?? data.projectFindings;
-  const total = data.overview?.findings?.total ?? data.projectFindings.length;
-  const assetsCount = data.overview?.assets ?? data.projectAssets.length;
-  const critical = counts.critical || 0;
-  const high = counts.high || 0;
-  const agendaSummary = data.overview?.agenda || null;
-  const agendaTotal = Number(agendaSummary?.total || 0);
-  const agendaNext = agendaDate(agendaSummary?.nextDueAt);
-  const severityOrder = [['critical', counts.critical || 0], ['high', counts.high || 0], ['medium', counts.medium || 0], ['low', counts.low || 0]];
+  const overview = data.overview || {};
+  const counts = overview.findings?.bySeverity ?? data.severityCounts ?? {};
+  const total = Number(overview.findings?.total ?? data.projectFindings?.length ?? 0);
+  const assetsCount = Number(overview.assets ?? data.projectAssets?.length ?? 0);
+  const recent = Array.isArray(overview.recent) ? overview.recent : (data.projectFindings || []);
+  const agendaPayload = data.agenda;
+  const assessmentPayload = data.assessments;
+  const agendaSummary = agendaPayload?.summary || overview.agenda || {};
+  const assessmentSummary = assessmentPayload?.summary || overview.assessments || {};
+  const agendaItems = Array.isArray(agendaPayload?.items) ? agendaPayload.items : [];
+  const assessmentItems = Array.isArray(assessmentPayload?.items) ? assessmentPayload.items : [];
+  const workItems = agendaSort(agendaItems)
+    .filter((item) => !AGENDA_CLOSED.includes(item.status))
+    .slice(0, 7);
+  const followupAssessments = assessSort(assessmentItems)
+    .filter((item) => item.expiredAuthorization || !['completed', 'cancelled'].includes(item.status))
+    .slice(0, 5);
+  const coverage = assessmentSummary.coverage || { totalAssets: assetsCount, coveredAssets: 0, uncoveredAssets: assetsCount, rate: 0 };
+  const coverageRate = Math.max(0, Math.min(100, Number(coverage.rate) || 0));
+  const coverageWidth = coverageRate.toFixed(2);
+  const severityKeys = ['critical', 'high', 'medium', 'low'];
+  const share = (value) => total ? Math.round((Number(value) || 0) / total * 100) : 0;
 
-  return `<div class="proj-body">
-    <div class="proj-overview-top">
-      ${projectAssetMap(project, data.overview?.assetTree || [])}
+  let barOffset = 0;
+  const barSegments = severityKeys.map((key) => {
+    const value = Number(counts[key]) || 0;
+    const width = total ? (value / total) * 100 : 0;
+    const x = barOffset;
+    barOffset += width;
+    return width ? `<rect x="${x.toFixed(2)}" y="0" width="${width.toFixed(2)}" height="10" rx="2" fill="var(--p-${key})" />` : '';
+  }).join('');
+  const barLabel = severityKeys.map((key) => `${t(key)}: ${fmtNum(Number(counts[key]) || 0)}`).join(', ');
 
-      <div class="proj-side">
-        <section class="proj-card proj-severity-card">
-          <header class="proj-card-head"><h2>${esc(t('projSeverityMix'))}</h2></header>
-          ${total ? `${severityDonut(counts, total, t('projSeverityMix'))}
-          <ul class="proj-legend">
-            ${severityOrder.map(([key, value]) => `<li><i class="proj-dot is-${key}"></i><span>${esc(t(key))}</span><b>${value}</b></li>`).join('')}
-          </ul>` : `<div class="proj-empty-state"><p>${esc(t('projNoFindings'))}</p><a class="btn btn-sm proj-ghost" href="#findings">${esc(t('projViewAll'))}</a></div>`}
-        </section>
-
-        <div class="proj-kpis proj-kpis-side">
-          ${projectKpi(t('projKpiAssets'), String(assetsCount), t('projKpiAssetsHint'), 'is-blue')}
-          ${projectKpi(t('projKpiCritical'), String(critical), t('projKpiOpenFindings'), critical ? 'is-critical' : '')}
-          ${projectKpi(t('projKpiHigh'), String(high), t('projKpiOpenFindings'), high ? 'is-high' : '')}
-          ${projectKpi(t('projKpiFindings'), String(total), t('projKpiFindingsHint'), '')}
-          ${projectKpi(t('projKpiRemediation'), '—', t('projNotTracked'), '')}
-        </div>
-      </div>
+  const workSummary = `<div class="po-work-summary" aria-label="${esc(t('projFollowup'))}">
+    <div class="po-work-stat${Number(agendaSummary.overdue) ? ' is-alert' : ''}">
+      <b>${agendaPayload ? fmtNum(Number(agendaSummary.overdue) || 0) : '—'}</b>
+      <span>${esc(t('agendaKpiOverdue'))}</span>
     </div>
+    <div class="po-work-stat">
+      <b>${agendaPayload ? fmtNum(Number(agendaSummary.open) || 0) : '—'}</b>
+      <span>${esc(t('agendaKpiOpen'))}</span>
+    </div>
+    <div class="po-work-stat">
+      <b>${agendaPayload ? fmtNum(Number(agendaSummary.dueThisWeek) || 0) : '—'}</b>
+      <span>${esc(t('agendaKpiWeek'))}</span>
+    </div>
+    <div class="po-work-stat${Number(assessmentSummary.expiredAuthorization) ? ' is-alert' : ''}">
+      <b>${assessmentPayload ? fmtNum(Number(assessmentSummary.expiredAuthorization) || 0) : '—'}</b>
+      <span>${esc(t('assessExpiredFlag'))}</span>
+    </div>
+  </div>`;
 
-    <div class="proj-grid proj-overview-bottom">
-      <section class="proj-card">
-        <header class="proj-card-head"><h2>${esc(t('projRecentFindings'))}</h2>${total ? `<a class="proj-link" href="#projects/${project.id}/findings">${esc(t('projViewAll'))}</a>` : ''}</header>
-        ${total ? `<div class="proj-table-wrap"><table class="proj-table proj-table--recent">
-          <thead><tr><th>${esc(t('colCve'))}</th><th>${esc(t('colAsset'))}</th><th>${esc(t('colSeverity'))}</th><th>${esc(t('colStatus'))}</th></tr></thead>
-          <tbody>${recent.slice(0, 5).map((row) => `<tr>
-            <td class="mono">${esc(row.cveId)}</td>
-            <td>${esc(row.assetName || '—')}</td>
-            <td><span class="proj-sev is-${esc(row.severity)}">${esc(row.severity)}</span></td>
-            <td>${esc(row.status)}</td>
+  const followup = `<section class="proj-card po-followup" aria-labelledby="po-followup-title">
+    <header class="po-followup-head">
+      <div>
+        <h2 id="po-followup-title">${esc(t('projFollowup'))}</h2>
+        <p>${esc(t('projFollowupSub'))}</p>
+      </div>
+      <a class="proj-link" href="#projects/${project.id}/agenda">${esc(t('projViewAll'))}</a>
+    </header>
+    ${workSummary}
+    <div class="po-followup-grid">
+      <section class="po-work-panel" aria-labelledby="po-work-title">
+        <header class="po-panel-head">
+          <h3 id="po-work-title">${esc(t('projWorkItems'))}</h3>
+          <a class="proj-link" href="#projects/${project.id}/agenda">${esc(t('projTab_agenda'))}</a>
+        </header>
+        ${!agendaPayload
+          ? projectInlineFailure(t('agendaLoadFailed'))
+          : workItems.length
+            ? `<ol class="po-work-list">${workItems.map(projectFollowupRow).join('')}</ol>`
+            : `<div class="proj-empty-state"><p>${esc(t('projWorkClear'))}</p><a class="btn btn-sm proj-ghost" href="#projects/${project.id}/agenda">${esc(t('agendaEmptyAction'))}</a></div>`}
+      </section>
+      <section class="po-assess-panel" aria-labelledby="po-assess-title">
+        <header class="po-panel-head">
+          <h3 id="po-assess-title">${esc(t('projAssessmentFollowup'))}</h3>
+          <a class="proj-link" href="#projects/${project.id}/assessments">${esc(t('projTab_assessments'))}</a>
+        </header>
+        ${!assessmentPayload
+          ? projectInlineFailure(t('assessLoadFailed'))
+          : `<div class="po-assess-coverage">
+              <div><span>${esc(t('assessKpiCoverage'))}</span><b>${coverageRate}%</b></div>
+              <div class="po-cover-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${coverageRate}" aria-label="${esc(t('assessCoverageTitle'))}">
+                <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                  <rect x="0" y="0" width="100" height="8" rx="3" fill="var(--p-track)" />
+                  <rect x="0" y="0" width="${coverageWidth}" height="8" rx="3" fill="var(--accent)" />
+                </svg>
+              </div>
+              <p>${fmtNum(Number(coverage.coveredAssets) || 0)} ${esc(t('assessCoverageCovered'))} · ${fmtNum(Number(coverage.uncoveredAssets) || 0)} ${esc(t('assessCoverageUncovered'))}</p>
+            </div>
+            ${followupAssessments.length
+              ? `<ul class="po-assess-list">${followupAssessments.map(projectAssessmentFollowupRow).join('')}</ul>`
+              : `<div class="proj-empty-state"><p>${esc(t('projAssessmentClear'))}</p><a class="btn btn-sm proj-ghost" href="#projects/${project.id}/assessments">${esc(t('assessEmptyAction'))}</a></div>`}`}
+      </section>
+    </div>
+  </section>`;
+
+  const riskBand = `<section class="proj-card po-risk" aria-labelledby="po-risk-title">
+    <header class="po-risk-head">
+      <div>
+        <h2 id="po-risk-title">${esc(t('projRiskLead'))}</h2>
+        <p>${esc(t('projRiskLeadSub'))}</p>
+      </div>
+      ${data.overview ? `<span class="po-risk-total"><b>${fmtNum(total)}</b><span>${esc(t('projOpenFindings'))}</span></span>` : ''}
+    </header>
+    ${data.overview
+      ? `<div class="po-risk-body">
+          <div class="po-sevbar">
+            <p class="po-sevbar-label">${esc(t('projSeverityBands'))}</p>
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${esc(barLabel)}">
+              <rect x="0" y="0" width="100" height="10" rx="2" fill="var(--surface)" />
+              ${barSegments}
+            </svg>
+            <ul class="po-sev-legend">
+              ${severityKeys.map((key) => `<li>
+                <span class="po-sev-swatch is-${key}" aria-hidden="true"></span>
+                <span>${esc(t(key))}</span>
+                <b>${fmtNum(Number(counts[key]) || 0)}</b>
+                <small>${share(counts[key])}%</small>
+              </li>`).join('')}
+            </ul>
+          </div>
+          <dl class="po-risk-stats">
+            <div><dt>${esc(t('projKpiAssets'))}</dt><dd>${fmtNum(assetsCount)}</dd></div>
+            <div><dt>${esc(t('assessKpiCoverage'))}</dt><dd>${assessmentPayload ? `${coverageRate}%` : '—'}</dd></div>
+            <div><dt>${esc(t('assessStatus_authorized'))}</dt><dd>${assessmentPayload ? fmtNum(Number(assessmentSummary.authorized) || 0) : '—'}</dd></div>
+          </dl>
+        </div>`
+      : projectInlineFailure(t('projOverviewFailed'))}
+  </section>`;
+
+  const recentPanel = `
+    <section class="proj-card po-recent">
+      <header class="proj-card-head">
+        <h2>${esc(t('projRecentFindings'))}</h2>
+        <span class="po-recent-actions">
+          <span class="po-recent-count">${data.overview ? fmtNum(total) : '—'}</span>
+          ${total ? `<a class="proj-link" href="#projects/${project.id}/findings">${esc(t('projViewAll'))}</a>` : ''}
+        </span>
+      </header>
+      ${!data.overview
+        ? projectInlineFailure(t('projOverviewFailed'))
+        : recent.length ? `<div class="proj-table-wrap"><table class="proj-table po-recent-table">
+          <thead><tr>
+            <th scope="col">${esc(t('colCve'))}</th>
+            <th scope="col">${esc(t('assetColumn'))}</th>
+            <th scope="col">${esc(t('colSeverity'))}</th>
+            <th scope="col">${esc(t('projCvss'))}</th>
+            <th scope="col">${esc(t('projCertainty'))}</th>
+          </tr></thead>
+          <tbody>${recent.slice(0, 10).map((row) => `<tr>
+            <td class="mono"><a class="po-row-link" href="#cve/${encodeURIComponent(row.cveId)}">${esc(row.cveId)}</a></td>
+            <td><a class="po-row-link" href="#asset/${encodeURIComponent(row.assetId)}">${esc(row.assetName || '—')}</a></td>
+            <td><span class="proj-sev is-${esc(row.severity)}">${esc(t(row.severity) || row.severity)}</span></td>
+            <td class="po-num">${row.cvssScore == null ? '—' : Number(row.cvssScore).toFixed(1)}</td>
+            <td><span class="po-certain ${row.confirmed ? 'is-confirmed' : 'is-possible'}">${esc(row.confirmed ? t('expConfirmedBadge') : t('expPossibleBadge'))}</span></td>
           </tr>`).join('')}</tbody>
         </table></div>` : `<div class="proj-empty-state"><p>${esc(t('projNoFindings'))}</p></div>`}
-      </section>
+    </section>`;
 
-      <section class="proj-card">
-        <header class="proj-card-head">
-          <h2>${esc(t('projAgendaNext'))}</h2>
-          <a class="proj-link" href="#projects/${project.id}/agenda">${esc(t('projViewAll'))}</a>
-        </header>
-        ${agendaTotal ? `<ul class="proj-agenda-brief">
-          <li><span>${esc(t('agendaKpiOpen'))}</span><b>${fmtNum(agendaSummary.open || 0)}</b></li>
-          <li><span>${esc(t('agendaKpiOverdue'))}</span><b>${fmtNum(agendaSummary.overdue || 0)}</b></li>
-          <li><span>${esc(t('agendaKpiWeek'))}</span><b>${fmtNum(agendaSummary.dueThisWeek || 0)}</b></li>
-          <li><span>${esc(t('agendaNextTitle'))}</span><b>${agendaNext ? esc(agendaNext.full) : esc(t('agendaUnscheduled'))}</b></li>
-        </ul>` : `<div class="proj-empty-state"><p>${esc(t('projAgendaEmpty'))}</p><a class="btn btn-sm proj-ghost" href="#projects/${project.id}/agenda">${esc(t('agendaEmptyAction'))}</a></div>`}
-      </section>
-    </div>
+  const notTracked = Array.isArray(overview.notTracked) ? overview.notTracked : [];
+  return `<div class="proj-body po-body">
+    ${followup}
+    ${riskBand}
+    ${data.overview ? projectAssetMap(project, overview.assetTree || []) : ''}
+    ${recentPanel}
+    ${notTracked.length ? `<p class="po-limits">${esc(t('projNotTrackedList', { items: notTracked.join(', ') }))}</p>` : ''}
   </div>`;
 }
 
@@ -7065,50 +8826,108 @@ function agendaSort(items) {
   });
 }
 
+/** The next dates as a horizontal rail: a sequence, not a vertical stack. */
+function agendaUpcoming(items) {
+  const open = items
+    .filter((item) => item.dueAt && !AGENDA_CLOSED.includes(item.status))
+    .sort((left, right) => new Date(left.dueAt) - new Date(right.dueAt) || left.id - right.id)
+    .slice(0, 12);
+  const head = `<header class="agenda-upcoming-head">
+    <div>
+      <h2 id="agenda-upcoming-title">${esc(t('agendaUpcomingTitle'))}</h2>
+      <p class="proj-card-sub">${esc(t('agendaUpcomingSub'))}</p>
+    </div>
+    <div class="agenda-upcoming-tools">
+      <span class="agenda-upcoming-count">${fmtNum(open.length)}</span>
+      <button class="proj-linkbtn agenda-upcoming-step" type="button" data-agenda-rail="-1" aria-label="${esc(t('agendaUpcomingPrev'))}" title="${esc(t('agendaUpcomingPrev'))}">${I.back}</button>
+      <button class="proj-linkbtn agenda-upcoming-step agenda-upcoming-next" type="button" data-agenda-rail="1" aria-label="${esc(t('agendaUpcomingNext'))}" title="${esc(t('agendaUpcomingNext'))}">${I.back}</button>
+    </div>
+  </header>`;
+  if (!open.length) {
+    return `<section class="proj-card agenda-upcoming" id="agenda-upcoming" aria-labelledby="agenda-upcoming-title">
+      ${head}
+      <p class="agenda-upcoming-empty">${esc(t('agendaUpcomingEmpty'))}</p>
+    </section>`;
+  }
+  const events = open.map((item) => {
+    const date = agendaDate(item.dueAt);
+    const distance = agendaDistance(item);
+    return `<button class="agenda-event${distance.overdue ? ' is-overdue' : ''}" type="button" data-agenda-open="${item.id}" title="${esc(date ? date.full : '')} · ${esc(item.title)}">
+      <span class="agenda-event-date"><b>${esc(date ? date.day : '')}</b><small>${esc(date ? date.month : '')}</small></span>
+      <span class="agenda-event-title">${esc(item.title)}</span>
+      <span class="agenda-event-meta">${esc(agendaLabel('Kind', item.kind))}${agendaNameList(item.assignees, 1) ? ` · ${esc(agendaNameList(item.assignees, 1))}` : ''}</span>
+      <span class="agenda-event-distance${distance.overdue ? ' is-overdue' : ''}">${esc(distance.label)}</span>
+    </button>`;
+  }).join('');
+  return `<section class="proj-card agenda-upcoming" id="agenda-upcoming" aria-labelledby="agenda-upcoming-title">
+    ${head}
+    <div class="agenda-rail" id="agenda-rail" tabindex="0" role="group" aria-label="${esc(t('agendaUpcomingTitle'))}">
+      ${events}
+    </div>
+  </section>`;
+}
+
+function agendaDayDiff(value) {
+  const day = (input) => {
+    const date = new Date(input);
+    return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  };
+  return Math.round((day(value) - day(Date.now())) / 86_400_000);
+}
+
+/** How far the item is from today, said in words rather than colour. */
+function agendaDistance(item) {
+  const closed = AGENDA_CLOSED.includes(item.status);
+  if (!item.dueAt) return { label: t('agendaUnscheduled'), overdue: false };
+  const date = agendaDate(item.dueAt);
+  // Closed work is history, not a late item: it keeps its date, not a warning.
+  if (closed) return { label: t('agendaWasDue', { date: date ? date.full : '' }), overdue: false };
+  const days = agendaDayDiff(item.dueAt);
+  if (days === 0) return { label: t('agendaDueToday'), overdue: Boolean(item.overdue) };
+  if (days === 1) return { label: t('agendaDueInOne'), overdue: Boolean(item.overdue) };
+  if (days > 0) return { label: t('agendaDueIn', { count: days }), overdue: Boolean(item.overdue) };
+  if (days === -1) return { label: t('agendaOverdueOne'), overdue: true };
+  return { label: t('agendaOverdueBy', { count: Math.abs(days) }), overdue: true };
+}
+
+/** Every item sits in exactly one bucket, so no group can hide work. */
+function agendaBucket(item) {
+  if (AGENDA_CLOSED.includes(item.status)) return 'closed';
+  if (item.overdue) return 'overdue';
+  if (!item.dueAt) return 'unscheduled';
+  return agendaDayDiff(item.dueAt) <= 7 ? 'week' : 'later';
+}
+
+const AGENDA_BUCKETS = ['overdue', 'week', 'later', 'unscheduled', 'closed'];
+
 function projectAgendaTab(project, data) {
   const payload = data.agenda;
-  if (!payload) {
-    return `<div class="proj-body"><div class="proj-empty-state"><p>${esc(t('agendaLoadFailed'))}</p></div></div>`;
-  }
+  if (!payload) return projectLoadFailure(t('agendaLoadFailed'));
 
   const items = Array.isArray(payload.items) ? payload.items : [];
-  const summary = payload.summary || {};
   const options = payload.options || { assets: [], assignees: [] };
   const canManage = Boolean(data.canManage) && project.status !== 'archived';
   const sorted = agendaSort(items);
-  const upcoming = sorted.filter((item) => !AGENDA_CLOSED.includes(item.status) && item.dueAt).slice(0, 5);
-  const nextDue = agendaDate(summary.nextDueAt);
-
-  const kpis = `<div class="proj-kpis" id="agenda-kpis">
-    ${projectKpi(t('agendaKpiOverdue'), fmtNum(summary.overdue || 0), t('agendaKpiOverdueHint'), summary.overdue ? 'is-critical' : '')}
-    ${projectKpi(t('agendaKpiWeek'), fmtNum(summary.dueThisWeek || 0), t('agendaKpiWeekHint'), summary.dueThisWeek ? 'is-high' : '')}
-    ${projectKpi(t('agendaKpiOpen'), fmtNum(summary.open || 0), nextDue ? t('agendaSummaryNext', { date: nextDue.full }) : t('agendaKpiOpenHint'), 'is-blue')}
-    ${projectKpi(t('agendaKpiDone'), `${fmtNum(summary.completionRate || 0)}%`, `${fmtNum(summary.done || 0)} / ${fmtNum(Math.max(0, (summary.total || 0) - (summary.cancelled || 0)))}`, '')}
-  </div>`;
-
-  const timeline = upcoming.length
-    ? `<ol class="proj-agenda-line">${upcoming.map(agendaStop).join('')}</ol>`
-    : `<div class="proj-empty-state"><p>${esc(t('agendaNextEmpty'))}</p></div>`;
-
   const filters = [['all', 'agendaFilterAll'], ['open', 'agendaFilterOpen'], ['overdue', 'agendaFilterOverdue'], ['done', 'agendaFilterDone']]
     .map(([value, key], index) => `<button type="button" class="proj-chip${index === 0 ? ' is-active' : ''}" data-agenda-filter="${value}" aria-pressed="${index === 0}">${esc(t(key))}</button>`)
     .join('');
 
-  const table = items.length
-    ? `<div class="proj-table-wrap">
-        <table class="proj-table proj-table--agenda" id="agenda-table">
-          <thead><tr>
-            <th scope="col">${esc(t('agendaColItem'))}</th>
-            <th scope="col">${esc(t('agendaColDue'))}</th>
-            <th scope="col">${esc(t('agendaColStatus'))}</th>
-            <th scope="col">${esc(t('agendaColPriority'))}</th>
-            <th scope="col">${esc(t('agendaColAssignee'))}</th>
-            <th scope="col">${esc(t('agendaColLinks'))}</th>
-            <th scope="col"><span class="sr-only">${esc(t('agendaColActions'))}</span></th>
-          </tr></thead>
-          <tbody>${sorted.map((item) => agendaRow(item, canManage)).join('')}</tbody>
-        </table>
-      </div>`
+  const grouped = AGENDA_BUCKETS.map((bucket) => ({
+    bucket,
+    items: sorted.filter((item) => agendaBucket(item) === bucket),
+  })).filter((group) => group.items.length);
+
+  const queue = items.length
+    ? grouped.map((group) => `
+      <section class="agenda-group" data-agenda-group="${group.bucket}" aria-labelledby="agenda-group-${group.bucket}">
+        <header class="agenda-group-head">
+          <h3 id="agenda-group-${group.bucket}">${esc(t(`agendaBucket_${group.bucket}`))}</h3>
+          <span class="agenda-group-count">${fmtNum(group.items.length)}</span>
+        </header>
+        <ul class="agenda-sequence">
+          ${group.items.map((item) => agendaItemRow(item, canManage)).join('')}
+        </ul>
+      </section>`).join('')
     : `<div class="proj-empty-state proj-empty-state--assets">
         <span class="proj-empty-icon">${I.clock}</span>
         <b>${esc(t('agendaEmptyTitle'))}</b>
@@ -7116,37 +8935,27 @@ function projectAgendaTab(project, data) {
         ${canManage ? `<div class="proj-empty-actions"><button class="btn btn-sm" type="button" data-agenda-add>${I.plus} ${esc(t('agendaEmptyAction'))}</button></div>` : ''}
       </div>`;
 
-  const head = `<header class="proj-card-head">
-    <div>
-      <h2>${esc(t('agendaAllTitle'))}</h2>
-      <p class="proj-card-sub"><span id="agenda-visible-count" aria-live="polite">${fmtNum(items.length)} / ${fmtNum(items.length)}</span></p>
-    </div>
-    ${project.status === 'archived' ? '' : `<div class="proj-card-actions">
-      <button class="btn btn-sm" type="button" data-agenda-add${canManage ? '' : ' disabled'} title="${esc(canManage ? t('agendaAdd') : t('cannotCreate'))}">${I.plus} ${esc(t('agendaAdd'))}</button>
-    </div>`}
-  </header>`;
-
   return `<div class="proj-body" id="proj-agenda-body">
-    ${items.length ? kpis : ''}
     ${project.status === 'archived' ? `<p class="proj-agenda-note" role="status">${I.clock} ${esc(t('agendaArchivedNote'))}</p>` : ''}
 
-    ${items.length ? `<section class="proj-card proj-agenda-next" id="agenda-timeline">
-      <header class="proj-card-head">
-        <div>
-          <h2>${esc(t('agendaNextTitle'))}</h2>
-          <p class="proj-card-sub">${esc(t('agendaNextSub'))}</p>
-        </div>
-      </header>
-      ${timeline}
-    </section>` : ''}
+    ${items.length ? agendaUpcoming(items) : ''}
 
     ${canManage ? agendaForm(project, options) : ''}
 
     ${agendaDetailPane()}
 
-    <section class="proj-card is-wide" id="agenda-card">
-      ${head}
-      ${items.length ? `<div class="proj-toolbar"><div class="proj-chips" role="group" aria-label="${esc(t('agendaAllTitle'))}">${filters}</div></div>${table}` : table}
+    <section class="proj-card agenda-queue" id="agenda-card" aria-labelledby="agenda-queue-title">
+      <header class="proj-card-head">
+        <div>
+          <h2 id="agenda-queue-title">${esc(t('agendaQueueTitle'))}</h2>
+          <p class="proj-card-sub"><span id="agenda-visible-count" aria-live="polite">${fmtNum(items.length)} / ${fmtNum(items.length)}</span><span class="agenda-queue-sub">${esc(t('agendaQueueSub'))}</span></p>
+        </div>
+        ${project.status === 'archived' ? '' : `<div class="proj-card-actions">
+          <div class="proj-chips" role="group" aria-label="${esc(t('agendaFilterLabel'))}">${filters}</div>
+          <button class="btn btn-sm" type="button" data-agenda-add${canManage ? '' : ' disabled'} title="${esc(canManage ? t('agendaAdd') : t('cannotCreate'))}">${I.plus} ${esc(t('agendaAdd'))}</button>
+        </div>`}
+      </header>
+      ${queue}
       <p class="proj-empty-state" id="agenda-no-match" hidden>${esc(t('agendaNoMatch'))}</p>
     </section>
   </div>`;
@@ -7161,40 +8970,20 @@ function agendaNameList(list, limit = 2) {
   return `${names.slice(0, limit).join(separator)} ${t('agendaMore', { count: names.length - limit })}`;
 }
 
-function agendaStop(item) {
-  const date = agendaDate(item.dueAt);
-  const meta = [esc(agendaLabel('Kind', item.kind))];
-  meta.push(esc(agendaNameList(item.assignees, 2) || t('agendaUnassigned')));
-  const assets = agendaNameList(item.assets, 1);
-  if (assets) meta.push(esc(assets));
-  if (item.cveId) meta.push(`<span class="mono">${esc(item.cveId)}</span>`);
-  return `<li class="proj-agenda-stop${item.overdue ? ' is-overdue' : ''}">
-    <span class="proj-agenda-date">${date ? `<b>${esc(date.day)}</b><small>${esc(date.month)}</small>` : `<small>${esc(t('agendaUnscheduled'))}</small>`}</span>
-    <span class="proj-agenda-node" aria-hidden="true"></span>
-    <div class="proj-agenda-copy">
-      <p class="proj-agenda-title"><button type="button" class="agenda-open" data-agenda-open="${item.id}">${esc(item.title)}</button>
-        <span class="proj-status ${agendaStatusTone(item.status)}">${esc(agendaLabel('Status', item.status))}</span>
-        ${item.overdue ? `<span class="proj-flag">${I.alert}${esc(t('agendaOverdueFlag'))}</span>` : ''}
-      </p>
-      <p class="proj-agenda-meta">${meta.join(' · ')}</p>
-    </div>
-  </li>`;
-}
-
-function agendaRow(item, canManage) {
+/** One queue row: when it is due, what it is, who owns it, and the actions. */
+function agendaItemRow(item, canManage) {
   const date = agendaDate(item.dueAt);
   const closed = AGENDA_CLOSED.includes(item.status);
+  const state = closed ? 'done' : item.overdue ? 'overdue' : 'open';
+  const distance = agendaDistance(item);
   const assets = item.assets || [];
-  const links = assets.slice(0, 3).map((asset) => `<a class="proj-link" href="#asset/${asset.id}">${esc(asset.name)}</a>`);
-  if (assets.length > 3) {
-    links.push(`<span class="proj-muted" title="${esc(assets.map((asset) => asset.name).join('، '))}">${esc(t('agendaMore', { count: assets.length - 3 }))}</span>`);
-  }
-  if (item.cveId) {
-    links.push(`<a class="proj-link mono" href="#cve/${encodeURIComponent(item.cveId)}">${esc(item.cveId)}</a>`);
+  const links = assets.slice(0, 2).map((asset) => `<a class="proj-link" href="#asset/${asset.id}">${esc(asset.name)}</a>`);
+  if (assets.length > 2) {
+    links.push(`<span class="proj-muted" title="${esc(assets.map((asset) => asset.name).join(LANG === 'ar' ? '، ' : ', '))}">${esc(t('agendaMore', { count: assets.length - 2 }))}</span>`);
   }
   const assignees = agendaNameList(item.assignees, 2);
-  const assigneeTitle = (item.assignees || []).map((link) => link.name).join('، ');
-  const actions = canManage ? `<div class="proj-row-actions">
+  const assigneeTitle = (item.assignees || []).map((link) => link.name).join(LANG === 'ar' ? '، ' : ', ');
+  const actions = canManage ? `<div class="agenda-item-actions">
       <button class="proj-linkbtn" type="button" data-agenda-done="${item.id}" title="${esc(closed ? t('agendaReopen') : t('agendaMarkDone'))}">
         ${I.check}<span class="sr-only">${esc(closed ? t('agendaReopen') : t('agendaMarkDone'))}</span>
       </button>
@@ -7210,27 +8999,33 @@ function agendaRow(item, canManage) {
             ${I.check}<span class="sr-only">${esc(t('agendaConfirmDelete'))}</span>
           </button>
           <button class="proj-linkbtn" type="button" data-agenda-delete-cancel="${item.id}" title="${esc(t('cancel'))}">
-            ×<span class="sr-only">${esc(t('cancel'))}</span>
+            ${I.close}<span class="sr-only">${esc(t('cancel'))}</span>
           </button>
         </span>
       </span>
     </div>` : '';
-  const state = item.overdue ? 'overdue' : closed ? 'done' : 'open';
-  return `<tr data-agenda-row="${item.id}" data-agenda-state="${state}">
-    <td data-label="${esc(t('agendaColItem'))}">
-      <div class="proj-agenda-item">
+  return `<li class="agenda-item${state === 'overdue' ? ' is-overdue' : ''}${closed ? ' is-closed' : ''}" data-agenda-row="${item.id}" data-agenda-state="${state}">
+    <span class="agenda-when" aria-hidden="true">${date ? `<b>${esc(date.day)}</b><small>${esc(date.month)}</small>` : `<small class="agenda-when-none">${esc(t('agendaNoDateShort'))}</small>`}</span>
+    <div class="agenda-item-body">
+      <p class="agenda-item-title">
         <button type="button" class="agenda-open" data-agenda-open="${item.id}" title="${esc(t('agendaOpen'))}">${esc(item.title)}</button>
-        <span class="proj-muted">${esc(agendaLabel('Kind', item.kind))}</span>
-        ${item.overdue ? `<span class="proj-flag">${I.alert}${esc(t('agendaOverdueFlag'))}</span>` : ''}
-      </div>
-    </td>
-    <td data-label="${esc(t('agendaColDue'))}" class="mono">${date ? esc(date.full) : esc(t('agendaUnscheduled'))}</td>
-    <td data-label="${esc(t('agendaColStatus'))}"><span class="proj-status ${agendaStatusTone(item.status)}">${esc(agendaLabel('Status', item.status))}</span></td>
-    <td data-label="${esc(t('agendaColPriority'))}"><span class="proj-sev is-${esc(item.priority)}">${esc(agendaLabel('Priority', item.priority))}</span></td>
-    <td data-label="${esc(t('agendaColAssignee'))}">${assignees ? `<span title="${esc(assigneeTitle)}">${esc(assignees)}</span>` : esc(t('agendaUnassigned'))}</td>
-    <td data-label="${esc(t('agendaColLinks'))}">${links.length ? links.join(' · ') : `<span class="proj-muted">—</span>`}</td>
-    <td data-label="${esc(t('agendaColActions'))}">${actions}</td>
-  </tr>`;
+        <span class="sr-only">${date ? esc(date.full) : esc(t('agendaUnscheduled'))}</span>
+        ${state === 'overdue' ? `<span class="agenda-flag">${I.alert}${esc(t('agendaOverdueFlag'))}</span>` : ''}
+        ${item.cveId ? `<a class="agenda-ref mono" href="#cve/${encodeURIComponent(item.cveId)}">${esc(item.cveId)}</a>` : ''}
+      </p>
+      <p class="agenda-item-meta">
+        <span>${esc(agendaLabel('Kind', item.kind))}</span>
+        <span${assigneeTitle ? ` title="${esc(assigneeTitle)}"` : ''}>${esc(assignees || t('agendaUnassigned'))}</span>
+        ${links.length ? `<span class="agenda-item-links">${links.join(' ')}</span>` : ''}
+        <span class="agenda-item-distance${distance.overdue ? ' is-overdue' : ''}">${esc(distance.label)}</span>
+      </p>
+    </div>
+    <div class="agenda-item-tags">
+      <span class="proj-status ${agendaStatusTone(item.status)}">${esc(agendaLabel('Status', item.status))}</span>
+      <span class="agenda-priority is-${esc(item.priority)}">${esc(agendaLabel('Priority', item.priority))}</span>
+    </div>
+    ${actions}
+  </li>`;
 }
 
 function agendaChips(group, values, selected) {
@@ -7519,8 +9314,7 @@ function bindAgendaDetail(project) {
   if (!detail || !body) return;
 
   const nodes = {
-    kpis: $('#agenda-kpis'),
-    timeline: $('#agenda-timeline'),
+    upcoming: $('#agenda-upcoming'),
     list: $('#agenda-card'),
     composer: $('#agenda-composer'),
   };
@@ -7562,15 +9356,14 @@ function bindAgendaDetail(project) {
   };
 
   const showDetail = () => {
-    [nodes.kpis, nodes.timeline, nodes.list, nodes.composer].forEach((node) => {
+    [nodes.upcoming, nodes.list, nodes.composer].forEach((node) => {
       if (node) node.hidden = true;
     });
     detail.hidden = false;
   };
   const hideDetail = () => {
     detail.hidden = true;
-    if (nodes.kpis) nodes.kpis.hidden = false;
-    if (nodes.timeline) nodes.timeline.hidden = false;
+    if (nodes.upcoming) nodes.upcoming.hidden = false;
     if (nodes.list) nodes.list.hidden = false;
     if (nodes.composer) nodes.composer.hidden = true;
     releaseUrls();
@@ -7620,7 +9413,7 @@ function bindAgendaDetail(project) {
     stagedNode.hidden = staged.length === 0;
     stagedNode.innerHTML = staged.map((file, index) => `<span class="agenda-staged-item">
       ${I.file}<span>${esc(file.name)}</span><em>${agendaFileSize(file.size)}</em>
-      <button type="button" class="proj-linkbtn" data-agenda-unstage="${index}" aria-label="${esc(t('cancel'))}">×</button>
+      <button type="button" class="proj-linkbtn" data-agenda-unstage="${index}" aria-label="${esc(t('cancel'))}">${I.close}<span class="sr-only">${esc(t('cancel'))}</span></button>
     </span>`).join('');
   };
 
@@ -7934,10 +9727,10 @@ function bindProjectAgenda(project, data) {
     if (assetNoMatch) assetNoMatch.hidden = shown > 0 || !needle;
   };
 
-  // The composer is the only thing on the page while it is open: the KPI strip,
-  // the timeline, the list and the item detail are hidden, so creating an item
-  // is not competing with the agenda behind it. Closing restores them.
-  const pageNodes = () => [$('#agenda-kpis'), $('#agenda-timeline'), $('#agenda-card')].filter(Boolean);
+  // The composer is the only thing on the page while it is open: the lead band,
+  // the calendar and the queue are hidden, so creating an item is not competing
+  // with the agenda behind it. Closing restores them.
+  const pageNodes = () => [$('#agenda-upcoming'), $('#agenda-card')].filter(Boolean);
   const focusPanel = () => {
     pageNodes().forEach((node) => { node.hidden = true; });
     const detail = $('#agenda-detail');
@@ -8042,7 +9835,7 @@ function bindProjectAgenda(project, data) {
 
   const findItem = (id) => items.find((item) => String(item.id) === String(id)) || null;
 
-  $('#agenda-table')?.addEventListener('click', async (event) => {
+  $('#proj-agenda-body')?.addEventListener('click', async (event) => {
     const editButton = event.target.closest('[data-agenda-edit]');
     if (editButton) {
       open(findItem(editButton.dataset.agendaEdit));
@@ -8122,6 +9915,12 @@ function bindProjectAgenda(project, data) {
     });
     if (count) count.textContent = `${fmtNum(shown)} / ${fmtNum(items.length)}`;
     if (noMatch) noMatch.hidden = shown > 0;
+    // A group with nothing visible is not a group: its heading would promise
+    // rows the filter has hidden.
+    $$('[data-agenda-group]').forEach((group) => {
+      const rows = [...group.querySelectorAll('[data-agenda-row]')];
+      group.hidden = rows.every((row) => row.hidden);
+    });
   };
   $$('[data-agenda-filter]').forEach((button) => button.addEventListener('click', () => {
     $$('[data-agenda-filter]').forEach((other) => {
@@ -8131,6 +9930,29 @@ function bindProjectAgenda(project, data) {
     });
     applyFilter(button.dataset.agendaFilter);
   }));
+
+  // The upcoming rail is a horizontal sequence: the arrows move it one screenful
+  // and switch off at either end instead of implying more events than exist.
+  const rail = $('#agenda-rail');
+  if (rail) {
+    const updateSteppers = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      const atStart = Math.abs(rail.scrollLeft) <= 2;
+      const atEnd = max <= 0 || Math.abs(rail.scrollLeft) >= max;
+      const prev = document.querySelector('[data-agenda-rail="-1"]');
+      const next = document.querySelector('[data-agenda-rail="1"]');
+      if (prev) prev.disabled = atStart;
+      if (next) next.disabled = atEnd;
+    };
+    $$('[data-agenda-rail]').forEach((button) => button.addEventListener('click', () => {
+      const rtl = document.documentElement.dir === 'rtl';
+      const amount = Math.max(180, Math.round(rail.clientWidth * 0.8));
+      const direction = Number(button.dataset.agendaRail) || 0;
+      rail.scrollBy({ left: (rtl ? -1 : 1) * direction * amount, behavior: 'smooth' });
+    }));
+    rail.addEventListener('scroll', updateSteppers, { passive: true });
+    window.requestAnimationFrame(updateSteppers);
+  }
 
   bindAgendaDetail(project);
 }
@@ -8181,9 +10003,7 @@ function assessSort(items) {
 
 function projectAssessmentsTab(project, data) {
   const payload = data.assessments;
-  if (!payload) {
-    return `<div class="proj-body"><div class="proj-empty-state"><p>${esc(t('assessLoadFailed'))}</p></div></div>`;
-  }
+  if (!payload) return projectLoadFailure(t('assessLoadFailed'));
 
   const items = Array.isArray(payload.items) ? payload.items : [];
   const summary = payload.summary || {};
@@ -8196,35 +10016,19 @@ function projectAssessmentsTab(project, data) {
   const team = new Set();
   for (const item of items) for (const person of item.assessors || []) team.add(person.id);
 
-  const stat = (label, value, hint, tone) => `<div class="assess-stat ${tone || ''}">
-    <dt>${esc(label)}</dt>
-    <dd class="assess-stat-value">${fmtNum(value)}</dd>
-    <dd class="assess-stat-hint">${esc(hint)}</dd>
-  </div>`;
-
-  const hero = `<section class="proj-card assess-hero" aria-labelledby="assess-hero-title">
-    <div class="assess-hero-main">
-      <div class="assess-hero-head">
-        <h2 id="assess-hero-title">${esc(t('assessCoverageTitle'))}</h2>
-        <span class="assess-hero-rate">${fmtNum(rate)}%</span>
-      </div>
-      <div class="proj-assess-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rate}" aria-label="${esc(t('assessCoverageTitle'))}">
-        <span style="width:${rate}%"></span>
-      </div>
-      <p class="assess-hero-note">${esc(t('assessCoverageSub'))}</p>
-      <ul class="assess-hero-split">
-        <li><span>${esc(t('assessCoverageCovered'))}</span><b>${fmtNum(coverage.coveredAssets || 0)}</b></li>
-        <li><span>${esc(t('assessCoverageUncovered'))}</span><b>${fmtNum(coverage.uncoveredAssets || 0)}</b></li>
-        <li><span>${esc(t('assessCoverageTotal'))}</span><b>${fmtNum(coverage.totalAssets || 0)}</b></li>
-      </ul>
+  const strip = `<div class="assess-strip">
+    <div class="assess-strip-rate">
+      <b>${fmtNum(rate)}%</b>
+      <span>${esc(t('assessCoverageTitle'))}</span>
     </div>
-    <dl class="assess-hero-stats">
-      ${stat(t('assessKpiActive'), summary.active || 0, t('assessKpiActiveHint'), '')}
-      ${stat(t('assessKpiAuthorized'), summary.authorized || 0, t('assessKpiAuthorizedHint'), '')}
-      ${stat(t('assessKpiExpiring'), summary.expiringSoon || 0, t('assessKpiExpiringHint'), summary.expiringSoon ? 'is-medium' : '')}
-      ${stat(t('assessTeamInvolved'), team.size, t('assessTeamInvolvedHint'), '')}
+    <div class="assess-strip-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rate}" aria-label="${esc(t('assessCoverageTitle'))}"><span style="inline-size:${rate}%"></span></div>
+    <dl class="assess-strip-facts">
+      <div><dt>${esc(t('assessCoverageCovered'))}</dt><dd>${fmtNum(coverage.coveredAssets || 0)} / ${fmtNum(coverage.totalAssets || 0)}</dd></div>
+      <div${summary.expiredAuthorization ? ' class="is-overdue"' : ''}><dt>${esc(t('assessExpiredFlag'))}</dt><dd>${fmtNum(summary.expiredAuthorization || 0)}</dd></div>
+      <div><dt>${esc(t('assessKpiActive'))}</dt><dd>${fmtNum(summary.active || 0)}</dd></div>
+      <div><dt>${esc(t('assessTeamInvolved'))}</dt><dd>${fmtNum(team.size)}</dd></div>
     </dl>
-  </section>`;
+  </div>`;
 
   const alert = expired.length ? `<section class="assess-alert" role="alert">
     <span class="assess-alert-icon" aria-hidden="true">${I.alert}</span>
@@ -8251,8 +10055,24 @@ function projectAssessmentsTab(project, data) {
     .join('');
 
   const list = items.length
-    ? `<div class="assess-grid" id="assess-list">${sorted.map((item) => assessCard(item, canManage)).join('')}</div>
-       <p class="proj-empty-state" id="assess-no-match" hidden>${esc(t('assessNoMatch'))}</p>`
+    ? `<div class="proj-table-wrap">
+        <table class="proj-table proj-table--assess" id="assess-list" role="table">
+          <colgroup>
+            <col class="col-aname" /><col class="col-astatus" /><col class="col-awindow" /><col class="col-ascope" /><col class="col-ateam" /><col class="col-aauth" /><col class="col-aact" />
+          </colgroup>
+          <thead><tr>
+            <th scope="col">${esc(t('assessColName'))}</th>
+            <th scope="col">${esc(t('assessColStatus'))}</th>
+            <th scope="col">${esc(t('assessColWindow'))}</th>
+            <th scope="col">${esc(t('assessColScope'))}</th>
+            <th scope="col">${esc(t('assessTeamTitle'))}</th>
+            <th scope="col">${esc(t('assessColAuthorization'))}</th>
+            <th scope="col"><span class="sr-only">${esc(t('assessColActions'))}</span></th>
+          </tr></thead>
+          <tbody>${sorted.map((item) => assessRow(item, canManage)).join('')}</tbody>
+        </table>
+      </div>
+      <p class="proj-empty-state" id="assess-no-match" hidden>${esc(t('assessNoMatch'))}</p>`
     : `<div class="proj-empty-state proj-empty-state--assets">
         <span class="proj-empty-icon">${I.shield}</span>
         <b>${esc(t('assessEmptyTitle'))}</b>
@@ -8263,7 +10083,6 @@ function projectAssessmentsTab(project, data) {
   return `<div class="proj-body" id="proj-assessments-body">
     ${project.status === 'archived' ? `<p class="proj-agenda-note" role="status">${I.clock} ${esc(t('assessArchivedNote'))}</p>` : ''}
     <div id="assess-overview">
-      ${items.length ? hero : ''}
       ${alert}
     </div>
 
@@ -8277,6 +10096,7 @@ function projectAssessmentsTab(project, data) {
           <button class="btn btn-sm" type="button" data-assess-add${canManage ? '' : ' disabled'} title="${esc(canManage ? t('assessAdd') : t('cannotCreate'))}">${I.plus} ${esc(t('assessAdd'))}</button>
         </div>`}
       </header>
+      ${items.length ? strip : ''}
       ${items.length ? `<div class="proj-toolbar"><div class="proj-chips" role="group" aria-label="${esc(t('assessAllTitle'))}">${filters}</div></div>${list}` : list}
     </section>
 
@@ -8284,7 +10104,7 @@ function projectAssessmentsTab(project, data) {
   </div>`;
 }
 
-function assessCard(item, canManage) {
+function assessRow(item, canManage) {
   const from = agendaDate(item.validFrom);
   const to = agendaDate(item.validTo);
   const window = from && to
@@ -8314,52 +10134,44 @@ function assessCard(item, canManage) {
     item.expiredAuthorization ? `<span class="proj-flag">${I.alert}${esc(t('assessExpiredFlag'))}</span>` : '',
     item.expiringSoon ? `<span class="proj-flag is-soon">${I.clock}${esc(t('assessExpiringFlag'))}</span>` : '',
   ].join('');
-  const actions = canManage ? `<div class="assess-card-actions">
+  const actions = canManage ? `<div class="assess-row-actions">
       <button class="proj-linkbtn" type="button" data-assess-edit="${item.id}" title="${esc(t('assessEdit'))}">
-        ${I.edit}<span>${esc(t('assessEdit'))}</span>
+        ${I.edit}<span class="sr-only">${esc(t('assessEdit'))}</span>
       </button>
-      ${ASSESSMENT_DELETABLE.includes(item.status) ? `<span class="assess-card-danger">
+      ${ASSESSMENT_DELETABLE.includes(item.status) ? `<span class="assess-row-danger">
         <button class="proj-linkbtn is-danger" type="button" data-assess-delete-ask="${item.id}" title="${esc(t('assessDelete'))}">
           ${I.trash}<span class="sr-only">${esc(t('assessDelete'))}</span>
         </button>
-        <span class="assess-card-confirm" data-assess-delete-group="${item.id}" hidden>
+        <span class="assess-row-confirm" data-assess-delete-group="${item.id}" hidden>
           <button class="proj-linkbtn is-danger" type="button" data-assess-delete="${item.id}" title="${esc(t('agendaConfirmDelete'))}">
             ${I.check}<span class="sr-only">${esc(t('agendaConfirmDelete'))}</span>
           </button>
           <button class="proj-linkbtn" type="button" data-assess-delete-cancel="${item.id}" title="${esc(t('cancel'))}">
-            ×<span class="sr-only">${esc(t('cancel'))}</span>
+            ${I.close}<span class="sr-only">${esc(t('cancel'))}</span>
           </button>
         </span>
       </span>` : ''}
     </div>` : '';
 
-  return `<article class="assess-card" data-assess-row="${item.id}" data-assess-state="${assessBucket(item)}">
-    <header class="assess-card-head">
-      <div class="assess-card-title">
+  return `<tr data-assess-row="${item.id}" data-assess-state="${assessBucket(item)}">
+    <td data-label="${esc(t('assessColName'))}">
+      <div class="assess-name">
         <b>${esc(item.name)}</b>
-        <span class="proj-muted">${esc(assessmentLabel('Kind', item.kind))}</span>
+        <small>${esc(assessmentLabel('Kind', item.kind))}</small>
+        ${flags ? `<span class="assess-flags">${flags}</span>` : ''}
       </div>
-      <span class="proj-status ${assessmentStatusTone(item.status)}">${esc(assessmentLabel('Status', item.status))}</span>
-    </header>
-
-    <p class="assess-card-window"><span class="mono">${window}</span>${windowNote}</p>
-
-    <div class="assess-card-row">
-      <span class="assess-card-label">${esc(t('assessTeamTitle'))}</span>
-      <span class="assess-card-value">${team}</span>
-    </div>
-    <div class="assess-card-row">
-      <span class="assess-card-label">${esc(t('assessScopeTitle'))}</span>
-      <span class="assess-card-value">${scope}</span>
-    </div>
-    <div class="assess-card-row">
-      <span class="assess-card-label">${esc(t('assessColAuthorization'))}</span>
-      <span class="assess-card-value">${authorization}</span>
-    </div>
-
-    ${flags ? `<div class="assess-card-flags">${flags}</div>` : ''}
-    ${actions}
-  </article>`;
+    </td>
+    <td data-label="${esc(t('assessColStatus'))}"><span class="proj-status ${assessmentStatusTone(item.status)}">${esc(assessmentLabel('Status', item.status))}</span></td>
+    <td data-label="${esc(t('assessColWindow'))}" class="assess-window" title="${esc(window)}">
+      ${from ? `<span class="assess-window-date">${esc(from.full)}</span>` : ''}
+      ${to ? `<span class="assess-window-date">– ${esc(to.full)}</span>` : (from ? '' : `<span>${esc(t('assessNoWindow'))}</span>`)}
+      ${windowNote}
+    </td>
+    <td data-label="${esc(t('assessColScope'))}" class="assess-scope">${scope}</td>
+    <td data-label="${esc(t('assessTeamTitle'))}">${team}</td>
+    <td data-label="${esc(t('assessColAuthorization'))}" class="assess-auth">${authorization}</td>
+    <td data-label="${esc(t('assessColActions'))}">${actions}</td>
+  </tr>`;
 }
 
 function assessChips(group, values, selected) {
@@ -8690,80 +10502,194 @@ function bindProjectAssessments(project, data) {
 
 function projectOwnersTab(project, data) {
   const owners = Array.isArray(data.owners) ? data.owners : [];
-  const ownerPersonIds = new Set(owners.map((row) => row.personId));
-  const linkable = (Array.isArray(data.people) ? data.people : []).filter((person) => !ownerPersonIds.has(person.id));
   const typeLabel = (value) => t(`ownerType_${value}`) || value;
+  const formTypeLabel = (value) => (value === 'technical' ? t('ownerTypeIt') : value === 'security' ? t('ownerTypeSecurityStaff') : typeLabel(value));
   const contactLabel = (value) => t(`contact_${value}`) || value;
+  const primary = owners.find((row) => row.isPrimary) || null;
+  const others = owners.filter((row) => row !== primary);
+  const roleLine = (person) => esc([person.jobTitle, person.department].filter(Boolean).join(' · ') || t('ownerNoRole'));
+  const avatarHtml = (person, large) => `<span class="own-avatar${large ? ' own-avatar-lg' : ''}">${person.imageDataUrl ? `<img src="${esc(person.imageDataUrl)}" alt="" />` : esc((person.fullName || '?').trim().charAt(0).toUpperCase())}</span>`;
+  const phone = (person) => person.workPhone || person.personalPhone || '';
+  const contactLine = (person) => `${person.email ? `<a class="own-link" href="mailto:${esc(person.email)}">${esc(person.email)}</a>` : ''}${phone(person) ? `<span class="own-phone" dir="ltr">${esc(phone(person))}</span>` : ''}`;
+  const alertBadge = (row) => `<span class="own-badge ${row.receivesFindingAlerts !== false ? 'is-on' : 'is-off'}">${esc(row.receivesFindingAlerts !== false ? t('ownerAlertsOn') : t('ownerAlertsOff'))}</span>`;
+  const prefixBadge = (person) => {
+    const prefix = person.namePrefix;
+    // fullName already carries the prefix (reports and alert recipients read it),
+    // so the badge only marks names that were stored without it.
+    if (!prefix || (person.fullName || '').toLowerCase().startsWith(`${prefix.toLowerCase()} `)) return '';
+    return `<span class="own-prefix">${esc(prefix)}</span>`;
+  };
+  const extraCount = (person) => Array.isArray(person.additionalContacts) ? person.additionalContacts.length : 0;
 
-  return `<div class="proj-body">
-    <section class="proj-card">
-      <header class="proj-card-head">
-        <h2>${esc(t('ownerTitle'))}</h2>
-        ${data.canManage ? `<button class="btn btn-sm" id="owner-add-open" type="button">${I.plus} ${esc(t('ownerAdd'))}</button>` : ''}
-      </header>
+  const header = `
+    <div class="own-tools">
+      <span class="own-count" title="${esc(t('ownerTitle'))}">${owners.length}</span>
+      ${data.canManage ? `<button class="btn btn-sm" id="owner-add-open" type="button">${I.plus} ${esc(t('ownerAdd'))}</button>` : ''}
+    </div>`;
 
-      ${data.canManage ? `<form class="proj-owner-form" id="owner-form" hidden>
-        <div class="proj-form-grid">
-          <label class="proj-field"><span>${esc(t('ownerFullName'))}</span><input id="owner-name" maxlength="160" required /></label>
-          <label class="proj-field"><span>${esc(t('ownerJobTitle'))}</span><input id="owner-job" maxlength="120" /></label>
-          <label class="proj-field"><span>${esc(t('ownerDepartment'))}</span><input id="owner-dept" maxlength="120" /></label>
-          <label class="proj-field"><span>${esc(t('ownerEmail'))}</span><input id="owner-email" type="email" maxlength="320" /></label>
-          <label class="proj-field"><span>${esc(t('ownerPersonalPhone'))}</span><input id="owner-personal" maxlength="40" dir="ltr" /></label>
-          <label class="proj-field"><span>${esc(t('ownerWorkPhone'))}</span><input id="owner-work" maxlength="40" dir="ltr" /></label>
-        </div>
-        <div class="proj-form-grid">
-          <div class="proj-field"><span>${esc(t('ownerType'))}</span>
-            <div class="proj-choices" id="owner-type">
-              ${['business', 'technical', 'security'].map((value, index) => `<label class="proj-choice"><input type="radio" name="owner-type" value="${value}" ${index === 0 ? 'checked' : ''} /><span>${esc(typeLabel(value))}</span></label>`).join('')}
-            </div>
+  const lead = primary ? `
+    <section class="own-panel own-hero" aria-label="${esc(t('ownerPrimaryBadge'))}">
+      <div class="own-hero-top">
+        <div class="own-lead-id">
+          ${avatarHtml(primary.person || {}, true)}
+          <div class="own-lead-name">
+            <h3>${esc(primary.person?.fullName || '—')}${prefixBadge(primary.person || {})}<span class="own-badge is-primary">${esc(t('ownerPrimaryBadge'))}</span></h3>
+            <p>${roleLine(primary.person || {})}</p>
+            <p class="own-meta">${esc(formTypeLabel(primary.person?.ownerType))} · ${esc(primary.person?.isActive === false ? t('ownerInactiveAccount') : t('ownerActiveAccount'))}</p>
           </div>
-          <div class="proj-field"><span>${esc(t('ownerContactPreference'))}</span>
-            <div class="proj-choices" id="owner-contact">
-              ${['email', 'phone'].map((value, index) => `<label class="proj-choice"><input type="radio" name="owner-contact" value="${value}" ${index === 0 ? 'checked' : ''} /><span>${esc(contactLabel(value))}</span></label>`).join('')}
+        </div>
+        ${data.canManage ? `<div class="own-actions"><button class="btn btn-sm proj-ghost" type="button" data-owner-edit="${primary.id}">${I.edit} ${esc(t('ownerEdit'))}</button><button class="btn btn-sm proj-danger" type="button" data-owner-remove="${primary.id}">${esc(t('ownerRemove'))}</button></div>` : ''}
+      </div>
+      <dl class="own-contact">
+        <div><dt>${esc(t('ownerEmail'))}</dt><dd>${primary.person?.email ? `<a class="own-link" href="mailto:${esc(primary.person.email)}">${esc(primary.person.email)}</a>` : '—'}</dd></div>
+        <div><dt>${esc(t('ownerWorkPhone'))}</dt><dd>${phone(primary.person || {}) ? `<span dir="ltr">${esc(phone(primary.person))}</span>` : '—'}</dd></div>
+        <div><dt>${esc(t('ownerContactPreference'))}</dt><dd>${esc(t('ownerPrefers'))} ${esc(contactLabel(primary.person?.contactPreference))}</dd></div>
+        <div><dt>${esc(t('ownerAdditionalContacts'))}</dt><dd>${extraCount(primary.person || {})}</dd></div>
+      </dl>
+      <div class="own-hero-foot">
+        <span>${esc(t('ownerAlerts'))}</span>${alertBadge(primary)}
+      </div>
+      ${primary.person?.responsibility ? `<p class="own-note">${esc(primary.person.responsibility)}</p>` : ''}
+    </section>` : `<section class="own-panel own-lead is-empty"><p>${esc(t('ownerEmpty'))}</p></section>`;
+
+  const othersPanel = others.length ? `
+    <section class="own-panel own-others">
+      <header class="own-panel-head"><h3>${esc(t('ownerOther'))}</h3><span class="own-count">${others.length}</span></header>
+      <ul class="own-rows">
+        ${others.map((row) => {
+          const person = row.person || {};
+          return `<li class="own-row">
+            ${avatarHtml(person, false)}
+            <div class="own-row-main">
+              <b>${esc(person.fullName || '—')}${prefixBadge(person)}</b>
+              <small>${roleLine(person)}</small>
             </div>
+            <div class="own-row-contact">
+              ${contactLine(person) || `<span class="own-muted">${esc(t('ownerNoRole'))}</span>`}
+              <span class="own-muted">${esc(t('ownerPrefers'))} ${esc(contactLabel(person.contactPreference))}</span>
+              ${extraCount(person) ? `<span class="own-extra-count">+${extraCount(person)} ${esc(t('ownerAdditionalContacts'))}</span>` : ''}
+            </div>
+            <div class="own-row-tags"><span class="own-badge is-type">${esc(formTypeLabel(person.ownerType))}</span>${alertBadge(row)}</div>
+            ${data.canManage ? `<div class="own-actions">
+              <button class="btn btn-sm proj-ghost" type="button" data-owner-edit="${row.id}">${I.edit} ${esc(t('ownerEdit'))}</button>
+              <button class="btn btn-sm proj-ghost" type="button" data-owner-primary="${row.id}">${esc(t('ownerMakePrimary'))}</button>
+              <button class="btn btn-sm proj-danger" type="button" data-owner-remove="${row.id}">${esc(t('ownerRemove'))}</button>
+            </div>` : ''}
+          </li>`;
+        }).join('')}
+      </ul>
+    </section>` : '';
+
+  const formPanel = data.canManage ? `
+    <dialog class="own-modal" id="owner-dialog" aria-labelledby="owner-dialog-title">
+      <form class="proj-owner-form" id="owner-form" novalidate>
+        <header class="own-modal-head">
+          <img class="own-modal-logo" src="/logo-shield.svg" alt="" />
+          <div class="own-modal-heading">
+            <h3 id="owner-dialog-title">${esc(t('ownerAdd'))}</h3>
+            <p class="own-modal-sub" id="owner-dialog-sub">${esc(t('ownerDialogSub'))}</p>
+          </div>
+          <button class="own-modal-close" id="owner-dialog-close" type="button" aria-label="${esc(t('ownerDialogClose'))}">${I.close}</button>
+        </header>
+        <div class="own-modal-body">
+          <div class="own-modal-col">
+            <section class="own-form-section">
+              <h4 class="own-form-section-title">${esc(t('ownerPhoto'))}</h4>
+              <input id="owner-image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              <input id="owner-image-data" type="hidden" />
+              <div class="own-photo-row">
+                <span class="own-avatar-picker" id="owner-image-choose" aria-hidden="true">
+                  <img id="owner-image-preview" class="own-avatar-preview" alt="" hidden />
+                  <span class="own-avatar-fallback" id="owner-image-fallback">${I.camera}</span>
+                </span>
+                <div class="own-photo-copy">
+                  <div class="own-photo-actions">
+                    <button class="btn btn-sm proj-ghost" id="owner-image-upload" type="button">${I.camera} ${esc(t('ownerPhotoUpload'))}</button>
+                    <button class="own-photo-remove" id="owner-image-remove" type="button" hidden>${esc(t('ownerPhotoRemove'))}</button>
+                  </div>
+                  <p class="own-muted">${esc(t('ownerPhotoHint'))}</p>
+                  <small class="own-field-error" id="owner-image-error" hidden></small>
+                </div>
+              </div>
+            </section>
+            <section class="own-form-section">
+              <h4 class="own-form-section-title">${esc(t('ownerFullName'))}</h4>
+              <div class="own-name-row">
+                <div class="own-prefix-col">
+                  <span class="own-field-label">${esc(t('ownerPrefix'))}</span>
+                  <details class="own-menu" id="owner-prefix-menu">
+                    <summary aria-label="${esc(t('ownerPrefix'))}"><span id="owner-prefix-label">Mr</span></summary>
+                    <div class="own-menu-options" role="listbox" aria-label="${esc(t('ownerPrefix'))}">
+                      ${['Mr', 'Mrs', 'Ms', 'Dr', 'Eng', 'Prof', ''].map((value, index) => `<button class="own-menu-option" type="button" role="option" data-owner-prefix="${value}" aria-selected="${index === 0}">${esc(value || t('ownerPrefixNone'))}</button>`).join('')}
+                    </div>
+                  </details>
+                </div>
+                <input id="owner-prefix" type="hidden" value="Mr" />
+                <label class="own-field"><span>${esc(t('ownerFirstName'))} <span class="own-req" aria-hidden="true">*</span></span><input id="owner-first" maxlength="80" aria-required="true" aria-describedby="owner-first-error" /><small class="own-field-error" id="owner-first-error" hidden></small></label>
+                <label class="own-field"><span>${esc(t('ownerLastName'))} <span class="own-req" aria-hidden="true">*</span></span><input id="owner-last" maxlength="80" aria-required="true" aria-describedby="owner-last-error" /><small class="own-field-error" id="owner-last-error" hidden></small></label>
+              </div>
+              <input id="owner-name" type="hidden" />
+            </section>
+            <section class="own-form-section">
+              <h4 class="own-form-section-title">${esc(t('ownerRoleSection'))}</h4>
+              <div class="own-form-grid">
+                <label class="own-field"><span>${esc(t('ownerJobTitle'))}</span><input id="owner-job" maxlength="120" /></label>
+                <label class="own-field"><span>${esc(t('ownerDepartment'))}</span><input id="owner-dept" maxlength="120" /></label>
+              </div>
+            </section>
+            <section class="own-form-section">
+              <fieldset class="own-choice-group">
+                <legend class="own-form-section-title">${esc(t('ownerType'))}</legend>
+                <div class="own-choice-grid" id="owner-type">
+                  ${[['business', I.briefcase], ['technical', I.sliders], ['security', I.shield]].map(([value, icon], index) => `<label class="own-choice-card"><input type="radio" name="owner-type" value="${value}" ${index === 0 ? 'checked' : ''} /><span class="own-choice-icon" aria-hidden="true">${icon}</span><span class="own-choice-label">${esc(formTypeLabel(value))}</span></label>`).join('')}
+                </div>
+              </fieldset>
+            </section>
+          </div>
+          <div class="own-modal-col">
+            <section class="own-form-section">
+              <h4 class="own-form-section-title">${esc(t('ownerContactInfo'))}</h4>
+              <div class="own-form-grid own-form-grid--contact">
+                <label class="own-field own-field--wide"><span>${esc(t('ownerEmail'))}</span><input id="owner-email" type="email" maxlength="320" dir="ltr" inputmode="email" autocomplete="email" aria-describedby="owner-email-error" /><small class="own-field-error" id="owner-email-error" hidden></small></label>
+                <label class="own-field"><span>${esc(t('ownerPersonalPhone'))}</span><input id="owner-personal" type="tel" maxlength="40" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+964 770 123 4567" aria-describedby="owner-personal-error" /><small class="own-field-error" id="owner-personal-error" hidden></small></label>
+                <label class="own-field"><span>${esc(t('ownerWorkPhone'))}</span><input id="owner-work" type="tel" maxlength="40" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+964 780 123 4567" aria-describedby="owner-work-error" /><small class="own-field-error" id="owner-work-error" hidden></small></label>
+              </div>
+              <div class="own-extra-contacts" id="owner-extra-contacts"></div>
+              <div class="own-contact-tools">
+                <button class="btn btn-sm proj-ghost" id="owner-add-email" type="button">${I.plus} ${esc(t('ownerAddEmail'))}</button>
+                <button class="btn btn-sm proj-ghost" id="owner-add-phone" type="button">${I.plus} ${esc(t('ownerAddPhone'))}</button>
+              </div>
+            </section>
+            <section class="own-form-section">
+              <fieldset class="own-choice-group">
+                <legend class="own-form-section-title">${esc(t('ownerContactPreference'))}</legend>
+                <div class="own-choice-grid" id="owner-contact">
+                  ${[['email', I.mail], ['phone', I.phone]].map(([value, icon], index) => `<label class="own-choice-card"><input type="radio" name="owner-contact" value="${value}" ${index === 0 ? 'checked' : ''} /><span class="own-choice-icon" aria-hidden="true">${icon}</span><span class="own-choice-label">${esc(contactLabel(value))}</span></label>`).join('')}
+                </div>
+              </fieldset>
+            </section>
+            <section class="own-form-section">
+              <h4 class="own-form-section-title">${esc(t('ownerResponsibility'))}</h4>
+              <label class="own-field"><textarea id="owner-responsibility" rows="3" maxlength="2000" placeholder="${esc(t('ownerResponsibilityHint'))}"></textarea></label>
+              <label class="proj-check" id="owner-primary-row"><input id="owner-primary" type="checkbox" ${owners.length ? '' : 'checked'} /> ${esc(t('ownerPrimary'))}</label>
+            </section>
           </div>
         </div>
-        <label class="proj-field"><span>${esc(t('ownerResponsibility'))}</span><textarea id="owner-responsibility" rows="2" maxlength="2000"></textarea></label>
-        <label class="proj-check"><input id="owner-primary" type="checkbox" ${owners.length ? '' : 'checked'} /> ${esc(t('ownerPrimary'))}</label>
-        <p class="form-error" id="owner-error" hidden></p>
-        <div class="proj-settings-actions">
-          <button class="btn btn-sm" id="owner-save" type="submit">${esc(t('save'))}</button>
-          <button class="btn btn-sm proj-ghost" id="owner-cancel" type="button">${esc(t('cancel'))}</button>
-        </div>
-      </form>` : ''}
-
-      ${data.canManage && linkable.length ? `<div class="proj-existing">
-        <span class="proj-muted">${esc(t('ownerExisting'))}</span>
-        <div class="proj-choices">
-          ${linkable.map((person) => `<button class="proj-linkbtn" type="button" data-link-person="${person.id}">${I.plus} ${esc(person.fullName)}</button>`).join('')}
-        </div>
-      </div>` : ''}
-
-      ${owners.length ? `<div class="proj-owner-list">${owners.map((row) => {
-        const person = row.person || {};
-        return `<article class="proj-owner">
-          <span class="proj-owner-avatar">${esc((person.fullName || '?').trim().charAt(0).toUpperCase())}</span>
-          <div class="proj-owner-copy">
-            <div class="proj-owner-title">
-              <b>${esc(person.fullName || '—')}</b>
-              ${row.isPrimary ? `<span class="proj-status is-active">${esc(t('ownerPrimaryBadge'))}</span>` : ''}
-              <span class="proj-status is-muted">${esc(typeLabel(person.ownerType))}</span>
-            </div>
-            <small class="proj-muted">${esc([person.jobTitle, person.department].filter(Boolean).join(' · ') || t('ownerNoRole'))}</small>
-            <div class="proj-owner-contact">
-              ${person.email ? `<a class="proj-link" href="mailto:${esc(person.email)}">${esc(person.email)}</a>` : ''}
-              ${person.workPhone || person.personalPhone ? `<span dir="ltr">${esc(person.workPhone || person.personalPhone)}</span>` : ''}
-              <span class="proj-muted">${esc(t('ownerPrefers'))} ${esc(contactLabel(person.contactPreference))}</span>
-            </div>
-            ${person.responsibility ? `<p class="proj-owner-note">${esc(person.responsibility)}</p>` : ''}
+        <div class="own-modal-foot">
+          <p class="form-error" id="owner-error" hidden></p>
+          <span class="own-required-note"><span class="own-req" aria-hidden="true">*</span> ${esc(t('ownerRequiredNote'))}</span>
+          <div class="own-modal-actions">
+            <button class="btn btn-sm proj-ghost" id="owner-cancel" type="button">${esc(t('cancel'))}</button>
+            <button class="btn btn-sm" id="owner-save" type="submit">${esc(t('ownerSaveOwner'))}</button>
           </div>
-          ${data.canManage ? `<div class="proj-owner-actions">
-            ${row.isPrimary ? '' : `<button class="btn btn-sm proj-ghost" type="button" data-owner-primary="${row.id}">${esc(t('ownerMakePrimary'))}</button>`}
-            <button class="btn btn-sm proj-danger" type="button" data-owner-remove="${row.id}">${esc(t('ownerRemove'))}</button>
-          </div>` : ''}
-        </article>`;
-      }).join('')}</div>` : `<div class="proj-empty-state"><p>${esc(t('ownerEmpty'))}</p></div>`}
-    </section>
+        </div>
+      </form>
+    </dialog>` : '';
+
+  return `<div class="proj-body own-body">
+    ${header}
+    <div class="own-main">${lead}${othersPanel}</div>
+    ${formPanel}
   </div>`;
 }
 
@@ -8853,9 +10779,7 @@ function exposureFindingsHtml(page) {
 
 function projectExposureTab(project, data) {
   const payload = data.exposure;
-  if (!payload) {
-    return `<div class="proj-body"><div class="proj-empty-state"><p>${esc(t('expLoadFailed'))}</p></div></div>`;
-  }
+  if (!payload) return projectLoadFailure(t('expLoadFailed'));
   const summary = payload.summary;
   const findings = payload.findings;
   const counts = summary.findings.bySeverity || {};
@@ -9057,7 +10981,7 @@ function bindProjectExposure(project, data) {
 function projectReportsTab(project, data) {
   const catalog = data.reports;
   if (!catalog || !Array.isArray(catalog.kinds) || !catalog.kinds.length) {
-    return `<div class="proj-body"><div class="proj-empty-state"><p>${esc(t('repCatalogFailed'))}</p></div></div>`;
+    return projectLoadFailure(t('repCatalogFailed'));
   }
 
   const counts = catalog.counts || {};
@@ -9066,7 +10990,7 @@ function projectReportsTab(project, data) {
   const canExport = can('reports:export') && project.status !== 'archived';
   const rate = Math.max(0, Math.min(100, Number(scope.coverageRate) || 0));
   const activeKind = catalog.kinds.find((kind) => kind.value === defaults.kind) || catalog.kinds[0];
-  const kindIcon = (value) => (value === 'assessment_alert' ? I.shield : I.file);
+  const kindIcon = (value) => reportKindIcon(value);
 
   const kindCards = catalog.kinds.map((kind) => `<label class="rep-kind-card">
       <input type="radio" name="rep-kind" value="${esc(kind.value)}" data-rep-kind${kind.value === activeKind.value ? ' checked' : ''} />
@@ -9107,7 +11031,6 @@ function projectReportsTab(project, data) {
   return `<div class="proj-body" id="proj-reports-body">
     <section class="rep-hero">
       <div class="rep-hero-copy">
-        <p class="rep-kicker">${esc(t('repKicker'))}</p>
         <h2>${esc(t('repTitle'))}</h2>
         <p class="rep-hero-note">${esc(t('repSub'))}</p>
       </div>
@@ -9174,15 +11097,27 @@ function projectReportsTab(project, data) {
     </div>
 
     <section class="proj-card rep-archive" id="rep-archive" aria-labelledby="rep-archive-title">
-      <header class="proj-card-head">
-        <div>
-          <h2 id="rep-archive-title">${esc(t('repArchiveTitle'))}</h2>
-          <p class="proj-card-sub">${esc(t('repArchiveSub'))}</p>
+      <header class="proj-card-head rep-archive-head">
+        <div class="rep-archive-heading">
+          <span class="rep-archive-mark" aria-hidden="true">${I.lock}</span>
+          <div class="rep-archive-heading-copy">
+            <h2 id="rep-archive-title">
+              <span>${esc(t('repArchiveTitle'))}</span>
+              <span class="rep-archive-count" id="rep-archive-count" hidden></span>
+            </h2>
+            <p class="proj-card-sub">${esc(t('repArchiveSub'))}</p>
+          </div>
         </div>
-        <button type="button" class="proj-linkbtn" id="rep-archive-refresh">${I.activity}<span>${esc(t('repArchiveRefresh'))}</span></button>
+        <button type="button" class="proj-linkbtn rep-archive-refresh" id="rep-archive-refresh">${I.refresh}<span>${esc(t('repArchiveRefresh'))}</span></button>
       </header>
-      <div id="rep-archive-body" aria-live="polite">
-        <p class="rep-note">${esc(t('repArchiveLoading'))}</p>
+      <div class="rep-archive-bar" id="rep-archive-bar">
+        <p class="rep-archive-summary" id="rep-archive-summary"></p>
+        <div class="rep-archive-filters" id="rep-archive-filters" role="group" aria-label="${esc(t('repArchiveFilterLegend'))}"></div>
+      </div>
+      <p class="sr-only" id="rep-archive-status" role="status"></p>
+      <div id="rep-archive-body" class="rep-archive-body" aria-busy="true">
+        <div class="rep-archive-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="sr-only">${esc(t('repArchiveLoading'))}</p>
       </div>
     </section>
   </div>`;
@@ -9271,37 +11206,230 @@ function bindProjectReports(project, data) {
   paintSections();
 
   // Issued documents: the archive reads the stored bytes, not a re-render.
+  // The list is grouped by issue day, because a report is looked up by "the one
+  // I sent on Tuesday" far more often than by filename.
   const archiveBody = $('#rep-archive-body');
+  const archiveBar = $('#rep-archive-bar');
+  const archiveFilters = $('#rep-archive-filters');
+  const archiveSummary = $('#rep-archive-summary');
+  const archiveCount = $('#rep-archive-count');
+  const archiveStatus = $('#rep-archive-status');
   const labelOf = (list, value) => (list || []).find((entry) => entry.value === value)?.label || String(value || '');
+  const archiveReportStatus = (message) => {
+    if (archiveStatus) archiveStatus.textContent = message;
+  };
+  const archiveFormatBytes = (bytes) => {
+    const value = Number(bytes) || 0;
+    if (value >= 1024 * 1024) return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+    if (value >= 1024) return `${Math.max(1, Math.round(value / 1024))} KB`;
+    return `${Math.max(0, Math.round(value))} B`;
+  };
+  const archiveTime = (date) => date.toLocaleTimeString(
+    LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
+    { hour: '2-digit', minute: '2-digit' },
+  );
+  const archiveDayLabel = (date) => {
+    const startOf = (value) => new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
+    const days = Math.round((startOf(new Date()) - startOf(date)) / 86_400_000);
+    if (days === 0) return t('repArchiveToday');
+    if (days === 1) return t('repArchiveYesterday');
+    return date.toLocaleDateString(
+      LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
+      { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' },
+    );
+  };
+  const archiveHash = (value) => {
+    const hash = String(value || '');
+    return hash.length > 22 ? `${hash.slice(0, 12)}…${hash.slice(-6)}` : hash;
+  };
+
   const exportRow = (row) => {
     const when = new Date(row.createdAt);
-    const created = Number.isNaN(when.getTime())
-      ? ''
-      : when.toLocaleString(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    const size = row.size >= 1024 * 1024
-      ? `${(row.size / (1024 * 1024)).toFixed(1)} MB`
-      : `${Math.max(1, Math.round(row.size / 1024))} KB`;
-    return `<article class="rep-archive-row">
+    const valid = !Number.isNaN(when.getTime());
+    const format = String(row.format || '').toLowerCase();
+    const filename = esc(row.filename);
+    return `<article class="rep-archive-row" data-rep-format="${esc(format)}">
+      <span class="rep-archive-kind" aria-hidden="true">${reportKindIcon(row.kind)}</span>
       <div class="rep-archive-main">
-        <b>${esc(row.filename)}</b>
-        <span>${esc(labelOf(catalog.kinds, row.kind))} · ${esc(labelOf(catalog.periods, row.period))} · ${esc(String(row.format).toUpperCase())} · ${esc(String(row.lang).toUpperCase())} · ${esc(size)}</span>
-        <span>${esc(t('repArchiveIssued'))} ${esc(created)}${row.generatedByName ? ` · ${esc(t('repArchiveBy'))} ${esc(row.generatedByName)}` : ''}</span>
-        <code title="${esc(row.sha256)}">${esc(String(row.sha256).slice(0, 16))}…</code>
+        <p class="rep-archive-file">
+          <b title="${filename}">${filename}</b>
+          <span class="rep-archive-badge" data-format="${esc(format)}">${esc(format.toUpperCase())}</span>
+          <span class="rep-archive-badge is-quiet">${esc(String(row.lang || '').toUpperCase())}</span>
+        </p>
+        <p class="rep-archive-meta">
+          <span>${esc(labelOf(catalog.kinds, row.kind))}</span>
+          <span aria-hidden="true">·</span>
+          <span>${esc(labelOf(catalog.periods, row.period))}</span>
+          <span aria-hidden="true">·</span>
+          <span>${esc(archiveFormatBytes(row.size))}</span>
+          <span aria-hidden="true">·</span>
+          <span>${esc(t('repArchiveIssued'))} ${valid ? `<bdi>${esc(archiveTime(when))}</bdi>` : '—'}${row.generatedByName ? `<span class="rep-archive-by"> ${esc(t('repArchiveBy'))} ${esc(row.generatedByName)}</span>` : ''}</span>
+        </p>
+        <p class="rep-archive-hash">
+          <span class="rep-archive-hash-label">SHA-256</span>
+          <code title="${esc(row.sha256)}">${esc(archiveHash(row.sha256))}</code>
+          <button type="button" class="rep-archive-copy" data-rep-copy-hash="${esc(row.sha256)}" aria-label="${esc(t('repArchiveCopy'))} SHA-256">
+            ${I.copy}<span>${esc(t('repArchiveCopy'))}</span>
+          </button>
+        </p>
       </div>
-      <button type="button" class="proj-linkbtn" data-rep-archive-download="${row.id}">${I.download}<span>${esc(t('repArchiveDownload'))}</span></button>
+      <button type="button" class="rep-archive-download" data-rep-archive-download="${row.id}" aria-label="${esc(t('repArchiveDownload'))} ${filename}">
+        ${I.download}<span>${esc(t('repArchiveDownload'))}</span>
+      </button>
     </article>`;
   };
 
-  async function loadArchive() {
+  let archiveRows = [];
+  let archiveFilter = 'all';
+  // Only the newest day opens on load: the archive is read for the last issue
+  // far more often than for an old one, and 47 open rows buried the builder.
+  let archiveExpanded = new Set();
+  // A busy day is capped; the rest is one click away instead of one long wall.
+  const ARCHIVE_DAY_LIMIT = 8;
+  let archiveFullDays = new Set();
+
+  const paintFilters = () => {
+    if (!archiveFilters) return;
+    const formats = [...new Set(archiveRows.map((row) => String(row.format || '').toLowerCase()))].filter(Boolean);
+    // One format needs no filter: a chip row with a single choice is noise.
+    if (formats.length < 2) {
+      archiveFilters.innerHTML = '';
+      return;
+    }
+    const options = [
+      { value: 'all', label: t('repArchiveAll'), count: archiveRows.length },
+      ...formats.map((format) => ({
+        value: format,
+        label: format.toUpperCase(),
+        count: archiveRows.filter((row) => String(row.format || '').toLowerCase() === format).length,
+      })),
+    ];
+    archiveFilters.innerHTML = options.map((option) => `<button type="button" class="rep-archive-chip${option.value === archiveFilter ? ' is-active' : ''}" data-rep-archive-filter="${esc(option.value)}" aria-pressed="${option.value === archiveFilter}">
+      <span>${esc(option.label)}</span><em>${fmtNum(option.count)}</em>
+    </button>`).join('');
+  };
+
+  const archiveEmptyHtml = () => `<div class="rep-archive-empty">
+    <span class="rep-archive-empty-mark" aria-hidden="true">${I.file}</span>
+    <div>
+      <b>${esc(t('repArchiveEmpty'))}</b>
+      <p>${esc(t('repArchiveEmptyHint'))}</p>
+    </div>
+  </div>`;
+
+  const paintArchive = () => {
     if (!archiveBody) return;
+    archiveBody.removeAttribute('aria-busy');
+
+    const total = archiveRows.reduce((sum, row) => sum + (Number(row.size) || 0), 0);
+    const newest = archiveRows.length ? new Date(archiveRows[0].createdAt) : null;
+    if (archiveBar) archiveBar.hidden = archiveRows.length === 0;
+    if (archiveCount) {
+      archiveCount.hidden = archiveRows.length === 0;
+      archiveCount.textContent = fmtNum(archiveRows.length);
+    }
+    if (archiveSummary) {
+      const newestValid = newest && !Number.isNaN(newest.getTime());
+      archiveSummary.textContent = archiveRows.length
+        ? `${t('repArchiveSummary', { count: fmtNum(archiveRows.length), size: archiveFormatBytes(total) })}`
+          + (newestValid ? ` · ${t('repArchiveLastIssued', { when: `${archiveDayLabel(newest)} ${archiveTime(newest)}` })}` : '')
+        : '';
+    }
+    paintFilters();
+
+    const visible = archiveFilter === 'all'
+      ? archiveRows
+      : archiveRows.filter((row) => String(row.format || '').toLowerCase() === archiveFilter);
+    if (!archiveRows.length) {
+      archiveBody.innerHTML = archiveEmptyHtml();
+      archiveReportStatus(t('repArchiveEmpty'));
+      return;
+    }
+    if (!visible.length) {
+      archiveBody.innerHTML = `<p class="rep-note rep-archive-nomatch">${esc(t('repArchiveNoMatch'))}</p>`;
+      archiveReportStatus(t('repArchiveNoMatch'));
+      return;
+    }
+
+    const groups = new Map();
+    for (const row of visible) {
+      const when = new Date(row.createdAt);
+      const key = Number.isNaN(when.getTime()) ? 'unknown' : when.toISOString().slice(0, 10);
+      const group = groups.get(key) || { when: Number.isNaN(when.getTime()) ? null : when, rows: [] };
+      group.rows.push(row);
+      groups.set(key, group);
+    }
+
+    const sections = [...groups.entries()].map(([key, group]) => {
+      const size = group.rows.reduce((sum, row) => sum + (Number(row.size) || 0), 0);
+      const forcedOpen = archiveFilter !== 'all';
+      const open = forcedOpen || archiveExpanded.has(key);
+      const capped = open && !forcedOpen && !archiveFullDays.has(key) && group.rows.length > ARCHIVE_DAY_LIMIT;
+      const shown = capped ? group.rows.slice(0, ARCHIVE_DAY_LIMIT) : group.rows;
+      const label = group.when ? archiveDayLabel(group.when) : '—';
+      const bodyId = `rep-archive-day-${key}`;
+      return `<section class="rep-archive-group${open ? '' : ' is-collapsed'}" aria-label="${esc(label)}">
+        <header class="rep-archive-day">
+          <h3>
+            <button type="button" class="rep-archive-day-toggle" data-rep-day-toggle="${esc(key)}" aria-expanded="${open}" aria-controls="${esc(bodyId)}">
+              ${I.chevron}<span>${esc(label)}</span>
+            </button>
+          </h3>
+          <span>${fmtNum(group.rows.length)} · ${esc(archiveFormatBytes(size))}</span>
+        </header>
+        <div class="rep-archive-rows" id="${esc(bodyId)}"${open ? '' : ' hidden'}>
+          ${shown.map(exportRow).join('')}
+          ${capped ? `<button type="button" class="rep-archive-more" data-rep-day-more="${esc(key)}">${esc(t('repArchiveShowAll', { count: fmtNum(group.rows.length) }))}</button>` : ''}
+        </div>
+      </section>`;
+    });
+    archiveBody.innerHTML = sections.join('');
+    const visibleSize = visible.reduce((sum, row) => sum + (Number(row.size) || 0), 0);
+    archiveReportStatus(t('repArchiveSummary', { count: fmtNum(visible.length), size: archiveFormatBytes(visibleSize) }));
+  };
+
+  const paintArchiveLoading = () => {
+    if (!archiveBody) return;
+    archiveBody.setAttribute('aria-busy', 'true');
+    archiveBody.innerHTML = `<div class="rep-archive-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="sr-only">${esc(t('repArchiveLoading'))}</p>`;
+  };
+
+  let archiveLoading = false;
+  async function loadArchive() {
+    if (!archiveBody || archiveLoading) return;
+    archiveLoading = true;
+    const refresh = $('#rep-archive-refresh');
+    refresh.disabled = true;
+    refresh.setAttribute('aria-busy', 'true');
+    paintArchiveLoading();
     try {
       const rows = await api(`/api/projects/${project.id}/reports/exports`);
-      const list = Array.isArray(rows) ? rows : [];
-      archiveBody.innerHTML = list.length
-        ? list.map(exportRow).join('')
-        : `<p class="rep-note">${esc(t('repArchiveEmpty'))}</p>`;
+      archiveRows = Array.isArray(rows) ? rows : [];
+      const newest = archiveRows.length ? new Date(archiveRows[0].createdAt) : null;
+      archiveExpanded = new Set([
+        newest && !Number.isNaN(newest.getTime()) ? newest.toISOString().slice(0, 10) : 'unknown',
+      ]);
+      archiveFullDays = new Set();
+      paintArchive();
     } catch {
-      archiveBody.innerHTML = `<p class="rep-note">${esc(t('repArchiveFailed'))}</p>`;
+      archiveBody.removeAttribute('aria-busy');
+      if (archiveBar) archiveBar.hidden = true;
+      if (archiveCount) archiveCount.hidden = true;
+      if (archiveSummary) archiveSummary.textContent = '';
+      if (archiveFilters) archiveFilters.innerHTML = '';
+      archiveBody.innerHTML = `<div class="rep-archive-empty is-error" role="alert">
+        <span class="rep-archive-empty-mark" aria-hidden="true">${I.alert}</span>
+        <div>
+          <b>${esc(t('repArchiveFailed'))}</b>
+          <button type="button" class="rep-archive-retry" data-rep-archive-retry>${esc(t('repArchiveRetry'))}</button>
+        </div>
+      </div>`;
+      archiveReportStatus(t('repArchiveFailed'));
+    } finally {
+      archiveLoading = false;
+      refresh.disabled = false;
+      refresh.removeAttribute('aria-busy');
     }
   }
 
@@ -9321,18 +11449,99 @@ function bindProjectReports(project, data) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  const copyArchiveHash = async (button) => {
+    const value = String(button.dataset.repCopyHash || '');
+    const label = button.querySelector('span');
+    const previous = label ? label.textContent : '';
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      if (label) label.textContent = t('repArchiveCopied');
+      button.classList.add('is-done');
+      archiveReportStatus(t('repArchiveCopied'));
+      setTimeout(() => {
+        if (label) label.textContent = previous;
+        button.classList.remove('is-done');
+      }, 1800);
+    } catch {
+      toast(t('repArchiveCopyFailed'), true);
+    }
+  };
+
   archiveBody?.addEventListener('click', async (event) => {
+    const dayMore = event.target.closest('[data-rep-day-more]');
+    if (dayMore) {
+      const key = dayMore.dataset.repDayMore;
+      archiveFullDays.add(key);
+      paintArchive();
+      // The button that had focus is replaced by the full list; keep the
+      // keyboard position on the same day header instead of dropping it.
+      requestAnimationFrame(() => {
+        const toggle = document.querySelector(`[data-rep-day-toggle="${key}"]`);
+        if (toggle) toggle.focus();
+      });
+      return;
+    }
+    const dayToggle = event.target.closest('[data-rep-day-toggle]');
+    if (dayToggle) {
+      const key = dayToggle.dataset.repDayToggle;
+      const panel = document.getElementById(`rep-archive-day-${key}`);
+      if (panel) {
+        const open = panel.hidden;
+        panel.hidden = !open;
+        dayToggle.setAttribute('aria-expanded', String(open));
+        dayToggle.closest('.rep-archive-group')?.classList.toggle('is-collapsed', !open);
+        if (open) archiveExpanded.add(key);
+        else archiveExpanded.delete(key);
+      }
+      return;
+    }
+    const retry = event.target.closest('[data-rep-archive-retry]');
+    if (retry) {
+      await loadArchive();
+      return;
+    }
+    const copy = event.target.closest('[data-rep-copy-hash]');
+    if (copy) {
+      await copyArchiveHash(copy);
+      return;
+    }
     const button = event.target.closest('[data-rep-archive-download]');
-    if (!button) return;
+    if (!button || button.disabled) return;
+    const label = button.querySelector('span');
+    const previous = label ? label.textContent : '';
     button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    if (label) label.textContent = t('repArchiveDownloading');
     try {
       await downloadExport(button.dataset.repArchiveDownload);
     } catch (failure) {
       toast(`${t('fail')} ${failure.message}`, true);
     } finally {
       button.disabled = false;
+      button.removeAttribute('aria-busy');
+      if (label) label.textContent = previous;
     }
   });
+
+  archiveFilters?.addEventListener('click', (event) => {
+    const chip = event.target.closest('[data-rep-archive-filter]');
+    if (!chip) return;
+    archiveFilter = chip.dataset.repArchiveFilter || 'all';
+    paintArchive();
+  });
+
   $('#rep-archive-refresh')?.addEventListener('click', () => loadArchive());
   loadArchive();
 
@@ -9424,7 +11633,7 @@ function documentCard(doc, canManage) {
           ${I.check}<span class="sr-only">${esc(t('docDeleteConfirm'))}</span>
         </button>
         <button class="proj-linkbtn" type="button" data-doc-delete-cancel="${doc.id}" title="${esc(t('cancel'))}">
-          ×<span class="sr-only">${esc(t('cancel'))}</span>
+          ${I.close}<span class="sr-only">${esc(t('cancel'))}</span>
         </button>
       </span>
     </span>` : '';
@@ -9445,9 +11654,7 @@ function documentCard(doc, canManage) {
 
 function projectDocumentsTab(project, data) {
   const payload = data.documents;
-  if (!payload) {
-    return `<div class="proj-body"><div class="proj-empty-state"><p>${esc(t('docLoadFailed'))}</p></div></div>`;
-  }
+  if (!payload) return projectLoadFailure(t('docLoadFailed'));
   const items = Array.isArray(payload.items) ? payload.items : [];
   const canManage = Boolean(data.canManage) && project.status !== 'archived';
   const archived = project.status === 'archived';
@@ -9884,6 +12091,150 @@ function registrableDomain(host) {
   return lastTwo;
 }
 
+/** Localised country name for a flag: the browser already knows every region. */
+const REGION_NAMES = new Map();
+function regionDisplayName(code) {
+  const key = `${LANG}:${code}`;
+  if (REGION_NAMES.has(key)) return REGION_NAMES.get(key);
+  let name = '';
+  try {
+    name = new Intl.DisplayNames([LANG === 'ar' ? 'ar' : 'en'], { type: 'region' })
+      .of(code.toUpperCase()) || '';
+  } catch {
+    name = '';
+  }
+  REGION_NAMES.set(key, name);
+  return name;
+}
+
+/** Unknown addresses stay unknown for the session so a provider is not retried. */
+const GEOIP_CACHE = new Map();
+
+/** Places one local flag SVG in an IP cell; a broken asset leaves the cell alone. */
+function paintIpFlag(cell, geo) {
+  const code = String(geo?.countryCode || '').toLowerCase();
+  if (!/^[a-z]{2}$/.test(code)) return;
+  const host = cell.querySelector('.proj-ip');
+  if (!host || host.querySelector('.proj-ip-flag')) return;
+  const name = regionDisplayName(code) || geo.countryName || code.toUpperCase();
+  const flag = document.createElement('img');
+  flag.className = 'proj-ip-flag';
+  flag.src = `/vendor/flags/${code}.svg`;
+  flag.width = 16;
+  flag.height = 16;
+  flag.loading = 'lazy';
+  flag.decoding = 'async';
+  flag.alt = name;
+  flag.title = name;
+  flag.addEventListener('error', () => flag.remove(), { once: true });
+  host.prepend(flag);
+}
+
+/** Empty clears the field; anything else must parse as IPv4 or IPv6. */
+function isIpAddressLike(raw) {
+  const value = (raw || '').trim();
+  if (!value) return true;
+  if (/\s/.test(value)) return false;
+  if (value.includes(':')) {
+    try { new URL(`http://[${value}]`); return true; } catch { return false; }
+  }
+  const parts = value.split('.');
+  return parts.length === 4 && parts.every((part) => /^\d{1,3}$/.test(part) && Number(part) <= 255);
+}
+
+/**
+ * The IP address is edited inside its table cell: the row keeps its asset,
+ * filters and neighbours, and the saved value goes to the asset record.
+ */
+function openAssetIpEditor(button, data, onChange, onSaved) {
+  const cell = button.closest('[data-ip-cell]');
+  if (!cell || cell.dataset.editing === 'true') return;
+  const assetId = Number(button.dataset.assetIpEdit);
+  const asset = (Array.isArray(data.projectAssets) ? data.projectAssets : []).find((row) => row.id === assetId);
+  if (!asset) return;
+  const errorId = `ip-error-${assetId}`;
+  const form = document.createElement('form');
+  form.className = 'proj-ip-form';
+  form.innerHTML = `
+    <input class="proj-ip-input mono" type="text" dir="ltr" maxlength="45" autocomplete="off" spellcheck="false" value="${esc(asset.ipAddress || '')}" aria-label="${esc(t('assetIpAddress'))}" aria-describedby="${errorId}" />
+    <div class="proj-ip-actions">
+      <button class="btn btn-sm" type="submit">${esc(t('save'))}</button>
+      <button class="btn btn-sm proj-ghost" type="button" data-ip-cancel>${esc(t('cancel'))}</button>
+    </div>
+    <small class="proj-ip-error" id="${errorId}" role="alert" hidden></small>`;
+  cell.dataset.editing = 'true';
+  cell.prepend(form);
+  const input = form.querySelector('input');
+  const error = form.querySelector('.proj-ip-error');
+  const submit = form.querySelector('button[type="submit"]');
+  const cancel = form.querySelector('[data-ip-cancel]');
+  const close = () => {
+    delete cell.dataset.editing;
+    form.remove();
+    button.focus();
+  };
+  const fail = (message) => {
+    error.hidden = false;
+    error.textContent = message;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  };
+  input.focus();
+  input.select();
+  input.addEventListener('input', () => {
+    error.hidden = true;
+    input.removeAttribute('aria-invalid');
+  });
+  cancel.addEventListener('click', close);
+  form.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    }
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const value = input.value.trim();
+    if (!isIpAddressLike(value)) {
+      fail(t('assetIpInvalid'));
+      return;
+    }
+    submit.disabled = true;
+    cancel.disabled = true;
+    input.disabled = true;
+    try {
+      await api(`/api/assets/${assetId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ipAddress: value || null }),
+      });
+      asset.ipAddress = value || null;
+      const shown = cell.querySelector('[data-ip-value]');
+      if (shown) {
+        shown.textContent = value || '—';
+        if (value) shown.removeAttribute('aria-label');
+        else shown.setAttribute('aria-label', t('assetIpEmpty'));
+      }
+      const row = cell.closest('[data-asset-row]');
+      if (row) {
+        row.dataset.search = [asset.name, asset.url, asset.ipAddress, asset.vendor, asset.product, asset.version, asset.criticality, asset.status]
+          .filter(Boolean).join(' ').toLowerCase();
+      }
+      toast(t('assetIpSaved'));
+      const staleFlag = cell.querySelector('.proj-ip-flag');
+      if (staleFlag) staleFlag.remove();
+      close();
+      if (typeof onChange === 'function') onChange();
+      if (typeof onSaved === 'function') void onSaved();
+    } catch (failure) {
+      submit.disabled = false;
+      cancel.disabled = false;
+      input.disabled = false;
+      fail(failure.message);
+    }
+  });
+}
+
 function projectAssetsTab(project, data) {
   const assets = Array.isArray(data.projectAssets) ? data.projectAssets : [];
   const archived = project.status === 'archived';
@@ -9902,10 +12253,6 @@ function projectAssetsTab(project, data) {
   }, { atRisk: 0, certain: 0, possible: 0, suspended: 0 });
   const activeCount = assets.length - totals.suspended;
 
-  const addressOf = (asset) => {
-    const host = asset.url ? hostOf(asset.url) : '';
-    return [host && host !== '—' ? host : '', asset.ipAddress || ''].filter(Boolean).join(' · ');
-  };
   const metadataOf = (asset) => {
     const product = [asset.product, asset.version].filter(Boolean).join(' ');
     return [asset.vendor, product].filter(Boolean).join(' · ');
@@ -9918,6 +12265,7 @@ function projectAssetsTab(project, data) {
     const possible = assessment.possibleOpen || 0;
     const criticality = ASSET_LEVELS.includes(asset.criticality) ? asset.criticality : 'medium';
     const suspended = asset.status === 'suspended';
+    const host = asset.url ? hostOf(asset.url) : '';
     const search = [asset.name, asset.url, asset.ipAddress, asset.vendor, asset.product, asset.version, criticality, asset.status]
       .filter(Boolean).join(' ').toLowerCase();
 
@@ -9928,11 +12276,12 @@ function projectAssetsTab(project, data) {
           <small class="proj-muted">${esc(metadataOf(asset) || t('assetNoMetadata'))}</small>
         </div>
       </td>
-      <td role="cell" data-label="${esc(t('assetColAddress'))}" class="mono proj-addr-cell" title="${esc(addressOf(asset))}">
-        <div class="proj-addr">
-          <bdi>${esc(addressOf(asset) || '—')}</bdi>
-          ${asset.url ? `<span class="reach-slot" data-url="${esc(asset.url)}"></span>` : ''}
+      <td role="cell" data-label="${esc(t('assetIpAddress'))}" class="proj-ip-cell" data-ip-cell="${asset.id}">
+        <div class="proj-ip">
+          <span class="proj-ip-value mono" dir="ltr" data-ip-value${asset.ipAddress ? '' : ` aria-label="${esc(t('assetIpEmpty'))}"`}>${asset.ipAddress ? esc(asset.ipAddress) : '—'}</span>
+          ${canEdit ? `<button class="proj-ip-edit" type="button" data-asset-ip-edit="${asset.id}" aria-label="${esc(`${t('assetIpEdit')} ${asset.name}`)}">${I.edit}</button>` : ''}
         </div>
+        ${host && host !== '—' && host !== asset.name ? `<small class="proj-ip-host mono" dir="ltr">${esc(host)}</small>` : ''}
       </td>
       <td role="cell" data-label="${esc(t('criticality'))}"><span class="proj-crit ${toneOf(criticality)}">${esc(criticalityLabel(criticality))}</span></td>
       <td role="cell" data-label="${esc(t('assetColFindings'))}">${certain
@@ -10031,7 +12380,7 @@ function projectAssetsTab(project, data) {
       </colgroup>
       <thead role="rowgroup"><tr role="row">
         <th role="columnheader" scope="col">${esc(t('assetColumn'))}</th>
-        <th role="columnheader" scope="col">${esc(t('assetColAddress'))}</th>
+        <th role="columnheader" scope="col">${esc(t('assetIpAddress'))}</th>
         <th role="columnheader" scope="col">${esc(t('criticality'))}</th>
         <th role="columnheader" scope="col">${esc(t('assetColFindings'))}</th>
         <th role="columnheader" scope="col">${esc(t('status'))}</th>
@@ -10282,6 +12631,47 @@ function bindProjectAssets(project, data, refresh) {
     });
   });
   applyFilters();
+
+  // Country flags decorate the addresses already on screen: one request per batch,
+  // and a disabled or failing lookup simply leaves the cell as it was.
+  const paintIpFlags = async () => {
+    const cells = [...document.querySelectorAll('[data-ip-cell]')];
+    if (!cells.length) return;
+    const waiting = new Map();
+    cells.forEach((cell) => {
+      if (cell.querySelector('.proj-ip-flag')) return;
+      const ip = (cell.querySelector('[data-ip-value]')?.textContent || '').trim();
+      if (!ip || ip === '—') return;
+      if (GEOIP_CACHE.has(ip)) {
+        const known = GEOIP_CACHE.get(ip);
+        if (known) paintIpFlag(cell, known);
+        return;
+      }
+      if (!waiting.has(ip)) waiting.set(ip, []);
+      waiting.get(ip).push(cell);
+    });
+    if (!waiting.size) return;
+    let answer = null;
+    try {
+      answer = await api(`/api/geoip/countries?ips=${encodeURIComponent([...waiting.keys()].join(','))}`);
+    } catch {
+      answer = null;
+    }
+    waiting.forEach((list, ip) => {
+      const known = answer && answer[ip] ? answer[ip] : null;
+      GEOIP_CACHE.set(ip, known);
+      if (!known) return;
+      list.forEach((cell) => paintIpFlag(cell, known));
+    });
+  };
+
+  // The IP address is edited in place; the row keeps its filters and context.
+  if (canEdit) {
+    document.querySelectorAll('[data-asset-ip-edit]').forEach((button) => {
+      button.addEventListener('click', () => openAssetIpEditor(button, data, applyFilters, paintIpFlags));
+    });
+  }
+  void paintIpFlags();
 
   if (!canEdit) return;
 
@@ -10799,12 +13189,7 @@ function bindProjectAssets(project, data, refresh) {
  */
 function projectHistoryTab(project, data) {
   const history = data.history;
-  if (!history) {
-    return `<div class="proj-body"><div class="proj-empty-state">
-      <p>${esc(t('histFailed'))}</p>
-      <a class="btn btn-sm proj-ghost" href="#projects/${project.id}/history">${esc(t('retry'))}</a>
-    </div></div>`;
-  }
+  if (!history) return projectLoadFailure(t('histFailed'));
   const buckets = new Map((history.buckets || []).map((bucket) => [bucket.period, bucket]));
   const selected = history.period;
   const windows = [
@@ -11010,57 +13395,275 @@ function projectLogoPreviewMarkup(logo, icon) {
     : icon;
 }
 
+const PROJECT_SETTINGS_SECTIONS = [
+  ['set-general', 'setNavGeneral'],
+  ['set-owner', 'setNavOwner'],
+  ['set-brand', 'setNavBrand'],
+  ['set-notify', 'setNavNotify'],
+  ['set-reports', 'setNavReports'],
+  ['set-lifecycle', 'setNavLifecycle'],
+];
+
+/**
+ * The automatic report schedule. Times are stored in UTC; the controls speak
+ * Baghdad time, so the conversion happens here at the edge (Asia/Baghdad is
+ * UTC+3 with no daylight saving since 2008).
+ */
+const BAGHDAD_UTC_OFFSET = 3;
+
+function baghdadClock(utcHour, weekday) {
+  const hour = Number(utcHour) + BAGHDAD_UTC_OFFSET;
+  return hour >= 24 ? { hour: hour - 24, weekday: (Number(weekday) + 1) % 7 } : { hour, weekday: Number(weekday) };
+}
+
+function baghdadMoment(iso) {
+  if (!iso) return t('setReportNever');
+  const shifted = new Date(new Date(iso).getTime() + BAGHDAD_UTC_OFFSET * 3600_000);
+  return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-IQ' : 'en-GB', {
+    timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short',
+  }).format(shifted);
+}
+
+const REPORT_KIND_LABEL = { weekly_status: 'setReportKindWeekly', release_integrity: 'setReportKindIntegrity' };
+const WEEKDAY_KEYS = ['setDaySun', 'setDayMon', 'setDayTue', 'setDayWed', 'setDayThu', 'setDayFri', 'setDaySat'];
+
+function projectReportSchedule(project, data) {
+  const schedule = data.reportSchedule || { enabled: false, recipients: [], schedules: [], owners: [] };
+  const entries = schedule.schedules.length
+    ? schedule.schedules
+    : [
+      { kind: 'weekly_status', enabled: false, weekday: 0, hour: 3, minute: 0, nextRunAt: null, lastRunAt: null, lastStatus: null },
+      { kind: 'release_integrity', enabled: false, weekday: 0, hour: 3, minute: 0, nextRunAt: null, lastRunAt: null, lastStatus: null },
+    ];
+  const chosen = new Set(schedule.recipients || []);
+
+  const kindRow = (entry) => {
+    const local = baghdadClock(entry.hour, entry.weekday);
+    const status = entry.nextRunAt
+      ? `${t('setReportNext')} ${esc(baghdadMoment(entry.nextRunAt))}`
+      : `${t('setReportLast')} ${esc(baghdadMoment(entry.lastRunAt))}${entry.lastStatus ? ` · ${esc(entry.lastStatus)}` : ''}`;
+    return `<div class="set-report-kind${entry.enabled ? ' is-on' : ''}" data-report-card="${entry.kind}">
+      <div class="set-report-kind-head">
+        <label class="set-report-kind-title">
+          <input type="checkbox" data-report-kind="${entry.kind}" ${entry.enabled ? 'checked' : ''} />
+          <span>${esc(t(REPORT_KIND_LABEL[entry.kind]))}</span>
+        </label>
+        <span class="set-report-kind-status">${status}</span>
+      </div>
+      <div class="set-report-when" ${entry.enabled ? '' : 'hidden'}>
+        <div class="set-report-days" role="group" aria-label="${esc(t('setReportDay'))}">
+          ${WEEKDAY_KEYS.map((key, day) => `<button type="button" class="set-report-chip" data-report-day="${entry.kind}:${day}" aria-pressed="${local.weekday === day}">${esc(t(key))}</button>`).join('')}
+        </div>
+        <label class="set-report-time">
+          <input type="number" min="0" max="23" inputmode="numeric" data-report-hour="${entry.kind}" value="${local.hour}" aria-label="${esc(t('setReportTime'))}" />
+          <span aria-hidden="true">:</span>
+          <input type="number" min="0" max="59" inputmode="numeric" data-report-minute="${entry.kind}" value="${String(entry.minute).padStart(2, '0')}" aria-label="${esc(t('setReportTime'))}" />
+          <small>${esc(t('setReportTime'))}</small>
+        </label>
+      </div>
+    </div>`;
+  };
+
+  const owners = Array.isArray(schedule.owners) ? schedule.owners : [];
+  const ownerRows = owners.length
+    ? owners.map((owner) => `<li class="set-report-owner">
+        <div class="set-report-owner-head">
+          <span class="set-report-avatar" aria-hidden="true">${esc((owner.name || '?').trim().charAt(0).toUpperCase())}</span>
+          <b>${esc(owner.name)}</b>
+          ${owner.primary ? `<span class="set-report-badge">${esc(t('setReportPrimary'))}</span>` : ''}
+        </div>
+        <div class="set-report-emails">
+          ${owner.emails.length
+            ? owner.emails.map((email) => `<label class="set-report-email">
+                <input type="checkbox" data-report-email value="${esc(email)}" ${chosen.has(email) ? 'checked' : ''} />
+                <span dir="ltr">${esc(email)}</span>
+              </label>`).join('')
+            : `<small class="proj-muted">${esc(t('setReportNoEmail'))}</small>`}
+        </div>
+      </li>`).join('')
+    : `<li class="proj-muted">${esc(t('setReportNoOwners'))}</li>`;
+
+  const active = entries.filter((entry) => entry.enabled).length;
+  return `<div class="set-report">
+    <div class="set-report-master">
+      <div class="set-report-master-copy">
+        <b>${esc(t('setReportEnable'))}</b>
+        <small>${esc(t('setReportMasterHint'))}</small>
+      </div>
+      <label class="set-switch">
+        <input type="checkbox" id="set-report-enabled" role="switch" ${schedule.enabled ? 'checked' : ''} />
+        <span class="set-switch-track" aria-hidden="true"><span class="set-switch-thumb"></span></span>
+        <span class="sr-only">${esc(t('setReportEnable'))}</span>
+      </label>
+    </div>
+
+    <div class="set-report-list" role="group" aria-label="${esc(t('setReportKind'))}">
+      ${entries.map(kindRow).join('')}
+    </div>
+
+    <div class="set-report-recipients">
+      <div class="set-report-block-head">
+        <b>${esc(t('setReportRecipients'))}</b>
+        <small>${esc(t('setReportRecipientsHint'))}</small>
+      </div>
+      <ul class="set-report-owners" role="list">${ownerRows}</ul>
+    </div>
+
+    <footer class="set-card-foot">
+      <span class="set-report-foot-note">${esc(t('setReportActiveKinds', { count: active }))}</span>
+      <button class="btn" id="set-report-save" type="button">${esc(t('setReportSave'))}</button>
+    </footer>
+    <p class="form-error" id="set-report-error" hidden></p>
+  </div>`;
+}
+
 function projectSettingsTab(project, data) {
   if (!data.canManage) {
     return `<div class="proj-body"><div class="proj-placeholder"><h2>${esc(t('projTab_settings'))}</h2><p>${esc(t('projSettingsReadOnly'))}</p></div></div>`;
   }
-  return `<div class="proj-body">
-    <section class="proj-card proj-settings">
-      <header class="proj-card-head">
-        <div>
-          <h2>${esc(t('projectLogo'))}</h2>
-          <p class="proj-card-sub">${esc(t('projectLogoHint'))}</p>
-        </div>
-      </header>
-      <div class="proj-logo-row">
-        <span class="proj-logo-preview">${projectLogoPreviewMarkup(project.logoDataUrl, I.folder)}</span>
-        <div class="proj-logo-actions">
-          <div class="proj-logo-buttons">
-            <button class="btn btn-sm proj-ghost" id="proj-logo-upload" type="button">${esc(t('projectLogoUpload'))}</button>
-            ${project.logoDataUrl ? `<button class="btn btn-sm proj-danger" id="proj-logo-remove" type="button">${esc(t('projectLogoRemove'))}</button>` : ''}
+  const candidates = Array.isArray(data.ownerCandidates) ? data.ownerCandidates : [];
+  const currentOwner = project.ownerUserId == null ? null : Number(project.ownerUserId);
+  const nav = `<nav class="set-nav" aria-label="${esc(t('setNavLabel'))}">
+    <p class="set-nav-title">${esc(t('setNavTitle'))}</p>
+    ${PROJECT_SETTINGS_SECTIONS.map(([id, key], index) => `<button type="button" class="set-nav-link${index === 0 ? ' is-active' : ''}" data-set-jump="${id}"${index === 0 ? ' aria-current="true"' : ''}>${esc(t(key))}</button>`).join('')}
+  </nav>`;
+
+  const ownerBody = candidates.length
+    ? `${currentOwner == null
+      ? `<p class="proj-muted">${esc(t('setOwnerUnset'))}</p>`
+      : (candidates.some((row) => row.id === currentOwner) ? '' : `<p class="proj-muted">${esc(t('setOwnerOrphan', { id: currentOwner }))}</p>`)}
+      <div class="proj-owner-grid" role="radiogroup" aria-label="${esc(t('setOwnerTitle'))}">
+        ${candidates.map((row) => {
+          const name = row.displayName || row.username;
+          return `<label class="proj-owner-option">
+            <input type="radio" name="set-owner" value="${row.id}" ${row.id === currentOwner ? 'checked' : ''} />
+            <span class="proj-owner-avatar">${esc(name.trim().charAt(0).toUpperCase())}</span>
+            <span class="proj-owner-option-copy">
+              <b>${esc(name)}</b>
+              <small class="mono" dir="ltr">@${esc(row.username)}</small>
+            </span>
+          </label>`;
+        }).join('')}
+      </div>`
+    : `<p class="proj-muted">${esc(t('setOwnerEmpty'))}</p>`;
+
+  return `<div class="proj-body set-body" id="proj-settings-body">
+    <div class="set-shell">
+      ${nav}
+      <div class="set-main">
+        <section class="proj-card set-section" id="set-general" aria-labelledby="set-general-title">
+          <header class="proj-card-head">
+            <div>
+              <h2 id="set-general-title">${esc(t('setGeneralTitle'))}</h2>
+              <p class="proj-card-sub">${esc(t('setGeneralSub'))}</p>
+            </div>
+          </header>
+          <div class="set-fields">
+            <label class="proj-field"><span>${esc(t('projectName'))}</span>
+              <input id="proj-name" maxlength="160" value="${esc(project.name)}" />
+            </label>
+            <div class="proj-field"><span>${esc(t('projectKey'))}</span>
+              <div class="set-key">
+                <code class="mono" dir="ltr">${esc(project.key)}</code>
+                <span class="proj-muted">${esc(t('setKeyLocked'))}</span>
+              </div>
+            </div>
+            <label class="proj-field"><span>${esc(t('projDescription'))}</span>
+              <textarea id="proj-description" rows="3" maxlength="500">${esc(project.description || '')}</textarea>
+            </label>
+            <div class="proj-field">
+              <span>${esc(t('projectFolder'))}</span>
+              <div class="proj-chips" id="proj-folder-chips" role="group" aria-label="${esc(t('projectFolder'))}">
+                <button type="button" class="proj-chip${project.folderId == null ? ' is-active' : ''}" data-project-folder="" aria-pressed="${project.folderId == null}">${esc(t('projectUngrouped'))}</button>
+                ${(data.folders || []).map((folder) => `<button type="button" class="proj-chip${project.folderId === folder.id ? ' is-active' : ''}" data-project-folder="${folder.id}" aria-pressed="${project.folderId === folder.id}">${esc(folder.name)}</button>`).join('')}
+              </div>
+            </div>
           </div>
-          <input id="proj-logo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
-          <p class="form-error" id="proj-logo-error" hidden></p>
-        </div>
-      </div>
-    </section>
+          <div class="set-actions">
+            <button class="btn btn-sm" id="proj-save" type="button">${esc(t('save'))}</button>
+          </div>
+        </section>
 
-    <section class="proj-card proj-settings">
-      <header class="proj-card-head"><h2>${esc(t('projTab_settings'))}</h2></header>
-      <label class="proj-field"><span>${esc(t('projectName'))}</span>
-        <input id="proj-name" maxlength="160" value="${esc(project.name)}" />
-      </label>
-      <label class="proj-field"><span>${esc(t('projectKey'))}</span>
-        <input id="proj-key" maxlength="40" value="${esc(project.key)}" disabled />
-      </label>
-      <label class="proj-field"><span>${esc(t('projDescription'))}</span>
-        <textarea id="proj-description" rows="3" maxlength="500">${esc(project.description || '')}</textarea>
-      </label>
-      <div class="proj-field">
-        <span>${esc(t('projectFolder'))}</span>
-        <div class="proj-chips" id="proj-folder-chips" role="group" aria-label="${esc(t('projectFolder'))}">
-          <button type="button" class="proj-chip${project.folderId == null ? ' is-active' : ''}" data-project-folder="" aria-pressed="${project.folderId == null}">${esc(t('projectUngrouped'))}</button>
-          ${(data.folders || []).map((folder) => `<button type="button" class="proj-chip${project.folderId === folder.id ? ' is-active' : ''}" data-project-folder="${folder.id}" aria-pressed="${project.folderId === folder.id}">${esc(folder.name)}</button>`).join('')}
-        </div>
-      </div>
-      <div class="proj-settings-actions">
-        <button class="btn btn-sm" id="proj-save" type="button">${esc(t('save'))}</button>
-        <button class="btn btn-sm proj-ghost" id="proj-toggle" type="button">${esc(project.status === 'archived' ? t('projectActivate') : t('projectArchive'))}</button>
-        <button class="btn btn-sm proj-danger" id="proj-delete" type="button">${esc(t('projectDelete'))}</button>
-      </div>
-    </section>
+        <section class="proj-card set-section" id="set-owner" aria-labelledby="set-owner-title">
+          <header class="proj-card-head">
+            <div>
+              <h2 id="set-owner-title">${esc(t('setOwnerTitle'))}</h2>
+              <p class="proj-card-sub">${esc(t('setOwnerSub'))}</p>
+            </div>
+          </header>
+          <div class="set-fields">${ownerBody}</div>
+          <div class="set-actions">
+            <button class="btn btn-sm" id="proj-owner-save" type="button"${candidates.length ? '' : ' disabled'}>${esc(t('setOwnerSave'))}</button>
+          </div>
+        </section>
 
-    ${projectNotifySettings(project, data)}
+        <section class="proj-card set-section" id="set-brand" aria-labelledby="set-brand-title">
+          <header class="proj-card-head">
+            <div>
+              <h2 id="set-brand-title">${esc(t('setBrandTitle'))}</h2>
+              <p class="proj-card-sub">${esc(t('setBrandSub'))}</p>
+            </div>
+          </header>
+          <div class="proj-logo-row">
+            <span class="proj-logo-preview">${projectLogoPreviewMarkup(project.logoDataUrl, I.folder)}</span>
+            <div class="proj-logo-actions">
+              <div class="proj-logo-buttons">
+                <button class="btn btn-sm proj-ghost" id="proj-logo-upload" type="button">${esc(t('projectLogoUpload'))}</button>
+                ${project.logoDataUrl ? `<button class="btn btn-sm proj-danger" id="proj-logo-remove" type="button">${esc(t('projectLogoRemove'))}</button>` : ''}
+              </div>
+              <input id="proj-logo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              <p class="muted">${esc(t('projectLogoHint'))}</p>
+              <p class="form-error" id="proj-logo-error" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="proj-card set-section" id="set-reports" aria-labelledby="set-reports-title">
+          <header class="proj-card-head set-card-head">
+            <div>
+              <h2 id="set-reports-title">${esc(t('setReportsTitle'))}</h2>
+              <p class="proj-card-sub">${esc(t('setReportsSub'))}</p>
+            </div>
+            <span class="set-card-chip ${data.reportSchedule && data.reportSchedule.enabled ? 'is-on' : ''}">${esc(data.reportSchedule && data.reportSchedule.enabled ? t('setCardOn') : t('setCardOff'))}</span>
+          </header>
+          <div class="set-card-body">${projectReportSchedule(project, data)}</div>
+        </section>
+
+        <section class="proj-card set-section" id="set-notify" aria-labelledby="set-notify-title">
+          <header class="proj-card-head set-card-head">
+            <div>
+              <h2 id="set-notify-title">${esc(t('setNotifyTitle'))}</h2>
+              <p class="proj-card-sub">${esc(t('setNotifySub'))}</p>
+            </div>
+          </header>
+          <div class="set-card-body">${projectNotifySettings(project, data)}</div>
+        </section>
+
+        <section class="proj-card set-section set-danger" id="set-lifecycle" aria-labelledby="set-lifecycle-title">
+          <header class="proj-card-head">
+            <div>
+              <h2 id="set-lifecycle-title">${esc(t('setLifecycleTitle'))}</h2>
+              <p class="proj-card-sub">${esc(t('setLifecycleSub'))}</p>
+            </div>
+            <span class="proj-status ${project.status === 'archived' ? 'is-muted' : 'is-done'}">${esc(project.status === 'archived' ? t('projectStatusArchived') : t('projectStatusActive'))}</span>
+          </header>
+          <div class="set-danger-row">
+            <div>
+              <b>${esc(project.status === 'archived' ? t('setActivateTitle') : t('setArchiveTitle'))}</b>
+              <p class="proj-muted">${esc(project.status === 'archived' ? t('setActivateHint') : t('setArchiveHint'))}</p>
+            </div>
+            <button class="btn btn-sm proj-ghost" id="proj-toggle" type="button">${esc(project.status === 'archived' ? t('projectActivate') : t('projectArchive'))}</button>
+          </div>
+          <div class="set-danger-row">
+            <div>
+              <b>${esc(t('setDeleteTitle'))}</b>
+              <p class="proj-muted">${esc(t('setDeleteHint'))}</p>
+            </div>
+            <button class="btn btn-sm proj-danger" id="proj-delete" type="button">${esc(t('projectDelete'))}</button>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>`;
 }
 
@@ -11223,7 +13826,11 @@ function bindProjectNotifyRecipients(project, data) {
     });
   });
 
-  $('#notify-recipients-save')?.addEventListener('click', async () => {
+  $('#notify-recipients-save')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
+    panel.setAttribute('aria-busy', 'true');
     clearError();
     showStatus('');
     const inputs = $$('[data-notify-owner]', panel);
@@ -11240,6 +13847,9 @@ function bindProjectNotifyRecipients(project, data) {
       showStatus(t('notifyRecipientsSaved'));
     } catch (failure) {
       showError(failure.message || String(failure));
+    } finally {
+      button.disabled = false;
+      panel.removeAttribute('aria-busy');
     }
   });
 }
@@ -11297,7 +13907,11 @@ function bindProjectNotify(project, data) {
     paintBadges();
   }));
 
-  $('#notify-smtp-save')?.addEventListener('click', async () => {
+  $('#notify-smtp-save')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
+    panel.setAttribute('aria-busy', 'true');
     clearError();
     showStatus('');
     try {
@@ -11315,10 +13929,17 @@ function bindProjectNotify(project, data) {
       showStatus(t('notifyServerSaved'));
     } catch (failure) {
       showError(failure.message || String(failure));
+    } finally {
+      button.disabled = false;
+      panel.removeAttribute('aria-busy');
     }
   });
 
-  $('#notify-smtp-test')?.addEventListener('click', async () => {
+  $('#notify-smtp-test')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
+    panel.setAttribute('aria-busy', 'true');
     clearError();
     showStatus('');
     try {
@@ -11333,6 +13954,9 @@ function bindProjectNotify(project, data) {
       showStatus(t('notifyRelayOk'));
     } catch (failure) {
       showError(failure.message || String(failure));
+    } finally {
+      button.disabled = false;
+      panel.removeAttribute('aria-busy');
     }
   });
 }
@@ -11383,25 +14007,156 @@ function bindProjectAssetGraph() {
     assetGraphZoomTouched = true;
     apply();
   };
+  // Fit the width inside the fixed viewport; height scrolls inside it so the
+  // drawing stays readable instead of shrinking to fit a short container.
+  const fitScale = () => {
+    if (!viewport || !naturalWidth) return assetGraphZoom;
+    return Math.min(1, (viewport.clientWidth - 24) / naturalWidth);
+  };
 
   document.querySelectorAll('[data-ag-zoom]').forEach((button) => button.addEventListener('click', () => {
     const action = button.dataset.agZoom;
     if (action === 'in') set(assetGraphZoom + 0.1);
     else if (action === 'out') set(assetGraphZoom - 0.1);
-    else if (action === 'fit' && viewport) {
-      set(Math.min(1, (viewport.clientWidth - 24) / naturalWidth));
-    }
+    else if (action === 'fit') set(fitScale());
   }));
 
   // On a phone the default has to fit, unless the reader already chose a zoom.
-  if (!assetGraphZoomTouched && viewport && window.innerWidth < 720 && naturalWidth > 0) {
-    const fit = (viewport.clientWidth - 24) / naturalWidth;
+  if (!assetGraphZoomTouched && window.innerWidth < 720) {
+    const fit = fitScale();
     if (fit < assetGraphZoom) assetGraphZoom = Math.max(0.4, Math.round(fit * 100) / 100);
   }
   apply();
 }
 
+async function ownerImageDataUrl(file) {
+  if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error(t('ownerImageInvalid'));
+  const source = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error(t('ownerImageInvalid')));
+    reader.readAsDataURL(file);
+  });
+  const image = new Image();
+  await new Promise((resolve, reject) => {
+    image.onload = resolve;
+    image.onerror = () => reject(new Error(t('ownerImageInvalid')));
+    image.src = source;
+  });
+  if (!image.naturalWidth || !image.naturalHeight) throw new Error(t('ownerImageInvalid'));
+  const scale = Math.min(1, 128 / Math.max(image.naturalWidth, image.naturalHeight));
+  const width = Math.max(1, Math.round(image.naturalWidth * scale));
+  const height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error(t('ownerImageInvalid'));
+  context.drawImage(image, 0, 0, width, height);
+  const result = canvas.toDataURL('image/webp', 0.82);
+  if (result.length > 45000) throw new Error(t('ownerImageTooLarge'));
+  return result;
+}
+
+function setOwnerFieldError(id, message) {
+  const input = $('#' + id);
+  const slot = $('#' + id + '-error');
+  if (slot) {
+    slot.textContent = message || '';
+    slot.hidden = !message;
+  }
+  if (input) {
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    input.closest('.own-field')?.classList.toggle('has-error', Boolean(message));
+  }
+}
+
+function ownerContactTypeLabel(type, kind = 'phone') {
+  if (type === 'other') return t('contact_other');
+  if (kind === 'email') return type === 'work' ? t('ownerWorkEmail') : t('ownerPersonalEmail');
+  return type === 'work' ? t('ownerWorkPhone') : t('ownerPersonalPhone');
+}
+
+function validateOwnerForm() {
+  const name = $('#owner-name').value.trim();
+  const email = $('#owner-email').value.trim();
+  const personal = $('#owner-personal').value.trim();
+  const work = $('#owner-work').value.trim();
+  const preference = document.querySelector('input[name="owner-contact"]:checked')?.value || 'email';
+  const errors = [];
+  const mark = (id, message) => {
+    setOwnerFieldError(id, message);
+    if (message) errors.push(id);
+  };
+  const phoneOk = (value) => {
+    if (!value) return true;
+    const digits = value.replace(/\D/g, '');
+    return /^\+?[0-9()\s.-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+  };
+
+  mark('owner-first', $('#owner-first')?.value.trim() ? '' : t('ownerFirstNameRequired'));
+  mark('owner-last', $('#owner-last')?.value.trim() ? '' : t('ownerLastNameRequired'));
+  mark('owner-name', name ? '' : t('ownerNameRequired'));
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) mark('owner-email', t('ownerEmailInvalid'));
+  else mark('owner-email', '');
+  mark('owner-personal', phoneOk(personal) ? '' : t('ownerPhoneInvalid'));
+  mark('owner-work', phoneOk(work) ? '' : t('ownerPhoneInvalid'));
+  if (preference === 'email' && !email && !errors.includes('owner-email')) mark('owner-email', t('ownerEmailRequired'));
+  if (preference === 'phone' && !personal && !work && !errors.includes('owner-personal')) mark('owner-personal', t('ownerPhoneRequired'));
+
+  $$('#owner-extra-contacts [data-extra-contact]').forEach((row) => {
+    const input = row.querySelector('input');
+    const kind = row.dataset.extraContact;
+    const value = input.value.trim();
+    if (!value) {
+      mark(input.id, kind === 'email' ? t('ownerEmailRequired') : t('ownerPhoneRequired'));
+    } else if (kind === 'email') {
+      mark(input.id, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : t('ownerEmailInvalid'));
+    } else {
+      mark(input.id, phoneOk(value) ? '' : t('ownerPhoneInvalid'));
+    }
+  });
+
+  const error = $('#owner-error');
+  if (errors.length) {
+    error.hidden = false;
+    error.textContent = t('ownerValidationFix');
+    $('#' + errors[0])?.focus();
+    return false;
+  }
+  error.hidden = true;
+  return true;
+}
+
 function bindProjectTab(project, tab, data) {  const rerender = () => renderProjects();
+
+  $$('[data-project-refresh]').forEach((button) => button.addEventListener('click', rerender));
+  const projectTabs = $$('[data-project-tab]').filter((item) => item.getAttribute('aria-disabled') !== 'true');
+  projectTabs.forEach((item, index) => {
+    item.addEventListener('click', () => {
+      if (item.getAttribute('href') !== window.location.hash) {
+        document.querySelector('.proj-workspace')?.setAttribute('aria-busy', 'true');
+      }
+    });
+    item.addEventListener('keydown', (event) => {
+      const rtl = document.documentElement.dir === 'rtl';
+      const previous = rtl ? 'ArrowRight' : 'ArrowLeft';
+      const next = rtl ? 'ArrowLeft' : 'ArrowRight';
+      let target = null;
+      if (event.key === previous) target = projectTabs[(index - 1 + projectTabs.length) % projectTabs.length];
+      if (event.key === next) target = projectTabs[(index + 1) % projectTabs.length];
+      if (event.key === 'Home') target = projectTabs[0];
+      if (event.key === 'End') target = projectTabs[projectTabs.length - 1];
+      if (target) {
+        event.preventDefault();
+        target.focus();
+      }
+      if (event.key === ' ' || (event.key === 'Enter' && document.activeElement !== item)) {
+        event.preventDefault();
+        item.click();
+      }
+    });
+  });
 
   bindProjectAssets(project, data, (assetId) => refreshProjectAssets(project, data, assetId));
   bindProjectExposure(project, data);
@@ -11416,7 +14171,15 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
   // Project logo: upload, crop to 128px and save through the project update.
   const logoFile = $('#proj-logo-file');
   const logoError = $('#proj-logo-error');
+  let logoBusy = false;
+  const setLogoBusy = (busy) => {
+    logoBusy = busy;
+    $$('#proj-logo-upload, #proj-logo-remove').forEach((button) => { button.disabled = busy; });
+    if (logoFile) logoFile.disabled = busy;
+  };
   const saveLogo = async (logo) => {
+    if (logoBusy) return;
+    setLogoBusy(true);
     if (logoError) logoError.hidden = true;
     try {
       await api(`/api/projects/${project.id}`, {
@@ -11431,14 +14194,21 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
         logoError.hidden = false;
         logoError.textContent = failure.message;
       }
+    } finally {
+      setLogoBusy(false);
     }
   };
-  $('#proj-logo-upload')?.addEventListener('click', () => logoFile?.click());
+  $('#proj-logo-upload')?.addEventListener('click', () => {
+    if (!logoBusy) logoFile?.click();
+  });
   logoFile?.addEventListener('change', async () => {
     const file = logoFile.files && logoFile.files[0];
-    if (!file) return;
+    if (!file || logoBusy) return;
+    setLogoBusy(true);
     try {
-      await saveLogo(await projectLogoFromFile(file));
+      const logo = await projectLogoFromFile(file);
+      setLogoBusy(false);
+      await saveLogo(logo);
     } catch (failure) {
       if (logoError) {
         logoError.hidden = false;
@@ -11446,6 +14216,7 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
       }
     } finally {
       logoFile.value = '';
+      setLogoBusy(false);
     }
   });
   $('#proj-logo-remove')?.addEventListener('click', () => saveLogo(null));
@@ -11470,41 +14241,292 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
     }
   });
 
-  // Owners & Team: create a contact, then link it; or link an existing contact.
-  $('#owner-add-open')?.addEventListener('click', () => {
+  // Owners & Team: the dialog creates a contact and links it as an owner, or
+  // edits the stored contact behind an existing owner.
+  let ownerImageReading = false;
+  let ownerEditing = null;
+  const paintOwnerImage = (dataUrl) => {
+    $('#owner-image-data').value = dataUrl || '';
+    const preview = $('#owner-image-preview');
+    if (preview) {
+      preview.hidden = !dataUrl;
+      if (dataUrl) preview.src = dataUrl;
+      else preview.removeAttribute('src');
+    }
+    const fallback = $('#owner-image-fallback');
+    if (fallback) fallback.hidden = Boolean(dataUrl);
+    const remove = $('#owner-image-remove');
+    if (remove) remove.hidden = !dataUrl;
+  };
+  $('#owner-image-choose')?.addEventListener('click', () => $('#owner-image-file')?.click());
+  $('#owner-image-upload')?.addEventListener('click', () => $('#owner-image-file')?.click());
+  $('#owner-image-remove')?.addEventListener('click', () => {
+    paintOwnerImage('');
+    const file = $('#owner-image-file');
+    if (file) file.value = '';
+  });
+  $('#owner-image-file')?.addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const error = $('#owner-image-error');
+    error.hidden = true;
+    ownerImageReading = true;
+    const save = $('#owner-save');
+    if (save) save.disabled = true;
+    try {
+      const dataUrl = await ownerImageDataUrl(file);
+      paintOwnerImage(dataUrl);
+    } catch (failure) {
+      error.hidden = false;
+      error.textContent = failure.message || t('ownerImageInvalid');
+      paintOwnerImage('');
+    } finally {
+      ownerImageReading = false;
+      if (save) save.disabled = false;
+      event.target.value = '';
+    }
+  });
+  const enhanceOwnerMenu = (menu) => {
+    const summary = menu.querySelector('summary');
+    const options = () => [...menu.querySelectorAll('.own-menu-option:not(:disabled)')];
+    menu.addEventListener('toggle', () => {
+      if (menu.open) menu.querySelector('.own-menu-option[aria-selected="true"]')?.focus();
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        event.preventDefault();
+        menu.open = false;
+        summary?.focus();
+        return;
+      }
+      if (event.target === summary && event.key === 'ArrowDown') {
+        event.preventDefault();
+        menu.open = true;
+        return;
+      }
+      const items = options();
+      const current = items.indexOf(document.activeElement);
+      if (current < 0 || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+        : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items[next]?.focus();
+    });
+    menu.addEventListener('focusout', () => {
+      requestAnimationFrame(() => {
+        if (!menu.contains(document.activeElement)) menu.open = false;
+      });
+    });
+  };
+  $$('#owner-form .own-menu').forEach(enhanceOwnerMenu);
+  $$('[data-owner-prefix]').forEach((button) => button.addEventListener('click', () => {
+    $('#owner-prefix').value = button.dataset.ownerPrefix;
+    $('#owner-prefix-label').textContent = button.dataset.ownerPrefix || t('ownerPrefixNone');
+    $$('[data-owner-prefix]').forEach((other) => other.setAttribute('aria-selected', String(other === button)));
+    const menu = $('#owner-prefix-menu');
+    if (menu) menu.open = false;
+    menu?.querySelector('summary')?.focus();
+  }));
+  let ownerExtraSequence = 0;
+  const addOwnerExtraContact = (kind, preset) => {
+    ownerExtraSequence += 1;
+    const id = `owner-extra-${kind}-${ownerExtraSequence}`;
+    const row = document.createElement('div');
+    row.className = 'own-extra-contact';
+    row.dataset.extraContact = kind;
+    row.dataset.contactType = 'work';
+    row.innerHTML = `
+      <details class="own-menu own-contact-type">
+        <summary aria-label="${esc(t('ownerContactType'))}"><span data-contact-type-label>${esc(ownerContactTypeLabel('work', kind))}</span></summary>
+        <div class="own-menu-options" role="listbox" aria-label="${esc(t('ownerContactType'))}">
+          ${['work', 'personal', 'other'].map((type, index) => `<button class="own-menu-option" type="button" role="option" data-contact-type="${type}" aria-selected="${index === 0}">${esc(ownerContactTypeLabel(type, kind))}</button>`).join('')}
+        </div>
+      </details>
+      <label class="own-field"><input id="${id}" type="${kind === 'email' ? 'email' : 'tel'}" dir="ltr" inputmode="${kind === 'email' ? 'email' : 'tel'}" placeholder="${kind === 'email' ? 'name@company.com' : '+964 780 123 4567'}" aria-describedby="${id}-error" /><small class="own-field-error" id="${id}-error" hidden></small></label>
+      <button class="own-extra-remove" type="button" data-extra-remove aria-label="${esc(t('ownerRemove'))}">${I.close}</button>`;
+    $('#owner-extra-contacts').appendChild(row);
+    enhanceOwnerMenu(row.querySelector('.own-menu'));
+    if (preset) {
+      const type = preset.type === 'personal' || preset.type === 'other' ? preset.type : 'work';
+      row.dataset.contactType = type;
+      row.querySelector('[data-contact-type-label]').textContent = ownerContactTypeLabel(type, kind);
+      row.querySelectorAll('[data-contact-type]').forEach((option) => option.setAttribute('aria-selected', String(option.dataset.contactType === type)));
+      row.querySelector('input').value = preset.value || '';
+      return row;
+    }
+    $('#' + id)?.focus();
+    return row;
+  };
+  $('#owner-add-email')?.addEventListener('click', () => addOwnerExtraContact('email'));
+  $('#owner-add-phone')?.addEventListener('click', () => addOwnerExtraContact('phone'));
+  $('#owner-extra-contacts')?.addEventListener('click', (event) => {
+    const typeButton = event.target.closest('.own-menu-option[data-contact-type]');
+    if (typeButton) {
+      const row = typeButton.closest('[data-extra-contact]');
+      row.dataset.contactType = typeButton.dataset.contactType;
+      row.querySelector('[data-contact-type-label]').textContent = ownerContactTypeLabel(typeButton.dataset.contactType, row.dataset.extraContact);
+      row.querySelectorAll('[data-contact-type]').forEach((option) => option.setAttribute('aria-selected', String(option === typeButton)));
+      const menu = typeButton.closest('details');
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+      return;
+    }
+    const remove = event.target.closest('[data-extra-remove]');
+    if (remove) remove.closest('[data-extra-contact]').remove();
+  });
+  $('#owner-extra-contacts')?.addEventListener('input', (event) => {
+    if (event.target.id) setOwnerFieldError(event.target.id, '');
+  });
+
+  // The same dialog serves both flows: "Add owner" builds a new contact, and
+  // "Edit" loads the stored contact of an owner so its details can be corrected.
+  const setOwnerDialogMode = (mode, ownerRow) => {
+    const editing = mode === 'edit' && ownerRow;
+    ownerEditing = editing ? { ownerId: ownerRow.id, personId: ownerRow.personId, isPrimary: Boolean(ownerRow.isPrimary) } : null;
+    const title = $('#owner-dialog-title');
+    const sub = $('#owner-dialog-sub');
+    const save = $('#owner-save');
+    const submitLabel = editing ? t('ownerSaveChanges') : t('ownerSaveOwner');
+    if (title) title.textContent = editing ? t('ownerEditTitle') : t('ownerAdd');
+    if (sub) sub.textContent = editing ? t('ownerEditSub') : t('ownerDialogSub');
+    if (save) save.textContent = submitLabel;
+    const primaryRow = $('#owner-primary-row');
+    if (primaryRow) primaryRow.hidden = Boolean(editing && ownerRow.isPrimary);
+  };
+  const clearOwnerForm = () => {
     const form = $('#owner-form');
     if (!form) return;
-    form.hidden = false;
-    $('#owner-name')?.focus();
-  });
+    form.reset();
+    $('#owner-extra-contacts').innerHTML = '';
+    paintOwnerImage('');
+    $('#owner-prefix').value = 'Mr';
+    $('#owner-prefix-label').textContent = 'Mr';
+    $$('[data-owner-prefix]').forEach((button) => button.setAttribute('aria-selected', String(button.dataset.ownerPrefix === 'Mr')));
+    ['owner-first', 'owner-last', 'owner-job', 'owner-dept', 'owner-email', 'owner-personal', 'owner-work', 'owner-responsibility'].forEach((id) => {
+      const field = $('#' + id);
+      if (field) field.value = '';
+    });
+    ['owner-first', 'owner-last', 'owner-email', 'owner-personal', 'owner-work', 'owner-image'].forEach((id) => setOwnerFieldError(id, ''));
+    const error = $('#owner-error');
+    if (error) {
+      error.hidden = true;
+      error.textContent = '';
+    }
+    const primary = $('#owner-primary');
+    if (primary) primary.checked = !(Array.isArray(data.owners) && data.owners.length);
+    const file = $('#owner-image-file');
+    if (file) file.value = '';
+  };
+  const fillOwnerForm = (ownerRow) => {
+    const person = ownerRow.person || {};
+    const prefix = person.namePrefix || '';
+    let rest = (person.fullName || '').trim();
+    if (prefix && rest.toLowerCase().startsWith(prefix.toLowerCase() + ' ')) rest = rest.slice(prefix.length + 1);
+    const parts = rest.split(/\s+/).filter(Boolean);
+    const first = parts.shift() || '';
+    const last = parts.join(' ');
+    $('#owner-first').value = first;
+    $('#owner-last').value = last;
+    $('#owner-job').value = person.jobTitle || '';
+    $('#owner-dept').value = person.department || '';
+    $('#owner-email').value = person.email || '';
+    $('#owner-personal').value = person.personalPhone || '';
+    $('#owner-work').value = person.workPhone || '';
+    $('#owner-responsibility').value = person.responsibility || '';
+    $('#owner-prefix').value = prefix;
+    $('#owner-prefix-label').textContent = prefix || t('ownerPrefixNone');
+    $$('[data-owner-prefix]').forEach((button) => button.setAttribute('aria-selected', String(button.dataset.ownerPrefix === prefix)));
+    paintOwnerImage(person.imageDataUrl || '');
+    const typeValue = person.ownerType || 'business';
+    const typeRadio = document.querySelector(`#owner-type input[value="${typeValue}"]`);
+    if (typeRadio) typeRadio.checked = true;
+    const preferenceValue = person.contactPreference || 'email';
+    const preferenceRadio = document.querySelector(`#owner-contact input[value="${preferenceValue}"]`);
+    if (preferenceRadio) preferenceRadio.checked = true;
+    const extra = Array.isArray(person.additionalContacts) ? person.additionalContacts : [];
+    extra.forEach((contact) => {
+      const kind = contact && contact.kind === 'email' ? 'email' : 'phone';
+      addOwnerExtraContact(kind, { type: contact?.type, value: contact?.value });
+    });
+    const primary = $('#owner-primary');
+    if (primary) primary.checked = Boolean(ownerRow.isPrimary);
+  };
+  const openOwnerDialog = (ownerRow) => {
+    const dialog = $('#owner-dialog');
+    if (!dialog) return;
+    clearOwnerForm();
+    setOwnerDialogMode(ownerRow ? 'edit' : 'create', ownerRow);
+    if (ownerRow) fillOwnerForm(ownerRow);
+    if (!dialog.open) dialog.showModal();
+    $('#owner-first')?.focus();
+  };
+  $('#owner-add-open')?.addEventListener('click', () => openOwnerDialog(null));
+  $$('[data-owner-edit]').forEach((button) => button.addEventListener('click', () => {
+    const ownerRow = (Array.isArray(data.owners) ? data.owners : []).find((row) => String(row.id) === button.dataset.ownerEdit);
+    if (ownerRow) openOwnerDialog(ownerRow);
+  }));
   $('#owner-cancel')?.addEventListener('click', () => {
-    const form = $('#owner-form');
-    if (form) form.hidden = true;
+    $('#owner-dialog')?.close();
+  });
+  $('#owner-dialog-close')?.addEventListener('click', () => {
+    $('#owner-dialog')?.close();
   });
   $('#owner-form')?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const error = $('#owner-error');
     const button = $('#owner-save');
-    const fullName = $('#owner-name').value.trim();
+    const composedName = [$('#owner-prefix')?.value || '', $('#owner-first')?.value.trim() || '', $('#owner-last')?.value.trim() || '']
+      .filter(Boolean).join(' ').trim();
+    $('#owner-name').value = composedName;
+    const fullName = composedName;
     error.hidden = true;
-    if (!fullName) {
+    if (ownerImageReading) {
       error.hidden = false;
-      error.textContent = t('ownerNameRequired');
+      error.textContent = t('ownerImageReading');
       return;
     }
+    if (!validateOwnerForm()) return;
+    const field = (selector) => ($(selector)?.value || '').trim();
+    const imageDataUrl = $('#owner-image-data').value;
     const person = {
       fullName,
-      ...($('#owner-job').value.trim() ? { jobTitle: $('#owner-job').value.trim() } : {}),
-      ...($('#owner-dept').value.trim() ? { department: $('#owner-dept').value.trim() } : {}),
-      ...($('#owner-email').value.trim() ? { email: $('#owner-email').value.trim() } : {}),
-      ...($('#owner-personal').value.trim() ? { personalPhone: $('#owner-personal').value.trim() } : {}),
-      ...($('#owner-work').value.trim() ? { workPhone: $('#owner-work').value.trim() } : {}),
-      ...($('#owner-responsibility').value.trim() ? { responsibility: $('#owner-responsibility').value.trim() } : {}),
+      // An edit sends explicit nulls so a cleared field really clears; a create
+      // omits empty values and lets the server store defaults.
+      jobTitle: field('#owner-job') || (ownerEditing ? null : undefined),
+      department: field('#owner-dept') || (ownerEditing ? null : undefined),
+      email: field('#owner-email') || (ownerEditing ? null : undefined),
+      personalPhone: field('#owner-personal') || (ownerEditing ? null : undefined),
+      workPhone: field('#owner-work') || (ownerEditing ? null : undefined),
+      responsibility: field('#owner-responsibility') || (ownerEditing ? null : undefined),
+      imageDataUrl: imageDataUrl || (ownerEditing ? null : undefined),
+      namePrefix: $('#owner-prefix')?.value || null,
+      additionalContacts: $$('#owner-extra-contacts [data-extra-contact]').map((row) => ({
+        kind: row.dataset.extraContact,
+        type: row.dataset.contactType,
+        value: row.querySelector('input').value.trim(),
+      })),
       ownerType: document.querySelector('input[name="owner-type"]:checked')?.value ?? 'business',
       contactPreference: document.querySelector('input[name="owner-contact"]:checked')?.value ?? 'email',
     };
     button.disabled = true;
     try {
+      if (ownerEditing) {
+        await api(`/api/people/${ownerEditing.personId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(person),
+        });
+        if (!ownerEditing.isPrimary && $('#owner-primary')?.checked === true) {
+          await api(`/api/projects/${project.id}/owners/${ownerEditing.ownerId}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ isPrimary: true }),
+          });
+        }
+        toast(t('ownerSaved'));
+        rerender();
+        return;
+      }
       const created = await api('/api/people', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -11523,21 +14545,9 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
       button.disabled = false;
     }
   });
-  document.querySelectorAll('[data-link-person]').forEach((button) => button.addEventListener('click', async () => {
-    button.disabled = true;
-    try {
-      await api(`/api/projects/${project.id}/owners`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ personId: Number(button.dataset.linkPerson) }),
-      });
-      toast(t('ownerSaved'));
-      rerender();
-    } catch (failure) {
-      toast(`${t('fail')} ${failure.message}`, true);
-      button.disabled = false;
-    }
-  }));
+  ['owner-name', 'owner-email', 'owner-personal', 'owner-work'].forEach((id) => {
+    $('#' + id)?.addEventListener('input', () => setOwnerFieldError(id, ''));
+  });
   document.querySelectorAll('[data-owner-primary]').forEach((button) => button.addEventListener('click', async () => {
     button.disabled = true;
     try {
@@ -11564,7 +14574,11 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
       button.disabled = false;
     }
   }));
-  $('#proj-save')?.addEventListener('click', async () => {
+  const projectActionButtons = $$('#proj-save, #proj-toggle, #proj-delete');
+  const setProjectActionsBusy = (busy) => projectActionButtons.forEach((button) => { button.disabled = busy; });
+  $('#proj-save')?.addEventListener('click', async (event) => {
+    if (event.currentTarget.disabled) return;
+    setProjectActionsBusy(true);
     try {
       await api(`/api/projects/${project.id}`, {
         method: 'PATCH',
@@ -11577,8 +14591,60 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
       toast(t('projectSaved'));
       rerender();
     } catch (error) { toast(`${t('fail')} ${error.message}`, true); }
+    finally { setProjectActionsBusy(false); }
   });
-  $('#proj-toggle')?.addEventListener('click', async () => {
+  // One card per report kind: its own switch, day and time.
+  const scheduleCards = Array.from(document.querySelectorAll('[data-report-card]'));
+  scheduleCards.forEach((card) => {
+    const toggle = card.querySelector('[data-report-kind]');
+    const when = card.querySelector('.set-report-when');
+    toggle?.addEventListener('change', () => { if (when) when.hidden = !toggle.checked; });
+    const days = Array.from(card.querySelectorAll('[data-report-day]'));
+    days.forEach((day) => day.addEventListener('click', () => {
+      days.forEach((other) => other.setAttribute('aria-pressed', String(other === day)));
+    }));
+  });
+  $('#set-report-save')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    const error = $('#set-report-error');
+    if (error) error.hidden = true;
+    const enabled = Boolean($('#set-report-enabled')?.checked);
+    const schedules = scheduleCards.map((card) => {
+      const kind = card.dataset.reportCard;
+      const kindOn = Boolean(card.querySelector('[data-report-kind]')?.checked);
+      const activeDay = card.querySelector('[data-report-day][aria-pressed="true"]');
+      const localWeekday = activeDay ? Number(String(activeDay.dataset.reportDay).split(':')[1]) : 0;
+      const localHour = Math.min(23, Math.max(0, Number(card.querySelector('[data-report-hour]')?.value ?? 0) || 0));
+      const minute = Math.min(59, Math.max(0, Number(card.querySelector('[data-report-minute]')?.value ?? 0) || 0));
+      // Baghdad -> UTC: subtract the offset and step back a weekday when it goes negative.
+      let hour = localHour - BAGHDAD_UTC_OFFSET;
+      let weekday = localWeekday;
+      if (hour < 0) { hour += 24; weekday = (weekday + 6) % 7; }
+      return { kind, enabled: kindOn, weekday, hour, minute };
+    });
+    const recipients = Array.from(document.querySelectorAll('[data-report-email]'))
+      .filter((input) => input.checked)
+      .map((input) => input.value);
+    button.disabled = true;
+    try {
+      const saved = await api(`/api/projects/${project.id}/report-schedule`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled, recipients, schedules }),
+      });
+      toast(t('setReportSaved'));
+      if (saved) data.reportSchedule = saved;
+      rerender();
+    } catch (failure) {
+      if (error) { error.hidden = false; error.textContent = failure.message; }
+      toast(`${t('fail')} ${failure.message}`, true);
+      button.disabled = false;
+    }
+  });
+  $('#proj-toggle')?.addEventListener('click', async (event) => {
+    if (event.currentTarget.disabled) return;
+    setProjectActionsBusy(true);
     try {
       await api(`/api/projects/${project.id}`, {
         method: 'PATCH',
@@ -11588,14 +14654,50 @@ function bindProjectTab(project, tab, data) {  const rerender = () => renderProj
       toast(t('projectSaved'));
       rerender();
     } catch (error) { toast(`${t('fail')} ${error.message}`, true); }
+    finally { setProjectActionsBusy(false); }
   });
-  $('#proj-delete')?.addEventListener('click', async () => {
-    if (!window.confirm(t('projectDeleteConfirm'))) return;
+  $('#proj-delete')?.addEventListener('click', async (event) => {
+    if (event.currentTarget.disabled || !window.confirm(t('projectDeleteConfirm'))) return;
+    setProjectActionsBusy(true);
     try {
       await api(`/api/projects/${project.id}`, { method: 'DELETE' });
       toast(t('deleted'));
       window.location.hash = '#projects';
     } catch (error) { toast(`${t('fail')} ${error.message}`, true); }
+    finally { setProjectActionsBusy(false); }
+  });
+
+  // The settings rail jumps inside the tab: it never changes the route, so the
+  // page stays on #projects/:id/settings and the tab keeps its state.
+  $$('[data-set-jump]').forEach((button) => button.addEventListener('click', () => {
+    const target = document.getElementById(button.dataset.setJump);
+    $$('[data-set-jump]').forEach((other) => {
+      const active = other === button;
+      other.classList.toggle('is-active', active);
+      if (active) other.setAttribute('aria-current', 'true');
+      else other.removeAttribute('aria-current');
+    });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  $('#proj-owner-save')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    const picked = document.querySelector('input[name="set-owner"]:checked');
+    if (!picked) return;
+    button.disabled = true;
+    try {
+      await api(`/api/projects/${project.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ownerUserId: Number(picked.value) }),
+      });
+      toast(t('setOwnerSaved'));
+      rerender();
+    } catch (error) {
+      toast(`${t('fail')} ${error.message}`, true);
+      button.disabled = false;
+    }
   });
 }
 const auditState = { from: '', to: '', actor: '', category: '', outcome: '', scope: '' };
@@ -12242,33 +15344,127 @@ function integrationsRouteParts() {
   return [];
 }
 
-function renderIntegrationsHub(mount) {
+/**
+ * The integrations hub: three channels, each with what it currently carries.
+ *
+ * It used to be three equal cards whose title and description ran together on one
+ * line, two of which wore the same chain-link icon. Each card now has an icon tile
+ * for its own channel, a status line read from the department snapshot, its own
+ * description, and one explicit action.
+ */
+function integrationChannelCard(channel) {
+  return `<a class="hub-channel" href="${channel.href}">
+    <span class="hub-channel-icon" aria-hidden="true">${channel.icon}</span>
+    <span class="hub-channel-body">
+      <span class="hub-channel-head">
+        <span class="hub-channel-name">${esc(channel.name)}</span>
+        <span class="hub-channel-status${channel.allowed === false ? ' is-off' : channel.ready ? ' is-ready' : ''}">
+          <span class="hub-channel-dot" aria-hidden="true"></span>${esc(channel.allowed === false ? t('policyBlocked') : channel.status)}
+        </span>
+      </span>
+      <span class="hub-channel-desc">${esc(channel.desc)}</span>
+      <span class="hub-channel-policy${channel.allowed ? '' : ' is-blocked'}">
+        <i class="fa-solid ${channel.allowed ? 'fa-circle-check' : 'fa-ban'}" aria-hidden="true"></i>${esc(channel.policy || '')}
+      </span>
+    </span>
+    <span class="hub-channel-cta">${esc(t('open'))}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>`;
+}
+
+async function renderIntegrationsHub(mount) {
   const canManageChannels = can('integrations:manage') || authUser()?.role === 'manager';
+  const workspaceId = activeWorkspaceId();
+  let snap = null;
+  if (workspaceId) {
+    try {
+      snap = await api(`/api/workspaces/${workspaceId}/channels`);
+    } catch {
+      snap = null;
+    }
+  }
+
+  const countOf = (list) => (Array.isArray(list) ? list.length : 0);
+  const activeOf = (list) => (Array.isArray(list) ? list.filter((row) => row.active).length : 0);
+  const webhooks = snap?.channels?.webhook;
+  const emails = snap?.channels?.email;
+  const telegrams = snap?.channels?.telegram;
+  const bots = countOf(snap?.telegramBots);
+  const relayReady = Boolean(snap?.transports?.email?.configured);
+
+  // The console owns the department's extension policy; this page reflects it so a
+  // manager sees why a channel is unavailable before opening it.
+  const policy = snap?.policy || null;
+  const policyLine = (allowed) => {
+    if (!snap) return t('policyUnknown');
+    const origin = policy?.source === 'stored' ? t('policyFromDepartment') : t('policyFromDefault');
+    return `${allowed ? t('policyAllowed') : t('policyBlocked')} · ${origin}`;
+  };
+  const allowOf = (key) => (policy ? Boolean(policy[key]) : true);
+
+  const channels = [
+    {
+      href: integrationsHash('webhooks'),
+      icon: '<i class="fa-solid fa-plug"></i>',
+      name: t('integWebhook'),
+      desc: t('integWebhookDesc'),
+      ready: countOf(webhooks) > 0,
+      status: snap
+        ? (countOf(webhooks) === 0
+          ? t('whNoSubs')
+          : `${fmtNum(activeOf(webhooks))}/${fmtNum(countOf(webhooks))} ${t('whPanelActive')}`)
+        : t('integStatusUnknown'),
+      allowed: allowOf('allowWebhook'),
+      policy: policyLine(allowOf('allowWebhook')),
+    },
+    {
+      href: integrationsHash('email'),
+      icon: '<i class="fa-solid fa-envelope"></i>',
+      name: t('integEmail'),
+      desc: t('integEmailDesc'),
+      ready: relayReady,
+      status: snap
+        ? `${relayReady ? t('integSmtpReadyShort') : t('integSmtpMissingShort')} · ${fmtNum(countOf(emails))} ${integrationPluralLabel(countOf(emails), 'tgSubscriptionOne', 'tgSubsShort')}`
+        : t('integStatusUnknown'),
+      allowed: allowOf('allowEmail'),
+      policy: policyLine(allowOf('allowEmail')),
+    },
+    {
+      href: integrationsHash('telegram'),
+      icon: '<i class="fa-solid fa-paper-plane"></i>',
+      name: t('integTelegram'),
+      desc: t('integTelegramDesc'),
+      ready: bots > 0,
+      status: snap
+        ? `${fmtNum(bots)} ${integrationPluralLabel(bots, 'tgBotsOne', 'tgBotsShort')} · ${fmtNum(countOf(telegrams))} ${integrationPluralLabel(countOf(telegrams), 'tgSubscriptionOne', 'tgSubsShort')}`
+        : t('integStatusUnknown'),
+      allowed: allowOf('allowTelegram'),
+      policy: policyLine(allowOf('allowTelegram')),
+    },
+  ];
+
   const body = `
-    <div class="hub-grid">
-      ${hubCard(I.external, t('integWebhook'), t('integWebhookDesc'), integrationsHash('webhooks'), t('open'))}
-      ${hubCard(I.linkIcon, t('integEmail'), t('integEmailDesc'), integrationsHash('email'), t('open'))}
-      ${hubCard(I.linkIcon, t('integTelegram'), t('integTelegramDesc'), integrationsHash('telegram'), t('open'))}
+    <div class="hub-channels">
+      ${channels.map(integrationChannelCard).join('')}
     </div>
-    <section class="card" style="margin-block-start:1rem" aria-labelledby="integ-boundary-title">
-      <h3 id="integ-boundary-title">${esc(t('integConsoleOnlyTitle'))}</h3>
-      <p>${esc(canManageChannels ? t('integDeptManageBody') : t('integConsoleOnlyBody'))}</p>
-      <p class="muted">${esc(t('integBoundaryNote'))}</p>
+    <section class="panel hub-boundaries" aria-labelledby="integ-boundary-title">
+      <header class="dash-card-head"><h2 id="integ-boundary-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>${esc(t('integConsoleOnlyTitle'))}</h2></header>
+      <ul class="hub-boundary-list">
+        <li>
+          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+          <span>${esc(canManageChannels ? t('integDeptManageBody') : t('integConsoleOnlyBody'))}</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <span>${esc(t('integBoundaryNote'))}</span>
+        </li>
+      </ul>
     </section>`;
+
   if (mount) {
-    mount.innerHTML = `
-      <div class="panel-head"><div><h3 class="panel-title">${I.linkIcon} ${t('integrationsTitle')}</h3><p class="muted small">${t('integrationsSub')}</p></div></div>
-      ${body}`;
+    mount.innerHTML = body;
     return;
   }
-  $('#view').innerHTML = `
-    <div class="page-head">
-      <div>
-        <h2 class="page-title">${I.linkIcon} ${t('integrationsTitle')}</h2>
-        <p class="page-sub">${t('integrationsSub')}</p>
-      </div>
-    </div>
-    ${body}`;
+  $('#view').innerHTML = body;
 }
 
 function renderIntegrations() {
@@ -12276,8 +15472,13 @@ function renderIntegrations() {
   const sub = parts[0] || '';
   if (sub === 'webhooks') return renderIntegrationChannel('webhook');
   if (sub === 'email') return renderIntegrationChannel('email');
-  if (sub === 'telegram' && parts[1] === 'subscriptions' && parts[2] === 'new') return renderTelegramSubscriptionPage();
-  if (sub === 'telegram') return renderIntegrationChannel('telegram', parts[1] || 'menu');
+  if (sub === 'telegram' && parts[1] === 'subscriptions' && parts[2] === 'new') {
+    return renderIntegrationChannel('telegram', 'new');
+  }
+  if (sub === 'telegram' && parts[1] === 'subscriptions' && parts[3] === 'edit') {
+    return renderIntegrationChannel('telegram', 'edit');
+  }
+  if (sub === 'telegram') return renderIntegrationChannel('telegram', parts[1] === 'subscriptions' ? 'subscriptions' : (parts[1] || 'subscriptions'));
   renderIntegrationsHub();
 }
 
@@ -12342,6 +15543,7 @@ async function renderIntegrationChannel(kind, view = 'all') {
     view: kind === 'telegram' ? view : 'all',
     templateEvent: '',
     templateDraft: '',
+    templates: [],
   });
   await loadIntegrationChannel(true);
 }
@@ -12354,9 +15556,10 @@ async function loadIntegrationChannel(showLoading) {
   }
   try {
     if (!meta.workspaceId) throw new Error(t('integNeedDepartment') || 'Select a department first.');
-    const [snap, topology] = await Promise.all([
+    const [snap, topology, templates] = await Promise.all([
       api(meta.root),
       meta.telegram ? api('/api/topology?includeAssets=true') : Promise.resolve(null),
+      meta.telegram ? api(`${meta.root}/telegram-templates`).catch(() => []) : Promise.resolve([]),
     ]);
     const items = meta.email
       ? (snap.channels?.email || [])
@@ -12368,6 +15571,8 @@ async function loadIntegrationChannel(showLoading) {
       bots: snap.telegramBots || [],
       emailServers: snap.emailServers || [],
       channelStatus: meta.email ? snap.transports?.email : meta.telegram ? snap.transports?.telegram : { configured: true },
+      policy: snap.policy || null,
+      templates: Array.isArray(templates) ? templates : [],
       eventCatalog: Array.isArray(snap.events) ? snap.events.map((event) => ({
         name: event.name,
         description: event.description,
@@ -12388,6 +15593,22 @@ async function loadIntegrationChannel(showLoading) {
   }
 }
 
+/* A labelled variant of the icon action, sharing the webhook button styles so
+   both channel pages offer the same affordance. */
+/** "1 subscription" reads wrong as "1 subscriptions"; the count picks its word. */
+/** "1 subscriptions" reads wrong; small counts pick their own word. */
+function integrationPluralLabel(count, oneKey, manyKey) {
+  return Number(count) === 1 ? t(oneKey) : t(manyKey);
+}
+function integrationCountLabel(count) {
+  return Number(count) === 1 ? t('tgSubscriptionOne') : t('integSubscriptionCount');
+}
+function integrationActionLabel(action, icon, label, id, disabled, text) {
+  return `<button class="wh-act${action === 'delete' ? ' is-danger' : ''}" type="button"
+    data-integ-action="${action}" data-id="${id}" aria-label="${esc(label)}" title="${esc(label)}"${disabled ? ' disabled' : ''}>
+    <i class="fa-solid ${icon}" aria-hidden="true"></i><span>${esc(text || label)}</span>
+  </button>`;
+}
 function integrationActionButton(action, icon, label, id, disabled) {
   return `<button class="icon-btn${action === 'delete' ? ' danger' : ''}" type="button" data-integ-action="${action}" data-id="${id}" title="${esc(label)}" aria-label="${esc(label)}"${disabled ? ' disabled' : ''}>${icon}</button>`;
 }
@@ -12531,10 +15752,37 @@ function telegramStoredDraft(event) {
   }
 }
 
+/**
+ * The template preview as the chat shows it: the small MarkdownV2 subset the
+ * shipped templates use, applied to already-escaped HTML so nothing else can
+ * become markup.
+ */
+function telegramPreviewHtml(text) {
+  return esc(text)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>')
+    .replace(/_([^_\n]+)_/g, '<em>$1</em>')
+    .replace(/\n/g, '<br />');
+}
 function telegramTemplates() {
+  const templates = Array.isArray(integrationState.templates) ? integrationState.templates : [];
+  const rows = templates.map((entry) => `
+    <article class="tg-template">
+      <header class="tg-template-head">
+        <code class="tg-template-event" dir="ltr">${esc(entry.event)}</code>
+        <span class="tg-template-vars">${(entry.used || []).map((name) => `<code>${esc(name)}</code>`).join('')}</span>
+      </header>
+      <div class="tg-template-preview" dir="ltr">${telegramPreviewHtml(entry.preview)}</div>
+      <details class="tg-template-source">
+        <summary>${esc(t('tgTemplateSource'))}</summary>
+        <pre dir="ltr">${esc(entry.template)}</pre>
+      </details>
+    </article>`).join('');
+
   return `<section class="panel tg-panel tg-section-templates">
-    <div class="panel-head"><div><p class="tg-section-kicker">${t('tgTemplatesEyebrow')}</p><h3 class="panel-title">${I.telegram} ${t('tgMessageTemplates')}</h3></div></div>
+    <div class="panel-head"><div><p class="tg-section-kicker">${t('tgTemplatesEyebrow')}</p><h3 class="panel-title">${I.telegram} ${t('tgMessageTemplates')}</h3><p class="page-sub">${esc(t('tgTemplatesHint'))}</p></div><button class="btn btn-ghost btn-sm" type="button" data-integ-action="template-samples">${I.telegram} ${esc(t('tgSendSamples'))}</button></div>
     <p class="form-intro">${esc(t('integXeanderTelegramNote'))}</p>
+    ${templates.length ? `<div class="tg-template-list">${rows}</div>` : `<p class="muted wh-pad">${esc(t('tgTemplatesEmpty'))}</p>`}
   </section>`;
 }
 
@@ -12562,7 +15810,7 @@ function integrationTelegramBotsPanel() {
   const bots = Array.isArray(integrationState.bots) ? integrationState.bots : [];
   const rows = bots.length
     ? `<ul class="integ-server-list">${bots.map((bot) => `<li class="integ-server-row">
-        <div><b>${esc(bot.name)}</b><span class="mono" dir="ltr">${esc(bot.username || '—')}</span><small>${bot.verifiedAt ? `${esc(t('integVerified'))} · ${esc(fmtDateTime(bot.verifiedAt))}` : esc(t('integInactive'))}</small></div>
+        <div class="integ-person"><span class="integ-avatar">${bot.photo ? `<img src="${esc(bot.photo)}" alt="" />` : esc((bot.firstName || bot.name || '?').slice(0, 1).toUpperCase())}</span><div><b>${esc(bot.name)}</b><span class="mono" dir="ltr">${esc(bot.username || '—')}</span><small>${bot.verifiedAt ? `${esc(t('integVerified'))} · ${esc(fmtDateTime(bot.verifiedAt))}` : esc(t('integInactive'))}</small></div></div>
         <div class="integ-server-actions">
           ${bot.verifiedAt ? `<span class="badge ok">${esc(t('integVerified'))}</span>` : `<span class="badge">${esc(t('integInactive'))}</span>`}
           ${integrationState.canManage ? `<button class="btn btn-ghost btn-sm" type="button" data-integ-action="verify-bot" data-id="${bot.id}">${esc(t('integVerify'))}</button>
@@ -12729,7 +15977,7 @@ function telegramSubscriptionsPage() {
     const bot = key === 'legacy' ? null : botById.get(Number(key));
     const botName = bot?.name || (key === 'legacy' ? t('integTelegram') : `Bot #${key}`);
     return `<section class="tg-subscription-source" data-tg-source-group>
-      <header class="tg-source-head"><span class="tg-source-icon">${I.telegram}</span><div><p class="tg-section-kicker">${t('tgBotSourceLabel')}</p><h2>${esc(botName)}</h2><small>${esc(bot?.username || '')}</small></div><span class="tg-source-count">${fmtNum(items.length)} ${t('integSubscriptionCount')}</span></header>
+      <header class="tg-source-head"><span class="tg-source-icon">${I.telegram}</span><div><p class="tg-section-kicker">${t('tgBotSourceLabel')}</p><h2>${esc(botName)}</h2><small>${esc(bot?.username || '')}</small></div><span class="tg-source-count">${fmtNum(items.length)} ${integrationCountLabel(items.length)}</span></header>
       <div class="tg-subscription-cards">${items.map((item) => {
         const eventCount = Array.isArray(item.events) ? item.events.length : 0;
         const scopeLabel = item.assetIds?.length ? `${t('tgScopeSelectedLabel')} · ${fmtNum(item.assetIds.length)}` : t('tgScopeGeneralLabel');
@@ -12737,10 +15985,10 @@ function telegramSubscriptionsPage() {
         const chats = chatIds.slice(0, 4).map((chatId) => `<span class="tg-chat-chip" dir="ltr">${esc(chatId)}</span>`).join('') + (chatIds.length > 4 ? `<span class="tg-chat-chip tg-chat-more">+${fmtNum(chatIds.length - 4)}</span>` : '');
         const searchText = [item.name, botName, bot?.username, ...(item.chatIds || []), ...(item.events || [])].filter(Boolean).join(' ').toLowerCase();
         return `<article class="tg-subscription-card" data-tg-subscription-card data-active="${item.active ? 'true' : 'false'}" data-search="${esc(searchText)}">
-          <div class="tg-subscription-card-head"><div><p class="tg-section-kicker">${t('tgMenuSubscriptions')}</p><h3>${esc(item.name)}</h3><small>${t('tgUpdatedLabel')}: ${fmtDateTime(item.updatedAt || item.createdAt)}</small></div><span class="tg-subscription-status${item.active ? ' is-active' : ''}"><i aria-hidden="true"></i>${t(item.active ? 'integActive' : 'integInactive')}</span></div>
+          <div class="tg-subscription-card-head"><div><h3>${esc(item.name)}</h3><small>${t('tgUpdatedLabel')}: ${fmtDateTime(item.updatedAt || item.createdAt)}</small></div><span class="tg-subscription-status${item.active ? ' is-active' : ''}"><i aria-hidden="true"></i>${t(item.active ? 'integActive' : 'integInactive')}</span></div>
           <div class="tg-subscription-detail"><span>${t('integChatIds')}</span><div class="tg-chat-chips">${chats || '—'}</div></div>
           <div class="tg-subscription-meta"><span class="tg-meta-pill">${scopeLabel}</span><span class="tg-meta-pill">${eventCount ? `${fmtNum(eventCount)} ${t('tgEventsCount')}` : t('integAllEvents')}</span>${item.consecutiveFailures ? `<span class="tg-meta-pill is-warning">${fmtNum(item.consecutiveFailures)} ${t('tgFailureCount')}</span>` : ''}</div>
-          <div class="tg-subscription-actions">${integrationActionButton('history', I.list, t('integHistory'), item.id)}${integrationState.canManage ? `${integrationActionButton('test', I.activity, t('integTest'), item.id, !item.active)}${integrationActionButton('edit', I.edit, t('integEditTelegram'), item.id)}${integrationActionButton('toggle', I.refresh, t(item.active ? 'integDisable' : 'integEnable'), item.id)}${integrationActionButton('delete', I.trash, t('delete'), item.id)}` : ''}</div>
+          <div class="tg-subscription-actions">${integrationActionLabel('history', 'fa-list', t('integHistory'), item.id, false, t('whLogShort'))}${integrationState.canManage && integrationState.policy?.allowTelegram !== false ? `${integrationActionLabel('test', 'fa-paper-plane', t('integTest'), item.id, !item.active, t('whTestShort'))}${integrationActionLabel('edit', 'fa-pen', t('integEditTelegram'), item.id, false, t('whEditShort'))}${integrationActionLabel('toggle', item.active ? 'fa-pause' : 'fa-play', t(item.active ? 'integDisable' : 'integEnable'), item.id)}${integrationActionLabel('delete', 'fa-trash', t('delete'), item.id)}` : ''}</div>
         </article>`;
       }).join('')}</div>
     </section>`;
@@ -12754,10 +16002,1967 @@ function telegramSubscriptionsPage() {
   </div>`;
 }
 
+/* Each webhook is a card: who it is and where it points, what it carries, and
+   every action in a footer with the destructive one held apart. */
+function webhookRowHtml(item) {
+  // A blocked channel is read-only for the department: the console still owns it.
+  const manageable = integrationState.canManage && integrationState.policy?.allowWebhook !== false;
+  const events = Array.isArray(item.events) && item.events.length ? item.events : null;
+  const eventLabel = events ? events.join(', ') : t('integAllEvents');
+  const action = (name, icon, label, extra = '', text = label) =>
+    `<button class="wh-act${name === 'delete' ? ' is-danger' : ''}" type="button"
+      data-integ-action="${name}" data-id="${item.id}" aria-label="${esc(label)}" title="${esc(label)}"${extra}>
+      <i class="fa-solid ${icon}" aria-hidden="true"></i><span>${esc(text)}</span>
+    </button>`;
+
+  const meta = [
+    events ? `${fmtNum(events.length)} ${t('integEvents')}` : t('integAllEvents'),
+    item.updatedAt || item.createdAt ? `${t('notificationsUpdated')} ${fmtDateTime(item.updatedAt || item.createdAt)}` : '',
+    item.consecutiveFailures ? `${fmtNum(item.consecutiveFailures)} ${t('integDeliveryAttempts')}` : '',
+  ].filter(Boolean);
+
+  return `<article class="wh-card" data-kind="webhook" data-id="${item.id}">
+    <header class="wh-card-head">
+      <span class="wh-state ${item.active ? 'is-on' : 'is-off'}" aria-hidden="true"><span class="wh-dot"></span></span>
+      <div class="wh-card-id">
+        <h3 class="wh-card-name">${esc(item.name)}</h3>
+        <a class="wh-card-url mono" href="${esc(item.url || '#')}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(item.url || '-')}</a>
+        <p class="wh-card-meta" title="${esc(eventLabel)}">${esc(meta.join(' · '))}</p>
+      </div>
+      <span class="wh-status ${item.active ? 'is-on' : 'is-off'}">
+        <span class="wh-status-dot" aria-hidden="true"></span>${esc(t(item.active ? 'integActive' : 'integInactive'))}
+      </span>
+    </header>
+    <footer class="wh-card-actions">
+      ${manageable ? action('test', 'fa-paper-plane', t('integTest'), item.active ? '' : ' disabled', t('whTestShort')) : ''}
+      ${action('history', 'fa-list', t('integHistory'), '', t('whLogShort'))}
+      ${manageable ? action('edit', 'fa-pen', t('whEditShort')) : ''}
+      ${manageable ? action('toggle', item.active ? 'fa-pause' : 'fa-play', t(item.active ? 'integDisable' : 'integEnable')) : ''}
+      ${manageable ? action('rotate', 'fa-key', t('whSecretShort')) : ''}
+      ${manageable ? `<span class="wh-spacer" aria-hidden="true"></span>${action('delete', 'fa-trash', t('delete'))}` : ''}
+    </footer>
+  </article>`;
+}
+
+/* The webhook surface: what is subscribed, what was delivered, and — when
+   nothing exists yet — what a webhook receiver has to implement. */
+function integrationWebhookPage(meta) {
+  const stats = integrationState.stats || {};
+  const subscriptions = integrationState.items || [];
+  const deliveries = integrationState.filter
+    ? (integrationState.deliveries || []).filter((row) => row.subscriptionId === integrationState.filter)
+    : (integrationState.deliveries || []);
+  const total = Number(stats.total || 0);
+  const delivered = Number(stats.delivered || 0);
+  const rate = total ? Math.round((delivered / total) * 100) : 0;
+  const hasActivity = subscriptions.length > 0 || total > 0;
+  // The console can withdraw the capability. The server refuses every mutation then,
+  // so the page stops offering them and says why instead of failing on click.
+  const policyBlocked = integrationState.policy?.allowWebhook === false;
+
+  const band = hasActivity ? `
+    <section class="wh-band">
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integSubscriptionCount')}</small><strong>${fmtNum(subscriptions.length)}</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('whDeliveries')}</small><strong>${fmtNum(total)}</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integDelivered')}</small><strong>${rate}%</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integDead')}</small><strong>${fmtNum(stats.dead || 0)}</strong></span>
+      </div>
+    </section>` : '';
+
+  const onboarding = `
+    <div class="wh-onboarding">
+      <span class="wh-onboarding-mark" aria-hidden="true"><i class="fa-solid fa-plug-circle-bolt"></i></span>
+      <h3>${t('whEmptyTitle')}</h3>
+      <p class="wh-onboarding-lead">${t('whEmptyLead')}</p>
+      <ol class="wh-steps">
+        <li>
+          <strong>${t('whStep1Title')}</strong>
+          <span>${t('whStep1Body')}</span>
+        </li>
+        <li>
+          <strong>${t('whStep2Title')}</strong>
+          <span>${t('whStep2Body')}</span>
+        </li>
+        <li>
+          <strong>${t('whStep3Title')}</strong>
+          <span>${t('whStep3Body')}</span>
+        </li>
+      </ol>
+      <p class="wh-sign-note"><i class="fa-solid fa-signature" aria-hidden="true"></i> ${t('whSignNote')}</p>
+      ${integrationState.canManage ? `<button class="btn btn-primary btn-sm" type="button" data-integ-action="add">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> ${meta.add}
+      </button>` : ''}
+    </div>`;
+
+  const table = subscriptions.length
+    ? `<div class="wh-cards">${subscriptions.map(webhookRowHtml).join('')}</div>`
+    : onboarding;
+
+  return `
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations">${I.back} ${t('back')}</a>
+      <button class="btn btn-ghost btn-sm" type="button" data-integ-action="refresh">${I.refresh} ${t('refresh')}</button>
+      ${integrationState.canManage && !policyBlocked ? `<button class="btn btn-primary btn-sm" type="button" data-integ-action="add">${I.plus} ${meta.add}</button>` : ''}
+    </div>
+
+    ${integrationState.error ? `<div class="inline-error">${esc(integrationState.error)}</div>` : ''}
+    ${policyBlocked ? `<div class="policy-strip" role="status">
+      <i class="fa-solid fa-ban" aria-hidden="true"></i>
+      <span>${esc(t('policyChannelBlocked'))}</span>
+    </div>` : ''}
+    ${band}
+
+    <section class="panel wh-subscriptions">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-plug"></i></span>
+        <h2 class="wh-panel-title">${t('whSubscriptions')}<span class="wh-panel-count">${fmtNum(subscriptions.length)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        ${integrationState.filter ? `<button class="btn btn-ghost btn-sm" type="button" data-integ-action="clear-filter">${t('integClearFilter')}</button>` : ''}
+      </header>
+      ${integrationState.loading ? `<div class="wh-pad">${skeleton(4)}</div>` : table}
+    </section>
+
+    ${hasActivity ? `<section class="panel wh-log">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-list"></i></span>
+        <h2 class="wh-panel-title">${t('whDeliveryLog')}<span class="wh-panel-count">${fmtNum(total)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <p class="wh-log-hint">${t('integHistorySub')}</p>
+      </header>
+      ${deliveries.length ? `<div class="table-wrap" tabindex="0"><table class="asset-table tg-table tg-delivery-table">
+        <thead><tr>
+          <th>${t('integDeliveryEvent')}</th><th>${t('status')}</th><th>${t('integDeliveryAttempts')}</th>
+          <th>${t('integDeliveryResponse')}</th><th>${t('integDeliveryError')}</th><th>${t('integDeliveryCreated')}</th><th>${t('lrActions')}</th>
+        </tr></thead>
+        <tbody>${deliveries.map(integrationDeliveryRow).join('')}</tbody>
+      </table></div>` : `<p class="wh-pad muted">${t('whNoDeliveries')}</p>`}
+    </section>` : ''}`;
+}
+
+/**
+ * The email channel: the relay it sends through, the named relays, the
+ * subscriptions and the delivery log.
+ *
+ * The page used to stack four panels that repeated the same sentence, and its
+ * transport card printed "Host and port :0" while a verified named relay was
+ * sitting right below it. The card now says which relay is actually in effect.
+ */
+/**
+ * The email channel: the relay it sends through, the subscriptions, the named
+ * relays and the delivery log.
+ *
+ * The page used to stack four panels that repeated the same sentence, and its
+ * transport card printed "Host and port :0" while a verified named relay was
+ * sitting right below it. The card now says which relay is actually in effect, and
+ * the page carries the same four numbers and the same register as the webhook page.
+ */
+function integrationEmailPage(meta) {
+  const stats = integrationState.stats || {};
+  const subscriptions = integrationState.items || [];
+  const servers = Array.isArray(integrationState.emailServers) ? integrationState.emailServers : [];
+  const deliveries = integrationState.filter
+    ? (integrationState.deliveries || []).filter((row) => row.subscriptionId === integrationState.filter)
+    : (integrationState.deliveries || []);
+  // The relay itself is console-owned and no longer shown here; the page keeps the
+  // numbers, the subscriptions and the log.
+  const total = Number(stats.total || 0);
+  const delivered = Number(stats.delivered || 0);
+  const rate = total ? Math.round((delivered / total) * 100) : 0;
+  const active = subscriptions.filter((item) => item.active).length;
+  const manageable = integrationState.canManage && integrationState.policy?.allowEmail !== false;
+  const policyBlocked = integrationState.policy?.allowEmail === false;
+  // Every action carries the id of the subscription it acts on: the click handler
+  // reads `data-id`, so a button without one silently does nothing.
+  const actionFor = (item) => (name, icon, label, extra = '', short = '') =>
+    integrationActionLabel(name, icon, label, item.id, false, short, extra);
+
+  const subscriptionCard = (item) => {
+    const action = actionFor(item);
+    const recipients = Array.isArray(item.recipients) ? item.recipients : [];
+    const events = Array.isArray(item.events) ? item.events : [];
+    return `<article class="wh-card" data-kind="email" data-id="${item.id}" data-active="${item.active ? 'true' : 'false'}">
+      <header class="wh-card-head">
+        <span class="wh-state ${item.active ? 'is-on' : 'is-off'}" aria-hidden="true"><span class="wh-dot"></span></span>
+        <div class="wh-card-id">
+          <h3 class="wh-card-name">${esc(item.name)}</h3>
+          <p class="wh-card-meta" dir="ltr">${esc(recipients.join(', ') || t('profileEmpty'))}</p>
+          <p class="wh-card-note">${events.length ? `${fmtNum(events.length)} ${t('integEvents')}` : t('integAllEvents')}</p>
+        </div>
+        <span class="wh-status ${item.active ? 'is-on' : 'is-off'}">
+          <span class="wh-status-dot" aria-hidden="true"></span>${esc(t(item.active ? 'integActive' : 'integInactive'))}
+        </span>
+      </header>
+      <footer class="wh-card-actions">
+        ${manageable ? action('test', 'fa-paper-plane', t('integTest'), '', t('whTestShort')) : ''}
+        ${action('history', 'fa-list', t('integHistory'), '', t('whLogShort'))}
+        ${manageable ? action('edit', 'fa-pen', t('whEditShort')) : ''}
+        ${manageable ? action('toggle', item.active ? 'fa-pause' : 'fa-play', t(item.active ? 'integDisable' : 'integEnable')) : ''}
+        ${manageable ? `<span class="wh-spacer" aria-hidden="true"></span>${action('delete', 'fa-trash', t('delete'))}` : ''}
+      </footer>
+    </article>`;
+  };
+
+  return `
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations">${I.back} ${t('back')}</a>
+      <button class="btn btn-ghost btn-sm" type="button" data-integ-action="refresh">${I.refresh} ${t('refresh')}</button>
+      ${manageable ? `<button class="btn btn-primary btn-sm" type="button" data-integ-action="add">${I.plus} ${esc(meta.add)}</button>` : ''}
+    </div>
+
+    ${integrationState.error ? `<div class="inline-error">${esc(integrationState.error)}</div>` : ''}
+    ${policyBlocked ? `<div class="policy-strip" role="status">
+      <i class="fa-solid fa-ban" aria-hidden="true"></i>
+      <span>${esc(t('policyChannelBlocked'))}</span>
+    </div>` : ''}
+
+    <section class="wh-band">
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integSubscriptionCount')}</small><strong>${fmtNum(subscriptions.length)}</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('whDeliveries')}</small><strong>${fmtNum(total)}</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integDelivered')}</small><strong>${rate}%</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integDead')}</small><strong>${fmtNum(stats.dead || 0)}</strong></span>
+      </div>
+    </section>
+
+
+    <section class="panel wh-subscriptions">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+        <h2 class="wh-panel-title">${t('whSubscriptions')}<span class="wh-panel-count">${fmtNum(subscriptions.length)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        ${manageable ? `<button class="btn btn-ghost btn-sm" type="button" data-integ-action="add">${I.plus} ${esc(meta.add)}</button>` : ''}
+        <span class="wh-panel-note">${fmtNum(active)} ${t('whPanelActive')}</span>
+      </header>
+      ${integrationState.loading
+        ? `<div class="wh-pad">${skeleton(3)}</div>`
+        : subscriptions.length
+          ? `<div class="wh-cards">${subscriptions.map(subscriptionCard).join('')}</div>`
+          : `<div class="mail-empty"><p>${esc(meta.empty)}</p>${manageable ? `<button class="btn btn-primary btn-sm" type="button" data-integ-action="add">${I.plus} ${esc(meta.add)}</button>` : ''}</div>`}
+    </section>
+
+    <section class="panel wh-subscriptions">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-hard-drive"></i></span>
+        <h2 class="wh-panel-title">${t('integServersTitle')}<span class="wh-panel-count">${fmtNum(servers.length)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        ${manageable ? `<button class="btn btn-ghost btn-sm" type="button" id="smtp-add">${I.plus} ${esc(t('smtpCreateAction'))}</button>` : ''}
+        <span class="wh-panel-note">${esc(t('mailServersNote'))}</span>
+      </header>
+      ${servers.length ? `<div class="wh-cards">${servers.map((server) => `
+        <article class="wh-card" data-kind="server" data-id="${server.id}">
+          <header class="wh-card-head">
+            <span class="wh-state ${server.verifiedAt ? 'is-on' : 'is-off'}" aria-hidden="true"><span class="wh-dot"></span></span>
+            <div class="wh-card-id">
+              <h3 class="wh-card-name">${esc(server.name)}</h3>
+              <p class="wh-card-meta" dir="ltr">${esc(server.host || '')}:${fmtNum(server.port || 0)} · ${esc(server.fromAddress || '')}</p>
+            </div>
+            <span class="wh-status ${server.verifiedAt ? 'is-on' : 'is-off'}">
+              <span class="wh-status-dot" aria-hidden="true"></span>${esc(server.verifiedAt ? t('integVerified') : t('integInactive'))}
+            </span>
+          </header>
+          <footer class="wh-card-actions">
+            ${manageable ? integrationActionLabel('test-server', 'fa-paper-plane', t('integServerTest'), server.id) : ''}
+            ${manageable ? `<span class="wh-spacer" aria-hidden="true"></span>${integrationActionLabel('delete-server', 'fa-trash', t('delete'), server.id)}` : ''}
+          </footer>
+        </article>`).join('')}</div>` : `<p class="wh-pad muted">${esc(t('integServersEmpty'))}</p>`}
+    </section>
+
+    <section class="panel wh-log">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-list"></i></span>
+        <h2 class="wh-panel-title">${t('whDeliveryLog')}<span class="wh-panel-count">${fmtNum(total)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <p class="wh-log-hint">${t('integHistorySub')}</p>
+      </header>
+      ${deliveries.length ? `<div class="table-wrap" tabindex="0"><table class="asset-table tg-table tg-delivery-table">
+        <thead><tr>
+          <th>${t('integDeliveryEvent')}</th><th>${t('status')}</th><th>${t('integDeliveryAttempts')}</th>
+          <th>${t('integDeliveryResponse')}</th><th>${t('integDeliveryError')}</th><th>${t('integDeliveryCreated')}</th><th>${t('lrActions')}</th>
+        </tr></thead>
+        <tbody>${deliveries.map(integrationDeliveryRow).join('')}</tbody>
+      </table></div>` : `<p class="wh-pad muted">${t('whNoDeliveries')}</p>`}
+    </section>`;
+}
+/** Font Awesome icon for an event category. Shared by both create pages. */
+function integrationEventIcon(category) {
+  const name = String(category || '').toLowerCase();
+  if (name.includes('cve') || name.includes('vulner')) return 'fa-shield-halved';
+  if (name.includes('asset')) return 'fa-cube';
+  if (name.includes('finding') || name.includes('exposure')) return 'fa-triangle-exclamation';
+  if (name.includes('sync') || name.includes('source')) return 'fa-rotate';
+  if (name.includes('project')) return 'fa-diagram-project';
+  if (name.includes('topolog')) return 'fa-sitemap';
+  if (name.includes('user') || name.includes('auth')) return 'fa-user-shield';
+  if (name.includes('delivery') || name.includes('integ')) return 'fa-plug';
+  return 'fa-bolt';
+}
+
+/**
+ * The event catalogue as selectable groups. One markup for both create pages, so a
+ * chip behaves the same wherever it appears.
+ */
+function integrationEventGroupsMarkup(catalog, selected = new Set()) {
+  const categories = [...new Set(catalog.map((event) => event.category || 'other'))];
+  return categories.map((category) => {
+    const events = catalog.filter((event) => (event.category || 'other') === category);
+    return `<section class="wnew-group">
+      <header class="wnew-group-head">
+        <span class="wnew-group-icon" aria-hidden="true"><i class="fa-solid ${integrationEventIcon(category)}"></i></span>
+        <h3>${esc(integrationEventCategory(category))}</h3>
+        <span class="wnew-group-count"><span data-group-count>0</span>/${fmtNum(events.length)}</span>
+      </header>
+      <div class="wnew-chips">
+        ${events.map((event) => event.subscribable
+          ? `<label class="wnew-chip" title="${esc(integrationEventDescription(event))}">
+              <input type="checkbox" data-integ-event name="events" value="${esc(event.name)}"${selected.has(event.name) ? ' checked' : ''} />
+              <span class="wnew-chip-mark" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+              <span class="wnew-chip-text"><code dir="ltr">${esc(event.name)}</code><small>${esc(integrationEventDescription(event))}</small></span>
+            </label>`
+          : `<span class="wnew-chip is-readonly"><span class="wnew-chip-mark" aria-hidden="true"><i class="fa-solid fa-lock"></i></span><span class="wnew-chip-text"><code dir="ltr">${esc(event.name)}</code><small>${esc(t('integEventNotSubscribable'))}</small></span></span>`).join('')}
+      </div>
+    </section>`;
+  }).join('');
+}
+
+
+/**
+ * Create page for a signed webhook (Stitch ISC layout on the department console).
+ *
+ * Route: #settings/integrations/webhooks/new
+ * Layout: stepped panels + sticky summary, matching telegram/email form density
+ * without inventing a client-side signing secret (server generates it on create).
+ */
+function integrationWebhookCreatePage(meta) {
+  const catalog = Array.isArray(integrationState.eventCatalog) ? integrationState.eventCatalog : [];
+  if (!catalog.length) {
+    return `<div class="inline-error" role="alert">${esc(t('integEventsUnavailable'))}</div>`;
+  }
+  const back = '#settings/integrations/webhooks';
+  const severities = ['critical', 'high', 'medium', 'low'];
+  const sevLabels = { critical: 'sevCritical', high: 'sevHigh', medium: 'sevMedium', low: 'sevLow' };
+
+  return `
+    <div class="integ-isc-form" data-wh-isc="new">
+      <a class="integ-isc-back" href="${back}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span>${esc(t('integWebhookBack'))}</span></a>
+      <header class="integ-isc-head">
+        <h1 class="integ-isc-title">${esc(t('integNewWebhookTitle'))}</h1>
+        <p class="integ-isc-sub">${esc(t('integNewWebhookIntro'))}</p>
+      </header>
+
+      <div class="integ-isc-layout">
+        <div class="integ-isc-sections">
+          <section class="integ-isc-panel">
+            <header class="integ-isc-panel-head">
+              <span class="integ-isc-step" aria-hidden="true">1</span>
+              <h2>${esc(t('integWhSecName'))}</h2>
+            </header>
+            <div class="integ-isc-panel-body">
+              <label class="integ-isc-field" for="wnew-name">
+                <span>${esc(t('name'))}</span>
+                <input id="wnew-name" maxlength="200" autocomplete="off" placeholder="${esc(t('whCreateNamePh'))}" aria-describedby="wnew-name-msg" />
+                <small id="wnew-name-msg" class="integ-isc-hint" data-msg>${esc(t('whCreateNameHint'))}</small>
+              </label>
+            </div>
+          </section>
+
+          <section class="integ-isc-panel">
+            <header class="integ-isc-panel-head">
+              <span class="integ-isc-step" aria-hidden="true">2</span>
+              <h2>${esc(t('integWhSecEndpoint'))}</h2>
+            </header>
+            <div class="integ-isc-panel-body integ-isc-stack">
+              <label class="integ-isc-field" for="wnew-url">
+                <span>${esc(t('whCreateUrlLabel'))}</span>
+                <input id="wnew-url" class="mono" type="url" dir="ltr" autocomplete="off" placeholder="https://siem.example/v1/webhooks/ingest" aria-describedby="wnew-url-msg" />
+                <small id="wnew-url-msg" class="integ-isc-hint" data-msg>${esc(t('whCreateUrlHint'))}</small>
+              </label>
+              <label class="integ-isc-field" for="wnew-secret">
+                <span>${esc(t('integWhSecretLabel'))}</span>
+                <input id="wnew-secret" class="mono" type="text" value="" placeholder="${esc(t('integWhSecretPlaceholder'))}" readonly disabled />
+                <small class="integ-isc-hint">${esc(t('integWhSecretHint'))}</small>
+              </label>
+            </div>
+          </section>
+
+          <section class="integ-isc-panel">
+            <header class="integ-isc-panel-head">
+              <span class="integ-isc-step" aria-hidden="true">3</span>
+              <h2>${esc(t('whCreateEvents'))}</h2>
+              <span class="integ-isc-pill" id="wnew-events-pill" data-selected-count-wrap><span data-selected-count>0</span> ${esc(t('whCreateSelected'))}</span>
+            </header>
+            <div class="integ-isc-panel-body integ-isc-stack">
+              <div class="integ-isc-event-tools">
+                <button class="btn btn-ghost btn-sm" type="button" id="wnew-events-all">${esc(t('integWhSelectAll'))}</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="wnew-events-clear">${esc(t('integWhClearEvents'))}</button>
+              </div>
+              <div class="wnew-groups integ-isc-groups">${integrationEventGroupsMarkup(catalog, new Set())}</div>
+              <p class="integ-isc-hint">${esc(t('integWhEventsEmptyNote'))}</p>
+              <div class="integ-isc-field-block">
+                <span class="integ-isc-label">${esc(t('integWhSeverity'))}</span>
+                <div class="integ-isc-chips" id="wnew-severities">
+                  ${severities.map((level) => `<label class="integ-isc-chip"><input type="checkbox" data-wh-severity value="${level}" /><span>${esc(t(sevLabels[level]))}</span></label>`).join('')}
+                </div>
+                <small class="integ-isc-hint">${esc(t('integWhSeverityHint'))}</small>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="integ-isc-summary">
+          <h2>${esc(t('integWhSummary'))}</h2>
+          <dl class="integ-isc-summary-list">
+            <div><dt>${esc(t('integWhSumEndpoint'))}</dt><dd id="wnew-sum-endpoint" data-review="url">—</dd></div>
+            <div><dt>${esc(t('integWhSumSigning'))}</dt><dd>${esc(t('integWhSigningAlgo'))}</dd></div>
+            <div><dt>${esc(t('integEvents'))}</dt><dd id="wnew-sum-events" data-review="events">—</dd></div>
+            <div><dt>${esc(t('integWhSumRetries'))}</dt><dd>${esc(t('integWhRetriesValue'))}</dd></div>
+          </dl>
+          <p class="form-error" id="wnew-error" role="alert" hidden></p>
+          <div class="integ-isc-summary-actions">
+            <button class="btn btn-primary" type="button" id="wnew-submit" disabled>${esc(t('whCreateAction'))}</button>
+            <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
+          </div>
+          <p class="integ-isc-hint"><i class="fa-solid fa-key" aria-hidden="true"></i> ${esc(t('whCreateSecretNote'))}</p>
+        </aside>
+      </div>
+    </div>`;
+}
+
+
+/**
+ * Create page for an email subscriber.
+ *
+ * The same three-card shape as the webhook page: who receives it, what it receives,
+ * and a review. The relay is chosen here too, because a department can own several
+ * named relays and the choice changes which server signs the delivery.
+ */
+function integrationEmailCreatePage(meta, item = null) {
+  const catalog = Array.isArray(integrationState.eventCatalog) ? integrationState.eventCatalog : [];
+  if (!catalog.length) {
+    return `<div class="inline-error" role="alert">${esc(t('integEventsUnavailable'))}</div>`;
+  }
+  const servers = Array.isArray(integrationState.emailServers) ? integrationState.emailServers : [];
+
+  return `
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations/email">${I.back} ${t('back')}</a>
+      <button class="btn btn-primary btn-sm" type="button" id="enew-submit" disabled>${item ? I.check : I.plus} ${esc(t(item ? 'enewSave' : 'enewAction'))}</button>
+    </div>
+
+    <ol class="wnew-steps" aria-label="${esc(t('enewSteps'))}">
+      ${[
+        { key: 'recipients', icon: 'fa-envelope-open-text', label: t('enewStepRecipients') },
+        { key: 'events', icon: 'fa-bell', label: t('enewStepEvents') },
+        { key: 'review', icon: 'fa-flag-checkered', label: t('enewStepReview') },
+      ].map((step, index) => `<li class="wnew-step" data-step="${step.key}" data-state="waiting">
+        <span class="wnew-step-dot" aria-hidden="true"><i class="fa-solid ${step.icon}"></i></span>
+        <span class="wnew-step-copy"><b>${fmtNum(index + 1)}. ${esc(step.label)}</b><small data-step-note>${esc(t('whCreateWaiting'))}</small></span>
+      </li>`).join('')}
+    </ol>
+
+    <section class="wnew-card" data-card="recipients">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+        <div><h2>${t('enewRecipients')}</h2><p>${t('enewRecipientsHint')}</p></div>
+      </header>
+      <div class="wnew-fields">
+        <div class="wnew-field" data-field="name">
+          <div class="wnew-field-top">
+            <label class="wnew-field-label" for="enew-name"><i class="fa-solid fa-tag" aria-hidden="true"></i>${t('name')}</label>
+            <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+          </div>
+          <input id="enew-name" maxlength="200" autocomplete="off" placeholder="${esc(t('enewNamePh'))}" aria-describedby="enew-name-msg" value="${esc(item?.name || '')}" />
+          <small class="wnew-field-msg" id="enew-name-msg" data-msg>${esc(t('enewNameHint'))}</small>
+        </div>
+        <div class="wnew-field" data-field="address">
+          <div class="wnew-field-top">
+            <label class="wnew-field-label" for="enew-address"><i class="fa-solid fa-at" aria-hidden="true"></i>${t('integRecipients')}</label>
+            <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+          </div>
+          <div class="wnew-tokens" data-tokens role="list" aria-label="${esc(t('integRecipients'))}" data-initial="${esc(JSON.stringify(Array.isArray(item?.recipients) ? item.recipients : []))}"></div>
+          <div class="wnew-token-input">
+            <input id="enew-address" type="email" dir="ltr" autocomplete="off" placeholder="${esc(t('enewAddressPh'))}" aria-describedby="enew-address-msg" />
+            <button type="button" class="btn btn-ghost btn-sm" id="enew-address-add">${I.plus} ${esc(t('enewAddressAdd'))}</button>
+          </div>
+          <small class="wnew-field-msg" id="enew-address-msg" data-msg>${esc(t('enewAddressHint'))}</small>
+        </div>
+      </div>
+      <div class="wnew-relay">
+        <span class="wnew-field-label"><i class="fa-solid fa-server" aria-hidden="true"></i>${t('enewRelayLabel')}</span>
+        <div class="wnew-relay-options" role="radiogroup" aria-label="${esc(t('enewRelayLabel'))}">
+          <label class="wnew-relay-option">
+            <input type="radio" name="enew-relay" value=""${item?.serverId ? '' : ' checked'} />
+            <span><strong>${esc(t('integDefaultRelay'))}</strong><small>${esc(t('enewRelayDefaultHint'))}</small></span>
+          </label>
+          ${servers.map((server) => `<label class="wnew-relay-option">
+            <input type="radio" name="enew-relay" value="${server.id}"${Number(item?.serverId) === Number(server.id) ? ' checked' : ''} />
+            <span><strong>${esc(server.name)}</strong><small dir="ltr">${esc(server.host || '')}:${fmtNum(server.port || 0)}</small></span>
+          </label>`).join('')}
+        </div>
+      </div>
+      <ul class="wnew-checks">
+        <li data-check="addresses"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('enewCheckAddresses'))}</span></li>
+        <li data-check="relay"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('enewCheckRelay'))}</span></li>
+        <li data-check="delivery"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('enewCheckDelivery'))}</span></li>
+      </ul>
+    </section>
+
+    <section class="wnew-card" data-card="events">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-bell"></i></span>
+        <div><h2>${t('whCreateEvents')}</h2><p>${t('enewEventsHint')}</p></div>
+        <span class="wnew-selected"><span data-selected-count>0</span> ${t('whCreateSelected')}</span>
+      </header>
+      <div class="wnew-groups">${integrationEventGroupsMarkup(catalog, new Set(Array.isArray(item?.events) ? item.events : []))}</div>
+      <p class="wnew-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(t('enewEventsNote'))}</p>
+    </section>
+
+    <section class="wnew-card" data-card="review">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+        <div><h2>${t('whCreateReview')}</h2><p>${t('enewReviewHint')}</p></div>
+      </header>
+      <dl class="wnew-review">
+        <div><dt><i class="fa-solid fa-tag" aria-hidden="true"></i>${t('name')}</dt><dd data-review="name">${esc(t('profileEmpty'))}</dd></div>
+        <div><dt><i class="fa-solid fa-at" aria-hidden="true"></i>${t('integRecipients')}</dt><dd data-review="addresses" dir="ltr">${esc(t('profileEmpty'))}</dd></div>
+        <div><dt><i class="fa-solid fa-server" aria-hidden="true"></i>${t('enewRelayLabel')}</dt><dd data-review="relay">${esc(t('profileEmpty'))}</dd></div>
+        <div><dt><i class="fa-solid fa-bell" aria-hidden="true"></i>${t('integEvents')}</dt><dd data-review="events">${esc(t('profileEmpty'))}</dd></div>
+      </dl>
+    </section>`;
+}
+
+/** Wires the email create page with the same live states as the webhook page. */
+function wireEmailCreatePage(meta, view, item = null) {
+  const name = $('#enew-name', view);
+  const address = $('#enew-address', view);
+  const submit = $('#enew-submit', view);
+  if (!name || !address || !submit) return;
+
+  const fieldState = (input, state, message) => {
+    const row = input.closest('.wnew-field');
+    const mark = row?.querySelector('.wnew-field-state');
+    const msg = row?.querySelector('[data-msg]');
+    if (!mark) return;
+    mark.dataset.state = state;
+    const icon = state === 'valid' ? 'fa-circle-check' : state === 'invalid' ? 'fa-circle-xmark' : 'fa-circle-notch';
+    mark.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+    if (msg) {
+      msg.dataset.tone = state;
+      msg.textContent = message;
+    }
+  };
+
+  // One address at a time: the field validates and appends, so a typo cannot hide in
+  // a comma-separated string, and each entry can be removed on its own.
+  const tokens = $('#enew-tokens, [data-tokens]', view);
+  const addButton = $('#enew-address-add', view);
+  const recipients = (() => {
+    try {
+      const raw = tokens?.dataset.initial || '[]';
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.slice() : [];
+    } catch {
+      return [];
+    }
+  })();
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const addresses = () => recipients.slice();
+  const badAddresses = () => [];
+  const nameOk = () => name.value.trim().length > 0;
+  const addressOk = () => addresses().length > 0 && badAddresses().length === 0;
+  const relayLabel = () => {
+    const value = $('[name="enew-relay"]:checked', view)?.value || '';
+    if (!value) return t('integDefaultRelay');
+    const server = (integrationState.emailServers || []).find((row) => Number(row.id) === Number(value));
+    return server ? `${server.name} · ${server.host}:${server.port}` : t('integDefaultRelay');
+  };
+
+  const setStep = (key, state, note) => {
+    const step = $(`.wnew-step[data-step="${key}"]`, view);
+    if (!step) return;
+    step.dataset.state = state;
+    const slot = step.querySelector('[data-step-note]');
+    if (slot && note) slot.textContent = note;
+    const dot = step.querySelector('.wnew-step-dot');
+    if (dot) {
+      const icon = dot.dataset.icon || (dot.dataset.icon = dot.innerHTML);
+      dot.innerHTML = state === 'done' ? '<i class="fa-solid fa-check"></i>' : icon;
+    }
+  };
+
+  const renderTokens = () => {
+    if (!tokens) return;
+    tokens.innerHTML = recipients.map((value, index) => `
+      <span class="wnew-token" role="listitem">
+        <span dir="ltr">${esc(value)}</span>
+        <button type="button" class="wnew-token-remove" data-remove-recipient="${index}" aria-label="${esc(t('enewRemoveRecipient'))} — ${esc(value)}">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </span>`).join('');
+    tokens.dataset.empty = recipients.length ? 'false' : 'true';
+  };
+
+  const addRecipient = () => {
+    const raw = address.value.trim();
+    if (!raw) return;
+    // A paste of several addresses is split, so both habits work.
+    const parts = raw.split(/[\s,;]+/).map((part) => part.trim()).filter(Boolean);
+    const rejected = [];
+    parts.forEach((value) => {
+      if (!EMAIL.test(value)) { rejected.push(value); return; }
+      if (!recipients.some((existing) => existing.toLowerCase() === value.toLowerCase())) recipients.push(value);
+    });
+    address.value = '';
+    renderTokens();
+    paint();
+    if (rejected.length) {
+      address.setAttribute('aria-invalid', 'true');
+      const msg = $('#enew-address-msg', view);
+      if (msg) {
+        msg.dataset.tone = 'invalid';
+        msg.textContent = `${t('enewBadAddress')} ${rejected.join(', ')}`;
+      }
+    } else {
+      address.removeAttribute('aria-invalid');
+    }
+  };
+
+  address?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ',' || event.key === ';') {
+      event.preventDefault();
+      addRecipient();
+    }
+    if (event.key === 'Backspace' && !address.value && recipients.length) {
+      recipients.pop();
+      renderTokens();
+      paint();
+    }
+  });
+  address?.addEventListener('paste', (event) => {
+    const text = event.clipboardData?.getData('text') || '';
+    if (!/[\s,;]/.test(text.trim())) return;
+    event.preventDefault();
+    address.value = text;
+    addRecipient();
+  });
+  addButton?.addEventListener('click', addRecipient);
+  tokens?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-remove-recipient]');
+    if (!button) return;
+    recipients.splice(Number(button.dataset.removeRecipient), 1);
+    renderTokens();
+    paint();
+    address?.focus();
+  });
+
+  const paint = () => {
+    fieldState(name, name.value.trim() ? 'valid' : 'empty', t('enewNameHint'));
+    fieldState(address, recipients.length ? 'valid' : 'empty',
+      recipients.length ? `${fmtNum(recipients.length)} ${integrationPluralLabel(recipients.length, 'enewRecipientOne', 'enewRecipientsCount')}` : t('enewAddressHint'));
+
+    const events = $$('[data-integ-event]:checked', view).map((input) => input.value);
+    const recipientsReady = nameOk() && addressOk();
+    setStep('recipients', recipientsReady ? 'done' : 'active', recipientsReady
+      ? `${fmtNum(addresses().length)} ${integrationPluralLabel(addresses().length, 'enewRecipientOne', 'enewRecipientsCount')}`
+      : t('enewRecipientsPending'));
+    setStep('events', events.length ? 'done' : (recipientsReady ? 'active' : 'waiting'),
+      events.length ? `${fmtNum(events.length)} ${t('whCreateSelected')}` : t('whCreateEventsPending'));
+    const ready = recipientsReady && events.length > 0;
+    setStep('review', ready ? 'done' : 'waiting', ready ? t(item ? 'enewSaveReady' : 'whCreateReviewReady') : t('whCreateReviewPending'));
+    submit.disabled = !ready;
+
+    const checks = {
+      addresses: addressOk(),
+      relay: true,
+      delivery: ready,
+    };
+    Object.entries(checks).forEach(([key, ok]) => {
+      const item = $(`.wnew-checks [data-check="${key}"]`, view);
+      if (!item) return;
+      item.dataset.state = ok ? 'done' : 'waiting';
+      const icon = item.querySelector('i');
+      if (icon) icon.className = `fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-notch'}`;
+    });
+
+    $$('.wnew-group', view).forEach((group) => {
+      const count = $$('[data-integ-event]:checked', group).length;
+      const slot = group.querySelector('[data-group-count]');
+      if (slot) slot.textContent = fmtNum(count);
+      group.dataset.state = count > 0 ? 'has-selection' : 'empty';
+    });
+    const total = $('[data-selected-count]', view);
+    if (total) total.textContent = fmtNum(events.length);
+
+    const reviewName = $('[data-review="name"]', view);
+    const reviewAddresses = $('[data-review="addresses"]', view);
+    const reviewRelay = $('[data-review="relay"]', view);
+    const reviewEvents = $('[data-review="events"]', view);
+    if (reviewName) reviewName.textContent = name.value.trim() || t('profileEmpty');
+    if (reviewAddresses) reviewAddresses.textContent = addresses().join(', ') || t('profileEmpty');
+    if (reviewRelay) reviewRelay.textContent = relayLabel();
+    if (reviewEvents) reviewEvents.textContent = events.length ? `${fmtNum(events.length)} ${t('whCreateSelected')}` : t('profileEmpty');
+  };
+
+  name.addEventListener('input', paint);
+  address.addEventListener('input', paint);
+  view.addEventListener('change', (event) => {
+    if (event.target.closest('[data-integ-event]') || event.target.closest('[name="enew-relay"]')) paint();
+  });
+
+  submit.addEventListener('click', async () => {
+    if (submit.disabled) return;
+    const events = $$('[data-integ-event]:checked', view).map((input) => input.value);
+    if (!events.length) { toast(t('whCreateNeedEvent'), true); return; }
+    const relayRaw = $('[name="enew-relay"]:checked', view)?.value || '';
+    submit.disabled = true;
+    submit.dataset.busy = 'true';
+    try {
+      await api(item ? `${meta.base}/${item.id}` : meta.base, {
+        method: item ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.value.trim(),
+          recipients: addresses(),
+          events,
+          serverId: relayRaw ? Number(relayRaw) : null,
+        }),
+      });
+      toast(t(item ? 'integUpdated' : 'integCreated'));
+      window.location.hash = '#settings/integrations/email';
+      await loadIntegrationChannel(true);
+    } catch (error) {
+      delete submit.dataset.busy;
+      submit.disabled = false;
+      toast(`${t('fail')} ${error.message}`, true);
+    }
+  });
+
+  renderTokens();
+  paint();
+}
+
+
+/**
+ * Create page for a Telegram subscription, in the same language as the webhook and
+ * email pages: a toolbar, three cards (destination, events, review) and a step rail.
+ *
+ * The old wizard did the same job in its own dialect - a side summary, a different
+ * progress bar, a different field style - so the three channels now share one shape.
+ */
+function integrationTelegramCreatePage(meta, item = null) {
+  const catalog = Array.isArray(integrationState.eventCatalog) ? integrationState.eventCatalog : [];
+  if (!catalog.length) {
+    return `<div class="inline-error" role="alert">${esc(t('integEventsUnavailable'))}</div>`;
+  }
+  const bots = (integrationState.bots || []).filter((bot) => bot.active && bot.verifiedAt);
+  const topology = integrationState.topology;
+
+  return `
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations/telegram">${I.back} ${t('back')}</a>
+      <button class="btn btn-primary btn-sm" type="button" id="tnew-submit" disabled>${item ? I.check : I.plus} ${esc(t(item ? 'enewSave' : 'integAddTelegram'))}</button>
+    </div>
+
+    <ol class="wnew-steps" aria-label="${esc(t('tgCreateSteps'))}">
+      ${[
+        { key: 'destination', icon: 'fa-robot', label: t('tgWizardBotStep') },
+        { key: 'events', icon: 'fa-bell', label: t('tgWizardEventsStep') },
+        { key: 'review', icon: 'fa-flag-checkered', label: t('whCreateStepReview') },
+      ].map((step, index) => `<li class="wnew-step" data-step="${step.key}" data-state="waiting">
+        <span class="wnew-step-dot" aria-hidden="true"><i class="fa-solid ${step.icon}"></i></span>
+        <span class="wnew-step-copy"><b>${fmtNum(index + 1)}. ${esc(step.label)}</b><small data-step-note>${esc(t('whCreateWaiting'))}</small></span>
+      </li>`).join('')}
+    </ol>
+
+    <section class="wnew-card" data-card="destination">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+        <div><h2>${t('tgCreateDestination')}</h2><p>${t('tgCreateDestinationHint')}</p></div>
+      </header>
+      <div class="wnew-fields">
+        <div class="wnew-field" data-field="name">
+          <div class="wnew-field-top">
+            <label class="wnew-field-label" for="tnew-name"><i class="fa-solid fa-tag" aria-hidden="true"></i>${t('name')}</label>
+            <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+          </div>
+          <input id="tnew-name" maxlength="200" autocomplete="off" placeholder="${esc(t('integAddTelegram'))}" aria-describedby="tnew-name-msg" value="${esc(item?.name || '')}" />
+          <small class="wnew-field-msg" id="tnew-name-msg" data-msg>${esc(t('enewNameHint'))}</small>
+        </div>
+        <div class="wnew-field" data-field="chats">
+          <div class="wnew-field-top">
+            <label class="wnew-field-label" for="tnew-chat"><i class="fa-solid fa-hashtag" aria-hidden="true"></i>${t('integChatIds')}</label>
+            <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+          </div>
+          <div class="wnew-tokens" data-tokens role="list" aria-label="${esc(t('integChatIds'))}" data-initial="${esc(JSON.stringify(Array.isArray(item?.chatIds) ? item.chatIds : []))}"></div>
+          <div class="wnew-token-input">
+            <input id="tnew-chat" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="123456789" aria-describedby="tnew-chat-msg" />
+            <button type="button" class="btn btn-ghost btn-sm" id="tnew-chat-add">${I.plus} ${esc(t('enewAddressAdd'))}</button>
+          </div>
+          <span class="wnew-bot-chip" data-bot-chip hidden>
+            <span class="wnew-bot-face" data-bot-face>?</span>
+            <span><strong data-bot-name></strong><small data-bot-handle dir="ltr"></small></span>
+          </span>
+          <small class="wnew-field-msg" id="tnew-chat-msg" data-msg>${esc(t('tgCreateChatHint'))}</small>
+        </div>
+      </div>
+      <div class="wnew-relay">
+        <span class="wnew-field-label"><i class="fa-solid fa-robot" aria-hidden="true"></i>${t('integBotSource')}</span>
+        <div class="wnew-relay-options" role="radiogroup" aria-label="${esc(t('integBotSource'))}">
+          ${bots.map((bot) => `<label class="wnew-relay-option">
+            <input type="radio" name="tnew-bot" value="${bot.id}"${Number(item?.botId) === Number(bot.id) ? ' checked' : ''} />
+            <span class="wnew-bot-face"${bot.photo ? '' : ' data-initial'}>${bot.photo
+              ? `<img src="${esc(bot.photo)}" alt="" />`
+              : esc((bot.firstName || bot.name || '?').slice(0, 1).toUpperCase())}</span>
+            <span><strong>${esc(bot.name)}</strong><small dir="ltr">${esc(bot.username || '')}</small></span>
+          </label>`).join('')}
+          ${bots.length ? '' : `<p class="muted">${esc(t('tgMenuAddBotDesc'))} <a href="#settings/integrations/telegram">${t('integAddTelegramBot')}</a></p>`}
+        </div>
+      </div>
+      <ul class="wnew-checks">
+        <li data-check="name"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('tgCreateCheckName'))}</span></li>
+        <li data-check="chats"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('tgCreateCheckChats'))}</span></li>
+        <li data-check="bot"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('tgCreateCheckBot'))}</span></li>
+      </ul>
+    </section>
+
+    <section class="wnew-card" data-card="events">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-bell"></i></span>
+        <div><h2>${t('whCreateEvents')}</h2><p>${esc(t('enewEventsHint'))}</p></div>
+        <span class="wnew-selected"><span data-selected-count>0</span> ${t('whCreateSelected')}</span>
+      </header>
+      <div class="wnew-relay">
+        <span class="wnew-field-label"><i class="fa-solid fa-sitemap" aria-hidden="true"></i>${t('tgWizardAssetScope')}</span>
+        <div class="wnew-relay-options" role="radiogroup" aria-label="${esc(t('tgWizardAssetScope'))}">
+          <label class="wnew-relay-option">
+            <input type="radio" name="tnew-scope" value="general"${Array.isArray(item?.assetIds) && item.assetIds.length ? '' : ' checked'} />
+            <span><strong>${t('tgWizardGeneral')}</strong><small>${t('tgWizardGeneralHint')}</small></span>
+          </label>
+          <label class="wnew-relay-option">
+            <input type="radio" name="tnew-scope" value="specific"${Array.isArray(item?.assetIds) && item.assetIds.length ? ' checked' : ''} />
+            <span><strong>${t('tgWizardSpecific')}</strong><small>${t('tgWizardSpecificHint')}</small></span>
+          </label>
+        </div>
+      </div>
+      ${topology ? `<div class="wnew-scope" data-tnew-scope${Array.isArray(item?.assetIds) && item.assetIds.length ? '' : ' hidden'}>${telegramTopologyScopeField(item)}</div>` : ''}
+      <div class="wnew-groups">${integrationEventGroupsMarkup(catalog, new Set(Array.isArray(item?.events) ? item.events : []))}</div>
+      <p class="wnew-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(t('enewEventsNote'))}</p>
+    </section>
+
+    <section class="wnew-card" data-card="review">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+        <div><h2>${t('whCreateReview')}</h2><p>${esc(t('enewReviewHint'))}</p></div>
+      </header>
+      <dl class="wnew-review">
+        <div><dt><i class="fa-solid fa-tag" aria-hidden="true"></i>${t('name')}</dt><dd data-review="name">${esc(t('profileEmpty'))}</dd></div>
+        <div><dt><i class="fa-solid fa-robot" aria-hidden="true"></i>${t('integBotSource')}</dt><dd data-review="bot">${esc(t('profileEmpty'))}</dd></div>
+        <div><dt><i class="fa-solid fa-hashtag" aria-hidden="true"></i>${t('integChatIds')}</dt><dd data-review="chats" dir="ltr">${esc(t('profileEmpty'))}</dd></div>
+        <div><dt><i class="fa-solid fa-sitemap" aria-hidden="true"></i>${t('tgWizardAssetScope')}</dt><dd data-review="scope">${esc(t('profileEmpty'))}</dd></div>
+        <div><dt><i class="fa-solid fa-bell" aria-hidden="true"></i>${t('integEvents')}</dt><dd data-review="events">${esc(t('profileEmpty'))}</dd></div>
+      </dl>
+    </section>`;
+}
+
+/** Wires the Telegram create page with the same live states as the other two. */
+function wireTelegramCreatePage(meta, view, item = null) {
+  const name = $('#tnew-name', view);
+  const chat = $('#tnew-chat', view);
+  const submit = $('#tnew-submit', view);
+  const tokens = $('[data-tokens]', view);
+  if (!name || !chat || !submit) return;
+
+  const chats = (() => {
+    try {
+      const parsed = JSON.parse(tokens?.dataset.initial || '[]');
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch {
+      return [];
+    }
+  })();
+  const fieldState = (input, state, message) => {
+    const row = input.closest('.wnew-field');
+    const mark = row?.querySelector('.wnew-field-state');
+    const msg = row?.querySelector('[data-msg]');
+    if (!mark) return;
+    mark.dataset.state = state;
+    const icon = state === 'valid' ? 'fa-circle-check' : state === 'invalid' ? 'fa-circle-xmark' : 'fa-circle-notch';
+    mark.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+    if (msg) { msg.dataset.tone = state; msg.textContent = message; }
+  };
+
+  // Chat metadata resolved through the bot: name, handle and picture per id.
+  const chatInfo = new Map();
+  const renderTokens = () => {
+    if (!tokens) return;
+    tokens.innerHTML = chats.map((value, index) => {
+      const info = chatInfo.get(value);
+      const pending = Boolean(info?.pending);
+      // Three states: resolved (picture and name), looking up (spinner + id), and
+      // not resolved (id only, never an invented name).
+      const face = info?.photo
+        ? `<span class="wnew-bot-face"><img src="${esc(info.photo)}" alt="" /></span>`
+        : info?.title ? `<span class="wnew-bot-face">${esc(String(info.title).slice(0, 1).toUpperCase())}</span>`
+          : pending ? `<span class="wnew-bot-face is-spinner" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>` : '';
+      const title = info?.title
+        ? `<strong>${esc(info.title)}</strong>`
+        : pending ? `<strong class="is-muted">${esc(t('tgChatResolving'))}</strong>`
+          : info?.failed ? `<strong class="is-muted">${esc(t('tgChatUnresolved'))}</strong>` : '';
+      return `<span class="wnew-token wnew-chat-token${pending ? ' is-pending' : ''}" role="listitem"${pending ? ' aria-busy="true"' : ''}>
+        ${face}
+        <span class="wnew-chat-text">
+          ${title}
+          <small dir="ltr">${esc(value)}</small>
+        </span>
+        <button type="button" class="wnew-token-remove" data-remove-chat="${index}" aria-label="${esc(t('enewRemoveRecipient'))} — ${esc(value)}">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </span>`;
+    }).join('');
+    tokens.dataset.empty = chats.length ? 'false' : 'true';
+  };
+
+  // Resolve whatever is not known yet through the selected bot; failures leave the
+  // raw id visible rather than inventing a name.
+  let resolving = false;
+  const resolveChats = async () => {
+    const id = Number($('[name="tnew-bot"]:checked', view)?.value || 0);
+    if (!id || !chats.length || resolving) return;
+    const missing = chats.filter((chatId) => !chatInfo.has(chatId));
+    if (!missing.length) return;
+    missing.forEach((chatId) => chatInfo.set(chatId, { title: '', photo: null, username: '', pending: true }));
+    renderTokens();
+    resolving = true;
+    try {
+      const result = await api(`${meta.botsUrl}/${id}/resolve-chats`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chatIds: missing.slice(0, 20) }),
+      });
+      (result?.results || []).forEach((row) => {
+        if (row?.ok) chatInfo.set(String(row.chatId), { title: row.title || '', photo: row.photo || null, username: row.username || '', pending: false, failed: false });
+        else chatInfo.set(String(row.chatId), { title: '', photo: null, username: '', pending: false, failed: true });
+      });
+      renderTokens();
+    } catch {
+      /* the raw ids stay visible */
+    } finally {
+      resolving = false;
+    }
+  };
+
+  const addChat = () => {
+    const parts = chat.value.split(/[\s,;]+/).map((part) => part.trim()).filter(Boolean);
+    const refused = [];
+    parts.forEach((value) => {
+      if (!/^-?\d{1,20}$/.test(value) || chats.length >= 20) { refused.push(value); return; }
+      if (!chats.includes(value)) chats.push(value);
+    });
+    chat.value = '';
+    renderTokens();
+    paint();
+    void resolveChats();
+    if (refused.length) {
+      const msg = $('#tnew-chat-msg', view);
+      if (msg) { msg.dataset.tone = 'invalid'; msg.textContent = `${t('tgWizardInvalidChats')} ${refused.join(', ')}`; }
+    }
+  };
+
+  const botId = () => Number($('[name="tnew-bot"]:checked', view)?.value || 0);
+  const botLabel = () => {
+    const id = botId();
+    const bot = (integrationState.bots || []).find((row) => Number(row.id) === id);
+    return bot ? `${bot.name}${bot.username ? ` ${bot.username}` : ''}` : t('profileEmpty');
+  };
+  const nameOk = () => name.value.trim().length > 0;
+  const specific = () => $('[name="tnew-scope"]:checked', view)?.value === 'specific';
+
+  const setStep = (key, state, note) => {
+    const step = $(`.wnew-step[data-step="${key}"]`, view);
+    if (!step) return;
+    step.dataset.state = state;
+    const slot = step.querySelector('[data-step-note]');
+    if (slot && note) slot.textContent = note;
+    const dot = step.querySelector('.wnew-step-dot');
+    if (dot) {
+      const icon = dot.dataset.icon || (dot.dataset.icon = dot.innerHTML);
+      dot.innerHTML = state === 'done' ? '<i class="fa-solid fa-check"></i>' : icon;
+    }
+  };
+
+  const paint = () => {
+    fieldState(name, name.value.trim() ? 'valid' : 'empty', t('enewNameHint'));
+    fieldState(chat, chats.length ? 'valid' : 'empty',
+      chats.length ? `${fmtNum(chats.length)} ${t('tgWizardChatCount')}` : t('tgCreateChatHint'));
+
+    const events = $$('[data-integ-event]:checked', view).map((input) => input.value);
+    const destinationReady = nameOk() && chats.length > 0 && botId() > 0;
+    setStep('destination', destinationReady ? 'done' : 'active', destinationReady
+      ? `${fmtNum(chats.length)} ${t('tgWizardChatCount')}`
+      : t('tgCreateDestinationPending'));
+    setStep('events', events.length ? 'done' : (destinationReady ? 'active' : 'waiting'),
+      events.length ? `${fmtNum(events.length)} ${t('whCreateSelected')}` : t('whCreateEventsPending'));
+    const ready = destinationReady && events.length > 0;
+    setStep('review', ready ? 'done' : 'waiting', ready ? t('whCreateReviewReady') : t('whCreateReviewPending'));
+    submit.disabled = !ready;
+
+    const checks = { name: nameOk(), chats: chats.length > 0, bot: botId() > 0 };
+    Object.entries(checks).forEach(([key, ok]) => {
+      const item = $(`.wnew-checks [data-check="${key}"]`, view);
+      if (!item) return;
+      item.dataset.state = ok ? 'done' : 'waiting';
+      const icon = item.querySelector('i');
+      if (icon) icon.className = `fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-notch'}`;
+    });
+
+    $$('.wnew-group', view).forEach((group) => {
+      const count = $$('[data-integ-event]:checked', group).length;
+      const slot = group.querySelector('[data-group-count]');
+      if (slot) slot.textContent = fmtNum(count);
+      group.dataset.state = count > 0 ? 'has-selection' : 'empty';
+    });
+    const total = $('[data-selected-count]', view);
+    if (total) total.textContent = fmtNum(events.length);
+
+    const scope = $('[data-tnew-scope]', view);
+    if (scope) scope.hidden = !specific();
+
+    // The chat IDs belong to one bot; naming it beside them removes the guesswork.
+    const chip = $('[data-bot-chip]', view);
+    const chosen = (integrationState.bots || []).find((row) => Number(row.id) === botId());
+    if (chip) {
+      chip.hidden = !chosen;
+      if (chosen) {
+        const face = $('[data-bot-face]', chip);
+        if (face) {
+          face.innerHTML = chosen.photo
+            ? `<img src="${esc(chosen.photo)}" alt="" />`
+            : esc((chosen.firstName || chosen.name || '?').slice(0, 1).toUpperCase());
+        }
+        const nameSlot = $('[data-bot-name]', chip);
+        const handleSlot = $('[data-bot-handle]', chip);
+        if (nameSlot) nameSlot.textContent = chosen.name;
+        if (handleSlot) handleSlot.textContent = chosen.username || '';
+      }
+    }
+
+    const review = (key, value) => {
+      const slot = $(`[data-review="${key}"]`, view);
+      if (slot) slot.textContent = value;
+    };
+    review('name', name.value.trim() || t('profileEmpty'));
+    review('bot', botLabel());
+    review('chats', chats.join(', ') || t('profileEmpty'));
+    review('scope', specific() ? t('tgWizardSpecific') : t('tgWizardGeneral'));
+    review('events', events.length ? `${fmtNum(events.length)} ${t('whCreateSelected')}` : t('profileEmpty'));
+  };
+
+  name.addEventListener('input', paint);
+  chat.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ',' || event.key === ';') {
+      event.preventDefault();
+      addChat();
+    }
+    if (event.key === 'Backspace' && !chat.value && chats.length) {
+      chats.pop();
+      renderTokens();
+      paint();
+    }
+  });
+  chat.addEventListener('paste', (event) => {
+    const text = event.clipboardData?.getData('text') || '';
+    if (!/[\s,;]/.test(text.trim())) return;
+    event.preventDefault();
+    chat.value = text;
+    addChat();
+  });
+  $('#tnew-chat-add', view)?.addEventListener('click', addChat);
+  tokens?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-remove-chat]');
+    if (!button) return;
+    chats.splice(Number(button.dataset.removeChat), 1);
+    renderTokens();
+    paint();
+    chat.focus();
+  });
+  view.addEventListener('change', (event) => {
+    if (event.target.closest('[data-integ-event]') || event.target.closest('[name="tnew-bot"]') || event.target.closest('[name="tnew-scope"]') || event.target.closest('[name="tg-resource-node"]')) paint();
+    if (event.target.closest('[name="tnew-bot"]')) void resolveChats();
+  });
+
+  submit.addEventListener('click', async () => {
+    if (submit.disabled) return;
+    const events = $$('[data-integ-event]:checked', view).map((input) => input.value);
+    if (!events.length) { toast(t('whCreateNeedEvent'), true); return; }
+    const selectedNodes = specific() ? $$('[name="tg-resource-node"]:checked', view) : [];
+    const assetIds = [...new Set(selectedNodes.flatMap((input) => String(input.dataset.tgResourceAssets || '').split(',').filter(Boolean).map(Number)))];
+    const assetScope = selectedNodes.map((input) => ({ kind: input.dataset.tgResourceKind, id: Number(input.dataset.tgResourceId) }));
+    if (specific() && assetIds.length === 0) { toast(t('tgWizardSelectAssets'), true); return; }
+    submit.disabled = true;
+    submit.dataset.busy = 'true';
+    try {
+      await api(item ? `${meta.base}/${item.id}` : meta.base, {
+        method: item ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.value.trim(), botId: botId(), chatIds: chats, events, assetIds, assetScope }),
+      });
+      toast(t(item ? 'integUpdated' : 'integCreated'));
+      window.location.hash = '#settings/integrations/telegram';
+      await loadIntegrationChannel(true);
+    } catch (error) {
+      delete submit.dataset.busy;
+      submit.disabled = false;
+      toast(`${t('fail')} ${error.message}`, true);
+    }
+  });
+
+  renderTokens();
+  paint();
+  void resolveChats();
+}
+
+
+/**
+ * Create page for an SMTP relay, in the same language as the other channel pages.
+ *
+ * The email page used to tell the reader that relays are console-owned. A department
+ * can now add its own relay and pick it per subscription, so the page exists here:
+ * address, credentials, sender, then a review. The password is write-only - it is
+ * never read back, so an edit would start from a blank field rather than a value.
+ */
+/**
+ * Create page for an SMTP relay, split into a form on the left and a moving
+ * illustration on the right.
+ *
+ * The illustration is not decoration: it redraws the actual handshake the chosen
+ * protocol performs - sealed from the first byte, upgraded mid-stream, or plain - and
+ * it rotates through three scenes so the panel is alive while the form is filled. It
+ * pauses for `prefers-reduced-motion`.
+ *
+ * The protocol controls cover the connection cases the transport supports: implicit
+ * TLS, STARTTLS, plain internal relay, four authentication mechanisms, certificate
+ * strictness and a timeout.
+ */
+function integrationSmtpCreatePage(meta) {
+  const servers = Array.isArray(integrationState.emailServers) ? integrationState.emailServers : [];
+
+  const securityOptions = [
+    { value: 'tls', port: '465', icon: 'fa-lock', label: t('smtpSecTls'), hint: t('smtpTlsHint') },
+    { value: 'starttls', port: '587', icon: 'fa-shield-halved', label: t('smtpSecStarttls'), hint: t('smtpStarttlsHint') },
+    { value: 'plain', port: '25', icon: 'fa-lock-open', label: t('smtpSecPlain'), hint: t('smtpPlainHint') },
+  ];
+  const authOptions = [
+    { value: 'auto', icon: 'fa-wand-magic-sparkles', label: t('smtpAuthAuto') },
+    { value: 'plain', icon: 'fa-key', label: 'PLAIN' },
+    { value: 'login', icon: 'fa-right-to-bracket', label: 'LOGIN' },
+    { value: 'cram-md5', icon: 'fa-fingerprint', label: 'CRAM-MD5' },
+    { value: 'oauth2', icon: 'fa-id-badge', label: 'XOAUTH2' },
+    { value: 'none', icon: 'fa-ban', label: t('smtpAuthNone') },
+  ];
+
+  return `
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations/email">${I.back} ${t('back')}</a>
+      <button class="btn btn-primary btn-sm" type="button" id="smtp-submit" disabled>${I.plus} ${esc(t('smtpCreateAction'))}</button>
+    </div>
+
+    <div class="smtp-split">
+      <div class="smtp-form">
+        <ol class="wnew-steps" aria-label="${esc(t('smtpSteps'))}">
+          ${[
+            { key: 'server', icon: 'fa-server', label: t('smtpStepServer') },
+            { key: 'protocol', icon: 'fa-shield-halved', label: t('smtpStepProtocol') },
+            { key: 'sender', icon: 'fa-at', label: t('smtpStepSender') },
+          ].map((step, index) => `<li class="wnew-step" data-step="${step.key}" data-state="waiting">
+            <span class="wnew-step-dot" aria-hidden="true"><i class="fa-solid ${step.icon}"></i></span>
+            <span class="wnew-step-copy"><b>${fmtNum(index + 1)}. ${esc(step.label)}</b><small data-step-note>${esc(t('whCreateWaiting'))}</small></span>
+          </li>`).join('')}
+        </ol>
+
+        <section class="wnew-card" data-card="server">
+          <header class="wnew-card-head">
+            <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-server"></i></span>
+            <div><h2>${t('smtpStepServer')}</h2><p>${esc(t('smtpServerHint'))}</p></div>
+          </header>
+          <div class="wnew-fields">
+            <div class="wnew-field" data-field="name">
+              <div class="wnew-field-top">
+                <label class="wnew-field-label" for="smtp-name"><i class="fa-solid fa-tag" aria-hidden="true"></i>${t('name')}</label>
+                <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+              </div>
+              <input id="smtp-name" maxlength="120" autocomplete="off" placeholder="${esc(t('smtpNamePh'))}" aria-describedby="smtp-name-msg" />
+              <small class="wnew-field-msg" id="smtp-name-msg" data-msg>${esc(t('smtpNameHint'))}</small>
+            </div>
+            <div class="wnew-field" data-field="host">
+              <div class="wnew-field-top">
+                <label class="wnew-field-label" for="smtp-host"><i class="fa-solid fa-network-wired" aria-hidden="true"></i>${t('integSmtpHost')}</label>
+                <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+              </div>
+              <div class="wnew-token-input">
+                <input id="smtp-host" dir="ltr" autocomplete="off" placeholder="smtp.example.com" />
+                <input id="smtp-port" type="number" min="1" max="65535" inputmode="numeric" dir="ltr" value="587" aria-label="${esc(t('smtpPort'))}" class="wnew-port" />
+              </div>
+              <small class="wnew-field-msg" id="smtp-host-msg" data-msg>${esc(t('smtpHostHint'))}</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="wnew-card" data-card="protocol">
+          <header class="wnew-card-head">
+            <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+            <div><h2>${t('smtpStepProtocol')}</h2><p>${esc(t('smtpProtocolHint'))}</p></div>
+          </header>
+
+          <div class="wnew-relay">
+            <span class="wnew-field-label"><i class="fa-solid fa-lock" aria-hidden="true"></i>${t('smtpSecurity')}</span>
+            <div class="wnew-relay-options smtp-options-three" role="radiogroup" aria-label="${esc(t('smtpSecurity'))}">
+              ${securityOptions.map((option) => `<label class="wnew-relay-option">
+                <input type="radio" name="smtp-secure-mode" value="${option.value}"${option.value === 'starttls' ? ' checked' : ''} />
+                <span class="wnew-bot-face" aria-hidden="true"><i class="fa-solid ${option.icon}"></i></span>
+                <span><strong>${esc(option.label)}</strong><small>${esc(option.hint)}</small></span>
+              </label>`).join('')}
+            </div>
+          </div>
+
+          <div class="wnew-relay">
+            <span class="wnew-field-label"><i class="fa-solid fa-user-lock" aria-hidden="true"></i>${t('smtpAuthLabel')}</span>
+            <div class="wnew-relay-options smtp-options-three" role="radiogroup" aria-label="${esc(t('smtpAuthLabel'))}">
+              ${authOptions.map((option) => `<label class="wnew-relay-option">
+                <input type="radio" name="smtp-auth-mode" value="${option.value}"${option.value === 'auto' ? ' checked' : ''} />
+                <span class="wnew-bot-face" aria-hidden="true"><i class="fa-solid ${option.icon}"></i></span>
+                <span><strong dir="ltr">${esc(option.label)}</strong></span>
+              </label>`).join('')}
+            </div>
+          </div>
+
+          <div class="smtp-advanced">
+            <label class="smtp-toggle">
+              <input type="checkbox" id="smtp-strict-cert" checked />
+              <span><strong>${esc(t('smtpStrictCert'))}</strong><small>${esc(t('smtpStrictCertHint'))}</small></span>
+            </label>
+            <label class="smtp-toggle">
+              <input type="checkbox" id="smtp-allow-invalid" />
+              <span><strong>${esc(t('smtpAllowInvalid'))}</strong><small>${esc(t('smtpAllowInvalidHint'))}</small></span>
+            </label>
+            <label class="wnew-field smtp-timeout" data-field="timeout">
+              <span class="wnew-field-label"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>${t('smtpTimeout')}</span>
+              <input id="smtp-timeout" type="number" min="1000" max="120000" step="1000" value="10000" dir="ltr" />
+              <small class="wnew-field-msg">${esc(t('smtpTimeoutHint'))}</small>
+            </label>
+          </div>
+          <ul class="wnew-checks">
+            <li data-check="encryption"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('smtpCheckEncryption'))}</span></li>
+            <li data-check="auth"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('smtpCheckAuth'))}</span></li>
+            <li data-check="timeout"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc(t('smtpCheckTimeout'))}</span></li>
+          </ul>
+        </section>
+
+        <section class="wnew-card" data-card="sender">
+          <header class="wnew-card-head">
+            <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+            <div><h2>${t('smtpStepSender')}</h2><p>${esc(t('smtpSenderHint'))}</p></div>
+          </header>
+          <div class="wnew-fields">
+            <div class="wnew-field" data-field="from">
+              <div class="wnew-field-top">
+                <label class="wnew-field-label" for="smtp-from"><i class="fa-solid fa-envelope" aria-hidden="true"></i>${t('integSmtpFrom')}</label>
+                <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+              </div>
+              <input id="smtp-from" type="email" dir="ltr" autocomplete="off" placeholder="alerts@example.com" aria-describedby="smtp-from-msg" />
+              <small class="wnew-field-msg" id="smtp-from-msg" data-msg>${esc(t('smtpFromHint'))}</small>
+            </div>
+            <div class="wnew-field" data-field="username">
+              <div class="wnew-field-top">
+                <label class="wnew-field-label" for="smtp-username"><i class="fa-solid fa-user" aria-hidden="true"></i>${t('smtpUsername')}</label>
+                <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+              </div>
+              <input id="smtp-username" dir="ltr" autocomplete="off" placeholder="alerts@example.com" aria-describedby="smtp-username-msg" />
+              <small class="wnew-field-msg" id="smtp-username-msg" data-msg>${esc(t('smtpUsernameHint'))}</small>
+            </div>
+            <div class="wnew-field" data-field="password">
+              <div class="wnew-field-top">
+                <label class="wnew-field-label" for="smtp-password"><i class="fa-solid fa-key" aria-hidden="true"></i>${t('smtpPassword')}</label>
+                <span class="wnew-field-state" data-state="empty" aria-hidden="true"><i class="fa-solid fa-circle-notch"></i></span>
+              </div>
+              <input id="smtp-password" type="password" dir="ltr" autocomplete="new-password" aria-describedby="smtp-password-msg" />
+              <small class="wnew-field-msg" id="smtp-password-msg" data-msg>${esc(t('smtpPasswordHint'))}</small>
+            </div>
+          </div>
+          <p class="wnew-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(t('smtpExisting', { n: fmtNum(servers.length) }))}</p>
+        </section>
+      </div>
+
+      <aside class="smtp-art" aria-hidden="true">
+        <div class="smtp-art-frame" data-scene="0">
+          <svg viewBox="0 0 240 180" class="smtp-svg smtp-svg-seal" role="presentation">
+            <defs>
+              <linearGradient id="smtpSeal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--accent)" stop-opacity="0.18" />
+                <stop offset="1" stop-color="var(--accent)" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <rect x="26" y="44" width="188" height="92" rx="14" class="smtp-fill-accent smtp-stroke-accent" stroke-opacity="0.35" />
+            <path class="smtp-line smtp-stroke-line" d="M34 132 L206 132" stroke-dasharray="4 6" />
+            <g class="smtp-envelope">
+              <rect x="60" y="66" width="60" height="40" rx="6" class="smtp-fill-surface smtp-stroke-accent" />
+              <path d="M62 70 L90 90 L118 70" fill="none" class="smtp-stroke-accent" stroke-linejoin="round" />
+            </g>
+            <g class="smtp-lock">
+              <rect x="150" y="70" width="40" height="34" rx="7" class="smtp-fill-surface smtp-stroke-ok" />
+              <path d="M160 70 v-8 a10 10 0 0 1 20 0 v8" fill="none" class="smtp-stroke-ok" />
+              <circle cx="170" cy="86" r="4" class="smtp-fill-ok" />
+            </g>
+            <circle class="smtp-pulse smtp-stroke-ok" cx="170" cy="87" r="26" fill="none" stroke-opacity="0.25" />
+          </svg>
+          <div class="smtp-art-caption">
+            <span class="smtp-art-chip"><i class="fa-solid fa-lock" aria-hidden="true"></i>${t('smtpSceneSeal')}</span>
+            <p>${t('smtpSceneSealHint')}</p>
+          </div>
+        </div>
+
+        <div class="smtp-art-frame" data-scene="1" hidden>
+          <svg viewBox="0 0 240 180" class="smtp-svg smtp-svg-upgrade" role="presentation">
+            <rect x="26" y="44" width="188" height="92" rx="14" class="smtp-fill-surface2 smtp-stroke-line" />
+            <path class="smtp-track smtp-stroke-line" d="M40 120 H200" stroke-dasharray="5 7" />
+            <g class="smtp-envelope smtp-envelope-move">
+              <rect x="52" y="62" width="54" height="36" rx="6" class="smtp-fill-surface smtp-stroke-muted" />
+              <path d="M54 66 L79 84 L104 66" fill="none" class="smtp-stroke-muted" />
+            </g>
+            <g class="smtp-upgrade-lock">
+              <rect x="120" y="60" width="34" height="28" rx="6" class="smtp-fill-surface smtp-stroke-accent" />
+              <path d="M128 60 v-7 a9 9 0 0 1 18 0 v7" fill="none" class="smtp-stroke-accent" />
+            </g>
+            <path class="smtp-arrow smtp-stroke-accent" d="M108 80 H118" stroke-linecap="round" />
+            <text x="176" y="124" font-size="9" class="smtp-label smtp-text-accent" text-anchor="middle">STARTTLS</text>
+          </svg>
+          <div class="smtp-art-caption">
+            <span class="smtp-art-chip"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>${t('smtpSceneUpgrade')}</span>
+            <p>${t('smtpSceneUpgradeHint')}</p>
+          </div>
+        </div>
+
+        <div class="smtp-art-frame" data-scene="2" hidden>
+          <svg viewBox="0 0 240 180" class="smtp-svg smtp-svg-key" role="presentation">
+            <rect x="26" y="44" width="188" height="92" rx="14" class="smtp-fill-warn smtp-stroke-warn" stroke-opacity="0.4" />
+            <g class="smtp-key">
+              <circle cx="96" cy="90" r="16" fill="none" class="smtp-stroke-warn" stroke-width="3" />
+              <path d="M110 90 H160" class="smtp-stroke-warn" stroke-width="3" stroke-linecap="round" />
+              <path d="M146 90 v10 M156 90 v12" class="smtp-stroke-warn" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <text x="120" y="136" font-size="9" class="smtp-label smtp-text-warn" text-anchor="middle">AUTH</text>
+            <circle class="smtp-spark smtp-fill-warn" cx="176" cy="70" r="3" />
+            <circle class="smtp-spark smtp-spark-b smtp-fill-warn" cx="192" cy="94" r="2.5" />
+          </svg>
+          <div class="smtp-art-caption">
+            <span class="smtp-art-chip"><i class="fa-solid fa-key" aria-hidden="true"></i>${t('smtpSceneAuth')}</span>
+            <p>${t('smtpSceneAuthHint')}</p>
+          </div>
+        </div>
+
+        <div class="smtp-art-dots">
+          <span data-scene-dot="0" class="is-active"></span>
+          <span data-scene-dot="1"></span>
+          <span data-scene-dot="2"></span>
+        </div>
+      </aside>
+    </div>`;
+}
+
+/** Wires the split SMTP page: protocol state, rotating illustrations and submit. */
+function wireSmtpCreatePage(meta, view) {
+  const name = $('#smtp-name', view);
+  const host = $('#smtp-host', view);
+  const port = $('#smtp-port', view);
+  const from = $('#smtp-from', view);
+  const username = $('#smtp-username', view);
+  const password = $('#smtp-password', view);
+  const submit = $('#smtp-submit', view);
+  const timeout = $('#smtp-timeout', view);
+  if (!name || !host || !port || !from || !submit) return;
+
+  const fieldState = (input, state, message) => {
+    const row = input.closest('.wnew-field');
+    const mark = row?.querySelector('.wnew-field-state');
+    const msg = row?.querySelector('[data-msg]');
+    if (!mark) return;
+    mark.dataset.state = state;
+    const icon = state === 'valid' ? 'fa-circle-check' : state === 'invalid' ? 'fa-circle-xmark' : 'fa-circle-notch';
+    mark.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+    if (msg) { msg.dataset.tone = state; msg.textContent = message; }
+  };
+
+  const security = () => $('[name="smtp-secure-mode"]:checked', view)?.value || 'starttls';
+  const authMode = () => $('[name="smtp-auth-mode"]:checked', view)?.value || 'auto';
+  const nameOk = () => name.value.trim().length > 0;
+  const hostOk = () => /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host.value.trim());
+  const portOk = () => {
+    const value = Number(port.value);
+    return Number.isInteger(value) && value >= 1 && value <= 65535;
+  };
+  const fromOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(from.value.trim());
+  const timeoutOk = () => {
+    const value = Number(timeout?.value || 0);
+    return Number.isInteger(value) && value >= 1000 && value <= 120000;
+  };
+
+  const setStep = (key, state, note) => {
+    const step = $(`.wnew-step[data-step="${key}"]`, view);
+    if (!step) return;
+    step.dataset.state = state;
+    const slot = step.querySelector('[data-step-note]');
+    if (slot && note) slot.textContent = note;
+    const dot = step.querySelector('.wnew-step-dot');
+    if (dot) {
+      const icon = dot.dataset.icon || (dot.dataset.icon = dot.innerHTML);
+      dot.innerHTML = state === 'done' ? '<i class="fa-solid fa-check"></i>' : icon;
+    }
+  };
+
+  // The illustration follows the real choice: the seal scene for TLS, the upgrade for
+  // STARTTLS, and the key scene once a mechanism other than auto is picked.
+  const paintArt = () => {
+    const art = $('.smtp-art', view);
+    if (!art) return;
+    const mode = security() === 'tls' ? 'seal' : security() === 'starttls' ? 'upgrade' : authMode() === 'auto' ? 'plain' : 'key';
+    art.dataset.mode = mode;
+    art.querySelectorAll('.smtp-art-frame').forEach((frame) => {
+      frame.hidden = frame.dataset.scene !== String(artModeScene());
+    });
+  };
+  const artModeScene = () => {
+    if (security() === 'tls') return 0;
+    if (security() === 'starttls') return 1;
+    return 2;
+  };
+
+  const paint = () => {
+    fieldState(name, name.value.trim() ? 'valid' : 'empty', t('smtpNameHint'));
+    fieldState(host, !host.value.trim() ? 'empty' : hostOk() ? 'valid' : 'invalid',
+      hostOk() ? t('smtpHostHint') : t('smtpHostInvalid'));
+    fieldState(from, !from.value.trim() ? 'empty' : fromOk() ? 'valid' : 'invalid',
+      fromOk() ? t('smtpFromHint') : t('smtpFromInvalid'));
+    fieldState(username, username.value.trim() ? 'valid' : 'empty', t('smtpUsernameHint'));
+    fieldState(password, password.value ? 'valid' : 'empty', t('smtpPasswordHint'));
+
+    const serverReady = nameOk() && hostOk() && portOk();
+    setStep('server', serverReady ? 'done' : 'active', serverReady ? `${host.value.trim()}:${port.value}` : t('smtpServerPending'));
+    setStep('protocol', serverReady ? 'done' : 'waiting', `${security()} · ${authMode()}`);
+    const ready = serverReady && fromOk() && timeoutOk();
+    setStep('sender', ready ? 'done' : (serverReady ? 'active' : 'waiting'), fromOk() ? from.value.trim() : t('smtpSenderPending'));
+    submit.disabled = !ready;
+
+    const checks = {
+      encryption: ['tls', 'starttls'].includes(security()) || authMode() !== 'none',
+      auth: authMode() === 'none' || Boolean(username.value.trim()),
+      timeout: timeoutOk(),
+    };
+    Object.entries(checks).forEach(([key, ok]) => {
+      const item = $(`.wnew-checks [data-check="${key}"]`, view);
+      if (!item) return;
+      item.dataset.state = ok ? 'done' : 'waiting';
+      const icon = item.querySelector('i');
+      if (icon) icon.className = `fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-notch'}`;
+    });
+    paintArt();
+  };
+
+  [name, host, port, from, username, password, timeout].forEach((input) => input?.addEventListener('input', paint));
+
+  view.addEventListener('change', (event) => {
+    if (event.target.closest('[name="smtp-secure-mode"]')) {
+      const chosen = event.target.value;
+      const suggested = chosen === 'tls' ? '465' : chosen === 'plain' ? '25' : '587';
+      if (['25', '465', '587', '2525'].includes(port.value)) port.value = suggested;
+      paint();
+    }
+    if (event.target.closest('[name="smtp-auth-mode"]')) paint();
+  });
+
+  // The certificate switches stay mutually meaningful: a deliberate weakening is only
+  // reachable after switching strict verification off.
+  const allowInvalid = $('#smtp-allow-invalid', view);
+  const strict = $('#smtp-strict-cert', view);
+  strict?.addEventListener('change', () => {
+    if (strict.checked && allowInvalid) allowInvalid.checked = false;
+  });
+  allowInvalid?.addEventListener('change', () => {
+    if (allowInvalid.checked && strict) strict.checked = false;
+  });
+
+  // Rotate the scenes unless the reader asked for stillness.
+  const art = $('.smtp-art', view);
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  if (art && !reduce) {
+    let scene = artModeScene();
+    const frames = $$('.smtp-art-frame', art);
+    const dots = $$('[data-scene-dot]', art);
+    const show = (index) => {
+      scene = (index + frames.length) % frames.length;
+      frames.forEach((frame) => { frame.hidden = Number(frame.dataset.scene) !== scene; });
+      dots.forEach((dot) => dot.classList.toggle('is-active', Number(dot.dataset.sceneDot) === scene));
+    };
+    art.dataset.rotating = 'true';
+    const timer = window.setInterval(() => show(scene + 1), 4200);
+    art.addEventListener('pointerenter', () => { window.clearInterval(timer); show(artModeScene()); });
+    art.dataset.stop = 'true';
+  }
+
+  submit.addEventListener('click', async () => {
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      await api(meta.serversUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.value.trim(),
+          host: host.value.trim(),
+          port: Number(port.value),
+          security: security(),
+          authMethod: authMode(),
+          allowInvalidCert: Boolean(allowInvalid?.checked),
+          timeoutMs: Number(timeout?.value || 10000),
+          fromAddress: from.value.trim(),
+          username: username.value.trim() || null,
+          password: password.value || null,
+          active: true,
+        }),
+      });
+      toast(t('smtpCreated'));
+      window.location.hash = '#settings/integrations/email';
+      await loadIntegrationChannel(true);
+    } catch (error) {
+      toast(`${t('fail')} ${error.message}`, true);
+      submit.disabled = false;
+    }
+  });
+
+  paint();
+}
+/**
+ * Client-side webhook URL checks aligned with server assertWebhookUrl codes.
+ * Returns '' when acceptable, or a reason key used by the create form.
+ */
+function webhookUrlProblem(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return 'empty';
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return 'malformed';
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return 'protocol';
+  if (parsed.username || parsed.password) return 'credentials';
+  const host = (parsed.hostname || '').toLowerCase().replace(/^\[|\]$/g, '');
+  if (!host) return 'malformed';
+  const isPrivateV4 = (ip) => {
+    const parts = ip.split('.').map(Number);
+    if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return false;
+    const [a, b] = parts;
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    if (a >= 224) return true;
+    return false;
+  };
+  if (host === 'localhost' || host.endsWith('.localhost') || host === '::1' || host === '0.0.0.0') return 'private';
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) && isPrivateV4(host)) return 'private';
+  if (host.startsWith('fe80') || host.startsWith('fc') || host.startsWith('fd') || host.startsWith('ff')) return 'private';
+  if (parsed.protocol === 'http:') return 'insecure';
+  return '';
+}
+
+function wireWebhookCreatePage(meta, view) {
+  const name = $('#wnew-name', view);
+  const url = $('#wnew-url', view);
+  const submit = $('#wnew-submit', view);
+  const error = $('#wnew-error', view);
+  if (!name || !url || !submit) return;
+
+  const fieldHint = (input, message, tone = '') => {
+    const msg = input.id === 'wnew-name' ? $('#wnew-name-msg', view) : $('#wnew-url-msg', view);
+    if (!msg) return;
+    msg.textContent = message;
+    msg.dataset.tone = tone || '';
+    input.toggleAttribute('aria-invalid', tone === 'invalid');
+  };
+
+  const nameOk = () => name.value.trim().length > 0;
+  const urlProblem = () => webhookUrlProblem(url.value);
+  const urlOk = () => ['', 'insecure'].includes(urlProblem());
+  const urlMessage = () => {
+    switch (urlProblem()) {
+      case 'malformed': return t('whUrlMalformed');
+      case 'protocol': return t('whUrlProtocol');
+      case 'credentials': return t('whUrlCredentials');
+      case 'private': return t('whUrlPrivate');
+      case 'insecure': return t('whUrlInsecure');
+      case 'empty': return t('whCreateUrlHint');
+      default: return t('whCreateUrlHint');
+    }
+  };
+
+  const selectedEvents = () => $$('[data-integ-event]:checked', view).map((input) => input.value);
+  const selectedSeverities = () => $$('[data-wh-severity]:checked', view).map((input) => input.value);
+  const catalogCount = $$('[data-integ-event]', view).length;
+
+  const paint = () => {
+    fieldHint(name, t('whCreateNameHint'), nameOk() ? 'valid' : '');
+    const problem = urlProblem();
+    const urlTone = problem === 'empty' ? ''
+      : problem === 'insecure' ? 'warning'
+        : problem ? 'invalid' : 'valid';
+    fieldHint(url, urlMessage(), urlTone);
+
+    const events = selectedEvents();
+    let endpointLabel = '—';
+    const rawUrl = url.value.trim();
+    if (rawUrl) {
+      try { endpointLabel = new URL(rawUrl).host || rawUrl; }
+      catch { endpointLabel = rawUrl.slice(0, 32) || '—'; }
+    }
+    const setText = (sel, value) => { const node = $(sel, view); if (node) node.textContent = value; };
+    setText('#wnew-sum-endpoint', endpointLabel);
+    setText('#wnew-sum-events', events.length ? `${fmtNum(events.length)} ${t('whCreateSelected')}` : t('integAllEvents'));
+    const pill = $('[data-selected-count]', view);
+    if (pill) pill.textContent = events.length ? fmtNum(events.length) : fmtNum(catalogCount);
+    const pillWrap = $('#wnew-events-pill', view);
+    if (pillWrap) {
+      pillWrap.innerHTML = events.length
+        ? `<span data-selected-count>${fmtNum(events.length)}</span> ${esc(t('whCreateSelected'))}`
+        : `${esc(t('integAllEvents'))} (${fmtNum(catalogCount)})`;
+    }
+
+    $$('.wnew-group', view).forEach((group) => {
+      const count = $$('[data-integ-event]:checked', group).length;
+      const slot = group.querySelector('[data-group-count]');
+      if (slot) slot.textContent = fmtNum(count);
+      group.dataset.state = count > 0 ? 'has-selection' : 'empty';
+    });
+
+    // Empty selection means every event (Stitch + API). Name + valid URL are enough to create.
+    submit.disabled = !(nameOk() && urlOk());
+    if (error) error.hidden = true;
+  };
+
+  name.addEventListener('input', paint);
+  url.addEventListener('input', paint);
+  view.addEventListener('change', (event) => {
+    if (event.target.closest('[data-integ-event]') || event.target.closest('[data-wh-severity]')) paint();
+  });
+  $('#wnew-events-all', view)?.addEventListener('click', () => {
+    $$('[data-integ-event]', view).forEach((box) => { box.checked = true; });
+    paint();
+  });
+  $('#wnew-events-clear', view)?.addEventListener('click', () => {
+    $$('[data-integ-event]', view).forEach((box) => { box.checked = false; });
+    paint();
+  });
+
+  submit.addEventListener('click', async () => {
+    if (submit.disabled) return;
+    const events = selectedEvents();
+    const severities = selectedSeverities();
+    submit.disabled = true;
+    submit.dataset.busy = 'true';
+    try {
+      const result = await api(meta.base, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.value.trim(),
+          url: url.value.trim(),
+          events,
+          severities,
+        }),
+      });
+      toast(t('integCreated'));
+      window.location.hash = '#settings/integrations/webhooks';
+      await loadIntegrationChannel(true);
+      if (result?.secret) openIntegrationSecret(result.secret);
+    } catch (failure) {
+      delete submit.dataset.busy;
+      submit.disabled = false;
+      if (error) {
+        error.hidden = false;
+        error.textContent = failure.message;
+      }
+      toast(`${t('fail')} ${failure.message}`, true);
+    }
+  });
+
+  [name, url].forEach((input) => {
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (!submit.disabled) submit.click();
+      }
+    });
+  });
+
+  paint();
+}
+
+
+/**
+ * The Telegram channel in the same shape as webhooks and email: one toolbar, four
+ * numbers, a register of subscriptions, the bots that deliver them, and the log.
+ *
+ * The old landing page was a menu of four tiles that hid the subscriptions behind
+ * a second screen; the numbers and the register were already on the subscriptions
+ * page, so the two are merged here.
+ */
+function integrationTelegramPage(meta) {
+  const stats = integrationState.stats || {};
+  const subscriptions = Array.isArray(integrationState.items) ? integrationState.items : [];
+  const bots = Array.isArray(integrationState.bots) ? integrationState.bots : [];
+  const deliveries = integrationState.filter
+    ? (integrationState.deliveries || []).filter((row) => row.subscriptionId === integrationState.filter)
+    : (integrationState.deliveries || []);
+  const total = Number(stats.total || 0);
+  const delivered = Number(stats.delivered || 0);
+  const rate = total ? Math.round((delivered / total) * 100) : 0;
+  const active = subscriptions.filter((item) => item.active).length;
+  const manageable = integrationState.canManage && integrationState.policy?.allowTelegram !== false;
+  const policyBlocked = integrationState.policy?.allowTelegram === false;
+  const botById = new Map(bots.map((bot) => [Number(bot.id), bot]));
+
+  const actionFor = (item) => (name, icon, label, extra = '', short = '') =>
+    integrationActionLabel(name, icon, label, item.id, false, short, extra);
+
+  const subscriptionCard = (item) => {
+    const action = actionFor(item);
+    const bot = botById.get(Number(item.botId));
+    const events = Array.isArray(item.events) ? item.events : [];
+    const chatIds = Array.isArray(item.chatIds) ? item.chatIds : [];
+    const scope = item.assetIds?.length
+      ? `${t('tgScopeSelectedLabel')} · ${fmtNum(item.assetIds.length)}`
+      : t('tgScopeGeneralLabel');
+    const search = [item.name, bot?.name, bot?.username, ...chatIds, ...events].filter(Boolean).join(' ').toLowerCase();
+    return `<article class="wh-card" data-kind="telegram" data-id="${item.id}" data-active="${item.active ? 'true' : 'false'}" data-search="${esc(search)}">
+      <header class="wh-card-head">
+        <span class="wh-state ${item.active ? 'is-on' : 'is-off'}" aria-hidden="true"><span class="wh-dot"></span></span>
+        <div class="wh-card-id">
+          <h3 class="wh-card-name">${esc(item.name)}</h3>
+          <p class="wh-card-meta">${esc(bot ? `${bot.name}${bot.username ? ` ${bot.username}` : ''}` : t('integTelegram'))}</p>
+          <p class="wh-card-note" dir="ltr">${esc(chatIds.join(', ') || '—')} · ${esc(scope)}${events.length ? ` · ${fmtNum(events.length)} ${t('tgEventsCount')}` : ` · ${t('integAllEvents')}`}</p>
+          ${item.consecutiveFailures ? `<p class="wh-card-note is-warn">${fmtNum(item.consecutiveFailures)} ${t('tgFailureCount')}</p>` : ''}
+        </div>
+        <span class="wh-status ${item.active ? 'is-on' : 'is-off'}">
+          <span class="wh-status-dot" aria-hidden="true"></span>${esc(t(item.active ? 'integActive' : 'integInactive'))}
+        </span>
+      </header>
+      <footer class="wh-card-actions">
+        ${manageable ? action('test', 'fa-paper-plane', t('integTest'), item.active ? '' : ' disabled', t('whTestShort')) : ''}
+        ${action('history', 'fa-list', t('integHistory'), '', t('whLogShort'))}
+        ${manageable ? action('edit', 'fa-pen', t('integEditTelegram'), '', t('whEditShort')) : ''}
+        ${manageable ? action('toggle', item.active ? 'fa-pause' : 'fa-play', t(item.active ? 'integDisable' : 'integEnable')) : ''}
+        ${manageable ? `<span class="wh-spacer" aria-hidden="true"></span>${action('delete', 'fa-trash', t('delete'))}` : ''}
+      </footer>
+    </article>`;
+  };
+
+  const botCard = (bot) => `<article class="wh-card" data-kind="bot" data-id="${bot.id}">
+      <header class="wh-card-head">
+        <span class="wh-state ${bot.verifiedAt ? 'is-on' : 'is-off'}" aria-hidden="true"><span class="wh-dot"></span></span>
+        <div class="wh-card-id">
+          <h3 class="wh-card-name">${esc(bot.name)}</h3>
+          <p class="wh-card-meta" dir="ltr">${esc(bot.username || '—')}</p>
+          <p class="wh-card-note">${bot.verifiedAt ? `${esc(t('integVerified'))} · ${esc(fmtDateTime(bot.verifiedAt))}` : esc(t('integInactive'))}</p>
+        </div>
+        <span class="wh-status ${bot.verifiedAt ? 'is-on' : 'is-off'}">
+          <span class="wh-status-dot" aria-hidden="true"></span>${esc(bot.verifiedAt ? t('integVerified') : t('integInactive'))}
+        </span>
+      </header>
+      ${manageable ? `<footer class="wh-card-actions">
+        <button class="wh-act" type="button" data-integ-action="verify-bot" data-id="${bot.id}" aria-label="${esc(t('integVerify'))}" title="${esc(t('integVerify'))}"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>${esc(t('integVerify'))}</span></button>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <button class="wh-act is-danger" type="button" data-integ-action="delete-bot" data-id="${bot.id}" aria-label="${esc(t('delete'))}" title="${esc(t('delete'))}"><i class="fa-solid fa-trash" aria-hidden="true"></i><span>${esc(t('delete'))}</span></button>
+      </footer>` : ''}
+    </article>`;
+
+  return `
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations">${I.back} ${t('back')}</a>
+      <button class="btn btn-ghost btn-sm" type="button" data-integ-action="refresh">${I.refresh} ${t('refresh')}</button>
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations/telegram/templates">${I.list} ${t('tgMenuTemplates')}</a>
+      ${manageable ? `<button class="btn btn-ghost btn-sm" type="button" data-integ-action="add-bot">${I.plus} ${t('integAddTelegramBot')}</button>` : ''}
+      ${manageable ? `<button class="btn btn-primary btn-sm" type="button" data-integ-action="add">${I.plus} ${esc(meta.add)}</button>` : ''}
+    </div>
+
+    ${integrationState.error ? `<div class="inline-error">${esc(integrationState.error)}</div>` : ''}
+    ${policyBlocked ? `<div class="policy-strip" role="status">
+      <i class="fa-solid fa-ban" aria-hidden="true"></i>
+      <span>${esc(t('policyChannelBlocked'))}</span>
+    </div>` : ''}
+
+    <section class="wh-band">
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integSubscriptionCount')}</small><strong>${fmtNum(subscriptions.length)}</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('whDeliveries')}</small><strong>${fmtNum(total)}</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integDelivered')}</small><strong>${rate}%</strong></span>
+      </div>
+      <div class="cont-stat">
+        <span class="cont-stat-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+        <span class="cont-stat-copy"><small>${t('integDead')}</small><strong>${fmtNum(stats.dead || 0)}</strong></span>
+      </div>
+    </section>
+
+    <section class="panel wh-subscriptions">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+        <h2 class="wh-panel-title">${t('whSubscriptions')}<span class="wh-panel-count">${fmtNum(subscriptions.length)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <label class="wh-search">
+          <span class="sr-only">${t('tgSubscriptionSearch')}</span>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" data-tg-subscription-search placeholder="${t('tgSubscriptionSearch')}" />
+        </label>
+        <span class="wh-panel-note">${fmtNum(active)} ${t('whPanelActive')}</span>
+      </header>
+      ${integrationState.loading
+        ? `<div class="wh-pad">${skeleton(3)}</div>`
+        : subscriptions.length
+          ? `<div class="wh-cards">${subscriptions.map(subscriptionCard).join('')}</div><p class="wh-pad muted" data-tg-filter-empty hidden>${esc(t('tgFilterNoResults'))}</p>`
+          : `<div class="mail-empty"><p>${esc(meta.empty)}</p>${manageable ? `<button class="btn btn-primary btn-sm" type="button" data-integ-action="add">${I.plus} ${esc(meta.add)}</button>` : ''}</div>`}
+    </section>
+
+    <section class="panel wh-subscriptions">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
+        <h2 class="wh-panel-title">${t('integBotsTitle')}<span class="wh-panel-count">${fmtNum(bots.length)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <span class="wh-panel-note">${esc(t('integBotsHint'))}</span>
+      </header>
+      ${bots.length
+        ? `<div class="wh-cards">${bots.map(botCard).join('')}</div>`
+        : `<p class="wh-pad muted">${esc(t('integBotsEmpty'))}</p>`}
+    </section>
+
+    <section class="panel wh-log">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-list"></i></span>
+        <h2 class="wh-panel-title">${t('whDeliveryLog')}<span class="wh-panel-count">${fmtNum(total)}</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <p class="wh-log-hint">${t('integHistorySub')}</p>
+      </header>
+      ${deliveries.length ? `<div class="table-wrap" tabindex="0"><table class="asset-table tg-table tg-delivery-table">
+        <thead><tr>
+          <th>${t('integDeliveryEvent')}</th><th>${t('status')}</th><th>${t('integDeliveryAttempts')}</th>
+          <th>${t('integDeliveryResponse')}</th><th>${t('integDeliveryError')}</th><th>${t('integDeliveryCreated')}</th><th>${t('lrActions')}</th>
+        </tr></thead>
+        <tbody>${deliveries.map(integrationDeliveryRow).join('')}</tbody>
+      </table></div>` : `<p class="wh-pad muted">${t('whNoDeliveries')}</p>`}
+    </section>`;
+}
+
+
 function paintIntegrationChannel() {
   const view = $('#view');
   const meta = integrationMeta();
   if (!view || !window.location.hash.startsWith(`#settings/integrations/${meta.channel === 'http-webhook' ? 'webhooks' : meta.channel}`)) return;
+  if (meta.email && window.location.hash.endsWith('/email/servers/new')) {
+    view.innerHTML = integrationSmtpCreatePage(meta);
+    wireSmtpCreatePage(meta, view);
+    return;
+  }
+  if (meta.email) {
+    const editMatch = window.location.hash.match(/^#settings\/integrations\/email\/(\d+)\/edit$/);
+    const creating = window.location.hash.endsWith('/email/new');
+    if (creating || editMatch) {
+      const editing = editMatch
+        ? (integrationState.items || []).find((row) => Number(row.id) === Number(editMatch[1])) || null
+        : null;
+      if (editing || creating) {
+        view.innerHTML = integrationEmailCreatePage(meta, editing);
+        wireEmailCreatePage(meta, view, editing);
+        return;
+      }
+    }
+  }
+  if (meta.email) {
+    view.innerHTML = integrationEmailPage(meta);
+    $$('[data-integ-action]', view).forEach((button) => button.addEventListener('click', onIntegrationAction));
+    $('#smtp-add', view)?.addEventListener('click', () => { window.location.hash = '#settings/integrations/email/servers/new'; });
+    return;
+  }
+  if (meta.channel === 'http-webhook' && window.location.hash.endsWith('/webhooks/new')) {
+    view.innerHTML = integrationWebhookCreatePage(meta);
+    wireWebhookCreatePage(meta, view);
+    return;
+  }
+  // menu and an unset view both land on the register now.
+  if (meta.telegram && integrationState.view === 'new') {
+    view.innerHTML = integrationTelegramCreatePage(meta);
+    wireTelegramCreatePage(meta, view);
+    return;
+  }
+  if (meta.telegram && integrationState.view === 'edit') {
+    const editId = Number((window.location.hash.match(/\/subscriptions\/(\d+)\/edit/) || [])[1] || 0);
+    const editing = (integrationState.items || []).find((row) => Number(row.id) === editId) || null;
+    if (editing) {
+      view.innerHTML = integrationTelegramCreatePage(meta, editing);
+      wireTelegramCreatePage(meta, view, editing);
+    } else {
+      view.innerHTML = `<div class="wh-toolbar"><a class="btn btn-ghost btn-sm" href="#settings/integrations/telegram">${I.back} ${t('back')}</a></div><p class="wh-pad muted">${esc(t('tgSubscriptionNotFound'))}</p>`;
+    }
+    return;
+  }
+  const telegramLanding = !['audit', 'settings', 'templates', 'new', 'edit'].includes(integrationState.view)
+    && !window.location.hash.endsWith('/subscriptions/new');
+  if (meta.telegram && telegramLanding) {
+    view.innerHTML = integrationTelegramPage(meta);
+    $$('[data-integ-action]', view).forEach((button) => button.addEventListener('click', onIntegrationAction));
+    const search = $('[data-tg-subscription-search]', view);
+    const applyFilter = () => {
+      const query = (search?.value || '').trim().toLowerCase();
+      let shown = 0;
+      $$('.wh-card[data-kind="telegram"]', view).forEach((card) => {
+        const match = !query || (card.dataset.search || '').includes(query);
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      const empty = $('[data-tg-filter-empty]', view);
+      if (empty) empty.hidden = shown !== 0;
+    };
+    search?.addEventListener('input', applyFilter);
+    return;
+  }
+  if (meta.channel === 'http-webhook' && !meta.email) {
+    view.innerHTML = integrationWebhookPage(meta);
+    $$('[data-integ-action]', view).forEach((button) => button.addEventListener('click', onIntegrationAction));
+    return;
+  }
   const stats = integrationState.stats || {};
   const filtered = integrationState.filter
     ? integrationState.deliveries.filter((row) => row.subscriptionId === integrationState.filter)
@@ -12765,7 +17970,8 @@ function paintIntegrationChannel() {
   const serviceStatus = meta.service;
   const telegramPage = meta.telegram;
   const telegramViews = ['menu', 'audit', 'settings', 'templates', 'subscriptions'];
-  const telegramView = telegramViews.includes(integrationState.view) ? integrationState.view : 'menu';
+  // `menu` no longer exists as a screen: the register and the numbers are one page.
+  const telegramView = telegramViews.includes(integrationState.view) && integrationState.view !== 'menu' ? integrationState.view : 'subscriptions';
   const deliveryRate = stats.total ? Math.round((Number(stats.delivered || 0) / Number(stats.total)) * 100) : 0;
   const pageClass = telegramPage ? 'tg-page' : '';
   if (telegramPage && telegramView === 'subscriptions') {
@@ -12875,7 +18081,20 @@ async function onIntegrationAction(event) {
   const id = Number(button.dataset.id);
   const meta = integrationMeta();
   const item = integrationState.items.find((entry) => entry.id === id);
-  if (action === 'refresh') {
+  if (action === 'template-samples') {
+    const target = (integrationState.items || []).find((row) => row.active);
+    if (!target) { toast(t('tgSamplesNeedActive'), true); return; }
+    button.disabled = true;
+    try {
+      const result = await api(`${meta.base}/${target.id}/template-samples`, { method: 'POST' });
+      toast(t('tgSamplesQueued', { n: fmtNum(result.queued ?? 0) }));
+    } catch (error) {
+      toast(`${t('fail')} ${error.message}`, true);
+    } finally {
+      button.disabled = false;
+    }
+    return;
+  }  if (action === 'refresh') {
     button.disabled = true;
     await loadIntegrationChannel(false);
     return;
@@ -12891,15 +18110,17 @@ async function onIntegrationAction(event) {
     return;
   }
   if (action === 'add') {
-    if (meta.email) {
-      toast(t('integSmtpConsoleOnly'), true);
-      return;
-    }
     if (meta.telegram) {
       window.location.hash = '#settings/integrations/telegram/subscriptions/new';
       return;
     }
-    openIntegrationEditor(null);
+    if (meta.email) {
+      window.location.hash = '#settings/integrations/email/new';
+      return;
+    }
+    // A webhook is created on its own page: the form needs room for the event
+    // catalogue and a step rail that shows what is still missing.
+    window.location.hash = '#settings/integrations/webhooks/new';
     return;
   }
   if (action === 'add-bot') {
@@ -12909,14 +18130,15 @@ async function onIntegrationAction(event) {
   if (action === 'create-bot') {
     const name = ($('#integ-bot-name')?.value || '').trim();
     const botToken = ($('#integ-bot-token')?.value || '').trim();
-    if (!name) { toast(t('integBotNameRequired'), true); return; }
+    // The token is the only thing that has to be typed: Telegram answers with the
+    // bot's own name, handle and picture, so an empty label is not an error.
     if (!botToken) { toast(t('integBotTokenRequired'), true); return; }
     button.disabled = true;
     try {
       await api(meta.botsUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, botToken }),
+        body: JSON.stringify({ name: name || undefined, botToken }),
       });
       toast(t('integBotCreated'));
       await loadIntegrationChannel(false);
@@ -12926,13 +18148,18 @@ async function onIntegrationAction(event) {
     }
     return;
   }
-  if (action === 'create-server' || action === 'delete-server') {
-    toast(t('integSmtpConsoleOnly'), true);
+  if (action === 'create-server') {
+    window.location.hash = '#settings/integrations/email/servers/new';
     return;
   }
+  if (action === 'delete-server' && !window.confirm(t('smtpDeleteConfirm'))) return;
   if (action === 'edit' && item) {
     if (meta.email) {
-      toast(t('integSmtpConsoleOnly'), true);
+      window.location.hash = `#settings/integrations/email/${item.id}/edit`;
+      return;
+    }
+    if (meta.telegram) {
+      window.location.hash = `#settings/integrations/telegram/subscriptions/${item.id}/edit`;
       return;
     }
     openIntegrationEditor(item);
@@ -12940,17 +18167,9 @@ async function onIntegrationAction(event) {
   }
   if (action === 'rotate' && !window.confirm(t('integRotateConfirm'))) return;
   if (action === 'delete') {
-    if (meta.email) {
-      toast(t('integSmtpConsoleOnly'), true);
-      return;
-    }
-    if (!window.confirm(t(meta.telegram ? 'integDeleteTelegram' : 'integDeleteWebhook'))) return;
+    if (!window.confirm(t(meta.email ? 'integDeleteEmail' : meta.telegram ? 'integDeleteTelegram' : 'integDeleteWebhook'))) return;
   }
   if (action === 'delete-bot' && !window.confirm(t('delete') + '?')) return;
-  if (meta.email && (action === 'toggle')) {
-    toast(t('integSmtpConsoleOnly'), true);
-    return;
-  }
 
   button.disabled = true;
   try {
@@ -13043,6 +18262,50 @@ function openIntegrationModal(title, bodyHtml, onSave, saveLabel) {
     });
   }
   return { overlay, close };
+}
+
+function collectAccountSuspensionReason() {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    const body = `<label class="field"><span>${esc(t('userSuspendReasonLabel'))}</span><textarea id="user-suspend-reason" minlength="3" maxlength="500" rows="4" required aria-describedby="user-suspend-reason-hint"></textarea><small class="hint" id="user-suspend-reason-hint">${esc(t('userSuspendReasonHint'))}</small></label>`;
+    const { overlay } = openIntegrationModal(
+      t('userSuspendReasonTitle'),
+      body,
+      async (root, closeModal) => {
+        const field = $('#user-suspend-reason', root);
+        const reason = field.value.trim();
+        if (reason.length < 3) {
+          field.setCustomValidity(t('userSuspendReasonHint'));
+          field.reportValidity();
+          return;
+        }
+        finish(reason);
+        closeModal();
+      },
+      t('userSuspendReasonConfirm'),
+    );
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay || event.target.closest('[data-close]')) finish(null);
+    });
+    const onEscape = (event) => {
+      if (event.key === 'Escape') finish(null);
+    };
+    document.addEventListener('keydown', onEscape, true);
+    $('#user-suspend-reason', overlay).addEventListener('input', (event) => event.target.setCustomValidity(''));
+    const observer = new MutationObserver(() => {
+      if (!overlay.isConnected) {
+        document.removeEventListener('keydown', onEscape, true);
+        finish(null);
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { childList: true });
+  });
 }
 
 function openIntegrationSecret(secret) {
@@ -13289,9 +18552,12 @@ async function renderTelegramSubscriptionPage() {
   view.innerHTML = `<div class="tg-subscription-page"><p class="muted">${t('loading')}</p></div>`;
   await loadIntegrationChannel(false);
   const bots = integrationState.bots.filter((bot) => bot.active && bot.verifiedAt);
-  const botOptions = bots.map((bot) => `<label class="tg-wizard-bot-option"><input type="radio" name="tg-new-bot" value="${bot.id}"><span><strong>${esc(bot.name)}</strong><small>${esc(bot.username || '')}</small></span></label>`).join('');
+  const botOptions = bots.map((bot) => `<label class="tg-wizard-bot-option"><input type="radio" name="tg-new-bot" value="${bot.id}"><span class="integ-avatar">${bot.photo ? `<img src="${esc(bot.photo)}" alt="" />` : esc((bot.firstName || bot.name || '?').slice(0, 1).toUpperCase())}</span><span><strong>${esc(bot.name)}</strong><small>${esc(bot.username || '')}</small></span></label>`).join('');
   view.innerHTML = `<div class="tg-subscription-page">
-    <header class="tg-new-page-head"><div><a class="tg-new-back" href="#settings/integrations/telegram/subscriptions">${I.back} ${t('back')}</a><div class="tg-new-title"><span>${I.telegram}</span><div><h1>${t('tgNewSubscriptionTitle')}</h1><p>${t('tgNewSubscriptionIntro')}</p></div></div></div><a class="btn btn-ghost" href="#settings/integrations/telegram/menu">${t('tgMenuBack')}</a></header>
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/integrations/telegram">${I.back} ${t('back')}</a>
+    </div>
+    <div class="tg-new-intro"><span class="tg-new-intro-icon" aria-hidden="true">${I.telegram}</span><div><h1>${t('tgNewSubscriptionTitle')}</h1><p>${t('tgNewSubscriptionIntro')}</p></div></div>
     ${integrationState.error ? `<div class="inline-error" role="alert">${esc(integrationState.error)}</div>` : ''}
     <div class="tg-new-progress" role="status" aria-live="polite"><strong data-tg-page-step-label>${t('tgWizardStep')} 1 / 3 · ${t('tgWizardBotStep')}</strong><div class="tg-new-progress-track"><i data-tg-page-progress></i></div><ol>${[t('tgWizardBotStep'), t('tgWizardChatsStep'), t('tgWizardEventsStep')].map((step, index) => `<li data-tg-page-dot="${index}"${index === 0 ? ' aria-current="step"' : ''}>${step}</li>`).join('')}</ol></div>
     <div class="tg-subscription-layout"><main class="tg-subscription-form">
@@ -13383,7 +18649,7 @@ async function renderTelegramSubscriptionPage() {
       const events = $('[data-tg-all-events]', view).checked ? [] : $$('[data-integ-event]:checked', view).map((input) => input.value);
       await api(integrationMeta().base, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, botId, chatIds, events, assetIds, assetScope }) });
       toast(t('integCreated'));
-      window.location.hash = '#settings/integrations/telegram/subscriptions';
+      window.location.hash = '#settings/integrations/telegram';
     } catch (error) {
       toast(`${t('fail')} ${error.message}`, true);
       button.disabled = false;
@@ -13533,33 +18799,89 @@ function settingsSectionMarkup(key) {
     return `
       <section class="account-sheet">
         <header class="account-hero">
-          <span class="account-mark" aria-hidden="true">${esc(mark)}</span>
-          <div>
+          <details class="account-avatar" id="account-avatar">
+            <summary class="account-mark" aria-label="${esc(t('photoMenu'))}">${user.imageDataUrl
+              ? `<img src="${esc(user.imageDataUrl)}" alt="" />`
+              : esc(mark)}</summary>
+            <div class="account-avatar-menu">
+              <button type="button" class="account-avatar-item" data-photo-action="pick">
+                <i class="fa-solid fa-camera" aria-hidden="true"></i>${esc(t(user.imageDataUrl ? 'photoChange' : 'photoAdd'))}
+              </button>
+              ${user.imageDataUrl ? `<button type="button" class="account-avatar-item is-danger" data-photo-action="clear">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i>${esc(t('photoRemove'))}
+              </button>` : ''}
+            </div>
+          </details>
+          <div class="account-hero-copy">
             <p class="account-kicker">${esc(t('setIdentity'))}</p>
             <h3>${esc(displayName)}</h3>
             <p class="account-meta"><span class="mono" dir="ltr">@${esc(user.username || '')}</span> · ${esc(roleLabel(user.role))}</p>
+            <p class="account-photo-hint">
+              <input type="file" id="account-photo-input" accept="image/png,image/jpeg,image/webp" hidden />
+              ${esc(t('photoClickHint'))}
+            </p>
+            <p class="account-photo-error" id="account-photo-error" role="alert" hidden></p>
           </div>
         </header>
-        <dl class="account-facts">
-          <div><dt>${esc(t('userName'))}</dt><dd dir="auto">${esc(displayName)}</dd></div>
-          <div><dt>${esc(t('loginUser'))}</dt><dd class="mono" dir="ltr">@${esc(user.username || '')}</dd></div>
-          <div><dt>${esc(t('userRole'))}</dt><dd>${esc(roleLabel(user.role))}</dd></div>
-        </dl>
+
+        <section class="account-profile" id="account-profile">
+          <div class="account-profile-head">
+            <h4>${esc(t('profileTitle'))}</h4>
+            <p>${esc(t('profileSub'))}</p>
+          </div>
+          <div class="account-rows">
+            ${[
+              { field: 'displayName', icon: 'fa-user', label: t('profileName'), value: displayName, type: 'text', max: 100, required: true, autocomplete: 'name' },
+              { field: 'phone', icon: 'fa-phone', label: t('profilePhone'), value: user.phone || '', type: 'tel', max: 32, dir: 'ltr', autocomplete: 'tel' },
+              { field: 'email', icon: 'fa-envelope', label: t('profileEmail'), value: user.email || '', type: 'email', max: 254, dir: 'ltr', autocomplete: 'email' },
+              { field: 'jobTitle', icon: 'fa-id-badge', label: t('profileJob'), value: user.jobTitle || '', type: 'text', max: 120, autocomplete: 'organization-title' },
+              { field: 'department', icon: 'fa-sitemap', label: t('profileDepartment'), value: user.department || '', type: 'text', max: 120, autocomplete: 'organization' },
+            ].map((row) => `
+              <div class="account-row" data-field="${row.field}">
+                <span class="account-row-icon" aria-hidden="true"><i class="fa-solid ${row.icon}"></i></span>
+                <span class="account-row-label">${esc(row.label)}${row.required ? ' *' : ''}</span>
+                <span class="account-row-value" data-value${row.dir ? ` dir="${row.dir}"` : ''}>${row.value ? esc(row.value) : `<span class="account-row-empty">${esc(t('profileEmpty'))}</span>`}</span>
+                <input class="account-row-input" data-input hidden type="${row.type}" maxlength="${row.max}"
+                  ${row.dir ? `dir="${row.dir}"` : ''} ${row.required ? 'required' : ''} autocomplete="${row.autocomplete}"
+                  aria-label="${esc(row.label)}" value="${esc(row.value)}" />
+                <span class="account-row-actions">
+                  <button class="account-row-btn" type="button" data-row-act="edit" aria-label="${esc(t('profileEdit'))}" title="${esc(t('profileEdit'))}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                  <button class="account-row-btn is-save" type="button" data-row-act="save" aria-label="${esc(t('save'))}" title="${esc(t('save'))}" hidden><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+                  <button class="account-row-btn" type="button" data-row-act="cancel" aria-label="${esc(t('cancel'))}" title="${esc(t('cancel'))}" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </span>
+              </div>`).join('')}
+            <div class="account-row is-locked">
+              <span class="account-row-icon" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
+              <span class="account-row-label">${esc(t('profileRole'))}</span>
+              <span class="account-row-value">${esc(roleLabel(user.role))}</span>
+              <span class="account-row-actions"><span class="account-row-lock" title="${esc(t('profileReadonlyHint'))}"><i class="fa-solid fa-lock" aria-hidden="true"></i></span></span>
+            </div>
+            <div class="account-row is-locked">
+              <span class="account-row-icon" aria-hidden="true"><i class="fa-solid fa-at"></i></span>
+              <span class="account-row-label">${esc(t('profileUsername'))}</span>
+              <span class="account-row-value" dir="ltr">${esc(user.username || '')}</span>
+              <span class="account-row-actions"><span class="account-row-lock" title="${esc(t('profileReadonlyHint'))}"><i class="fa-solid fa-lock" aria-hidden="true"></i></span></span>
+            </div>
+          </div>
+          <p class="account-profile-status" id="profile-status" role="status" aria-live="polite"></p>
+        </section>
+
+
         <section class="account-block" aria-labelledby="account-depts">
           <h4 id="account-depts">${esc(t('setDepartments'))}</h4>
           <p>${esc(t('setDepartmentsSub'))}</p>
-          ${memberships.length ? `<ul class="account-depts">${memberships.map((row) => {
-            const letter = String(row.workspaceName || '?').trim().slice(0, 1).toUpperCase();
-            const meta = `${roleLabel(row.role)}${row.expiresAt ? ` · ${t('workspaceUntil', { date: fmtDate(row.expiresAt) })}` : ''}`;
-            return `<li>
-              <span class="account-dept-mark" aria-hidden="true">${esc(letter)}</span>
-              <span>
-                <strong dir="auto">${esc(row.workspaceName)}</strong>
-                <small>${esc(meta)}</small>
-              </span>
-            </li>`;
-          }).join('')}</ul>` : `<p class="account-empty">${esc(t('setNoDepartments'))}</p>`}
+          <div id="account-workspaces"><p class="account-empty">…</p></div>
         </section>
+        <div class="account-tool">
+          <div>
+            <h4>${esc(t('appearance'))}</h4>
+            <p>${esc(t('appearanceDesc'))}</p>
+          </div>
+          <div class="account-theme" role="group" aria-label="${esc(t('appearance'))}">
+            <button type="button" class="account-theme-btn" data-theme-set="ink" aria-pressed="${document.documentElement.getAttribute('data-theme') === 'ink' ? 'true' : 'false'}">${esc(t('uiThemeInk'))}</button>
+            <button type="button" class="account-theme-btn" data-theme-set="rail" aria-pressed="${document.documentElement.getAttribute('data-theme') === 'rail' ? 'true' : 'false'}">${esc(t('uiThemeRail'))}</button>
+          </div>
+        </div>
         <div class="account-tool">
           <div>
             <h4>${esc(t('settingsLang'))}</h4>
@@ -13615,12 +18937,7 @@ async function renderSettings() {
   }
 
   $('#view').innerHTML = `
-    <div class="page-head">
-      <div>
-        <h2 class="page-title">${I.sliders} ${t('settingsTitle')}</h2>
-        <p class="page-sub">${t('settingsSub')}</p>
-      </div>
-    </div>
+    <h2 class="sr-only">${t('settingsTitle')}</h2>
     <div class="settings-layout">
       <nav class="settings-nav" aria-label="${esc(t('settingsNav'))}">
         ${available.map((section) => `
@@ -13631,17 +18948,25 @@ async function renderSettings() {
       </nav>
       <div class="settings-body" id="settings-body">
         ${settingsSectionMarkup(active.key)}
-        <p class="settings-foot mono">CVEM v0.1.0 · VA/PT</p>
       </div>
     </div>`;
 
   $$('[data-lang]').forEach((button) => button.addEventListener('click', () => setLang(button.dataset.lang)));
   $('#set-signout')?.addEventListener('click', doLogout);
 
+  if (active.key === 'account') {
+    renderAccountWorkspacesPanel();
+    wireAccountPhoto();
+    wireAccountProfile();
+  }
   if (active.key === 'security') renderSecurityPanel();
   if (active.key === 'notifications') renderDepartmentTemplatesPanel();
   if (active.key === 'integrations') renderIntegrationsHub($('#integrations-mount'));
-  if (active.key === 'people') renderUsersPanel();
+  if (active.key === 'people') {
+    const personMatch = window.location.hash.match(/^#settings\/people\/(\d+)\/edit$/);
+    if (personMatch) return renderPersonEditPage(Number(personMatch[1]));
+    renderUsersPanel();
+  }
   if (active.key === 'department') renderDepartmentIdentityPanel();
   if (active.key === 'platform') {
     renderWorkspacesPanel();
@@ -13653,6 +18978,358 @@ async function renderSettings() {
       const element = $('#settings-ai-status');
       if (element) element.textContent = t('uiUnavailable');
     }
+  }
+}
+
+/**
+ * Departments moved here from the account menu: switching department, creating
+ * one and joining one are configuration, not quick actions buried in a menu.
+ * The account menu keeps identity, Settings and sign out.
+ */
+/** The avatar cap the server enforces, as a data-URL length. */
+const ACCOUNT_PHOTO_MAX = 45_000;
+
+/**
+ * Downscales a chosen image to a small square data URL.
+ *
+ * The server rejects anything above 45 KB, so the browser has to do the sizing:
+ * 256px on the long edge and a falling JPEG quality until the encoded string fits.
+ */
+function accountPhotoDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error(t('photoUnreadable')));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error(t('photoUnreadable')));
+      image.onload = () => {
+        const side = Math.min(256, Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round((image.width / Math.max(image.width, image.height)) * side);
+        canvas.height = Math.round((image.height / Math.max(image.width, image.height)) * side);
+        const context = canvas.getContext('2d');
+        if (!context) { reject(new Error(t('photoUnreadable'))); return; }
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        for (const quality of [0.86, 0.78, 0.7, 0.6, 0.5, 0.4]) {
+          const url = canvas.toDataURL('image/jpeg', quality);
+          if (url.length <= ACCOUNT_PHOTO_MAX) { resolve(url); return; }
+        }
+        reject(new Error(t('photoTooLarge')));
+      };
+      image.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Inline profile editing: each row switches between a value and its input with the
+ * pen, check and cross buttons. Only the field being saved is sent, and the role and
+ * username rows carry no edit control at all.
+ */
+/** Native validation for one row input, without a surrounding form. */
+function reportField(input) {
+  if (typeof input.checkValidity === 'function' && !input.checkValidity()) {
+    input.reportValidity();
+    return false;
+  }
+  return true;
+}
+function wireAccountProfile() {
+  const panel = $('#account-profile');
+  if (!panel) return;
+  const status = $('#profile-status');
+  const say = (message) => { if (status) status.textContent = message || ''; };
+
+  const setMode = (row, editing) => {
+    const value = row.querySelector('[data-value]');
+    const input = row.querySelector('[data-input]');
+    const actions = row.querySelectorAll('[data-row-act]');
+    if (!value || !input) return;
+    value.hidden = editing;
+    input.hidden = !editing;
+    actions.forEach((button) => {
+      const act = button.dataset.rowAct;
+      button.hidden = editing ? act === 'edit' : act !== 'edit';
+    });
+    if (editing) {
+      input.value = input.dataset.saved ?? value.textContent.trim();
+      input.focus();
+      input.select?.();
+    }
+  };
+
+  panel.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-row-act]');
+    if (!button) return;
+    const row = button.closest('.account-row');
+    if (!row) return;
+    const act = button.dataset.rowAct;
+
+    if (act === 'edit') { say(''); setMode(row, true); return; }
+    if (act === 'cancel') { say(''); setMode(row, false); return; }
+    if (act !== 'save') return;
+
+    const input = row.querySelector('[data-input]');
+    const value = row.querySelector('[data-value]');
+    if (!input || !reportField(input)) return;
+    const field = row.dataset.field;
+    const text = input.value.trim();
+    say(t('profileSaving'));
+    button.disabled = true;
+    try {
+      await api('/api/auth/me/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [field]: text }),
+      });
+      const current = authUser() || {};
+      try { localStorage.setItem('cvem-user', JSON.stringify({ ...current, [field]: text })); } catch { /* ignore */ }
+      if (value) {
+        value.innerHTML = text
+          ? esc(text)
+          : `<span class="account-row-empty">${esc(t('profileEmpty'))}</span>`;
+      }
+      input.dataset.saved = text;
+      setMode(row, false);
+      if (field === 'displayName') {
+        const heroName = panel.closest('.account-sheet')?.querySelector('.account-hero h3');
+        if (heroName) heroName.textContent = text;
+      }
+      paintUserChip();
+      toast(t('profileSaved'));
+      say('');
+    } catch (failure) {
+      say(failure.message || t('profileFailed'));
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  panel.addEventListener('keydown', (event) => {
+    const input = event.target.closest('[data-input]');
+    if (!input) return;
+    const row = input.closest('.account-row');
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      row?.querySelector('[data-row-act="save"]')?.click();
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMode(row, false);
+    }
+  });
+}
+
+/** Upload, replace or remove the account's own photo from the avatar menu. */
+function wireAccountPhoto() {
+  const input = $('#account-photo-input');
+  const avatar = $('#account-avatar');
+  const error = $('#account-photo-error');
+  if (!input || !avatar) return;
+
+  const showError = (message) => {
+    if (!error) return;
+    error.hidden = !message;
+    error.textContent = message || '';
+  };
+  const storeUser = (imageDataUrl) => {
+    const current = authUser();
+    if (!current) return;
+    try { localStorage.setItem('cvem-user', JSON.stringify({ ...current, imageDataUrl })); } catch { /* ignore */ }
+  };
+
+  // The mark itself is the control: the menu opens from the picture and closes as
+  // soon as an item is used, so the action never drifts away from the avatar.
+  const closeMenu = () => avatar.removeAttribute('open');
+  avatar.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-photo-action]');
+    if (!item) return;
+    closeMenu();
+    if (item.dataset.photoAction === 'pick') input.click();
+    else if (item.dataset.photoAction === 'clear') clearPhoto();
+  });
+  document.addEventListener('click', (event) => {
+    if (avatar.open && !avatar.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && avatar.open) {
+      closeMenu();
+      avatar.querySelector('summary')?.focus();
+    }
+  });
+
+  input.addEventListener('change', async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    showError('');
+    try {
+      const dataUrl = await accountPhotoDataUrl(file);
+      await api('/api/auth/me/photo', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageDataUrl: dataUrl }),
+      });
+      storeUser(dataUrl);
+      // The header chip reads the cached user, so it repaints with the new picture
+      // instead of waiting for the next navigation.
+      paintUserChip();
+      toast(t('photoSaved'));
+      renderSettings();
+    } catch (failure) {
+      showError(failure.message || t('photoFailed'));
+    } finally {
+      input.value = '';
+    }
+  });
+
+  const clearPhoto = async () => {
+    showError('');
+    try {
+      await api('/api/auth/me/photo', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageDataUrl: null }),
+      });
+      storeUser(null);
+      paintUserChip();
+      toast(t('photoRemoved'));
+      renderSettings();
+    } catch (failure) {
+      showError(failure.message || t('photoFailed'));
+    }
+  };
+}
+async function renderAccountWorkspacesPanel() {
+  const mount = $('#account-workspaces');
+  if (!mount) return;
+  const active = activeWorkspaceId();
+  const admin = isAdmin();
+  const memberships = Array.isArray(authUser()?.memberships) ? authUser().memberships : [];
+  let rows = [];
+
+  if (admin) {
+    const items = await loadWorkspaces();
+    // The view may have been replaced while the list was loading.
+    if (!$('#account-workspaces')) return;
+    rows = [
+      `<button type="button" class="ws-row" data-ws="" aria-pressed="${active ? 'false' : 'true'}">
+         <span class="ws-mark" aria-hidden="true">∗</span>
+         <span class="ws-copy"><strong>${esc(t('workspacesAll'))}</strong><small>${esc(t('workspacesAllSub'))}</small></span>
+       </button>`,
+      ...items.map((item) => `<button type="button" class="ws-row" data-ws="${item.id}" aria-pressed="${Number(active) === Number(item.id) ? 'true' : 'false'}">
+         <span class="ws-mark" aria-hidden="true">${esc(String(item.name || '?').trim().slice(0, 1).toUpperCase())}</span>
+         <span class="ws-copy"><strong dir="auto">${esc(item.name)}</strong><small>${fmtNum(item.assetCount ?? 0)} ${esc(t('workspaceAssetsShort'))}</small></span>
+       </button>`),
+    ];
+  } else {
+    rows = memberships.map((row) => {
+      const meta = `${roleLabel(row.role)}${row.expiresAt ? ` · ${t('workspaceUntil', { date: fmtDate(row.expiresAt) })}` : ''}`;
+      return `<button type="button" class="ws-row" data-ws="${row.workspaceId}" aria-pressed="${Number(active) === Number(row.workspaceId) ? 'true' : 'false'}">
+        <span class="ws-mark" aria-hidden="true">${esc(String(row.workspaceName || '?').trim().slice(0, 1).toUpperCase())}</span>
+        <span class="ws-copy"><strong dir="auto">${esc(row.workspaceName)}</strong><small>${esc(meta)}</small></span>
+      </button>`;
+    });
+  }
+
+  const tools = admin ? '' : `
+    <div class="ws-tools">
+      <div class="ws-tool">
+        <p class="ws-tool-title">${esc(t('wsCreate'))}</p>
+        <label for="ws-create-name">${esc(t('wsCreateName'))}</label>
+        <div class="ws-inline">
+          <input id="ws-create-name" maxlength="120" minlength="2" autocomplete="off" />
+          <button type="button" class="btn btn-sm" id="ws-create-submit">${esc(t('wsCreateGo'))}</button>
+        </div>
+      </div>
+      <div class="ws-tool">
+        <p class="ws-tool-title">${esc(t('joinWorkspace'))}</p>
+        <label for="join-slug">${esc(t('joinSlug'))}</label>
+        <input id="join-slug" maxlength="64" autocomplete="off" />
+        <label for="join-code">${esc(t('joinCode'))}</label>
+        <input id="join-code" maxlength="64" autocomplete="off" />
+        <p class="ws-error" id="join-error" hidden></p>
+        <button type="button" class="btn btn-sm" id="join-submit">${esc(t('joinSubmit'))}</button>
+      </div>
+    </div>`;
+
+  mount.innerHTML = `
+    ${rows.length
+      ? `<div class="ws-list" role="group" aria-label="${esc(t('setDepartments'))}">${rows.join('')}</div>`
+      : `<p class="account-empty">${esc(t('setNoDepartments'))}</p>`}
+    ${tools}`;
+
+  mount.querySelectorAll('[data-ws]').forEach((button) => {
+    button.addEventListener('click', () => { void activateWorkspace(button.dataset.ws); });
+  });
+
+  $('#ws-create-submit')?.addEventListener('click', async () => {
+    const input = $('#ws-create-name');
+    const name = (input?.value || '').trim();
+    if (name.length < 2) { input?.focus(); return; }
+    const button = $('#ws-create-submit');
+    if (button) button.disabled = true;
+    try {
+      const created = await api('/api/me/workspaces', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      });
+      try { localStorage.setItem('cvem-workspace', String(created.id)); } catch { /* ignore */ }
+      await refreshSession();
+      void paintAccountMenu();
+      void updateSyncChip();
+      toast(t('wsCreated'));
+      navigate();
+    } catch (failure) {
+      toast(failure.message || t('uiUnavailable'), true);
+      if (button) button.disabled = false;
+    }
+  });
+
+  const join = $('#join-submit');
+  if (join) {
+    const slugInput = $('#join-slug');
+    const codeInput = $('#join-code');
+    const error = $('#join-error');
+    if (joinDraft.slug) slugInput.value = joinDraft.slug;
+    if (joinDraft.code) codeInput.value = joinDraft.code;
+    slugInput?.addEventListener('input', () => { joinDraft.slug = slugInput.value; });
+    codeInput?.addEventListener('input', () => { joinDraft.code = codeInput.value; });
+
+    join.addEventListener('click', async () => {
+      const slug = slugInput.value.trim();
+      const code = codeInput.value.trim();
+      error.hidden = true;
+      if (!slug || !code) {
+        error.hidden = false;
+        error.textContent = t('joinRequired');
+        return;
+      }
+      join.disabled = true;
+      try {
+        const result = await api('/api/workspaces/join', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug, code }),
+        });
+        try { localStorage.setItem('cvem-workspace', String(result.workspaceId)); } catch { /* ignore */ }
+        workspaceState.loaded = false;
+        joinDraft.slug = '';
+        joinDraft.code = '';
+        joinDraft.error = '';
+        await refreshSession();
+        toast(t('joinSuccess', { name: result.workspaceName }));
+        void paintAccountMenu();
+        void paintSidebarBrand();
+        void updateSyncChip();
+        navigate();
+      } catch (failure) {
+        error.hidden = false;
+        error.textContent = failure.message;
+        join.disabled = false;
+      }
+    });
   }
 }
 
@@ -13700,11 +19377,17 @@ async function renderDepartmentIdentityPanel() {
     <div class="workspace-admin-row">
       <span class="dept-logo-preview">${row.logoDataUrl ? `<img src="${esc(row.logoDataUrl)}" alt="" />` : `<span aria-hidden="true">${esc(letter)}</span>`}</span>
       <strong dir="auto">${esc(row.name)}</strong>
-      <span class="muted small mono" dir="ltr">${esc(row.schemaName || '')}</span>
       <div class="lr-actions">
         <button class="btn btn-ghost btn-sm" id="dept-logo-change" type="button">${I.edit} ${t('deptLogoChange')}</button>
         ${row.logoDataUrl ? `<button class="btn btn-danger btn-sm" id="dept-logo-remove" type="button">${t('deptLogoRemove')}</button>` : ''}
       </div>
+    <dl class="dept-facts">
+      <div><dt>${esc(t('setDeptName'))}</dt><dd dir="auto">${esc(row.name)}</dd></div>
+      <div><dt>${esc(t('setDeptOwner'))}</dt><dd dir="auto">${esc(row.ownerName || row.owner || row.ownerEmail || '—')}</dd></div>
+      <div><dt>${esc(t('setPackage'))}</dt><dd dir="auto">${esc(row.packageName || row.package || row.plan || '—')}</dd></div>
+      <div><dt>${esc(t('setDeptStart'))}</dt><dd>${row.startsAt ? esc(fmtDate(row.startsAt)) : '—'}</dd></div>
+      <div><dt>${esc(t('setDeptEnd'))}</dt><dd>${row.endsAt || row.dueAt || row.expiresAt ? esc(fmtDate(row.endsAt || row.dueAt || row.expiresAt)) : '—'}</dd></div>
+    </dl>
     </div>
     <input type="file" id="dept-logo-file" accept="image/png,image/jpeg,image/webp" hidden />
   </div>`;
@@ -13786,6 +19469,7 @@ async function renderSecurityPanel() {
           </div>
           <span class="mfa-state ${status.enabled ? 'is-enabled' : ''}">${esc(stateLabel)}</span>
         </header>
+        <dl class="account-facts security-facts"><div><dt>${esc(t('setPasswordLastChanged'))}</dt><dd>${status.passwordChangedAt ? esc(fmtDateTime(status.passwordChangedAt)) : '—'}</dd></div></dl>
         <section class="account-block">
           <form class="mfa-inline-form security-form" id="password-form" autocomplete="off">
             <label class="lr-field"><span>${esc(t('setPasswordCurrent'))}</span>
@@ -13817,6 +19501,16 @@ async function renderSecurityPanel() {
               ? (status.required ? '' : `<button class="btn btn-danger btn-sm" id="mfa-disable-open" type="button">${esc(t('settingsMfaDisable'))}</button>`)
               : `<button class="btn btn-sm" id="mfa-setup-open" type="button">${esc(t('settingsMfaEnable'))}</button>`}
           </div>
+        </section>
+        <section class="account-block" aria-labelledby="passkey-security-title">
+          <h4 id="passkey-security-title">${esc(t('setPasskeyTitle'))}</h4>
+          <p>${esc(t('setPasskeyDesc'))}</p>
+          <ul class="passkey-list" id="passkey-list" aria-busy="true"><li class="passkey-empty">${esc(t('loading'))}</li></ul>
+          <p class="login-err" id="passkey-error" role="alert" hidden></p>
+          <div class="mfa-form-actions security-actions">
+            <button class="btn btn-sm" id="passkey-add" type="button">${esc(t('setPasskeyAdd'))}</button>
+          </div>
+          <div id="passkey-workflow" class="mfa-workflow passkey-workflow" aria-live="polite"></div>
         </section>
       </section>`;
     const passwordForm = $('#password-form');
@@ -13991,6 +19685,114 @@ async function renderSecurityPanel() {
         });
         $('#mfa-disable-password').focus();
       });
+    }
+
+    // Passkeys: enrollment, listing and removal. A passkey never replaces the
+    // password: the account keeps both doors and can remove a lost device here.
+    const passkeyList = $('#passkey-list');
+    const passkeyAdd = $('#passkey-add');
+    const passkeyWorkflow = $('#passkey-workflow');
+    const passkeyError = $('#passkey-error');
+    const showPasskeyError = (message) => {
+      passkeyError.hidden = false;
+      passkeyError.textContent = message;
+    };
+    const describePasskey = (row) => row.label
+      || (row.deviceType === 'multiDevice' ? t('setPasskeySynced') : t('setPasskeyDevice'));
+
+    const renderPasskeyList = async () => {
+      if (!passkeySupported()) {
+        passkeyAdd.hidden = true;
+        passkeyList.setAttribute('aria-busy', 'false');
+        passkeyList.innerHTML = `<li class="passkey-empty">${esc(t('setPasskeyUnsupported'))}</li>`;
+        return;
+      }
+      try {
+        const rows = await api('/api/auth/webauthn/credentials');
+        passkeyList.setAttribute('aria-busy', 'false');
+        if (!Array.isArray(rows) || rows.length === 0) {
+          passkeyList.innerHTML = `<li class="passkey-empty">${esc(t('setPasskeyEmpty'))}</li>`;
+          return;
+        }
+        passkeyList.innerHTML = rows.map((row) => `
+          <li class="passkey-row">
+            <span class="passkey-icon" aria-hidden="true">${I.fingerprint}</span>
+            <span class="passkey-copy">
+              <strong>${esc(describePasskey(row))}</strong>
+              <span class="passkey-meta">${esc(t('setPasskeyCreated'))} ${esc(fmtDateTime(row.createdAt))} · ${esc(row.lastUsedAt ? `${t('setPasskeyLastUsed')} ${fmtDateTime(row.lastUsedAt)}` : t('setPasskeyNever'))}</span>
+            </span>
+            <button class="btn btn-ghost btn-sm passkey-remove" type="button" data-passkey-remove="${row.id}">${esc(t('setPasskeyRemove'))}</button>
+          </li>`).join('');
+      } catch (failure) {
+        passkeyList.setAttribute('aria-busy', 'false');
+        passkeyList.innerHTML = '';
+        showPasskeyError(failure.message || t('setPasskeyFailed'));
+      }
+    };
+
+    if (passkeyList) {
+      passkeyList.addEventListener('click', async (event) => {
+        const trigger = event.target.closest('[data-passkey-remove]');
+        if (!trigger) return;
+        if (!window.confirm(t('setPasskeyRemoveConfirm'))) return;
+        trigger.disabled = true;
+        try {
+          await api(`/api/auth/webauthn/credentials/${trigger.dataset.passkeyRemove}`, { method: 'DELETE' });
+          toast(t('setPasskeyRemoved'));
+          await renderPasskeyList();
+        } catch (failure) {
+          showPasskeyError(failure.message || t('setPasskeyFailed'));
+          trigger.disabled = false;
+        }
+      });
+    }
+
+    if (passkeyAdd) {
+      passkeyAdd.addEventListener('click', () => {
+        passkeyAdd.hidden = true;
+        passkeyError.hidden = true;
+        passkeyWorkflow.innerHTML = `
+          <form class="mfa-inline-form" id="passkey-form" autocomplete="off">
+            <label class="lr-field"><span>${esc(t('setPasskeyLabel'))}</span>
+              <input id="passkey-label" maxlength="80" autocomplete="off" placeholder="${esc(t('setPasskeyLabelHint'))}" />
+            </label>
+            <label class="lr-field"><span>${esc(t('setPasskeyPassword'))}</span>
+              <input id="passkey-password" type="password" maxlength="128" autocomplete="current-password" required />
+            </label>
+            <p class="login-err" id="passkey-form-err" role="alert" hidden></p>
+            <div class="mfa-form-actions">
+              <button class="btn btn-sm" id="passkey-go" type="submit">${esc(t('setPasskeyRegister'))}</button>
+              <button class="btn btn-ghost btn-sm" id="passkey-cancel" type="button">${esc(t('setPasskeyCancel'))}</button>
+            </div>
+          </form>`;
+        $('#passkey-cancel').addEventListener('click', () => {
+          passkeyWorkflow.innerHTML = '';
+          passkeyAdd.hidden = false;
+          passkeyAdd.focus();
+        });
+        $('#passkey-form').addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const error = $('#passkey-form-err');
+          const go = $('#passkey-go');
+          error.hidden = true;
+          go.disabled = true;
+          go.innerHTML = '<span class="spinner"></span>';
+          try {
+            await passkeyRegisterCurrent($('#passkey-label').value.trim(), $('#passkey-password').value);
+            passkeyWorkflow.innerHTML = '';
+            passkeyAdd.hidden = false;
+            toast(t('setPasskeyAdded'));
+            await renderPasskeyList();
+          } catch (failure) {
+            error.hidden = false;
+            error.textContent = passkeyErrorMessage(failure, 'setPasskeyFailed');
+            go.disabled = false;
+            go.textContent = t('setPasskeyRegister');
+          }
+        });
+        $('#passkey-label').focus();
+      });
+      await renderPasskeyList();
     }
   } catch (error) {
     mount.innerHTML = `
@@ -14405,136 +20207,734 @@ function paintTemplatePanel(mount, workspaceId, data) {
     }));
   }
 }
-async function renderUsersPanel() {
-  const mount = $('#users-mount');
-  if (!mount) return;
-  mount.innerHTML = `
-    <section class="account-sheet people-sheet" aria-labelledby="people-sheet-title">
-      <header class="account-hero security-hero people-hero">
-        <span class="account-mark people-mark" aria-hidden="true">${I.user}</span>
-        <div>
-          <p class="account-kicker">${esc(t('setPeople'))}</p>
-          <h3 id="people-sheet-title">${esc(t('usersTitle'))}</h3>
-          <p class="account-meta">${esc(t('usersSub'))}</p>
-        </div>
-        <button class="btn btn-sm" id="nu-new" type="button">${I.plus} ${esc(t('usersNew'))}</button>
+/**
+ * Account edit page: identity first, then every platform membership with
+ * primary-account badges and membership actions.
+ */
+function integrationPersonEditPage(meta, user, ownedPlatformIds = []) {
+  const me = authUser() || {};
+  const actorIsAdmin = isAdmin();
+  const actorWorkspaceId = activeWorkspaceId();
+  const catalog = Array.isArray(userDirectory.catalog) ? userDirectory.catalog : [];
+  const memberships = Array.isArray(user.memberships) ? user.memberships : [];
+  const home = memberships.find((row) => Number(row.workspaceId) === Number(actorWorkspaceId))
+    || memberships.find((row) => row.isActive !== false)
+    || memberships[0];
+  const roleChoices = actorIsAdmin ? ['admin', 'manager', 'analyst', 'viewer', 'auditor'] : ['manager', 'analyst', 'viewer', 'auditor'];
+  const currentRole = user.role === 'admin' ? 'admin' : (home?.role || user.role);
+  const effective = new Set(Array.isArray(home?.permissions) ? home.permissions : (Array.isArray(user.permissions) ? user.permissions : []));
+  const groups = [...new Set(catalog.map((entry) => entry.group))];
+  const isSelf = Number(user.id) === Number(me.id);
+  const owned = new Set((ownedPlatformIds || []).map(Number));
+
+  const membershipCards = memberships.length
+    ? memberships.map((row) => {
+      const isOwner = owned.has(Number(row.workspaceId));
+      const canEditHere = actorIsAdmin || Number(row.workspaceId) === Number(actorWorkspaceId);
+      const active = row.isActive !== false;
+      return `<article class="people-membership-card" data-workspace-id="${row.workspaceId}">
+        <header>
+          <h3>${esc(row.workspaceName || workspaceName(row.workspaceId))}
+            ${isOwner ? `<span class="people-primary-badge">${esc(t('usersPrimaryBadge'))}</span>` : ''}
+          </h3>
+          <span class="wh-status ${active ? 'is-on' : 'is-off'}"><span class="wh-status-dot" aria-hidden="true"></span>${esc(t(active ? 'usersMembershipActive' : 'usersMembershipSuspended'))}</span>
+        </header>
+        <p class="wh-card-note">${esc(roleLabel(row.role))} · ${esc(row.scopeAll ? t('usersAllAssets') : t('usersScoped'))}${row.expiresAt ? ` · ${esc(String(row.expiresAt).slice(0, 10))}` : ''}</p>
+        ${isOwner ? `<p class="wnew-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(t('usersCannotDemoteOwner'))}</p>` : ''}
+        ${canEditHere ? `<footer class="wh-card-actions">
+          <button class="wh-act" type="button" data-m="access" data-workspace-id="${row.workspaceId}"><i class="fa-solid fa-key" aria-hidden="true"></i><span>${esc(t('usersAccess'))}</span></button>
+          ${isOwner ? '' : `<button class="wh-act" type="button" data-m="${active ? 'suspend' : 'activate'}" data-workspace-id="${row.workspaceId}"><i class="fa-solid fa-${active ? 'pause' : 'play'}" aria-hidden="true"></i><span>${esc(t(active ? 'usersSuspendMembership' : 'usersActivateMembership'))}</span></button>
+          <button class="wh-act is-danger" type="button" data-m="remove" data-workspace-id="${row.workspaceId}"><i class="fa-solid fa-trash" aria-hidden="true"></i><span>${esc(t('usersRemoveMembership'))}</span></button>`}
+        </footer>` : ''}
+      </article>`;
+    }).join('')
+    : `<p class="muted">${esc(t('usersMembershipsEmpty'))}</p>`;
+
+  return `
+    <div class="wh-toolbar">
+      <a class="btn btn-ghost btn-sm" href="#settings/people">${I.back} ${t('back')}</a>
+      <button class="btn btn-primary btn-sm" type="button" id="pedit-submit">${I.check} ${t('save')}</button>
+    </div>
+
+    <section class="wnew-card" data-card="identity">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-id-card"></i></span>
+        <div><h2>${t('profileTitle')}</h2><p>${esc(t('profileSub'))}</p></div>
+        <span class="wnew-selected">#${esc(String(user.id))}</span>
       </header>
-      <ul class="people-list" id="users-body"><li class="people-empty">${esc(t('loading'))}</li></ul>
+      <div class="wnew-fields">
+        <div class="wnew-field" data-field="displayName">
+          <div class="wnew-field-top">
+            <label class="wnew-field-label" for="pedit-name"><i class="fa-solid fa-tag" aria-hidden="true"></i>${t('profileName')}</label>
+          </div>
+          <input id="pedit-name" maxlength="100" autocomplete="off" value="${esc(user.displayName || user.username || '')}" />
+        </div>
+        <div class="wnew-field" data-field="username">
+          <div class="wnew-field-top">
+            <label class="wnew-field-label" for="pedit-username"><i class="fa-solid fa-at" aria-hidden="true"></i>${t('profileUsername')}</label>
+          </div>
+          <input id="pedit-username" dir="ltr" value="${esc(user.username || '')}" readonly tabindex="-1" />
+        </div>
+      </div>
+
+      <div class="wnew-relay">
+        <span class="wnew-field-label"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>${t('profileRole')}</span>
+        <div class="wnew-relay-options" role="radiogroup" aria-label="${esc(t('profileRole'))}">
+          ${(currentRole === 'admin' && !actorIsAdmin ? ['admin'] : roleChoices).map((role) => `<label class="wnew-relay-option">
+            <input type="radio" name="pedit-role" value="${role}"${currentRole === role ? ' checked' : ''}${isSelf ? ' disabled' : ''} />
+            <span><strong>${esc(roleLabel(role))}</strong></span>
+          </label>`).join('')}
+        </div>
+      </div>
+
+      <ul class="wnew-checks">
+        <li data-check="active"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${esc(t('userActive'))}</span>
+          <label class="mfa-policy-toggle"><input type="checkbox" id="pedit-active" ${user.isActive ? 'checked' : ''} ${isSelf ? 'disabled' : ''} /></label></li>
+        <li data-check="mfa"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${esc(t('userMfaPolicy'))}</span>
+          <label class="mfa-policy-toggle"><input type="checkbox" id="pedit-mfa" ${user.mfaRequired ? 'checked' : ''} /></label></li>
+        <li data-check="scope"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>${esc((home?.scopeAll ?? user.scopeAll) ? t('usersAllAssets') : t('usersScoped'))}</span>
+          <button class="btn btn-ghost btn-sm" type="button" id="pedit-scope">${esc(t('usersAccess'))}</button></li>
+      </ul>
+      ${isSelf ? `<p class="wnew-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(t('usersSelfLockNote'))}</p>` : ''}
+    </section>
+
+    <section class="wnew-card" data-card="platforms">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+        <div><h2>${t('usersPlatforms')}</h2><p>${esc(t('usersPlatformsHint'))}</p></div>
+        <span class="wnew-selected">${fmtNum(memberships.length)}</span>
+      </header>
+      <div class="people-memberships">${membershipCards}</div>
+    </section>
+
+    <section class="wnew-card" data-card="permissions">
+      <header class="wnew-card-head">
+        <span class="wnew-card-icon" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+        <div><h2>${t('usersPermissions')}</h2><p>${esc(t('usersPermissionsHint'))}</p></div>
+        <span class="wnew-selected"><span data-selected-count>${fmtNum(effective.size)}</span> ${t('whCreateSelected')}</span>
+      </header>
+      ${groups.map((group) => `<section class="wnew-group" data-group="${esc(group)}">
+        <header class="wnew-group-head">
+          <span class="wnew-group-icon" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+          <h3>${esc(group)}</h3>
+          <span class="wnew-group-count"><span data-group-count>0</span>/${fmtNum(catalog.filter((e) => e.group === group).length)}</span>
+        </header>
+        <div class="wnew-chips">
+          ${catalog.filter((entry) => entry.group === group).map((entry) => `<label class="wnew-chip" title="${esc(entry.description || '')}">
+            <input type="checkbox" data-perm value="${esc(entry.key)}"${effective.has(entry.key) ? ' checked' : ''} />
+            <span class="wnew-chip-mark" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            <span class="wnew-chip-text"><code dir="ltr">${esc(entry.key)}</code><small>${esc(entry.label)}</small></span>
+          </label>`).join('')}
+        </div>
+      </section>`).join('')}
+      <p class="wnew-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(t('usersRoleDefaultNote'))}</p>
     </section>`;
-  $('#nu-new').addEventListener('click', () => openUserModal(null));
-  await loadUsersTable();
 }
 
+/** Saves account identity and wires membership actions on the platforms list. */
+function wirePersonEditPage(user, ownedPlatformIds = []) {
+  const view = $('#view');
+  if (!view) return;
+  const name = $('#pedit-name', view);
+  const active = $('#pedit-active', view);
+  const mfa = $('#pedit-mfa', view);
+  const submit = $('#pedit-submit', view);
+  if (!name || !submit) return;
+  const owned = new Set((ownedPlatformIds || []).map(Number));
+
+  const paints = () => {
+    $$('.wnew-group', view).forEach((group) => {
+      const count = $$('[data-perm]:checked', group).length;
+      const slot = group.querySelector('[data-group-count]');
+      if (slot) slot.textContent = fmtNum(count);
+      group.dataset.state = count > 0 ? 'has-selection' : 'empty';
+    });
+    const total = $('[data-selected-count]', view);
+    if (total) total.textContent = fmtNum($$('[data-perm]:checked', view).length);
+  };
+
+  name.addEventListener('input', paints);
+  view.addEventListener('change', (event) => {
+    if (event.target.closest('[data-perm]') || event.target.closest('[name="pedit-role"]') || event.target.closest('#pedit-active')) paints();
+  });
+  $('#pedit-scope', view)?.addEventListener('click', () => openUserModal(user));
+
+  $$('[data-m]', view).forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const workspaceId = Number(btn.dataset.workspaceId);
+      const action = btn.dataset.m;
+      if (!Number.isInteger(workspaceId) || workspaceId <= 0) return;
+      if (owned.has(workspaceId) && (action === 'suspend' || action === 'remove')) {
+        toast(t('usersCannotDemoteOwner'), true);
+        return;
+      }
+      btn.disabled = true;
+      try {
+        if (action === 'access') {
+          openUserModal({ ...user, workspaceId });
+          btn.disabled = false;
+          return;
+        }
+        if (action === 'remove') {
+          if (!window.confirm(t('usersRemoveMembership'))) { btn.disabled = false; return; }
+          await api(`/api/users/${user.id}/memberships/${workspaceId}`, { method: 'DELETE' });
+        } else {
+          const isActive = action === 'activate';
+          const reason = isActive ? undefined : (window.prompt(t('userSuspendReasonLabel')) || '').trim();
+          if (!isActive && reason.length < 3) { toast(t('userSuspendReasonHint'), true); btn.disabled = false; return; }
+          await api(`/api/users/${user.id}/memberships/${workspaceId}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ isActive, ...(reason ? { reason } : {}) }),
+          });
+        }
+        toast(t('userSaved'));
+        renderPersonEditPage(user.id);
+      } catch (error) {
+        toast(`${t('fail')} ${error.message}`, true);
+        btn.disabled = false;
+      }
+    });
+  });
+
+  submit.addEventListener('click', async () => {
+    const permissions = $$('[data-perm]:checked', view).map((input) => input.value);
+    const role = $('[name="pedit-role"]:checked', view)?.value;
+    submit.disabled = true;
+    try {
+      await api(`/api/users/${user.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          displayName: name.value.trim() || undefined,
+          ...(role && role !== user.role ? { role } : {}),
+          mfaRequired: Boolean(mfa?.checked),
+          permissions,
+        }),
+      });
+      if (active && active.checked !== user.isActive) {
+        await api(`/api/users/${user.id}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isActive: active.checked, ...(active.checked ? {} : { reason: 'changed on the account page' }) }),
+        });
+      }
+      toast(t('userSaved'));
+      window.location.hash = '#settings/people';
+    } catch (error) {
+      toast(`${t('fail')} ${error.message}`, true);
+      submit.disabled = false;
+    }
+  });
+
+  paints();
+}
+
+
+/** Loads the account and paints identity + platform memberships. */
+async function renderPersonEditPage(id) {
+  const view = $('#view');
+  if (!view) return;
+  view.innerHTML = `<div class="wh-toolbar"><a class="btn btn-ghost btn-sm" href="#settings/people">${I.back} ${t('back')}</a></div><p class="wh-pad muted">${esc(t('loading'))}</p>`;
+  let user = null;
+  let ownedPlatformIds = [];
+  try {
+    const [list, memberships, workspaces] = await Promise.all([
+      api('/api/users'),
+      api(`/api/users/${id}/memberships`).catch(() => []),
+      loadWorkspaces().catch(() => []),
+    ]);
+    await loadUserDirectory();
+    user = (Array.isArray(list) ? list : []).find((row) => Number(row.id) === Number(id)) || null;
+    if (user && Array.isArray(memberships) && memberships.length) {
+      user = { ...user, memberships };
+    }
+    ownedPlatformIds = (Array.isArray(workspaces) ? workspaces : [])
+      .filter((row) => Number(row.ownerUserId) === Number(id))
+      .map((row) => Number(row.id));
+  } catch {
+    user = null;
+  }
+  if (!window.location.hash.endsWith(`/people/${id}/edit`)) return;
+  if (!user) {
+    view.innerHTML = `<div class="wh-toolbar"><a class="btn btn-ghost btn-sm" href="#settings/people">${I.back} ${t('back')}</a></div><p class="wh-pad muted">${esc(t('userNotFound'))}</p>`;
+    return;
+  }
+  view.innerHTML = integrationPersonEditPage(null, user, ownedPlatformIds);
+  wirePersonEditPage(user, ownedPlatformIds);
+}
+
+function membershipInPlatform(user, workspaceId) {
+  const list = Array.isArray(user?.memberships) ? user.memberships : [];
+  return list.find((row) => Number(row.workspaceId) === Number(workspaceId)) || null;
+}
+
+function roleIconClass(role) {
+  return {
+    admin: 'fa-user-shield',
+    manager: 'fa-user-tie',
+    analyst: 'fa-magnifying-glass-chart',
+    viewer: 'fa-eye',
+    auditor: 'fa-clipboard-check',
+  }[role] || 'fa-user';
+}
+
+/** Platform members list: accounts in the active platform, with primary badge. */
 async function loadUsersTable() {
   const body = $('#users-body');
   if (!body) return;
+  const platformId = activeWorkspaceId();
+  if (!platformId) {
+    body.innerHTML = `<div class="mail-empty"><p>${esc(t('usersNoPlatformSelected'))}</p></div>`;
+    return;
+  }
   try {
-    const [list] = await Promise.all([api('/api/users'), loadUserDirectory()]);
+    const [list, workspaces] = await Promise.all([
+      api('/api/users'),
+      loadWorkspaces().catch(() => userDirectory.workspaces || []),
+    ]);
     const me = authUser();
     const actorIsAdmin = isAdmin();
-    body.innerHTML = list.map((u) => {
-      const effective = Array.isArray(u.permissions) ? u.permissions : [];
-      const permText = u.role === 'admin' ? t('usersAllPermissions') : (effective.length ? `${effective.length} ${t('usersPermissionCount')}` : t('usersRoleDefault'));
-      const scopeText = u.scopeAll ? t('usersAllAssets') : t('usersScoped');
-      // A department administrator promotes and demotes inside its department,
-      // never to a platform role; a platform administrator sees every role.
-      const roleChoices = actorIsAdmin ? ['admin', 'manager', 'analyst', 'viewer', 'auditor'] : ['manager', 'analyst', 'viewer', 'auditor'];
+    const platform = (Array.isArray(workspaces) ? workspaces : []).find((row) => Number(row.id) === Number(platformId));
+    const ownerUserId = platform?.ownerUserId != null ? Number(platform.ownerUserId) : null;
+    const rows = Array.isArray(list) ? list : [];
+    const ownerRow = ownerUserId != null ? rows.find((row) => Number(row.id) === ownerUserId) : null;
+
+    const ownerBanner = $('#people-owner-banner');
+    if (ownerBanner) {
+      ownerBanner.hidden = false;
+      const iAmOwner = ownerUserId != null && Number(me?.id) === ownerUserId;
+      ownerBanner.innerHTML = ownerRow
+        ? `<span class="people-owner-chip"><i class="fa-solid fa-crown" aria-hidden="true"></i> ${esc(t('usersOwnerBanner'))}: <strong>${esc(ownerRow.displayName || ownerRow.username)}</strong> <span dir="ltr">@${esc(ownerRow.username)}</span></span>
+           ${iAmOwner ? `<button class="btn btn-ghost btn-sm" type="button" id="people-transfer-owner">${esc(t('usersTransferOwner'))}</button>` : ''}`
+        : `<span class="people-owner-chip muted">${esc(t('usersOwnerBanner'))}: —</span>`;
+      $('#people-transfer-owner', ownerBanner)?.addEventListener('click', () => openTransferOwnerModal(platformId, rows, ownerUserId));
+    }
+
+    const card = (u) => {
+      const membership = membershipInPlatform(u, platformId);
+      const role = membership?.role || u.role;
+      const membershipActive = membership ? membership.isActive !== false : true;
+      const effective = Array.isArray(membership?.permissions) ? membership.permissions : (Array.isArray(u.permissions) ? u.permissions : []);
+      const permText = role === 'admin'
+        ? t('usersAllPermissions')
+        : (effective.length ? `${fmtNum(effective.length)} ${t('usersPermissionCount')}` : t('usersRoleDefault'));
+      const scopeText = (membership?.scopeAll ?? u.scopeAll) ? t('usersAllAssets') : t('usersScoped');
       const letter = String(u.displayName || u.username || '?').trim().slice(0, 1).toUpperCase();
-      const mfaClass = u.mfaEnabled ? 'is-enabled' : u.mfaRequired ? 'is-pending' : '';
-      const mfaLabel = u.mfaEnabled ? t('userMfaEnabled') : u.mfaRequired ? t('userMfaPending') : t('userMfaOff');
-      return `
-      <li class="people-row">
-        <div class="people-who">
-          <span class="account-dept-mark" aria-hidden="true">${esc(letter)}</span>
-          <div>
-            <strong dir="auto">${esc(u.displayName || u.username || '—')}</strong>
-            <small><span class="mono" dir="ltr">@${esc(u.username)}</span> · ${esc(workspaceName(u.workspaceId))}</small>
-            ${u.parentUserId ? `<small>${esc(t('usersParent'))} #${esc(String(u.parentUserId))}</small>` : ''}
+      const isPrimary = ownerUserId != null && Number(u.id) === ownerUserId;
+      const search = [u.displayName, u.username, roleLabel(role)].filter(Boolean).join(' ').toLowerCase();
+      return `<article class="wh-card" data-kind="person" data-id="${u.id}" data-active="${membershipActive && u.isActive ? 'true' : 'false'}" data-search="${esc(search)}">
+        <header class="wh-card-head person-head">
+          <span class="person-face ${u.imageDataUrl ? 'has-image' : ''}" aria-hidden="true">${u.imageDataUrl
+            ? `<img src="${esc(u.imageDataUrl)}" alt="" />`
+            : esc(letter)}</span>
+          <div class="wh-card-id">
+            <h3 class="wh-card-name">
+              <span class="person-role-icon" data-role="${esc(String(role || 'viewer'))}" title="${esc(roleLabel(role))}"><i class="fa-solid ${roleIconClass(role)}" aria-hidden="true"></i></span>
+              ${esc(u.displayName || u.username || '—')}
+              ${isPrimary ? `<span class="people-primary-badge" title="${esc(t('usersPrimaryOf'))}">${esc(t('usersPrimaryBadge'))}</span>` : ''}
+            </h3>
+            <p class="wh-card-meta" dir="ltr">@${esc(u.username || '')}</p>
+            <p class="wh-card-note">${esc(roleLabel(role))} · ${esc(permText)} · ${esc(scopeText)}</p>
           </div>
-          <span class="mfa-user-badge ${mfaClass}">${esc(mfaLabel)}</span>
-        </div>
-        <p class="people-facts">
-          <span>${esc(permText)}</span>
-          <span>${esc(scopeText)}</span>
-          <span class="mono">#${esc(String(u.id))}</span>
-        </p>
-        ${u.role === 'admin' && !actorIsAdmin
-          ? `<span class="badge">${esc(roleLabel(u.role))}</span>`
-          : `<fieldset class="role-choice" aria-label="${esc(t('userRole'))}">
-              ${roleChoices.map((role) => `<label><input type="radio" name="role-${u.id}" data-u="role" data-id="${u.id}" value="${role}" ${u.role === role ? 'checked' : ''} ${u.id === me?.id ? 'disabled' : ''} /><span>${esc(roleLabel(role))}</span></label>`).join('')}
-            </fieldset>`}
-        <div class="people-actions">
-          <label class="mfa-policy-toggle"><input type="checkbox" data-u="active" data-id="${u.id}" ${u.isActive ? 'checked' : ''} ${u.id === me?.id ? 'disabled' : ''} /> ${esc(t('userActive'))}</label>
-          <label class="mfa-policy-toggle"><input type="checkbox" data-u="mfa-required" data-id="${u.id}" ${u.mfaRequired ? 'checked' : ''} /> ${esc(t('userMfaPolicy'))}</label>
-          <button class="btn btn-ghost btn-sm" data-u="access" data-id="${u.id}" type="button">${esc(t('usersAccess'))}</button>
-          <button class="btn btn-ghost btn-sm" data-u="reset" data-id="${u.id}" type="button">${esc(t('loginPass'))}</button>
-          ${actorIsAdmin ? `<button class="btn btn-danger btn-sm" data-u="del" data-id="${u.id}" type="button" aria-label="${esc(t('userDeleteC'))}" ${u.id === me?.id ? 'disabled' : ''}>${I.trash}</button>` : ''}
-        </div>
-      </li>`;
-    }).join('');
-    body.querySelectorAll('input[data-u="role"]').forEach((input) => {
-      input.addEventListener('change', async () => {
-        try {
-          await api(`/api/users/${input.dataset.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: input.value }) });
-          toast(t('userSaved'));
-          const fresh = authUser();
-          if (fresh && Number(input.dataset.id) === fresh.id) { fresh.role = input.value; try { localStorage.setItem('cvem-user', JSON.stringify(fresh)); } catch {} paintUserChip(); }
-          loadUsersTable();
-        } catch (error) { toast(`${t('fail')} ${error.message}`, true); loadUsersTable(); }
+          <span class="wh-status ${membershipActive && u.isActive ? 'is-on' : 'is-off'}">
+            <span class="wh-status-dot" aria-hidden="true"></span>${esc(t(membershipActive && u.isActive ? 'usersMembershipActive' : 'usersMembershipSuspended'))}
+          </span>
+        </header>
+        <footer class="wh-card-actions">
+          <button class="wh-act" type="button" data-u="edit" data-id="${u.id}" aria-label="${esc(t('whEditShort'))}" title="${esc(t('whEditShort'))}"><i class="fa-solid fa-pen" aria-hidden="true"></i><span>${esc(t('whEditShort'))}</span></button>
+          <button class="wh-act" type="button" data-u="access" data-id="${u.id}" aria-label="${esc(t('usersAccess'))}" title="${esc(t('usersAccess'))}"><i class="fa-solid fa-key" aria-hidden="true"></i><span>${esc(t('usersAccess'))}</span></button>
+          <button class="wh-act" type="button" data-u="reset" data-id="${u.id}" aria-label="${esc(t('loginPass'))}" title="${esc(t('loginPass'))}"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span>${esc(t('loginPass'))}</span></button>
+          <span class="wh-spacer" aria-hidden="true"></span>
+          ${actorIsAdmin && u.id !== me?.id ? `<button class="wh-act is-danger" type="button" data-u="del" data-id="${u.id}" aria-label="${esc(t('userDeleteC'))}" title="${esc(t('userDeleteC'))}"><i class="fa-solid fa-trash" aria-hidden="true"></i><span>${esc(t('delete'))}</span></button>` : ''}
+        </footer>
+      </article>`;
+    };
+
+    body.innerHTML = rows.length
+      ? `<div class="wh-cards">${rows.map(card).join('')}</div><p class="wh-pad muted" data-people-empty hidden>${esc(t('tgFilterNoResults'))}</p>`
+      : `<div class="mail-empty"><p>${esc(t('usersEmpty'))}</p></div>`;
+
+    const search = $('#people-search');
+    const applyFilter = () => {
+      const query = (search?.value || '').trim().toLowerCase();
+      let shown = 0;
+      $$('.wh-card[data-kind="person"]', body).forEach((node) => {
+        const match = !query || (node.dataset.search || '').includes(query);
+        node.hidden = !match;
+        if (match) shown += 1;
       });
+      const empty = $('[data-people-empty]', body);
+      if (empty) empty.hidden = shown !== 0;
+      const count = $('#people-count');
+      if (count) count.textContent = fmtNum(shown);
+    };
+    search?.addEventListener('input', applyFilter);
+
+    $$('button[data-u="edit"]', body).forEach((btn) => {
+      btn.addEventListener('click', () => { window.location.hash = `#settings/people/${btn.dataset.id}/edit`; });
     });
-    body.querySelectorAll('input[data-u="active"]').forEach((cb) => {
-      cb.addEventListener('change', async () => {
-        try {
-          await api(`/api/users/${cb.dataset.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isActive: cb.checked }) });
-          toast(t('userSaved'));
-        } catch (error) { toast(`${t('fail')} ${error.message}`, true); loadUsersTable(); }
-      });
+    $$('button[data-u="access"]', body).forEach((btn) => {
+      btn.addEventListener('click', () => openUserModal(rows.find((u) => u.id === Number(btn.dataset.id))));
     });
-    body.querySelectorAll('input[data-u="mfa-required"]').forEach((cb) => {
-      cb.addEventListener('change', async () => {
-        try {
-          await api(`/api/users/${cb.dataset.id}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mfaRequired: cb.checked }),
-          });
-          toast(t('userSaved'));
-          const me = authUser();
-          if (me && Number(cb.dataset.id) === me.id) updateStoredAuthUser({ mfaRequired: cb.checked });
-          loadUsersTable();
-        } catch (error) {
-          toast(`${t('fail')} ${error.message}`, true);
-          loadUsersTable();
-        }
-      });
-    });
-    body.querySelectorAll('button[data-u="access"]').forEach((btn) => {
-      btn.addEventListener('click', () => openUserModal(list.find((u) => u.id === Number(btn.dataset.id))));
-    });
-    body.querySelectorAll('button[data-u="reset"]').forEach((btn) => {
+    $$('button[data-u="reset"]', body).forEach((btn) => {
       btn.addEventListener('click', async () => {
         const pw = window.prompt(t('userResetPw'));
         if (!pw) return;
+        if (pw.length < 8) { toast(t('userResetPw'), true); return; }
+        btn.disabled = true;
         try {
-          await api(`/api/users/${btn.dataset.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }) });
+          await api(`/api/users/${btn.dataset.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pw }),
+          });
           toast(t('userSaved'));
-        } catch (error) { toast(`${t('fail')} ${error.message}`, true); }
+        } catch (error) {
+          toast(`${t('fail')} ${error.message}`, true);
+        } finally {
+          btn.disabled = false;
+        }
       });
     });
-    body.querySelectorAll('button[data-u="del"]').forEach((btn) => {
+    $$('button[data-u="del"]', body).forEach((btn) => {
       btn.addEventListener('click', async () => {
         if (!window.confirm(t('userDeleteC'))) return;
+        btn.disabled = true;
         try {
           await api(`/api/users/${btn.dataset.id}`, { method: 'DELETE' });
           toast(t('deleted'));
           loadUsersTable();
-        } catch (error) { toast(`${t('fail')} ${error.message}`, true); }
+        } catch (error) {
+          toast(`${t('fail')} ${error.message}`, true);
+          btn.disabled = false;
+        }
       });
     });
   } catch (error) {
-    body.innerHTML = `<li class="people-empty">${esc(error.message)}</li>`;
+    body.innerHTML = `<div class="inline-error" role="alert">${esc(error.message || t('fail'))}</div>`;
   }
+}
+
+/** Toolbar plus the list mount for the active platform. */
+async function renderUsersPanel() {
+  const mount = $('#users-mount');
+  if (!mount) return;
+  const platformId = activeWorkspaceId();
+  const platformLabel = platformId ? workspaceName(platformId) : '—';
+  const canInviteManage = isAdmin() || authUser()?.role === 'manager' || can('users:manage');
+  mount.innerHTML = `
+    <div class="wh-toolbar">
+      <label class="wh-search">
+        <span class="sr-only">${esc(t('usersSearch'))}</span>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="people-search" placeholder="${esc(t('usersSearch'))}" />
+      </label>
+      <span class="wh-panel-note"><span id="people-count">0</span> ${esc(t('usersCountLabel'))}</span>
+      <span class="wh-spacer" aria-hidden="true"></span>
+      ${canInviteManage ? `<button class="btn btn-ghost btn-sm" id="nu-manage-invite" type="button"><i class="fa-solid fa-key" aria-hidden="true"></i> ${esc(t('usersManageInvite'))}</button>` : ''}
+      <button class="btn btn-primary btn-sm" id="nu-new" type="button">${I.plus} ${esc(t('usersAddMember'))}</button>
+    </div>
+    <div class="people-owner-banner" id="people-owner-banner" hidden></div>
+    ${canInviteManage ? `<section class="panel wh-subscriptions people-invites-panel">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+        <h2 class="wh-panel-title">${esc(t('usersManageInviteList'))}</h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <span class="wh-panel-note">${esc(t('usersManageInviteSub'))}</span>
+      </header>
+      <div id="manage-invites-body"><p class="wh-pad muted">${esc(t('loading'))}</p></div>
+    </section>` : ''}
+    <section class="panel wh-subscriptions">
+      <header class="wh-panel-head">
+        <span class="wh-panel-icon" aria-hidden="true">${I.user}</span>
+        <h2 class="wh-panel-title">${t('usersTitle')}<span class="wh-panel-count" id="people-total">0</span></h2>
+        <span class="wh-spacer" aria-hidden="true"></span>
+        <span class="wh-panel-note">${esc(platformLabel)} · ${esc(t('usersSub'))}</span>
+      </header>
+      <div id="users-body"><p class="wh-pad muted">${esc(t('loading'))}</p></div>
+    </section>`;
+  $('#nu-new').addEventListener('click', () => openAddMemberWizard());
+  $('#nu-manage-invite')?.addEventListener('click', () => openManageInviteModal());
+  await Promise.all([
+    loadUsersTable(),
+    canInviteManage ? loadManageInvites() : Promise.resolve(),
+  ]);
+  const rendered = document.querySelectorAll('#users-body .wh-card').length;
+  const total = $('#people-total');
+  if (total) total.textContent = fmtNum(rendered);
+  const count = $('#people-count');
+  if (count) count.textContent = fmtNum(rendered);
+}
+
+function manageInviteStatus(grant) {
+  if (grant.revokedAt) return 'revoked';
+  if (grant.expiresAt && new Date(grant.expiresAt).getTime() <= Date.now()) return 'expired';
+  if (grant.usedAt) return 'used';
+  return 'active';
+}
+
+async function loadManageInvites() {
+  const body = $('#manage-invites-body');
+  const platformId = activeWorkspaceId();
+  if (!body || !platformId) return;
+  try {
+    const rows = await api(`/api/workspaces/${platformId}/grants`);
+    const invites = Array.isArray(rows) ? rows : [];
+    if (!invites.length) {
+      body.innerHTML = `<p class="wh-pad muted">${esc(t('usersManageInviteEmpty'))}</p>`;
+      return;
+    }
+    body.innerHTML = `<ul class="people-invite-list">${invites.map((grant) => {
+      const status = manageInviteStatus(grant);
+      const statusLabel = {
+        active: t('usersManageInviteActive'),
+        used: t('usersManageInviteUsed'),
+        expired: t('usersManageInviteExpired'),
+        revoked: t('usersManageInviteRevoked'),
+      }[status] || status;
+      const until = grant.expiresAt ? String(grant.expiresAt).slice(0, 10) : '—';
+      const projectIds = Array.isArray(grant.projectIds) ? grant.projectIds : [];
+      const scopeNote = projectIds.length
+        ? `${projectIds.length} ${t('usersInviteScopeProjects')}`
+        : t('usersInviteProjectsAll');
+      const permCount = Array.isArray(grant.permissions) ? grant.permissions.length : 0;
+      return `<li class="people-invite-row" data-status="${esc(status)}">
+        <div>
+          <strong>${esc(roleLabel(grant.role || 'viewer'))}</strong>
+          <span class="wh-card-note">${esc(t('usersManageInviteUntil'))} ${esc(until)} · ${esc(scopeNote)}${permCount ? ` · ${permCount}` : ''}</span>
+        </div>
+        <span class="wh-status ${status === 'active' ? 'is-on' : 'is-off'}"><span class="wh-status-dot" aria-hidden="true"></span>${esc(statusLabel)}</span>
+        ${status === 'active' ? `<button class="btn btn-ghost btn-sm" type="button" data-revoke-invite="${grant.id}">${esc(t('usersManageInviteRevoke'))}</button>` : ''}
+      </li>`;
+    }).join('')}</ul>`;
+    $$('[data-revoke-invite]', body).forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!window.confirm(t('usersManageInviteRevoke'))) return;
+        btn.disabled = true;
+        try {
+          await api(`/api/workspaces/${platformId}/grants/${btn.dataset.revokeInvite}`, { method: 'DELETE' });
+          toast(t('usersManageInviteRevoked'));
+          loadManageInvites();
+        } catch (error) {
+          toast(`${t('fail')} ${error.message}`, true);
+          btn.disabled = false;
+        }
+      });
+    });
+  } catch (error) {
+    body.innerHTML = `<div class="inline-error" role="alert">${esc(error.message || t('fail'))}</div>`;
+  }
+}
+
+async function openManageInviteModal() {
+  const platformId = activeWorkspaceId();
+  if (!platformId) {
+    toast(t('usersNoPlatformSelected'), true);
+    return;
+  }
+  const [directory, projects] = await Promise.all([
+    loadUserDirectory(),
+    api('/api/projects').catch(() => []),
+  ]);
+  const actor = authUser() || {};
+  const roleChoices = ['manager', 'analyst', 'viewer', 'auditor'];
+  const dayChoices = [7, 30, 90, 180];
+  const projectRows = Array.isArray(projects) ? projects : [];
+  const grantedToActor = (key) => isAdmin()
+    || (Array.isArray(actor.permissions) && actor.permissions.length
+      ? actor.permissions.includes(key)
+      : (ROLE_PERMISSION_PRESETS[actor.role] || []).includes(key));
+  const groups = [...new Set(directory.catalog.map((entry) => entry.group))];
+  const permissionsHtml = (role) => {
+    const granted = directory.presets[role] || ROLE_PERMISSION_PRESETS[role] || [];
+    return groups.map((group) => `
+      <fieldset class="perm-group"><legend>${esc(permissionGroupLabel(group))}</legend>
+        ${directory.catalog.filter((entry) => entry.group === group).map((entry) => `<label class="check-label"><input type="checkbox" data-invite-perm="${esc(entry.key)}" ${granted.includes(entry.key) ? 'checked' : ''} ${grantedToActor(entry.key) ? '' : 'disabled'} /> ${esc(permissionLabel(entry.key))}</label>`).join('')}
+      </fieldset>`).join('');
+  };
+  const projectChoices = projectRows.length
+    ? projectRows.map((project) => `<label class="scope-check"><input type="checkbox" data-invite-project="${project.id}" /> <span dir="auto">${esc(project.name || project.key || `#${project.id}`)}</span>${project.key ? ` <small class="muted" dir="ltr">${esc(project.key)}</small>` : ''}</label>`).join('')
+    : `<p class="muted small">${esc(t('usersInviteProjectsEmpty'))}</p>`;
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `<div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="manage-invite-title">
+    <div class="modal-head"><h3 id="manage-invite-title">${esc(t('usersManageInvite'))}</h3><button class="modal-x icon-btn" type="button" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <p class="muted">${esc(workspaceName(platformId))} · ${esc(t('usersManageInviteSub'))}</p>
+      <div class="field">
+        <label for="invite-email">${esc(t('usersInviteEmail'))}</label>
+        <input id="invite-email" type="email" maxlength="254" autocomplete="email" dir="ltr" placeholder="${esc(t('usersInviteEmailPh'))}" required />
+        <p class="muted small">${esc(t('usersInviteEmailHint'))}</p>
+      </div>
+      <h4 class="modal-section-title">${esc(t('usersInviteRole'))}</h4>
+      <fieldset class="role-choice" id="invite-role-group" aria-label="${esc(t('usersInviteRole'))}">
+        ${roleChoices.map((role) => `<label><input type="radio" name="invite-role" value="${role}" ${role === 'viewer' ? 'checked' : ''} /><span>${esc(roleLabel(role))}</span></label>`).join('')}
+      </fieldset>
+      <h4 class="modal-section-title">${esc(t('usersManageInviteDays'))}</h4>
+      <fieldset class="role-choice" id="manage-invite-days" aria-label="${esc(t('usersManageInviteDays'))}">
+        ${dayChoices.map((days, index) => `<label><input type="radio" name="manage-invite-days" value="${days}" ${index === 1 ? 'checked' : ''} /><span>${esc(t('usersManageInviteDay', { n: days }))}</span></label>`).join('')}
+      </fieldset>
+      <h4 class="modal-section-title">${esc(t('usersInvitePermissions'))}</h4>
+      <p class="muted small">${esc(t('usersInvitePermsHint'))}</p>
+      <div class="perm-grid" id="invite-perm-grid">${permissionsHtml('viewer')}</div>
+      <h4 class="modal-section-title">${esc(t('usersInviteProjects'))}</h4>
+      <p class="muted small">${esc(t('usersInviteProjectsHint'))}</p>
+      <div class="scope-mode">
+        <label class="check-label"><input type="radio" name="invite-scope" value="all" checked /> ${esc(t('usersInviteProjectsAll'))}</label>
+        <label class="check-label"><input type="radio" name="invite-scope" value="selected" ${projectRows.length ? '' : 'disabled'} /> ${esc(t('usersInviteProjectsSelected'))}</label>
+      </div>
+      <div class="scope-picker invite-project-picker" id="invite-project-picker" hidden>
+        <div class="scope-column"><h5>${esc(t('usersInviteProjects'))}</h5><div class="scope-list">${projectChoices}</div></div>
+      </div>
+      <div id="manage-invite-secret" class="people-invite-secret" hidden></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost modal-cancel" type="button">${t('cancel')}</button><button class="btn modal-save" type="button">${esc(t('usersManageInviteCreate'))}</button></div>
+  </div>`;
+  document.body.appendChild(overlay);
+  const close = () => overlay.remove();
+  const selectedRole = () => overlay.querySelector('input[name="invite-role"]:checked')?.value || 'viewer';
+  const refreshPerms = () => {
+    const grid = $('#invite-perm-grid', overlay);
+    if (grid) grid.innerHTML = permissionsHtml(selectedRole());
+  };
+  $('.modal-x', overlay).addEventListener('click', close);
+  $('.modal-cancel', overlay).addEventListener('click', close);
+  overlay.querySelectorAll('input[name="invite-role"]').forEach((input) => {
+    input.addEventListener('change', refreshPerms);
+  });
+  overlay.querySelectorAll('input[name="invite-scope"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const selected = overlay.querySelector('input[name="invite-scope"]:checked')?.value === 'selected';
+      $('#invite-project-picker', overlay).hidden = !selected;
+    });
+  });
+  $('#invite-email', overlay)?.focus();
+  $('.modal-save', overlay).addEventListener('click', async () => {
+    const button = $('.modal-save', overlay);
+    const email = ($('#invite-email', overlay)?.value || '').trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast(t('usersInviteEmailRequired'), true);
+      $('#invite-email', overlay)?.focus();
+      return;
+    }
+    const role = selectedRole();
+    const days = Number(overlay.querySelector('input[name="manage-invite-days"]:checked')?.value || 30);
+    const expiresAt = new Date(Date.now() + days * 86_400_000).toISOString();
+    const permissions = [...overlay.querySelectorAll('[data-invite-perm]:checked')].map((input) => input.dataset.invitePerm);
+    const scopeSelected = overlay.querySelector('input[name="invite-scope"]:checked')?.value === 'selected';
+    const projectIds = scopeSelected
+      ? [...overlay.querySelectorAll('[data-invite-project]:checked')].map((input) => Number(input.dataset.inviteProject)).filter((id) => Number.isInteger(id) && id > 0)
+      : [];
+    if (scopeSelected && !projectIds.length) {
+      toast(t('usersInviteProjectsSelected'), true);
+      return;
+    }
+    button.disabled = true;
+    try {
+      const result = await api(`/api/workspaces/${platformId}/grants`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role,
+          permissions,
+          projectIds,
+          scopeAll: projectIds.length === 0,
+          expiresAt,
+          email,
+        }),
+      });
+      const slug = result.slug || '';
+      const code = result.code || '';
+      const secret = `${slug} · ${code}`;
+      const emailOk = result.emailSent === true;
+      const statusLine = emailOk
+        ? t('usersInviteEmailSent', { email: result.email || email })
+        : t('usersInviteEmailFailed', { detail: result.emailDetail || t('fail') });
+      if (emailOk) toast(statusLine);
+      else toast(statusLine, true);
+      const slot = $('#manage-invite-secret', overlay);
+      slot.hidden = false;
+      slot.innerHTML = `<p class="people-invite-created">${esc(statusLine)}</p>
+        <p class="muted small">${esc(t('usersManageInviteCreated'))}</p>
+        <label class="wnew-field-label">${esc(t('usersManageInviteCode'))}</label>
+        <div class="people-invite-code-row">
+          <code class="people-invite-code" dir="ltr">${esc(secret)}</code>
+          <button class="btn btn-ghost btn-sm" type="button" id="manage-invite-copy">${esc(t('usersManageInviteCopy'))}</button>
+        </div>`;
+      $('#manage-invite-copy', overlay)?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(secret);
+          toast(t('usersManageInviteCopied'));
+        } catch {
+          toast(secret);
+        }
+      });
+      button.hidden = true;
+      $('.modal-cancel', overlay).textContent = t('cancel');
+      loadManageInvites();
+    } catch (error) {
+      toast(`${t('fail')} ${error.message}`, true);
+      button.disabled = false;
+    }
+  });
+}
+
+function openTransferOwnerModal(platformId, members, currentOwnerId) {
+  const me = authUser();
+  if (!me || Number(me.id) !== Number(currentOwnerId)) {
+    toast(t('usersTransferOwnerOnly'), true);
+    return;
+  }
+  const managers = (Array.isArray(members) ? members : []).filter((row) => {
+    const membership = membershipInPlatform(row, platformId);
+    return membership
+      && membership.isActive !== false
+      && row.isActive
+      && membership.role === 'manager'
+      && Number(row.id) !== Number(currentOwnerId);
+  });
+  if (!managers.length) {
+    toast(t('usersTransferNoTarget'), true);
+    return;
+  }
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="transfer-owner-title">
+    <div class="modal-head"><h3 id="transfer-owner-title">${esc(t('usersTransferOwner'))}</h3><button class="modal-x icon-btn" type="button" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <p class="muted">${esc(t('usersTransferOwnerHelp'))}</p>
+      <fieldset class="role-choice" id="transfer-owner-choices" aria-label="${esc(t('usersPrimaryAccount'))}">
+        ${managers.map((row, index) => `<label><input type="radio" name="transfer-owner" value="${row.id}" ${index === 0 ? 'checked' : ''} /><span>${esc(row.displayName || row.username)} <small dir="ltr">@${esc(row.username)}</small></span></label>`).join('')}
+      </fieldset>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost modal-cancel" type="button">${t('cancel')}</button><button class="btn modal-save" type="button">${esc(t('usersTransferOwnerConfirm'))}</button></div>
+  </div>`;
+  document.body.appendChild(overlay);
+  const close = () => overlay.remove();
+  $('.modal-x', overlay).addEventListener('click', close);
+  $('.modal-cancel', overlay).addEventListener('click', close);
+  $('.modal-save', overlay).addEventListener('click', async () => {
+    const nextId = Number(overlay.querySelector('input[name="transfer-owner"]:checked')?.value || '');
+    if (!Number.isInteger(nextId) || nextId <= 0) return;
+    const button = $('.modal-save', overlay);
+    button.disabled = true;
+    try {
+      await api(`/api/workspaces/${platformId}/owner`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ownerUserId: nextId }),
+      });
+      workspaceState.loaded = false;
+      userDirectory.loaded = false;
+      close();
+      toast(t('usersTransferOwnerDone'));
+      loadUsersTable();
+    } catch (error) {
+      toast(`${t('fail')} ${error.message}`, true);
+      button.disabled = false;
+    }
+  });
 }
 
 function topologyScopeChoices(tree) {
@@ -14561,7 +20961,179 @@ function readScopeSelection(overlay) {
   };
 }
 
+/** Two-path add-member wizard: create a new account or link an existing one. */
+async function openAddMemberWizard() {
+  const platformId = activeWorkspaceId();
+  if (!platformId) {
+    toast(t('usersNoPlatformSelected'), true);
+    return;
+  }
+  const directory = await loadUserDirectory();
+  const actorIsAdmin = isAdmin();
+  const actor = authUser() || {};
+  const roleChoices = ['manager', 'analyst', 'viewer', 'auditor'];
+  const grantedToActor = (key) => isAdmin() || (Array.isArray(actor.permissions) ? actor.permissions.includes(key) : (ROLE_PERMISSION_PRESETS[actor.role] || []).includes(key));
+  const groups = [...new Set(directory.catalog.map((entry) => entry.group))];
+  const permissionsHtml = (role) => {
+    const granted = directory.presets[role] || [];
+    return groups.map((group) => `
+      <fieldset class="perm-group"><legend>${esc(permissionGroupLabel(group))}</legend>
+        ${directory.catalog.filter((entry) => entry.group === group).map((entry) => `<label class="check-label"><input type="checkbox" data-perm="${esc(entry.key)}" ${granted.includes(entry.key) ? 'checked' : ''} ${grantedToActor(entry.key) ? '' : 'disabled'} /> ${esc(permissionLabel(entry.key))}</label>`).join('')}
+      </fieldset>`).join('');
+  };
+  const roleGroupHtml = `<fieldset class="role-choice" id="nu-role-group" aria-label="${t('userRole')}">${roleChoices.map((role) => `<label><input type="radio" name="nu-role" value="${role}" ${role === 'viewer' ? 'checked' : ''} /><span>${esc(roleLabel(role))}</span></label>`).join('')}</fieldset>`;
+  const assetChoices = directory.assets.map((asset) => `<label class="scope-check"><input type="checkbox" data-scope-asset="${asset.id}" /> <span dir="auto">${esc(asset.name)}</span> <small class="muted" dir="ltr">${esc(hostOf(asset.url) || '')}</small></label>`).join('');
+  const topologyChoices = topologyScopeChoices(directory.topology);
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `<div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="add-member-title">
+    <div class="modal-head"><h3 id="add-member-title">${esc(t('usersAddMember'))}</h3><button class="modal-x icon-btn" type="button" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <p class="muted">${esc(workspaceName(platformId))} · ${esc(t('usersChoosePath'))}</p>
+      <div class="add-member-paths" role="tablist">
+        <button type="button" class="btn btn-ghost is-selected" data-member-path="create" aria-pressed="true">${esc(t('usersCreateAccount'))}</button>
+        <button type="button" class="btn btn-ghost" data-member-path="link" aria-pressed="false">${esc(t('usersLinkAccount'))}</button>
+      </div>
+      <section data-path-panel="create">
+        <p class="muted small">${esc(t('usersCreateAccountHint'))}</p>
+        <div class="form-row"><div class="field"><label for="nu-name">${t('loginUser')}</label><input id="nu-name" maxlength="32" autocomplete="off"></div><div class="field"><label for="nu-display">${t('userName')}</label><input id="nu-display" maxlength="100"></div></div>
+        <div class="form-row"><div class="field"><label for="nu-pass">${t('loginPass')}</label><input id="nu-pass" type="password" maxlength="128" autocomplete="new-password"></div><div class="field"><label>${t('userRole')}</label>${roleGroupHtml}</div></div>
+        <label class="mfa-policy-toggle"><input id="nu-mfa-required" type="checkbox" /> ${t('userMfaPolicy')}</label>
+      </section>
+      <section data-path-panel="link" hidden>
+        <p class="muted small">${esc(t('usersLinkAccountHint'))}</p>
+        <div class="form-row">
+          <div class="field"><label for="nu-lookup">${esc(t('usersLookupPh'))}</label><input id="nu-lookup" maxlength="32" autocomplete="off" dir="ltr" /></div>
+          <div class="field field-action"><label>&nbsp;</label><button class="btn btn-ghost" type="button" id="nu-lookup-btn">${esc(t('usersLookupBtn'))}</button></div>
+        </div>
+        <div id="nu-link-result" class="people-link-result" hidden></div>
+        <div class="field"><label>${t('userRole')}</label>
+          <fieldset class="role-choice" id="nu-link-role-group" aria-label="${t('userRole')}">${roleChoices.map((role) => `<label><input type="radio" name="nu-link-role" value="${role}" ${role === 'viewer' ? 'checked' : ''} /><span>${esc(roleLabel(role))}</span></label>`).join('')}</fieldset>
+        </div>
+      </section>
+      <h4 class="modal-section-title">${t('usersPermissions')}</h4>
+      <div class="perm-grid" id="nu-perm-grid">${permissionsHtml('viewer')}</div>
+      <h4 class="modal-section-title">${t('usersScope')}</h4>
+      <div class="scope-mode">
+        <label class="check-label"><input type="radio" name="scope-mode" value="all" checked ${!actorIsAdmin && actor.scopeAll === false ? 'disabled' : ''} /> ${t('usersAllAssets')}</label>
+        <label class="check-label"><input type="radio" name="scope-mode" value="selected" /> ${t('usersSelectedAssets')}</label>
+      </div>
+      <div class="scope-picker" id="scope-picker" hidden>
+        <div class="scope-column"><h5>${t('usersAssets')}</h5><div class="scope-list">${assetChoices || `<p class="muted small">${t('usersNoAssets')}</p>`}</div></div>
+        <div class="scope-column"><h5>${t('usersTopology')}</h5><div class="scope-list">${topologyChoices || `<p class="muted small">${t('usersNoTopology')}</p>`}</div></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost modal-cancel" type="button">${t('cancel')}</button><button class="btn modal-save" type="button">${t('save')}</button></div>
+  </div>`;
+  document.body.appendChild(overlay);
+  let path = 'create';
+  let linkedAccount = null;
+  const close = () => overlay.remove();
+  const selectedCreateRole = () => overlay.querySelector('input[name="nu-role"]:checked')?.value || 'viewer';
+  const selectedLinkRole = () => overlay.querySelector('input[name="nu-link-role"]:checked')?.value || 'viewer';
+  const refreshPerms = (role) => {
+    const grid = $('#nu-perm-grid', overlay);
+    if (grid) grid.innerHTML = permissionsHtml(role);
+  };
+  $('.modal-x', overlay).addEventListener('click', close);
+  $('.modal-cancel', overlay).addEventListener('click', close);
+  overlay.querySelectorAll('[data-member-path]').forEach((button) => {
+    button.addEventListener('click', () => {
+      path = button.dataset.memberPath;
+      overlay.querySelectorAll('[data-member-path]').forEach((node) => {
+        const selected = node === button;
+        node.classList.toggle('is-selected', selected);
+        node.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+      overlay.querySelectorAll('[data-path-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.pathPanel !== path;
+      });
+      refreshPerms(path === 'create' ? selectedCreateRole() : selectedLinkRole());
+    });
+  });
+  overlay.querySelectorAll('input[name="scope-mode"]').forEach((radio) => {
+    radio.addEventListener('change', () => { $('#scope-picker', overlay).hidden = readScopeSelection(overlay).scopeAll; });
+  });
+  overlay.querySelectorAll('input[name="nu-role"], input[name="nu-link-role"]').forEach((input) => {
+    input.addEventListener('change', () => refreshPerms(path === 'create' ? selectedCreateRole() : selectedLinkRole()));
+  });
+  $('#nu-lookup-btn', overlay).addEventListener('click', async () => {
+    const username = ($('#nu-lookup', overlay).value || '').trim();
+    const slot = $('#nu-link-result', overlay);
+    if (!slot) return;
+    slot.hidden = false;
+    slot.innerHTML = `<p class="muted">${esc(t('loading'))}</p>`;
+    linkedAccount = null;
+    try {
+      const found = await api(`/api/users/lookup?username=${encodeURIComponent(username)}`);
+      linkedAccount = found;
+      slot.innerHTML = found.alreadyMember
+        ? `<p class="inline-error" role="alert">${esc(t('usersAlreadyMember'))}</p>`
+        : `<p><strong>${esc(t('usersLinkResult'))}:</strong> ${esc(found.displayName)} <span dir="ltr">@${esc(found.username)}</span></p>`;
+      if (found.alreadyMember) linkedAccount = null;
+    } catch (error) {
+      slot.innerHTML = `<p class="inline-error" role="alert">${esc(error.message || t('fail'))}</p>`;
+    }
+  });
+  $('.modal-save', overlay).addEventListener('click', async () => {
+    const button = $('.modal-save', overlay);
+    const permissions = [...overlay.querySelectorAll('[data-perm]:checked')].map((input) => input.dataset.perm);
+    const scopeInput = readScopeSelection(overlay);
+    button.disabled = true;
+    try {
+      if (path === 'create') {
+        const password = $('#nu-pass', overlay).value;
+        if (password.length < 8) throw new Error(t('userResetPw'));
+        await api('/api/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: $('#nu-name', overlay).value.trim(),
+            displayName: $('#nu-display', overlay).value.trim(),
+            password,
+            role: selectedCreateRole(),
+            mfaRequired: $('#nu-mfa-required', overlay).checked,
+            permissions,
+            workspaceId: platformId,
+            ...scopeInput,
+          }),
+        });
+      } else {
+        if (!linkedAccount?.id) throw new Error(t('usersLookupPh'));
+        await api(`/api/users/${linkedAccount.id}/memberships`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            workspaceId: platformId,
+            role: selectedLinkRole(),
+            permissions,
+            scopeAll: scopeInput.scopeAll,
+          }),
+        });
+        if (!scopeInput.scopeAll || (scopeInput.assetIds || []).length || (scopeInput.topology || []).length) {
+          await api(`/api/users/${linkedAccount.id}/memberships/${platformId}/scopes`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(scopeInput),
+          });
+        }
+      }
+      close();
+      toast(t('userSaved'));
+      userDirectory.loaded = false;
+      renderUsersPanel();
+    } catch (error) {
+      toast(`${t('fail')} ${error.message}`, true);
+      button.disabled = false;
+    }
+  });
+  $('#nu-name', overlay)?.focus();
+}
+
 async function openUserModal(existing) {
+  if (!existing) {
+    return openAddMemberWizard();
+  }
   const activeDepartment = activeWorkspaceId();
   const memberships = Array.isArray(existing?.memberships) ? existing.memberships : [];
   // Scope is edited for one department. Prefer the department currently open in
@@ -16267,23 +22839,28 @@ function navigate() {
     renderAccessDenied();
     return;
   }
-  if (name === 'login') { document.body.classList.add('login-mode'); renderLogin(); return; }
+  if (name === 'login') { document.body.classList.add('login-mode'); void renderLogin(); return; }
   if (name === 'signup') {
     document.body.classList.add('login-mode');
-    if (rest[0] && rest[0].indexOf('verify') === 0) renderSignupVerify(signupTokenFromHash());
-    else renderSignup();
+    if (rest[0] && rest[0].indexOf('verify') === 0) void renderSignupVerify(signupTokenFromHash());
+    else void renderSignup();
     return;
   }
   if (!authToken()) {
     document.body.classList.add('login-mode');
+    // Keep a one-click invite so login can return straight to the claim step.
+    if (name === 'join') {
+      try { sessionStorage.setItem('cvem-pending-join', window.location.hash); } catch { /* ignore */ }
+    }
     if (window.location.hash !== '#login') window.location.hash = '#login';
-    else renderLogin();
+    else void renderLogin();
     return;
   }
   // A signed-in account with no live membership cannot act anywhere; show the
-  // wall immediately instead of letting every panel fail on its own.
+  // wall immediately instead of letting every panel fail on its own. Join claim
+  // is the exception: that is how a zero-membership account accepts an invite.
   const sessionUser = authUser();
-  if (sessionUser && sessionUser.role !== 'admin' && Array.isArray(sessionUser.memberships) && sessionUser.memberships.length === 0) {
+  if (sessionUser && sessionUser.role !== 'admin' && Array.isArray(sessionUser.memberships) && sessionUser.memberships.length === 0 && name !== 'join') {
     try { sessionStorage.setItem('cvem-denied', t('deniedNoMembership')); } catch { /* ignore */ }
     window.location.hash = '#denied';
     return;
@@ -16320,6 +22897,8 @@ function navigate() {
     if (isActive) summary?.setAttribute('aria-current', 'location');
     else summary?.removeAttribute('aria-current');
   });
+  // The bar answers "where am I": the department at the root, the page last.
+  // Both are painted elsewhere - the page here, the department with the session.
   window.scrollTo(0, 0);
 
   if (name === 'present' || (name === 'topology' && id === 'present')) {
@@ -16331,6 +22910,7 @@ function navigate() {
   if (name === 'projects' && rest[0] === 'new') return renderProjectCreate();
   if (name === 'cve' && id) return renderCveDetail(id);
   if (name === 'cves' && id === 'new') return renderCvesDaily();
+  if (name === 'assets' && rest[0] === 'new') return renderAssetCreate();
   if (name === 'assets' && rest[0] === 'containers') {
     return rest[1] ? renderContainerDetail(Number(rest[1])) : renderAssetContainers();
   }
@@ -16338,6 +22918,10 @@ function navigate() {
   if (name === 'assets' && rest[0] === 'tasks' && rest[1]) return renderTaskDetail(Number(rest[1]));
   if (name === 'asset' && rest[1] === 'tech-graph') return renderAssetTechGraphPage(rest[0]);
   if (name === 'asset' && id) return renderAssetDetail(rest[0], rest[1] === 'tech' ? 'tech' : 'overview');
+  if (name === 'join') {
+    document.body.classList.add('account-mode');
+    return renderJoinClaim(rest[0] || '');
+  }
   if (name === 'draw' && id) {
     routes.draw();
     setTimeout(() => loadDiagram(Number(id)), 0);
@@ -16841,63 +23425,34 @@ async function paintAccountMenu() {
   }
 
   const active = activeWorkspaceId();
-  let workspaceOptions = '';
-  let currentName = t('workspace');
-
-  if (admin) {
-    const items = await loadWorkspaces();
-    if (paint !== accountMenuState.paint) return;
-    currentName = items.find((item) => Number(item.id) === active)?.name ?? t('workspacesAll');
-    workspaceOptions = [
-      `<button type="button" class="account-ws" role="menuitemradio" aria-checked="${active ? 'false' : 'true'}" data-ws=""><span>${esc(t('workspacesAll'))}</span></button>`,
-      ...items.map((item) => `<button type="button" class="account-ws" role="menuitemradio" aria-checked="${active === Number(item.id) ? 'true' : 'false'}" data-ws="${item.id}"><span>${esc(item.name)}</span><small>${fmtNum(item.assetCount ?? 0)} ${esc(t('workspaceAssetsShort'))}</small></button>`),
-    ].join('');
-  } else {
-    const current = memberships.find((row) => Number(row.workspaceId) === active) || memberships[0];
-    currentName = current ? current.workspaceName : t('workspace');
-    workspaceOptions = memberships.map((row) => {
-      const selected = Number(row.workspaceId) === active;
-      const meta = `${roleLabel(row.role)}${row.expiresAt ? ` · ${t('workspaceUntil', { date: fmtDate(row.expiresAt) })}` : ''}`;
-      return `<button type="button" class="account-ws" role="menuitemradio" aria-checked="${selected}" data-ws="${row.workspaceId}"><span>${esc(row.workspaceName)}</span><small>${esc(meta)}</small></button>`;
-    }).join('');
-  }
+  // Switching department, creating one, joining one and choosing the interface
+  // theme all live in Settings now; the menu keeps identity and session actions.
+  const currentName = await activeDepartmentName();
+  if (paint !== accountMenuState.paint) return;
 
   const canOpenSettings = isAdmin() || can('settings:view') || can('users:manage');
   const initial = esc((user.displayName || user.username || '?').trim().charAt(0).toUpperCase());
-  const joinBlock = admin ? '' : `
-    <div class="account-join">
-      <span class="account-label">${esc(t('joinWorkspace'))}</span>
-      <label><span>${esc(t('joinSlug'))}</span><input id="join-slug" maxlength="64" autocomplete="off" value="${esc(joinDraft.slug)}" /></label>
-      <label><span>${esc(t('joinCode'))}</span><input id="join-code" maxlength="64" autocomplete="off" value="${esc(joinDraft.code)}" /></label>
-      <p class="account-join-error" id="join-error" ${joinDraft.error ? '' : 'hidden'}>${esc(joinDraft.error)}</p>
-      <button type="button" class="btn btn-sm" id="join-submit">${esc(t('joinSubmit'))}</button>
-    </div>`;
 
-  const createBlock = admin ? '' : `
-    <div class="account-create">
-      <button type="button" class="account-ws account-ws-add" id="ws-create-toggle"><span>${esc(t('wsCreate'))}</span></button>
-      <div class="account-create-form" id="ws-create-form" hidden>
-        <input id="ws-create-name" maxlength="120" minlength="2" placeholder="${esc(t('wsCreateName'))}" autocomplete="off" />
-        <button type="button" class="btn btn-sm" id="ws-create-submit">${esc(t('wsCreateGo'))}</button>
-      </div>
-    </div>`;
+  // The bar states the acting department; the rail is too narrow to carry it
+  // while the sidebar is auto-hidden.
+  const deptLabel = $('#topbar-dept');
+  if (deptLabel) {
+    deptLabel.textContent = currentName;
+    deptLabel.title = currentName;
+  }
 
   mount.innerHTML = `
     <div class="account-anchor">
-      <button type="button" class="account-trigger" id="account-toggle" aria-haspopup="menu" aria-expanded="${accountMenuState.open}" aria-controls="account-menu" aria-label="${esc(t('accountMenu'))}">
-        <span class="user-avatar" aria-hidden="true">${initial}</span>
-        <span class="user-meta"><b dir="auto">${esc(user.displayName || user.username)}</b><i dir="auto">${esc(roleLabel(user.role))} · ${esc(currentName)}</i></span>
+      <button type="button" class="account-trigger" id="account-toggle" aria-haspopup="menu" aria-expanded="${accountMenuState.open}" aria-controls="account-menu">
+        <span class="user-avatar" aria-hidden="true">${user.imageDataUrl ? `<img src="${esc(user.imageDataUrl)}" alt="" />` : initial}</span>
+        <span class="user-meta"><b dir="auto">${esc(user.displayName || user.username)}</b></span>
         <svg class="account-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9.5 12 15l6-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="account-menu" id="account-menu" role="menu" aria-label="${esc(t('accountMenu'))}" ${accountMenuState.open ? '' : 'hidden'}>
         <div class="account-head">
-          <span class="user-avatar" aria-hidden="true">${initial}</span>
+          <span class="user-avatar" aria-hidden="true">${user.imageDataUrl ? `<img src="${esc(user.imageDataUrl)}" alt="" />` : initial}</span>
           <span class="account-id"><b dir="auto">${esc(user.displayName || user.username)}</b><small dir="ltr">@${esc(user.username || '')}</small></span>
         </div>
-        <p class="account-label">${esc(t('workspacesTitle'))}</p>
-        <div class="account-ws-list">${workspaceOptions}</div>
-        ${createBlock}
-        ${joinBlock}
         <div class="account-foot">
           ${canOpenSettings ? `<a class="account-link" href="#settings" role="menuitem" data-account-action="settings">${I.sliders}<span>${esc(t('settingsTitle'))}</span></a>` : ''}
           <button class="account-link account-signout" id="account-signout" type="button" role="menuitem">${I.logoutIcon}<span>${esc(t('logout'))}</span></button>
@@ -16922,106 +23477,43 @@ async function paintAccountMenu() {
   });
   mount.querySelector('[data-account-action="settings"]')?.addEventListener('click', () => closeAccountMenu());
 
-  mount.querySelectorAll('[data-ws]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const value = button.dataset.ws;
-      try {
-        if (value) localStorage.setItem('cvem-workspace', value);
-        else localStorage.removeItem('cvem-workspace');
-      } catch { /* ignore */ }
-      closeAccountMenu();
-      // Role, permissions and scope are per department, so the session must be
-      // re-resolved before painting the next view.
-      await refreshSession();
-      void paintAccountMenu();
-      // Permission scope is per department: the status chip must follow the switch.
-      void updateSyncChip();
-      navigate();
-    });
-  });
-
-  $('#ws-create-toggle')?.addEventListener('click', () => {
-    const form = $('#ws-create-form');
-    if (!form) return;
-    form.hidden = !form.hidden;
-    if (!form.hidden) $('#ws-create-name')?.focus();
-  });
-  $('#ws-create-submit')?.addEventListener('click', async () => {
-    const input = $('#ws-create-name');
-    const name = (input?.value || '').trim();
-    if (name.length < 2) { input?.focus(); return; }
-    const button = $('#ws-create-submit');
-    if (button) button.disabled = true;
-    try {
-      const created = await api('/api/me/workspaces', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name }),
-      });
-      try { localStorage.setItem('cvem-workspace', String(created.id)); } catch { /* ignore */ }
-      closeAccountMenu();
-      // Role, permissions and scope are per workspace, so re-resolve before painting.
-      await refreshSession();
-      void paintAccountMenu();
-      void updateSyncChip();
-      toast(t('wsCreated'));
-      window.location.hash = '#main';
-      navigate();
-    } catch (failure) {
-      toast(failure.message || t('uiUnavailable'), true);
-      if (button) button.disabled = false;
-    }
-  });
-
-  const join = $('#join-submit');
-  if (join) {
-    const slugInput = $('#join-slug');
-    const codeInput = $('#join-code');
-    slugInput?.addEventListener('input', () => { joinDraft.slug = slugInput.value; });
-    codeInput?.addEventListener('input', () => { joinDraft.code = codeInput.value; });
-
-    join.addEventListener('click', async () => {
-      const slug = slugInput.value.trim();
-      const code = codeInput.value.trim();
-      const error = $('#join-error');
-      error.hidden = true;
-      joinDraft.error = '';
-      if (!slug || !code) {
-        joinDraft.error = t('joinRequired');
-        error.hidden = false;
-        error.textContent = joinDraft.error;
-        return;
-      }
-      join.disabled = true;
-      try {
-        const result = await api('/api/workspaces/join', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug, code }),
-        });
-        try { localStorage.setItem('cvem-workspace', String(result.workspaceId)); } catch { /* ignore */ }
-        workspaceState.loaded = false;
-        joinDraft.slug = '';
-        joinDraft.code = '';
-        joinDraft.error = '';
-        await refreshSession();
-        closeAccountMenu();
-        toast(t('joinSuccess', { name: result.workspaceName }));
-        void paintAccountMenu();
-        void paintSidebarBrand();
-        void updateSyncChip();
-        navigate();
-      } catch (failure) {
-        joinDraft.error = failure.message;
-        error.hidden = false;
-        error.textContent = joinDraft.error;
-        join.disabled = false;
-      }
-    });
-  }
-
   void paintSidebarBrand();
 }
+
+/* -------------------------- Department switching ------------------------- */
+
+/**
+ * The acting department. A platform administrator can act in any department, a
+ * member only in the ones it holds, so the name is resolved the same way the
+ * guard resolves the scope.
+ */
+async function activeDepartmentName() {
+  const active = activeWorkspaceId();
+  if (active == null) return t('workspacesAll');
+  if (isAdmin()) {
+    const items = await loadWorkspaces();
+    return items.find((item) => Number(item.id) === Number(active))?.name ?? `#${active}`;
+  }
+  const memberships = authUser()?.memberships || [];
+  const row = memberships.find((item) => Number(item.workspaceId) === Number(active)) || memberships[0];
+  return row ? row.workspaceName : t('workspace');
+}
+
+/** Switch the acting department and re-resolve the session before repainting. */
+async function activateWorkspace(value) {
+  try {
+    if (value) localStorage.setItem('cvem-workspace', String(value));
+    else localStorage.removeItem('cvem-workspace');
+  } catch { /* ignore */ }
+  closeAccountMenu();
+  await refreshSession();
+  void paintAccountMenu();
+  void paintSidebarBrand();
+  // Permission scope is per department: the status chip must follow the switch.
+  void updateSyncChip();
+  navigate();
+}
+
 
 /** Re-reads the session so a department switch picks up that membership's rights. */
 async function refreshSession() {
@@ -17183,15 +23675,32 @@ function wireLoginOtp() {
  * action that still works, signing in with an account that has access.
  */
 function renderAccessDenied() {
-  let reason = '';
-  try { reason = sessionStorage.getItem('cvem-denied') || ''; } catch { /* ignore */ }
-  const expired = /expired|window/i.test(reason);
-  const revoked = /revoked/i.test(reason);
-  const detail = expired
-    ? t('deniedExpired')
-    : revoked
-      ? t('deniedRevoked')
-      : t('deniedNoMembership');
+  let denialCode = '';
+  let denialReason = '';
+  let legacyReason = '';
+  try {
+    const stored = sessionStorage.getItem('cvem-denied') || '';
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        denialCode = typeof parsed.code === 'string' ? parsed.code : '';
+        denialReason = typeof parsed.reason === 'string' ? parsed.reason : '';
+      } catch { legacyReason = stored; }
+    }
+  } catch { /* ignore */ }
+  const expired = /expired|window/i.test(legacyReason);
+  const revoked = /revoked/i.test(legacyReason);
+  const detailKey = denialCode === 'ACCOUNT_SUSPENDED'
+    ? 'deniedAccountSuspended'
+    : denialCode === 'ACCOUNT_MEMBERSHIP_SUSPENDED'
+      ? 'deniedAccountMembershipSuspended'
+      : denialCode === 'WORKSPACE_SUSPENDED'
+      ? 'deniedWorkspaceSuspended'
+      : denialCode === 'WORKSPACE_ARCHIVED'
+        ? 'deniedWorkspaceArchived'
+        : expired ? 'deniedExpired' : revoked ? 'deniedRevoked' : 'deniedNoMembership';
+  const detail = t(detailKey);
+  const reason = denialReason || (denialCode ? t('deniedReasonUnavailable') : '');
 
   document.body.classList.add('login-mode');
   $('#view').innerHTML = `
@@ -17201,7 +23710,7 @@ function renderAccessDenied() {
         <span class="dash-kicker">ACCESS CONTROL</span>
         <h1 id="denied-title">${esc(t('deniedTitle'))}</h1>
         <p class="denied-sub">${esc(detail)}</p>
-        ${reason && reason !== detail ? `<p class="denied-reason">${esc(reason)}</p>` : ''}
+        ${reason ? `<p class="denied-reason"><strong>${esc(t('deniedReasonLabel'))}:</strong> ${esc(reason)}</p>` : legacyReason && legacyReason !== detail ? `<p class="denied-reason">${esc(legacyReason)}</p>` : ''}
         <div class="denied-actions">
           <button class="btn" id="denied-signin" type="button">${esc(t('deniedSignIn'))}</button>
         </div>
@@ -17216,59 +23725,278 @@ function renderAccessDenied() {
   });
 }
 
-function renderLogin() {
+/* ---------------- Passkeys (WebAuthn) ---------------- */
+
+/** A passkey needs both halves of the API: create for enrollment, get for sign-in. */
+function passkeySupported() {
+  return Boolean(
+    window.PublicKeyCredential
+    && navigator.credentials
+    && typeof navigator.credentials.create === 'function'
+    && typeof navigator.credentials.get === 'function',
+  );
+}
+
+function passkeyBytes(value) {
+  const text = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+  const padded = text + '='.repeat((4 - (text.length % 4)) % 4);
+  const binary = atob(padded);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
+function passkeyBase64(buffer) {
+  if (!buffer) return '';
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let index = 0; index < bytes.length; index += 1) binary += String.fromCharCode(bytes[index]);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/** Turns the browser's credential object into the JSON shape the server verifies. */
+function passkeyResponseJSON(credential) {
+  const response = credential.response;
+  const payload = {
+    id: credential.id,
+    rawId: passkeyBase64(credential.rawId),
+    type: credential.type,
+    clientExtensionResults: typeof credential.getClientExtensionResults === 'function'
+      ? credential.getClientExtensionResults()
+      : {},
+  };
+  if (typeof response.attestationObject !== 'undefined') {
+    payload.response = {
+      clientDataJSON: passkeyBase64(response.clientDataJSON),
+      attestationObject: passkeyBase64(response.attestationObject),
+      transports: typeof response.getTransports === 'function' ? response.getTransports() : [],
+    };
+  } else {
+    payload.response = {
+      clientDataJSON: passkeyBase64(response.clientDataJSON),
+      authenticatorData: passkeyBase64(response.authenticatorData),
+      signature: passkeyBase64(response.signature),
+      userHandle: response.userHandle ? passkeyBase64(response.userHandle) : null,
+    };
+  }
+  return payload;
+}
+
+function passkeyErrorMessage(error, fallbackKey) {
+  if (error && error.name === 'NotAllowedError') return t('loginPasskeyCancelled');
+  if (error && error.name === 'SecurityError') return t('loginPasskeyNone');
+  if (error && error.name === 'InvalidStateError') return t('setPasskeyFailed');
+  return (error && error.message) || t(fallbackKey);
+}
+
+/** Enroll the current device as a passkey for the signed-in account. */
+async function passkeyRegisterCurrent(label, password) {
+  const options = await api('/api/auth/webauthn/register/options', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password }),
+  });
+  const publicKey = {
+    ...options,
+    challenge: passkeyBytes(options.challenge),
+    user: { ...options.user, id: passkeyBytes(options.user.id) },
+    excludeCredentials: (options.excludeCredentials || []).map((item) => ({
+      ...item,
+      id: passkeyBytes(item.id),
+    })),
+  };
+  const credential = await navigator.credentials.create({ publicKey });
+  if (!credential) throw new Error(t('setPasskeyFailed'));
+  return api('/api/auth/webauthn/register/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ response: passkeyResponseJSON(credential), label }),
+  });
+}
+
+/** Sign in using a discoverable credential; the authenticator picks the account. */
+async function passkeySignIn() {
+  const options = await api('/api/auth/webauthn/login/options', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  const publicKey = {
+    ...options,
+    challenge: passkeyBytes(options.challenge),
+    allowCredentials: (options.allowCredentials || []).map((item) => ({
+      ...item,
+      id: passkeyBytes(item.id),
+    })),
+  };
+  const credential = await navigator.credentials.get({ publicKey });
+  if (!credential) throw new Error(t('loginPasskeyNone'));
+  return api('/api/auth/webauthn/login/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ response: passkeyResponseJSON(credential) }),
+  });
+}
+
+/** Cached public platform branding from the admin console. */
+let platformIdentityCache = null;
+let platformIdentityPromise = null;
+
+async function loadPlatformIdentity(force = false) {
+  if (!force && platformIdentityCache) return platformIdentityCache;
+  if (!force && platformIdentityPromise) return platformIdentityPromise;
+  platformIdentityPromise = api('/api/platform/identity')
+    .then((row) => {
+      platformIdentityCache = row;
+      return row;
+    })
+    .catch(() => null)
+    .finally(() => { platformIdentityPromise = null; });
+  return platformIdentityPromise;
+}
+
+function platformBrandName(identity) {
+  return String(identity?.productName || '').trim() || 'Xeander';
+}
+
+function platformBrandMark(identity, className) {
+  const src = identity?.logoDataUrl || '/logo-mark.png';
+  return `<img class="${className || 'login-qi'}" src="${esc(src)}" alt="" />`;
+}
+
+/** The right-hand identity panel shared by sign-in and sign-up. */
+function loginIdentityPanel(identity) {
+  const name = platformBrandName(identity);
+  const kicker = String(identity?.loginKicker || '').trim() || t('loginIdentityKicker');
+  const tagline = String(identity?.loginClaim || '').trim() || t('loginIdentityTagline');
+  const note = String(identity?.loginNote || '').trim();
+  const pillarsOn = identity?.loginPillarsEnabled !== false;
+  const p1 = String(identity?.loginPillar1 || '').trim() || t('loginPillarTriage');
+  const p2 = String(identity?.loginPillar2 || '').trim() || t('loginPillarExposure');
+  const p3 = String(identity?.loginPillar3 || '').trim() || t('loginPillarAudit');
+  const pillars = pillarsOn
+    ? `<div class="login-pillars">
+            <span class="login-pillar"><span class="login-pillar-icon" aria-hidden="true">${I.bug}</span>${esc(p1)}</span>
+            <span class="login-pillar"><span class="login-pillar-icon" aria-hidden="true">${I.gauge}</span>${esc(p2)}</span>
+            <span class="login-pillar"><span class="login-pillar-icon" aria-hidden="true">${I.shield}</span>${esc(p3)}</span>
+          </div>`
+    : '';
+  return `
+      <aside class="login-identity" aria-label="${esc(name)}">
+        <p class="login-mono login-identity-kicker">${esc(kicker)}</p>
+        <div class="login-identity-core">
+          <span class="login-identity-mark">${platformBrandMark(identity, 'login-qi')}</span>
+          <h2>${esc(name)}</h2>
+          <p class="login-identity-tagline">${esc(tagline)}</p>
+          ${note ? `<p class="login-identity-note">${esc(note)}</p>` : ''}
+          ${pillars}
+        </div>
+        <div class="login-identity-foot">
+          <span class="login-mono">${esc(String(identity?.loginAsideFoot || '').trim() || t('loginFootSources'))}</span>
+          <span class="login-mono login-mono-quiet">${esc(String(identity?.loginFootRight || '').trim() || t('loginFootTrust'))}</span>
+        </div>
+      </aside>`;
+}
+
+async function renderLogin() {
   if (authToken()) { window.location.hash = '#main'; return; }
   if (loginReturnLanguage === null) loginReturnLanguage = LANG;
   LANG = 'en';
   document.documentElement.lang = 'en';
   document.documentElement.dir = 'ltr';
   document.body.classList.add('login-mode');
+  const identity = await loadPlatformIdentity(true);
+  const brandName = platformBrandName(identity);
+  const brandTag = String(identity?.productTag || '').trim();
+  const footLeft = String(identity?.loginAsideFoot || '').trim() || t('loginFootLeft');
+  const footRight = String(identity?.loginFootRight || '').trim() || t('loginFootRight');
+  const loginTitle = String(identity?.loginTitle || '').trim() || t('loginTitle');
+  const loginSub = String(identity?.loginSub || '').trim() || t('loginSub');
+  const forgotLabel = String(identity?.loginForgotLabel || '').trim() || t('loginForgot');
+  const forgotNote = String(identity?.loginForgotNote || '').trim() || t('loginForgotNote');
+  const loginBtn = String(identity?.loginButtonLabel || '').trim() || t('loginBtn');
+  const passkeyOr = String(identity?.loginPasskeyOr || '').trim() || t('loginPasskeyOr');
+  const passkeyBtn = String(identity?.loginPasskeyButton || '').trim() || t('loginPasskeyBtn');
+  const passkeyHint = String(identity?.loginPasskeyHint || '').trim() || t('loginPasskeyHint');
+  const noAccount = String(identity?.loginNoAccount || '').trim() || t('loginNoAccount');
+  const signupLink = String(identity?.loginSignupLink || '').trim() || t('signupLink');
+  const forgotOn = identity?.loginForgotEnabled !== false;
+  const signupOn = identity?.loginSignupEnabled !== false;
+  const passkeyOn = identity?.loginPasskeyEnabled !== false;
+  document.title = brandTag ? `${brandName} · ${brandTag}` : brandName;
   $('#view').innerHTML = `
     <div class="login-wrap">
-      <section class="login-story" aria-label="${t('uiSecurity')}">
-        <div class="login-brand"><img src="/logo-mark.png" alt="" /><span>Xeander</span></div>
-        <div class="login-story-body">
-          <h1>${t('uiLoginHeading')}</h1>
-          <p>${t('uiLoginSub')}</p>
-          <ol class="login-steps">
-            <li><span class="login-step-num">01</span>${t('uiStep1')}</li>
-            <li><span class="login-step-num">02</span>${t('uiStep2')}</li>
-            <li><span class="login-step-num">03</span>${t('uiStep3')}</li>
-          </ol>
-        </div>
-        <p class="login-story-foot">Xeander · ${t('uiSecurity')}</p>
-      </section>
-      <form class="login-card" id="login-form" autocomplete="off">
-        <div class="login-logo">
-          <img class="login-qi" src="/logo-mark.png" alt="Xeander" />
-        </div>
-        <p class="login-welcome" id="login-welcome" hidden></p>
-        <h2>${t('loginTitle')}</h2>
-        <p class="muted small">${t('loginSub')}</p>
-        <div id="login-password-step" class="login-step">
-          <label class="lr-field"><span>${t('loginUser')}</span>
-            <input id="login-user" required maxlength="32" autocomplete="username" dir="ltr" />
-          </label>
-          <label class="lr-field"><span>${t('loginPass')}</span>
-            <input id="login-pass" required type="password" maxlength="128" autocomplete="current-password" dir="ltr" />
-          </label>
-        </div>
-        <div id="login-mfa-step" class="login-step login-mfa-step" hidden>
-          <h3 id="login-mfa-title">${t('loginMfaTitle')}</h3>
-          <p class="muted small" id="login-mfa-sub">${t('loginMfaSub')}</p>
-          <div id="login-provision" class="login-provision" hidden></div>
-          <input id="login-mfa-code" type="hidden" />
-          <div class="login-otp" dir="ltr" role="group" aria-label="${t('loginMfaCode')}">${Array.from({ length: 6 }, (_, index) => `<input data-login-otp type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="${t('loginOtpDigit')} ${index + 1}" autocomplete="${index === 0 ? 'one-time-code' : 'off'}" />`).join('')}</div>
-          <p class="login-otp-hint">${t('loginOtpHint')}</p>
-          <div id="login-recovery-field" class="lr-field" hidden><label for="login-recovery-code">${t('loginMfaCode')}</label><input id="login-recovery-code" autocomplete="one-time-code" maxlength="32" dir="ltr" /></div>
-          <button id="login-recovery-toggle" class="btn btn-ghost btn-sm login-recovery-toggle" type="button" hidden>${t('loginRecoveryToggle')}</button>
-        </div>
-        <div id="login-recovery-step" class="login-step" hidden></div>
-        <p class="login-err" id="login-err" role="alert" hidden></p>
-        <button class="btn btn-sm login-btn" type="submit" id="login-go">${t('loginBtn')}</button>
-        <button class="btn btn-ghost btn-sm login-back" type="button" id="login-back" hidden>${t('loginMfaBack')}</button>
-        <p class="login-alt">${t('loginNoAccount')} <a href="#signup">${t('signupLink')}</a></p>
-      </form>
+      <main class="login-auth">
+        <header class="login-top">
+          <span class="login-brand">
+            ${platformBrandMark(identity, 'login-qi login-brand-mark')}
+            <span class="login-brand-name">${esc(brandName)}</span>
+          </span>
+
+        </header>
+
+        <section class="login-form-col" aria-labelledby="login-heading">
+          <div class="login-heading">
+            <h1 id="login-heading">${esc(loginTitle)}</h1>
+            <p>${esc(loginSub)}</p>
+          </div>
+          <p class="login-welcome" id="login-welcome" hidden></p>
+          <form class="login-card" id="login-form" autocomplete="off">
+            <div id="login-password-step" class="login-step">
+              <label class="login-field" for="login-user">
+                <span class="login-field-label">${t('loginUser')}</span>
+                <span class="login-input">
+                  <span class="login-input-icon" aria-hidden="true">${I.user}</span>
+                  <input id="login-user" required maxlength="32" autocomplete="username" dir="ltr" />
+                </span>
+              </label>
+              <div class="login-field">
+                <span class="login-field-head">
+                  <label for="login-pass">${t('loginPass')}</label>
+                  ${forgotOn ? `<button class="login-link" type="button" id="login-forgot" aria-expanded="false">${esc(forgotLabel)}</button>` : ''}
+                </span>
+                <span class="login-input login-input--password">
+                  <span class="login-input-icon" aria-hidden="true">${I.lock}</span>
+                  <input id="login-pass" required type="password" maxlength="128" autocomplete="current-password" dir="ltr" />
+                  <button class="login-reveal" type="button" id="login-reveal" aria-label="${t('loginShowPassword')}" aria-pressed="false">${I.eye}</button>
+                </span>
+              </div>
+              ${forgotOn ? `<p class="login-note" id="login-note" role="status" hidden>${esc(forgotNote)}</p>` : ''}
+            </div>
+            <div id="login-mfa-step" class="login-step login-mfa-step" hidden>
+              <h3 id="login-mfa-title">${t('loginMfaTitle')}</h3>
+              <p class="login-mfa-sub" id="login-mfa-sub">${t('loginMfaSub')}</p>
+              <div id="login-provision" class="login-provision" hidden></div>
+              <input id="login-mfa-code" type="hidden" />
+              <div class="login-otp" dir="ltr" role="group" aria-label="${t('loginMfaCode')}">${Array.from({ length: 6 }, (_, index) => `<input data-login-otp type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="${t('loginOtpDigit')} ${index + 1}" autocomplete="${index === 0 ? 'one-time-code' : 'off'}" />`).join('')}</div>
+              <p class="login-otp-hint">${t('loginOtpHint')}</p>
+              <div id="login-recovery-field" class="lr-field" hidden><label for="login-recovery-code">${t('loginMfaCode')}</label><input id="login-recovery-code" autocomplete="one-time-code" maxlength="32" dir="ltr" /></div>
+              <button id="login-recovery-toggle" class="btn btn-ghost btn-sm login-recovery-toggle" type="button" hidden>${t('loginRecoveryToggle')}</button>
+            </div>
+            <div id="login-recovery-step" class="login-step" hidden></div>
+            <p class="login-err" id="login-err" role="alert" hidden></p>
+            <button class="btn btn-sm login-btn" type="submit" id="login-go">${esc(loginBtn)}</button>
+            <button class="btn btn-ghost btn-sm login-back" type="button" id="login-back" hidden>${t('loginMfaBack')}</button>
+            <div class="login-passkey" id="login-passkey-box" hidden data-passkey-enabled="${passkeyOn ? '1' : '0'}">
+              <p class="login-or"><span>${esc(passkeyOr)}</span></p>
+              <button class="btn btn-sm login-passkey-btn" type="button" id="login-passkey">
+                <span class="login-passkey-icon" aria-hidden="true">${I.fingerprint}</span>
+                <span>${esc(passkeyBtn)}</span>
+              </button>
+              <p class="login-passkey-hint">${esc(passkeyHint)}</p>
+              <p class="login-err" id="login-passkey-err" role="alert" hidden></p>
+            </div>
+            ${signupOn ? `<p class="login-alt">${esc(noAccount)} <a href="#signup">${esc(signupLink)}</a></p>` : ''}
+          </form>
+        </section>
+
+        <footer class="login-foot">
+          <span class="login-mono">${esc(footLeft)}</span>
+          <span class="login-mono login-mono-quiet">${esc(footRight)}</span>
+        </footer>
+      </main>
+
+      ${loginIdentityPanel(identity)}
     </div>`;
   wireLoginOtp();
   // A session that ended because access was revoked reloads straight into the
@@ -17328,7 +24056,13 @@ function renderLogin() {
     }
     if (autoNavigate) setTimeout(() => {
       restoreLoginLanguage();
-      window.location.hash = data.user?.role === 'admin' ? '#main' : '#account';
+      let pendingJoin = '';
+      try {
+        pendingJoin = sessionStorage.getItem('cvem-pending-join') || '';
+        if (pendingJoin) sessionStorage.removeItem('cvem-pending-join');
+      } catch { /* ignore */ }
+      if (pendingJoin.startsWith('#join/')) window.location.hash = pendingJoin;
+      else window.location.hash = data.user?.role === 'admin' ? '#main' : '#account';
     }, 1800);
     // The status chip and footer were painted for the signed-out state; refresh
     // them now so the first screen after login shows the real connection state.
@@ -17358,6 +24092,18 @@ function renderLogin() {
     $('.login-otp')?.classList.remove('has-error');
     setLoginOtpMode(false);
     $('#login-pass').value = '';
+    const resetPass = $('#login-pass');
+    if (resetPass) resetPass.type = 'password';
+    const resetReveal = $('#login-reveal');
+    if (resetReveal) {
+      resetReveal.innerHTML = I.eye;
+      resetReveal.setAttribute('aria-pressed', 'false');
+      resetReveal.setAttribute('aria-label', t('loginShowPassword'));
+    }
+    const resetNote = $('#login-note');
+    if (resetNote) resetNote.hidden = true;
+    const resetForgot = $('#login-forgot');
+    if (resetForgot) resetForgot.setAttribute('aria-expanded', 'false');
     $('#login-user').focus();
   };
 
@@ -17484,6 +24230,14 @@ function renderLogin() {
         window.location.hash = '#denied';
         return;
       }
+      const accessDenial = error.status === 403 && [
+        'ACCOUNT_SUSPENDED', 'ACCOUNT_MEMBERSHIP_SUSPENDED', 'WORKSPACE_SUSPENDED', 'WORKSPACE_ARCHIVED',
+      ].includes(error.body?.code);
+      if (accessDenial) {
+        try { sessionStorage.setItem('cvem-denied', JSON.stringify({ code: error.body.code, reason: error.body.reason || '' })); } catch { /* ignore */ }
+        window.location.hash = '#denied';
+        return;
+      }
       const message = mode === 'password'
         ? (membershipReason ? error.message : t('loginErr'))
         : [t('loginMfaCodeRequired'), t('loginMfaCodeFormat')].includes(error.message)
@@ -17501,6 +24255,60 @@ function renderLogin() {
     }
   });
   $('#login-back').addEventListener('click', resetToPassword);
+
+  // Password reveal. The control owns its label and pressed state so a screen
+  // reader announces what the button will do next, not what it did last.
+  const revealButton = $('#login-reveal');
+  const passwordField = $('#login-pass');
+  if (revealButton && passwordField) {
+    revealButton.addEventListener('click', () => {
+      const hidden = passwordField.type === 'password';
+      passwordField.type = hidden ? 'text' : 'password';
+      revealButton.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+      revealButton.setAttribute('aria-label', hidden ? t('loginHidePassword') : t('loginShowPassword'));
+      revealButton.innerHTML = hidden ? I.eyeOff : I.eye;
+      passwordField.focus();
+    });
+  }
+
+  // There is no self-service reset in this deployment, and a link that goes
+  // nowhere is worse than an honest sentence: the button explains who issues one.
+  const forgotButton = $('#login-forgot');
+  const forgotNoteEl = $('#login-note');
+  if (forgotButton && forgotNoteEl) {
+    forgotButton.addEventListener('click', () => {
+      const opening = forgotNoteEl.hidden;
+      forgotNoteEl.hidden = !opening;
+      forgotButton.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (opening) forgotNoteEl.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  // Passkey sign-in sits beside the password form, never in front of it: an
+  // account without a passkey must still see the field it needs. It is offered
+  // only when the browser can actually complete the ceremony.
+  const passkeyBox = $('#login-passkey-box');
+  const passkeyButton = $('#login-passkey');
+  const passkeyAllowed = passkeyBox?.dataset.passkeyEnabled !== '0';
+  if (passkeyBox && passkeyButton && passkeyAllowed && passkeySupported()) {
+    passkeyBox.hidden = false;
+    passkeyButton.addEventListener('click', async () => {
+      const err = $('#login-passkey-err');
+      err.hidden = true;
+      passkeyButton.disabled = true;
+      passkeyButton.classList.add('is-busy');
+      try {
+        const data = await passkeySignIn();
+        completeLogin(data);
+      } catch (error) {
+        err.textContent = passkeyErrorMessage(error, 'loginPasskeyFailed');
+        err.hidden = false;
+      } finally {
+        passkeyButton.disabled = false;
+        passkeyButton.classList.remove('is-busy');
+      }
+    });
+  }
   const u = $('#login-user');
   if (u) u.focus();
 }
@@ -17515,69 +24323,257 @@ function signupTokenFromHash() {
 }
 
 /** The same split shell as the sign-in screen, so the two match. */
-function signupShell(inner) {
+async function signupShell(inner) {
   document.documentElement.lang = 'en';
   document.documentElement.dir = 'ltr';
   document.body.classList.add('login-mode');
+  const identity = await loadPlatformIdentity(true);
+  const brandName = platformBrandName(identity);
+  const brandTag = String(identity?.productTag || '').trim();
+  const footLeft = String(identity?.loginAsideFoot || '').trim() || t('loginFootLeft');
+  document.title = brandTag ? `${brandName} · ${brandTag}` : brandName;
   $('#view').innerHTML = `
     <div class="login-wrap">
-      <section class="login-story" aria-label="${t('uiSecurity')}">
-        <div class="login-brand"><img src="/logo-mark.png" alt="" /><span>Xeander</span></div>
-        <div class="login-story-body">
-          <h1>${t('uiLoginHeading')}</h1>
-          <p>${t('uiLoginSub')}</p>
-          <ol class="login-steps">
-            <li><span class="login-step-num">01</span>${t('uiStep1')}</li>
-            <li><span class="login-step-num">02</span>${t('uiStep2')}</li>
-            <li><span class="login-step-num">03</span>${t('uiStep3')}</li>
-          </ol>
-        </div>
-        <p class="login-story-foot">Xeander · ${t('uiSecurity')}</p>
-      </section>
-      ${inner}
+      <main class="login-auth">
+        <header class="login-top">
+          <span class="login-brand">
+            ${platformBrandMark(identity, 'login-qi login-brand-mark')}
+            <span class="login-brand-name">${esc(brandName)}</span>
+          </span>
+        </header>
+        <section class="login-form-col">
+          ${inner}
+        </section>
+        <footer class="login-foot">
+          <span class="login-mono">${esc(footLeft)}</span>
+          <span class="login-mono login-mono-quiet">${t('loginFootRight')}</span>
+        </footer>
+      </main>
+      ${loginIdentityPanel(identity)}
     </div>`;
 }
 
-function renderSignup() {
+/* ---------------- Sign-up option data ---------------- */
+
+/** The closed lists the signup form offers; the server validates the same ones. */
+const SIGNUP_ASSET_TYPES = ['domains', 'ips', 'apps', 'repos', 'cloud'];
+const SIGNUP_ASSET_COUNTS = ['1-10', '11-50', '51-200', '201-1000', '1000+'];
+const SIGNUP_OWNERSHIP = ['all', 'some', 'none', 'unsure'];
+const SIGNUP_AUTHORIZATION = ['authorized', 'needs_confirmation'];
+const SIGNUP_INDUSTRIES = [
+  'technology',
+  'finance',
+  'healthcare',
+  'government',
+  'education',
+  'manufacturing',
+  'retail',
+  'energy',
+  'telecom',
+  'services',
+  'other',
+];
+
+/**
+ * Country names come from the platform, not a hand-typed list: the ISO codes are
+ * the data and `Intl.DisplayNames` supplies the labels in the browser's locale.
+ */
+function signupCountryOptions() {
+  const codes = (
+    'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ '
+    + 'CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO '
+    + 'FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE '
+    + 'JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO '
+    + 'MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW '
+    + 'PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM '
+    + 'TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'
+  ).split(' ');
+  let display = null;
+  try {
+    display = new Intl.DisplayNames(undefined, { type: 'region' });
+  } catch {
+    display = null;
+  }
+  return codes
+    .map((code) => ({ code, name: (display && display.of(code)) || code }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((row) => `<option value="${esc(row.name)}">${esc(row.name)}</option>`)
+    .join('');
+}
+
+function signupIndustryOptions() {
+  return SIGNUP_INDUSTRIES
+    .map((value) => `<option value="${value}">${esc(t(`signupIndustry_${value}`))}</option>`)
+    .join('');
+}
+
+/**
+ * Dial codes for the phone field, with the matching local flag image. Flags are
+ * bundled under /flags rather than fetched from a third party, so the field still
+ * shows a country when the deployment has no outbound network.
+ */
+const SIGNUP_DIAL_CODES = [
+  ['IQ', '+964'], ['SA', '+966'], ['AE', '+971'], ['QA', '+974'], ['KW', '+965'],
+  ['BH', '+973'], ['OM', '+968'], ['JO', '+962'], ['LB', '+961'], ['SY', '+963'],
+  ['PS', '+970'], ['YE', '+967'], ['EG', '+20'], ['LY', '+218'], ['TN', '+216'],
+  ['DZ', '+213'], ['MA', '+212'], ['SD', '+249'], ['MR', '+222'], ['SO', '+252'],
+  ['DJ', '+253'], ['KM', '+269'], ['TR', '+90'], ['IR', '+98'], ['IL', '+972'],
+  ['US', '+1'], ['CA', '+1'], ['GB', '+44'], ['DE', '+49'], ['FR', '+33'],
+  ['NL', '+31'], ['BE', '+32'], ['SE', '+46'], ['NO', '+47'], ['DK', '+45'],
+  ['FI', '+358'], ['ES', '+34'], ['IT', '+39'], ['PT', '+351'], ['PL', '+48'],
+  ['RO', '+40'], ['RU', '+7'], ['UA', '+380'], ['IN', '+91'], ['PK', '+92'],
+  ['BD', '+880'], ['PH', '+63'], ['ID', '+62'], ['MY', '+60'], ['SG', '+65'],
+  ['CN', '+86'], ['JP', '+81'], ['KR', '+82'], ['AU', '+61'], ['NZ', '+64'],
+  ['ZA', '+27'], ['NG', '+234'], ['KE', '+254'], ['GH', '+233'], ['ET', '+251'],
+  ['BR', '+55'], ['MX', '+52'], ['AR', '+54'], ['CL', '+56'], ['CO', '+57'],
+];
+
+function signupDialOptions() {
+  let display = null;
+  try {
+    display = new Intl.DisplayNames(['en'], { type: 'region' });
+  } catch {
+    display = null;
+  }
+  return SIGNUP_DIAL_CODES
+    .map(([code, dial]) => {
+      const name = (display && display.of(code)) || code;
+      return `<option value="${dial}" data-code="${code}"${code === 'IQ' ? ' selected' : ''}>${esc(dial)} · ${esc(name)}</option>`;
+    })
+    .join('');
+}
+
+async function renderSignup() {
   if (authToken()) { window.location.hash = '#main'; return; }
-  signupShell(`
+  const identityGate = await loadPlatformIdentity(true);
+  if (identityGate && identityGate.loginSignupEnabled === false) {
+    window.location.hash = '#login';
+    return;
+  }
+  await signupShell(`
       <form class="login-card signup-card" id="signup-form" autocomplete="off" novalidate>
-        <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Xeander" /></div>
         <ol class="signup-steps" aria-hidden="true">
           <li class="is-active" data-dot="0">1</li>
           <li data-dot="1">2</li>
           <li data-dot="2">3</li>
         </ol>
-        <h2 id="signup-heading">${t('signupStepPersonal')}</h2>
+        <div class="signup-head">
+          <h2 id="signup-heading">${t('signupStepPersonal')}</h2>
+          <p class="signup-sub" id="signup-sub">${t('signupSubPersonal')}</p>
+        </div>
 
         <div class="signup-pane" data-pane="0">
-          <div class="signup-grid">
-            <label class="lr-field"><span>${t('signupFirstName')}</span><input id="su-first" required maxlength="60" autocomplete="given-name" /></label>
-            <label class="lr-field"><span>${t('signupLastName')}</span><input id="su-last" required maxlength="60" autocomplete="family-name" /></label>
-            <label class="lr-field"><span>${t('signupBirth')}</span><input id="su-birth" type="date" required /></label>
-            <label class="lr-field"><span>${t('signupNationality')}</span><input id="su-nationality" required maxlength="60" /></label>
-            <label class="lr-field signup-span"><span>${t('signupAddress')}</span><input id="su-address" required maxlength="300" /></label>
-            <label class="lr-field"><span>${t('signupPhone')}</span><input id="su-phone" required maxlength="32" inputmode="tel" dir="ltr" /></label>
-            <label class="lr-field"><span>${t('signupEmail')}</span><input id="su-email" type="email" required maxlength="254" dir="ltr" /></label>
+          <label class="lr-field signup-span"><span>${t('signupFullName')}</span>
+            <input id="su-name" required minlength="2" maxlength="100" autocomplete="name" />
+          </label>
+          <label class="lr-field signup-span"><span>${t('signupEmail')}</span>
+            <input id="su-email" type="email" required maxlength="254" autocomplete="email" dir="ltr" aria-describedby="su-email-state" />
+          </label>
+          <p class="field-state" id="su-email-state" aria-live="polite"></p>
+          <div class="signup-field">
+            <span class="signup-field-label" id="su-phone-label">${t('signupPhone')}</span>
+            <div class="signup-phone" role="group" aria-labelledby="su-phone-label">
+              <span class="signup-phone-country">
+                <img class="signup-phone-flag" id="su-phone-flag" src="/flags/iq.png" alt="" width="20" height="15" />
+                <select id="su-phone-code" aria-label="${t('signupPhoneCode')}">
+                  ${signupDialOptions()}
+                </select>
+              </span>
+              <input id="su-phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel-national"
+                placeholder="770 123 4567" dir="ltr" aria-describedby="su-phone-state" />
+            </div>
+            <p class="field-state" id="su-phone-state" aria-live="polite"></p>
           </div>
+          <div class="signup-grid">
+            <div class="login-field">
+              <span class="login-field-head"><label for="su-password">${t('signupPass')}</label></span>
+              <span class="login-input login-input--password">
+                <span class="login-input-icon" aria-hidden="true">${I.lock}</span>
+                <input id="su-password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" dir="ltr" />
+                <button class="login-reveal" type="button" id="su-reveal" aria-label="${t('loginShowPassword')}" aria-pressed="false">${I.eye}</button>
+              </span>
+            </div>
+            <label class="lr-field"><span>${t('signupPassConfirm')}</span>
+              <input id="su-confirm" type="password" required minlength="10" maxlength="128" autocomplete="new-password" dir="ltr" />
+            </label>
+          </div>
+          <p class="signup-hint">${t('signupPassHint')}</p>
+          <p class="signup-hint">${t('signupEmailVerifyNote')}</p>
+          <label class="signup-consent">
+            <input id="su-terms" type="checkbox" />
+            <span>${t('signupTerms')}</span>
+          </label>
         </div>
 
         <div class="signup-pane" data-pane="1" hidden>
+          <label class="lr-field signup-span"><span>${t('signupBusinessName')}</span>
+            <input id="su-business" required minlength="2" maxlength="120" autocomplete="organization" />
+          </label>
           <div class="signup-grid">
-            <label class="lr-field"><span>${t('signupUser')}</span><input id="su-username" required minlength="3" maxlength="32" autocomplete="username" dir="ltr" /></label>
-            <label class="lr-field"><span>${t('signupPass')}</span><input id="su-password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" dir="ltr" /></label>
+            <label class="lr-field"><span>${t('signupCountry')}</span>
+              <select id="su-country" required>
+                <option value="">${t('signupChoose')}</option>
+                ${signupCountryOptions()}
+              </select>
+            </label>
+            <label class="lr-field"><span>${t('signupCity')}</span>
+              <input id="su-city" maxlength="80" autocomplete="address-level2" />
+            </label>
+            <label class="lr-field"><span>${t('signupBusinessWebsite')}</span>
+              <input id="su-website" maxlength="200" dir="ltr" placeholder="https://" inputmode="url" />
+            </label>
+            <label class="lr-field"><span>${t('signupIndustry')}</span>
+              <select id="su-industry" required>
+                <option value="">${t('signupChoose')}</option>
+                ${signupIndustryOptions()}
+              </select>
+            </label>
           </div>
         </div>
 
         <div class="signup-pane" data-pane="2" hidden>
-          <div class="signup-grid">
-            <label class="lr-field signup-span"><span>${t('signupBusinessName')}</span><input id="su-business" required minlength="2" maxlength="120" /></label>
-            <label class="lr-field signup-span"><span>${t('signupBusinessAddress')}</span><input id="su-business-address" maxlength="300" /></label>
-            <label class="lr-field"><span>${t('signupBusinessWebsite')}</span><input id="su-business-website" maxlength="200" dir="ltr" placeholder="https://" /></label>
-            <label class="lr-field"><span>${t('signupBusinessPhone')}</span><input id="su-business-phone" maxlength="32" inputmode="tel" dir="ltr" /></label>
-          </div>
-          <p class="signup-label">${t('signupChoosePlan')}</p>
-          <div class="plan-choices" id="su-plans" role="radiogroup" aria-label="${esc(t('signupChoosePlan'))}"></div>
+          <label class="lr-field"><span>${t('signupAssetCount')}</span>
+            <select id="su-asset-count" required>
+              <option value="">${t('signupChoose')}</option>
+              ${SIGNUP_ASSET_COUNTS.map((value) => `<option value="${value}">${t(`signupCount_${value}`)}</option>`).join('')}
+            </select>
+          </label>
+
+          <fieldset class="signup-fieldset">
+            <legend>${t('signupAssetTypes')}</legend>
+            <p class="signup-hint">${t('signupAssetTypesHint')}</p>
+            <div class="signup-checks">
+              ${SIGNUP_ASSET_TYPES.map((value) => `
+                <label class="signup-check">
+                  <input type="checkbox" name="su-asset-type" value="${value}" />
+                  <span>${t(`signupType_${value}`)}</span>
+                </label>`).join('')}
+            </div>
+          </fieldset>
+
+          <fieldset class="signup-fieldset">
+            <legend>${t('signupOwnership')}</legend>
+            <p class="signup-hint">${t('signupOwnershipHint')}</p>
+            <div class="signup-choices">
+              ${SIGNUP_OWNERSHIP.map((value, index) => `
+                <label class="signup-choice">
+                  <input type="radio" name="su-ownership" value="${value}"${index === 0 ? ' required' : ''} />
+                  <span>${t(`signupOwn_${value}`)}</span>
+                </label>`).join('')}
+            </div>
+          </fieldset>
+
+          <fieldset class="signup-fieldset">
+            <legend>${t('signupAuthorization')}</legend>
+            <p class="signup-hint">${t('signupAuthorizationHint')}</p>
+            <div class="signup-choices">
+              ${SIGNUP_AUTHORIZATION.map((value, index) => `
+                <label class="signup-choice">
+                  <input type="radio" name="su-authorization" value="${value}"${index === 0 ? ' required' : ''} />
+                  <span>${t(`signupAuth_${value}`)}</span>
+                </label>`).join('')}
+            </div>
+          </fieldset>
         </div>
 
         <p class="login-err" id="signup-err" role="alert" hidden></p>
@@ -17592,6 +24588,7 @@ function renderSignup() {
   const panes = Array.from(document.querySelectorAll('[data-pane]'));
   const dots = Array.from(document.querySelectorAll('[data-dot]'));
   const headings = [t('signupStepPersonal'), t('signupStepAccount'), t('signupStepBusiness')];
+  const subheads = [t('signupSubPersonal'), t('signupSubAccount'), t('signupSubBusiness')];
   const err = $('#signup-err');
   let step = 0;
 
@@ -17603,10 +24600,93 @@ function renderSignup() {
     });
     const heading = $('#signup-heading');
     if (heading) heading.textContent = headings[step] || headings[0];
+    const sub = $('#signup-sub');
+    if (sub) sub.textContent = subheads[step] || subheads[0];
     $('#su-back').hidden = step === 0;
     $('#su-next').hidden = step === panes.length - 1;
     $('#signup-go').hidden = step !== panes.length - 1;
   }
+
+  // The new-password field keeps the same reveal control as sign-in, so the
+  // wizard never asks someone to type a password blind.
+  const signupReveal = $('#su-reveal');
+  const signupPassword = $('#su-password');
+  if (signupReveal && signupPassword) {
+    signupReveal.addEventListener('click', () => {
+      const hidden = signupPassword.type === 'password';
+      signupPassword.type = hidden ? 'text' : 'password';
+      signupReveal.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+      signupReveal.setAttribute('aria-label', hidden ? t('loginHidePassword') : t('loginShowPassword'));
+      signupReveal.innerHTML = hidden ? I.eyeOff : I.eye;
+      signupPassword.focus();
+    });
+  }
+
+  // Live validation: each field states what is wrong while it is being typed, and
+  // the step refuses to advance on a value the server would reject.
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const emailInput = $('#su-email');
+  const emailState = $('#su-email-state');
+  const phoneInput = $('#su-phone');
+  const phoneState = $('#su-phone-state');
+  const dialSelect = $('#su-phone-code');
+  const dialFlag = $('#su-phone-flag');
+
+  const paintState = (input, state, message, ok) => {
+    if (!state) return;
+    state.textContent = message;
+    state.classList.toggle('is-ok', ok === true);
+    state.classList.toggle('is-bad', ok === false);
+    if (ok === false) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  };
+  const phoneDigits = () => phoneInput.value.replace(/\D/g, '');
+  const fullPhone = () => `${dialSelect.value}${phoneDigits()}`;
+  const checkEmail = () => {
+    const value = emailInput.value.trim();
+    if (!value) {
+      paintState(emailInput, emailState, '', null);
+      return false;
+    }
+    if (!EMAIL_PATTERN.test(value)) {
+      paintState(emailInput, emailState, t('signupEmailInvalid'), false);
+      return false;
+    }
+    paintState(emailInput, emailState, t('signupEmailOk'), true);
+    return true;
+  };
+  const checkPhone = () => {
+    const raw = phoneInput.value.trim();
+    if (!raw) {
+      paintState(phoneInput, phoneState, '', null);
+      return false;
+    }
+    if (/[^\d\s()-]/.test(raw)) {
+      paintState(phoneInput, phoneState, t('signupPhoneChars'), false);
+      return false;
+    }
+    const digits = phoneDigits();
+    if (digits.length < 6) {
+      paintState(phoneInput, phoneState, t('signupPhoneShort'), false);
+      return false;
+    }
+    if (fullPhone().length > 15) {
+      paintState(phoneInput, phoneState, t('signupPhoneLong'), false);
+      return false;
+    }
+    paintState(phoneInput, phoneState, `${t('signupPhoneOk')} ${fullPhone()}`, true);
+    return true;
+  };
+  emailInput.addEventListener('input', checkEmail);
+  emailInput.addEventListener('blur', checkEmail);
+  phoneInput.addEventListener('input', checkPhone);
+  phoneInput.addEventListener('blur', checkPhone);
+  dialSelect.addEventListener('change', () => {
+    const option = dialSelect.selectedOptions[0];
+    const code = (option && option.dataset.code) || 'iq';
+    dialFlag.src = `/flags/${code.toLowerCase()}.png`;
+    checkPhone();
+  });
 
   function validateStep(index) {
     const pane = panes[index];
@@ -17619,10 +24699,53 @@ function renderSignup() {
         return false;
       }
     }
-    if (index === panes.length - 1 && !$('#su-plans').querySelector('input[name="su-plan"]:checked')) {
-      err.hidden = false;
-      err.textContent = t('signupRequired');
-      return false;
+    if (index === 0) {
+      if (!checkEmail()) {
+        err.hidden = true;
+        emailInput.focus();
+        return false;
+      }
+      if (!checkPhone()) {
+        err.hidden = true;
+        phoneInput.focus();
+        return false;
+      }
+      const password = $('#su-password').value;
+      if (password.length < 10) {
+        err.hidden = false;
+        err.textContent = t('signupPassShort');
+        $('#su-password').focus();
+        return false;
+      }
+      if (password !== $('#su-confirm').value) {
+        err.hidden = false;
+        err.textContent = t('signupPassMismatch');
+        $('#su-confirm').focus();
+        return false;
+      }
+      if (!$('#su-terms').checked) {
+        err.hidden = false;
+        err.textContent = t('signupTermsRequired');
+        $('#su-terms').focus();
+        return false;
+      }
+    }
+    if (index === panes.length - 1) {
+      if (!pane.querySelector('input[name="su-asset-type"]:checked')) {
+        err.hidden = false;
+        err.textContent = t('signupAssetTypesRequired');
+        return false;
+      }
+      if (!pane.querySelector('input[name="su-ownership"]:checked')) {
+        err.hidden = false;
+        err.textContent = t('signupOwnershipRequired');
+        return false;
+      }
+      if (!pane.querySelector('input[name="su-authorization"]:checked')) {
+        err.hidden = false;
+        err.textContent = t('signupAuthorizationRequired');
+        return false;
+      }
     }
     err.hidden = true;
     return true;
@@ -17638,21 +24761,6 @@ function renderSignup() {
     paintStep();
   });
 
-  // Plans are public data; render them as radio cards.
-  (async () => {
-    const box = $('#su-plans');
-    try {
-      const plans = await api('/api/signup/plans');
-      if (!Array.isArray(plans) || plans.length === 0) return;
-      box.innerHTML = plans.map((plan) => `<label class="plan-choice">
-        <input type="radio" name="su-plan" value="${esc(plan.code)}"${plan.code === 'free' ? ' checked' : ''} />
-        <span class="plan-choice-body">
-          <b>${esc(plan.name)}</b>
-          <i>${plan.custom ? t('planCustom') : `$${fmtNum(plan.priceMonthly)} ${t('planPerMonth')}`}</i>
-        </span>
-      </label>`).join('');
-    } catch { /* the service defaults to free if the list cannot load */ }
-  })();
 
   $('#signup-form').addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -17660,36 +24768,38 @@ function renderSignup() {
     const btn = $('#signup-go');
     btn.disabled = true;
     btn.textContent = t('signupWorking');
-    const chosen = $('#su-plans').querySelector('input[name="su-plan"]:checked');
+    const chosen = (name) => document.querySelector(`input[name="${name}"]:checked`);
+    const types = Array.from(document.querySelectorAll('input[name="su-asset-type"]:checked'))
+      .map((input) => input.value);
     try {
       const result = await api('/api/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          firstName: ($('#su-first').value || '').trim(),
-          lastName: ($('#su-last').value || '').trim(),
-          birthDate: ($('#su-birth').value || '').trim(),
-          nationality: ($('#su-nationality').value || '').trim(),
-          addressLine: ($('#su-address').value || '').trim(),
-          phone: ($('#su-phone').value || '').trim(),
+          fullName: ($('#su-name').value || '').trim(),
           email: ($('#su-email').value || '').trim(),
-          username: ($('#su-username').value || '').trim(),
+          phone: fullPhone(),
           password: $('#su-password').value,
+          acceptedTerms: $('#su-terms').checked,
           workspaceName: ($('#su-business').value || '').trim(),
-          businessAddress: ($('#su-business-address').value || '').trim(),
-          businessWebsite: ($('#su-business-website').value || '').trim(),
-          businessPhone: ($('#su-business-phone').value || '').trim(),
-          planCode: chosen ? chosen.value : 'free',
+          country: $('#su-country').value,
+          city: ($('#su-city').value || '').trim(),
+          businessWebsite: ($('#su-website').value || '').trim(),
+          industry: $('#su-industry').value,
+          assetCount: $('#su-asset-count').value,
+          assetTypes: types,
+          assetOwnership: chosen('su-ownership')?.value ?? '',
+          assetAuthorization: chosen('su-authorization')?.value ?? '',
         }),
       });
-      const message = result && result.emailSent ? t('signupPendingBody') : t('signupPendingNoMail');
-      signupShell(`
+      const username = result && result.username ? result.username : '';
+      await signupShell(`
         <div class="login-card">
-          <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Xeander" /></div>
-          <div class="signup-status" role="status">
-            <h3>${t('signupPendingTitle')}</h3>
-            <p>${esc(message)}</p>
+          <div class="signup-head">
+            <h2>${t('signupPendingTitle')}</h2>
+            <p class="signup-sub">${esc(result && result.emailSent ? t('signupPendingBody') : t('signupPendingNoMail'))}</p>
           </div>
+          ${username ? `<dl class="signup-facts"><div><dt>${esc(t('signupUsername'))}</dt><dd dir="ltr">${esc(username)}</dd></div></dl>` : ''}
           <p class="login-alt"><a href="#login">${t('signupVerifyGo')}</a></p>
         </div>`);
     } catch (failure) {
@@ -17701,14 +24811,13 @@ function renderSignup() {
   });
 
   paintStep();
-  const firstInput = $('#su-first');
+  const firstInput = $('#su-name');
   if (firstInput) firstInput.focus();
 }
 
 async function renderSignupVerify(token) {
-  signupShell(`
+  await signupShell(`
       <div class="login-card" id="signup-verify">
-        <div class="login-logo"><img class="login-qi" src="/logo-mark.png" alt="Xeander" /></div>
         <h2>${t('signupVerifyOk')}</h2>
         <div class="signup-status" id="signup-verify-status" role="status"><p>${t('signupWorking')}</p></div>
         <p class="login-alt"><a href="#login">${t('signupVerifyGo')}</a></p>
@@ -17762,6 +24871,9 @@ async function updateSyncChip() {
     if (chipPulse) chipPulse.className = 'pulse err';
     if (chipText) chipText.textContent = t('serverDown');
   }
+  // Narrow bars show the status light only, so the sentence has to survive as
+  // the chip's own name and tooltip.
+  if (chip && chipText) chip.title = chipText.textContent;
 }
 
 async function renderPlatformDashboard() {
@@ -17916,31 +25028,403 @@ async function setDepartmentStatus(id, status, after) {
  * The "main account" home: every workspace this account belongs to, shown inside
  * the shell. Clicking a card opens that workspace; a new one can be created here.
  */
+/**
+ * The launch sequence: the chosen mark zooms from its tile into the middle of
+ * the screen, the page dims behind it, and a spinner reports progress while the
+ * session re-resolves for that department. Three seconds is a product decision -
+ * it covers the switch and gives the transition room to finish.
+ */
+async function launchWorkspace(tile) {
+  if (document.body.classList.contains('ws-launching')) return;
+  const started = performance.now();
+  const name = tile.querySelector('.ws-tile-name')?.textContent.trim() || '';
+  const icon = tile.querySelector('.ws-tile-icon');
+  const launch = startLaunchOverlay(icon, name);
+
+  try { localStorage.setItem('cvem-workspace', tile.dataset.wsOpen); } catch { /* ignore */ }
+  // Role, permissions and scope are per workspace; re-resolve before opening.
+  await refreshSession().catch(() => {});
+
+  const remaining = Math.max(0, 3000 - (performance.now() - started));
+  if (remaining) await new Promise((resolve) => setTimeout(resolve, remaining));
+  await launch.finish();
+  window.location.hash = '#main';
+  navigate();
+}
+
+/** Builds the overlay and returns a handle that ends it. */
+function startLaunchOverlay(icon, name) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rect = icon.getBoundingClientRect();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'ws-launch';
+  const backdrop = document.createElement('div');
+  backdrop.className = 'ws-launch-backdrop';
+  const center = document.createElement('div');
+  center.className = 'ws-launch-center';
+  const mark = document.createElement('span');
+  mark.className = 'ws-launch-icon';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.textContent = icon.textContent;
+  const title = document.createElement('p');
+  title.className = 'ws-launch-name';
+  title.textContent = name;
+  const loader = document.createElement('div');
+  loader.className = 'ws-launch-loader';
+  loader.setAttribute('role', 'status');
+  const spin = document.createElement('span');
+  spin.className = 'ws-launch-spin';
+  spin.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.textContent = t('wsOpening', { name });
+  loader.append(spin, label);
+  center.append(mark, title, loader);
+  overlay.append(backdrop, center);
+  document.body.appendChild(overlay);
+  document.body.classList.add('ws-launching');
+
+  if (!reduced) {
+    // Start exactly over the tile: nothing moves until the next frame, then the
+    // transition carries it to the centre.
+    const target = 220;
+    const scale = Math.max(0.2, rect.width / target);
+    const dx = rect.left + rect.width / 2 - window.innerWidth / 2;
+    const dy = rect.top + rect.height / 2 - window.innerHeight / 2;
+    mark.style.transition = 'none';
+    mark.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+  }
+
+  requestAnimationFrame(() => {
+    overlay.classList.add('is-ready');
+    if (reduced) return;
+    requestAnimationFrame(() => {
+      mark.style.transition = '';
+      mark.style.transform = 'translate(0, 0) scale(1)';
+    });
+  });
+  setTimeout(() => overlay.classList.add('is-loaded'), reduced ? 120 : 640);
+
+  return {
+    async finish() {
+      overlay.classList.add('is-leaving');
+      await new Promise((resolve) => setTimeout(resolve, reduced ? 120 : 240));
+      overlay.remove();
+      document.body.classList.remove('ws-launching');
+    },
+  };
+}
+
+function inviteNotFoundPath(rawToken) {
+  const segment = String(rawToken || '').trim();
+  return segment ? `/#join/${segment}` : '/#join';
+}
+
+function renderInviteNotFound(path) {
+  const view = $('#view');
+  document.body.classList.remove('login-mode');
+  document.body.classList.add('account-mode');
+  const route = String(path || inviteNotFoundPath('')).trim() || '/#join';
+  view.innerHTML = `
+    <div class="invite-404-shell">
+      <header class="invite-404-top">
+        <a class="invite-404-brand" href="#login">
+          <span class="invite-404-mark" aria-hidden="true">
+            <img src="/logo-shield.svg" alt="" width="18" height="18" />
+          </span>
+          <span class="invite-404-name">Xeander</span>
+          <span class="invite-404-ver">CVEM</span>
+        </a>
+      </header>
+      <main class="invite-404-main">
+        <section class="invite-404-card" aria-labelledby="notfound-heading">
+          <div class="invite-404-card-head">
+            <span class="invite-404-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+                <path d="m8.5 8.5 5 5M13.5 8.5l-5 5"/>
+              </svg>
+            </span>
+            <span class="invite-404-code">${esc(t('joinClaimNotFoundCode'))}</span>
+          </div>
+          <div class="invite-404-copy">
+            <h1 id="notfound-heading" class="invite-404-title">${esc(t('joinClaimNotFound'))}</h1>
+            <p class="invite-404-body">${esc(t('joinClaimNotFoundBody'))}</p>
+          </div>
+          <div class="invite-404-path" dir="ltr">
+            <span class="invite-404-path-route">${esc(route)}</span>
+            <span class="invite-404-path-status">${esc(t('joinClaimNotFoundStatus'))}</span>
+          </div>
+        </section>
+      </main>
+      <footer class="invite-404-foot">
+        <span class="invite-404-foot-meta">${esc(t('joinClaimNotFoundFoot'))}</span>
+        <nav class="invite-404-foot-nav" aria-label="${esc(t('joinClaimNotFoundFoot'))}">
+          <a href="#login">${esc(t('joinClaimNotFoundStatusLink'))}</a>
+          <a href="#login">${esc(t('joinClaimNotFoundSecurityLink'))}</a>
+          <a href="#login">${esc(t('joinClaimNotFoundPrivacyLink'))}</a>
+        </nav>
+      </footer>
+    </div>`;
+}
+
+async function renderJoinClaim(rawToken) {
+  const view = $('#view');
+  const token = decodeURIComponent(String(rawToken || '')).trim().toLowerCase();
+  document.body.classList.remove('login-mode');
+  document.body.classList.add('account-mode');
+  const attemptedPath = inviteNotFoundPath(rawToken);
+
+  view.innerHTML = `
+    <div class="invite-review-shell">
+      <header class="invite-review-top">
+        <span class="invite-review-brand">
+          <img src="/logo-shield.svg" alt="" width="22" height="22" />
+          <b>Xeander</b>
+          <small>CVE Management</small>
+        </span>
+      </header>
+      <main class="invite-review" aria-labelledby="invite-heading">
+        <p class="muted" id="join-claim-status">${esc(t('joinClaimWorking'))}</p>
+        <p class="ws-error" id="join-claim-error" hidden></p>
+        <section class="invite-card" id="join-claim-card" hidden></section>
+      </main>
+    </div>`;
+
+  const status = $('#join-claim-status', view);
+  const error = $('#join-claim-error', view);
+  const card = $('#join-claim-card', view);
+
+  // Claim route is an opaque MD5 token only — slug/code paths are not accepted.
+  if (!/^[a-f0-9]{32}$/.test(token)) {
+    renderInviteNotFound(attemptedPath);
+    return;
+  }
+
+  let preview;
+  try {
+    preview = await api(`/api/workspaces/join/preview?token=${encodeURIComponent(token)}`);
+  } catch (failure) {
+    const statusCode = Number(failure.status || failure.statusCode || 0);
+    if (statusCode === 404) {
+      renderInviteNotFound(attemptedPath);
+      return;
+    }
+    if (status) status.hidden = true;
+    if (error) {
+      error.hidden = false;
+      error.textContent = failure.message || t('fail');
+    }
+    return;
+  }
+
+  if (status) status.hidden = true;
+  if (!card) return;
+
+  const hoursLeft = Math.max(0, Math.ceil((new Date(preview.expiresAt).getTime() - Date.now()) / 3_600_000));
+  const expiresLabel = hoursLeft > 0
+    ? t('joinClaimExpires', { n: hoursLeft })
+    : t('joinClaimExpiresSoon');
+  const role = roleLabel(preview.role || 'viewer');
+  const inviterName = preview.invitedBy?.displayName || preview.invitedBy?.username || '';
+  const scopeLabel = preview.scopeAll
+    ? t('joinClaimScopeAll')
+    : (preview.projectNames?.length
+      ? preview.projectNames.join(', ')
+      : t('joinClaimScopeProjects', { n: (preview.projectIds || []).length }));
+  const mark = preview.logoDataUrl
+    ? `<img class="invite-card-logo" src="${esc(preview.logoDataUrl)}" alt="" width="48" height="48" />`
+    : `<span class="invite-card-mark" aria-hidden="true">${esc(String(preview.workspaceName || '?').trim().charAt(0).toUpperCase())}</span>`;
+  const inviteCopy = inviterName
+    ? t('joinClaimInvitedBy', { name: inviterName, role })
+    : t('joinClaimInvitedAnon', { role });
+
+  card.hidden = false;
+  card.innerHTML = `
+    <div class="invite-card-head">
+      <div class="invite-card-identity">
+        ${mark}
+        <div>
+          <strong>${esc(preview.workspaceName || '')}</strong>
+          <span class="invite-card-slug" dir="ltr">${esc(preview.slug || '')}</span>
+        </div>
+      </div>
+      <span class="invite-card-badge" role="status">${esc(expiresLabel)}</span>
+    </div>
+    <h1 id="invite-heading" class="invite-card-title">${esc(t('joinClaimHeading', { name: preview.workspaceName || '' }))}</h1>
+    <p class="invite-card-sub">${esc(inviteCopy)}</p>
+    <dl class="invite-card-meta">
+      <div><dt>${esc(t('joinClaimRole'))}</dt><dd>${esc(role)}</dd></div>
+      <div><dt>${esc(t('joinClaimTeam'))}</dt><dd>${esc(fmtNum(preview.memberCount || 0))}</dd></div>
+      <div><dt>${esc(t('joinClaimInviter'))}</dt><dd>${esc(inviterName || '—')}</dd></div>
+      <div><dt>${esc(t('joinClaimScope'))}</dt><dd>${esc(scopeLabel)}</dd></div>
+    </dl>
+    <div class="invite-card-feedback" id="join-claim-feedback" role="status" aria-live="polite" hidden></div>
+    <div class="invite-card-actions">
+      <button class="btn btn-primary" type="button" id="join-claim-accept"${preview.alreadyMember ? ' disabled' : ''}>${esc(t('joinClaimAccept'))}</button>
+      <button class="btn btn-ghost" type="button" id="join-claim-decline">${esc(t('joinClaimDecline'))}</button>
+    </div>`;
+
+  const feedback = $('#join-claim-feedback', card);
+  const accept = $('#join-claim-accept', card);
+  const decline = $('#join-claim-decline', card);
+
+  if (preview.alreadyMember && feedback) {
+    feedback.hidden = false;
+    feedback.className = 'invite-card-feedback is-warn';
+    feedback.textContent = t('joinClaimAlready');
+  }
+
+  decline?.addEventListener('click', () => {
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.className = 'invite-card-feedback is-muted';
+      feedback.textContent = t('joinClaimDeclined');
+    }
+    if (accept) accept.disabled = true;
+    decline.disabled = true;
+    try { sessionStorage.removeItem('cvem-pending-join'); } catch { /* ignore */ }
+  });
+
+  accept?.addEventListener('click', async () => {
+    accept.disabled = true;
+    if (decline) decline.disabled = true;
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.className = 'invite-card-feedback';
+      feedback.textContent = t('joinClaimAccepting');
+    }
+    try {
+      const result = await api('/api/workspaces/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      try { localStorage.setItem('cvem-workspace', String(result.workspaceId)); } catch { /* ignore */ }
+      workspaceState.loaded = false;
+      await refreshSession();
+      toast(t('joinSuccess', { name: result.workspaceName }));
+      window.location.hash = '#main';
+      navigate();
+    } catch (failure) {
+      const statusCode = Number(failure.status || failure.statusCode || 0);
+      if (statusCode === 404) {
+        renderInviteNotFound(attemptedPath);
+        return;
+      }
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = 'invite-card-feedback is-danger';
+        feedback.textContent = failure.message || t('fail');
+      }
+      accept.disabled = false;
+      if (decline) decline.disabled = false;
+    }
+  });
+}
+
 async function renderAccountHome() {
   const view = $('#view');
   const user = authUser();
   const displayName = user?.displayName || user?.username || '';
+  const activeId = activeWorkspaceId();
+  const activeRow = (authUser()?.memberships || []).find((row) => Number(row.workspaceId) === Number(activeId));
+  const continueLabel = activeId
+    ? t('accContinue', { name: activeRow?.workspaceName || '#' + activeId })
+    : '';
   view.innerHTML = `
+    <div class="acc-top">
+      <span class="acc-top-brand">
+        <img src="/logo-shield.svg" alt="" width="22" height="22" />
+        <b>Xeander</b><small>CVE Management</small>
+      </span>
+      ${continueLabel ? `<a class="acc-top-return" href="#main">${esc(continueLabel)}</a>` : ''}
+    </div>
     <main class="account-home">
-      <header class="page-head">
-        <div>
-          <p class="page-eyebrow">${esc(displayName)}</p>
-          <h1 class="page-title">${t('accountHomeTitle')}</h1>
-          <p class="page-sub">${t('accountHomeSub')}</p>
-        </div>
-        <button class="btn btn-primary" type="button" id="account-ws-new">${t('wsCreate')}</button>
+      <header class="acc-intro">
+        <p class="acc-kicker">${esc(displayName)}</p>
+        <h1 class="acc-title">${t('accountHomeTitle')}</h1>
+        <p class="acc-sub">${t('accountHomeSub')}</p>
       </header>
-      <form class="ws-create-form" id="account-ws-form" hidden>
-        <label class="ws-field"><span>${t('wsCreateName')}</span><input id="account-ws-name" maxlength="120" minlength="2" required /></label>
-        <button class="btn btn-primary btn-sm" type="submit" id="account-ws-go">${t('wsCreateGo')}</button>
-        <button class="btn btn-sm" type="button" id="account-ws-cancel">${t('wsCancel')}</button>
-      </form>
+
+      <section class="acc-panel" id="account-ws-panel" hidden aria-labelledby="acc-panel-title">
+        <header class="acc-panel-head">
+          <h2 id="acc-panel-title">${esc(t('wsPanelTitle'))}</h2>
+          <button class="acc-panel-close" id="acc-panel-close" type="button" aria-label="${esc(t('uiClose'))}">
+            <svg aria-hidden="true"><use href="#n-close"/></svg>
+          </button>
+        </header>
+        <div class="acc-panel-body">
+          <p class="acc-panel-note" id="account-limit-note"></p>
+          <div class="acc-panel-block" id="account-create-block">
+            <form id="account-ws-form">
+              <label for="account-ws-name">${esc(t('wsCreateName'))}</label>
+              <div class="acc-form-row">
+                <input id="account-ws-name" maxlength="120" minlength="2" required autocomplete="off" />
+                <button class="btn btn-primary btn-sm" type="submit" id="account-ws-go">${esc(t('wsCreateGo'))}</button>
+              </div>
+            </form>
+          </div>
+          <div class="acc-panel-block">
+            <h3>${esc(t('joinWorkspace'))}</h3>
+            <p class="acc-panel-hint">${esc(t('joinHint'))}</p>
+            <form id="account-join-form">
+              <label for="account-join-slug">${esc(t('joinSlug'))}</label>
+              <input id="account-join-slug" maxlength="64" autocomplete="off" />
+              <label for="account-join-code">${esc(t('joinCode'))}</label>
+              <input id="account-join-code" maxlength="64" autocomplete="off" />
+              <p class="ws-error" id="account-join-error" hidden></p>
+              <button class="btn btn-sm" type="submit" id="account-join-submit">${esc(t('joinSubmit'))}</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <div id="account-ws-body" class="ws-grid">${skeleton(3)}</div>
     </main>`;
 
   const body = view.querySelector('#account-ws-body');
+  const panel = view.querySelector('#account-ws-panel');
+  const createBlock = view.querySelector('#account-create-block');
+  const note = view.querySelector('#account-limit-note');
   const form = view.querySelector('#account-ws-form');
   const nameInput = view.querySelector('#account-ws-name');
+  const joinForm = view.querySelector('#account-join-form');
+  const joinError = view.querySelector('#account-join-error');
+  const joinSlug = view.querySelector('#account-join-slug');
+  const joinCode = view.querySelector('#account-join-code');
+
+  // The allowance comes from the plan catalog on the server, so this page never
+  // hardcodes "one": raising the limit in the catalog changes the panel.
+  let quota = { limit: 1, used: 0, canCreate: true };
+  async function loadQuota() {
+    try {
+      quota = await api('/api/me/workspace-quota');
+    } catch { /* keep the conservative default */ }
+    const atLimit = !quota.canCreate;
+    createBlock.hidden = atLimit;
+    note.textContent = atLimit
+      ? t('wsLimitReached')
+      : t('wsQuotaNote', { used: quota.used, limit: quota.limit === null ? '∞' : quota.limit });
+    note.classList.toggle('is-warn', atLimit);
+  }
+
+  function openPanel() {
+    panel.hidden = false;
+    panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    (quota.canCreate ? nameInput : joinSlug)?.focus();
+  }
+  function closePanel() {
+    panel.hidden = true;
+    joinError.hidden = true;
+  }
+
+  view.querySelector('#acc-panel-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', function onEscape(event) {
+    if (event.key !== 'Escape' || panel.hidden) return;
+    closePanel();
+  });
 
   async function paint() {
     let items;
@@ -17950,40 +25434,41 @@ async function renderAccountHome() {
       body.innerHTML = `<p class="muted">${esc(failure.message)}</p>`;
       return;
     }
+    const addTile = `
+      <button class="ws-tile ws-tile-add" type="button" id="account-ws-new">
+        <span class="ws-tile-icon" aria-hidden="true">+</span>
+        <span class="ws-tile-name">${esc(t('wsCreate'))}</span>
+      </button>`;
     if (!Array.isArray(items) || items.length === 0) {
-      body.innerHTML = `<div class="ws-empty">${t('wsEmpty')}</div>`;
+      body.innerHTML = `<div class="ws-empty">${t('wsEmpty')}</div>${addTile}`;
+      wireAdd();
       return;
     }
     const active = activeWorkspaceId();
+    // A stable tint per department so the grid can be read by shape and colour
+    // before the label is read. Four tones, all derived from existing tokens.
+    const toneFor = (name) => {
+      let hash = 0;
+      for (const ch of String(name)) hash = (hash * 31 + ch.codePointAt(0)) % 997;
+      return 1 + (hash % 4);
+    };
     body.innerHTML = items.map((item) => `
-      <button class="ws-card${String(item.id) === String(active) ? ' is-active' : ''}" type="button" data-ws-open="${item.id}">
-        <span class="ws-mark" aria-hidden="true">${esc(String(item.name || '?').trim().charAt(0).toUpperCase())}</span>
-        <span class="ws-body">
-          <b>${esc(item.name)}</b>
-          <i>${esc(roleLabel(item.role))} · ${esc(item.planName)}</i>
-        </span>
-        <span class="ws-go" aria-hidden="true">${I.chevron || ''}</span>
-      </button>`).join('');
+      <button class="ws-tile${String(item.id) === String(active) ? ' is-active' : ''}" type="button" data-ws-open="${item.id}" aria-current="${String(item.id) === String(active) ? 'true' : 'false'}">
+        <span class="ws-tile-icon tone-${toneFor(item.name)}" aria-hidden="true">${esc(String(item.name || '?').trim().charAt(0).toUpperCase())}</span>
+        <span class="ws-tile-name">${esc(item.name)}</span>
+        <span class="ws-tile-meta">${esc(roleLabel(item.role))}</span>
+      </button>`).join('') + addTile;
 
     body.querySelectorAll('[data-ws-open]').forEach((button) => {
-      button.addEventListener('click', async () => {
-        try { localStorage.setItem('cvem-workspace', button.dataset.wsOpen); } catch { /* ignore */ }
-        // Role, permissions and scope are per workspace; re-resolve before opening.
-        await refreshSession();
-        window.location.hash = '#main';
-        navigate();
-      });
+      button.addEventListener('click', () => { void launchWorkspace(button); });
     });
+    wireAdd();
   }
 
-  view.querySelector('#account-ws-new').addEventListener('click', () => {
-    form.hidden = false;
-    nameInput.focus();
-  });
-  view.querySelector('#account-ws-cancel').addEventListener('click', () => {
-    form.hidden = true;
-    form.reset();
-  });
+  function wireAdd() {
+    view.querySelector('#account-ws-new')?.addEventListener('click', openPanel);
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const name = nameInput.value.trim();
@@ -17991,25 +25476,62 @@ async function renderAccountHome() {
     const go = view.querySelector('#account-ws-go');
     go.disabled = true;
     try {
-      const created = await api('/api/me/workspaces', {
+      await api('/api/me/workspaces', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name }),
       });
-      try { localStorage.setItem('cvem-workspace', String(created.id)); } catch { /* ignore */ }
+      // The created workspace is opened by the caller flow, not here: the answer
+      // carries the id, and the launcher repaints with it selected.
       toast(t('wsCreated'));
       await refreshSession();
-      window.location.hash = '#main';
-      navigate();
+      await loadQuota();
+      await paint();
+      nameInput.value = '';
+      closePanel();
     } catch (failure) {
-      toast(failure.message || t('uiUnavailable'), true);
+      note.textContent = failure.message || t('uiUnavailable');
+      note.classList.add('is-warn');
+      await loadQuota();
+    } finally {
       go.disabled = false;
     }
   });
 
+  joinForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const slug = joinSlug.value.trim();
+    const code = joinCode.value.trim();
+    joinError.hidden = true;
+    if (!slug || !code) {
+      joinError.hidden = false;
+      joinError.textContent = t('joinRequired');
+      return;
+    }
+    const submit = view.querySelector('#account-join-submit');
+    submit.disabled = true;
+    try {
+      const result = await api('/api/workspaces/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug, code }),
+      });
+      try { localStorage.setItem('cvem-workspace', String(result.workspaceId)); } catch { /* ignore */ }
+      workspaceState.loaded = false;
+      await refreshSession();
+      toast(t('joinSuccess', { name: result.workspaceName }));
+      window.location.hash = '#main';
+      navigate();
+    } catch (failure) {
+      joinError.hidden = false;
+      joinError.textContent = failure.message;
+      submit.disabled = false;
+    }
+  });
+
+  await loadQuota();
   await paint();
 }
-
 function renderMain() {
   const user = authUser();
   const displayName = user?.displayName || user?.username || t('uiOverview');
@@ -18043,90 +25565,322 @@ function renderMain() {
 
 async function renderDashboard() {
   const view = $('#view');
-  view.innerHTML = `<main class="security-dashboard">
-    <header class="security-dashboard-heading"><div><p class="security-dashboard-eyebrow">${t('dashSecurityOverview')}</p><h1>${t('uiOverview')}</h1><p>${t('uiDashSub')}</p></div><button class="btn" id="dash-add">${I.plus} ${t('addAsset')}</button></header>
-    <section class="security-risk-band" aria-label="${t('dashAtRiskLead')}">
-      <a class="security-risk-lead" href="#assets"><div class="security-risk-copy"><span class="security-risk-label">${t('dashAtRiskLead')}</span><strong id="overview-risk-value" class="security-risk-number">${skeleton(1)}</strong><span id="overview-risk-caption" class="security-risk-caption">${t('loading')}</span></div><span class="security-risk-icon" aria-hidden="true">${I.shield}</span><div class="security-risk-meter"><span id="overview-risk-bar" role="progressbar" aria-label="${t('dashAtRiskLead')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></div><span class="security-risk-ratio" id="overview-risk-ratio">—</span></a>
-      <div class="security-kpi-stack" id="overview-kpis">${skeleton(3)}</div>
+  view.innerHTML = `<main class="dash">
+    <div class="dash-actions">
+      <button class="btn btn-primary" id="dash-add" type="button">${I.plus} ${t('addAsset')}</button>
+    </div>
+
+    <section class="dash-grid">
+      <section class="panel dash-card dash-span-4" aria-labelledby="dash-exposure-title">
+        <header class="dash-card-head">
+          <h2 id="dash-exposure-title"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>${t('dashExposureTitle')}</h2>
+          <a class="dash-link" href="#assets">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-exposure" class="dash-mount">${skeleton(2)}</div>
+      </section>
+
+      <section class="panel dash-card dash-span-4" aria-labelledby="dash-severity-title">
+        <header class="dash-card-head">
+          <h2 id="dash-severity-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>${t('dashSeverityTitle')}</h2>
+          <a class="dash-link" href="#exposure">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-severity" class="dash-mount">${skeleton(3)}</div>
+      </section>
+
+      <section class="panel dash-card dash-span-4" aria-labelledby="dash-status-title">
+        <header class="dash-card-head">
+          <h2 id="dash-status-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i>${t('dashStatusTitle')}</h2>
+          <a class="dash-link" href="#exposure">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-status" class="dash-mount">${skeleton(2)}</div>
+      </section>
+
+      <section class="panel dash-card dash-span-7" aria-labelledby="dash-assets-title">
+        <header class="dash-card-head">
+          <h2 id="dash-assets-title"><i class="fa-solid fa-server" aria-hidden="true"></i>${t('dashAssetsTitle')}</h2>
+          <a class="dash-link" href="#assets">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-assets" class="dash-mount">${skeleton(4)}</div>
+      </section>
+
+      <section class="panel dash-card dash-span-5" aria-labelledby="dash-top-title">
+        <header class="dash-card-head">
+          <h2 id="dash-top-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>${t('dashTopExposedAdvisories')}</h2>
+          <a class="dash-link" href="#exposure">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-top" class="dash-mount">${skeleton(4)}</div>
+      </section>
+
+      <section class="panel dash-card dash-span-4" aria-labelledby="dash-projects-title">
+        <header class="dash-card-head">
+          <h2 id="dash-projects-title"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i>${t('dashProjectsStatus')}</h2>
+          <a class="dash-link" href="#projects">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-projects" class="dash-mount">${skeleton(2)}</div>
+      </section>
+
+      <section class="panel dash-card dash-span-4" aria-labelledby="dash-reports-title">
+        <header class="dash-card-head">
+          <h2 id="dash-reports-title"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>${t('dashReportsWeek')}</h2>
+          <a class="dash-link" href="#reports">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-reports" class="dash-mount">${skeleton(2)}</div>
+      </section>
+
+      <section class="panel dash-card dash-span-4" aria-labelledby="dash-mail-title">
+        <header class="dash-card-head">
+          <h2 id="dash-mail-title"><i class="fa-solid fa-envelope" aria-hidden="true"></i>${t('dashMailStatus')}</h2>
+          <a class="dash-link" href="#settings/integrations">${t('dashViewAll')}</a>
+        </header>
+        <div id="dash-mail" class="dash-mount">${skeleton(2)}</div>
+      </section>
     </section>
-    <section class="security-dashboard-grid" aria-label="${t('uiRiskTitle')}">
-      <section class="panel security-severity-panel"><div class="security-panel-heading"><div><p class="security-panel-kicker">${t('uiFindings')}</p><h2>${t('dashRiskDistribution')}</h2></div><a class="security-panel-link" href="#exposure">${t('dashViewAll')} ${I.chevron}</a></div><div id="overview-severity">${skeleton(5)}</div></section>
-      <section class="panel security-assets-panel"><div class="security-panel-heading"><div><p class="security-panel-kicker">${t('uiRiskSub')}</p><h2>${t('dashAssetsRequiringAction')}</h2></div><a class="security-panel-link" href="#assets">${t('dashViewAll')} ${I.chevron}</a></div><div id="overview-assets">${skeleton(4)}</div></section>
-      <section class="panel security-cves-panel"><div class="security-panel-heading"><div><p class="security-panel-kicker">${t('uiDatabase')}</p><h2>${t('dashTopExposedAdvisories')}</h2></div><a class="security-panel-link" href="#exposure">${t('dashViewAll')} ${I.chevron}</a></div><div id="overview-top">${skeleton(4)}</div></section>
-      <section class="panel security-intel-panel"><div class="security-panel-heading"><div><p class="security-panel-kicker">${t('uiDatabase')}</p><h2>${t('dashIntelFreshness')}</h2></div><span class="security-intel-icon" aria-hidden="true">${I.database}</span></div><div id="overview-intel">${skeleton(2)}</div>${isHiddenSurface('sync') ? '' : `<a class="security-panel-link" href="#sync">${t('manageSync')} ${I.chevron}</a>`}</section>
-    </section>
-    <footer class="security-dashboard-footer" id="dashboard-sync-status"><span class="security-sync-mark">${I.activity}</span><span>${t('lastSync')} —</span>${isHiddenSurface('sync') ? '' : `<a href="#sync">${t('manageSync')}</a>`}</footer>
   </main>`;
-  $('#dash-add').addEventListener('click', () => openAssetModal());
-  const mount = $('#overview-kpis');
-  const failed = (sel) => {
-    const el = $(sel);
-    if (!el || !mount.isConnected) return;
+
+  $('#dash-add')?.addEventListener('click', () => { window.location.hash = '#assets/new'; });
+  const mounted = () => Boolean($('#dash-exposure')?.isConnected);
+  const failed = (selector) => {
+    const el = $(selector);
+    if (!el || !mounted()) return;
     el.innerHTML = `<div class="inline-error"><p>${t('uiUnavailable')}</p><button class="btn btn-ghost btn-sm" type="button">${I.refresh} ${t('uiRetry')}</button></div>`;
-    $('button', el).addEventListener('click', renderDashboard);
+    $('button', el)?.addEventListener('click', renderDashboard);
   };
+
   await Promise.allSettled([
-    api('/api/exposure/summary').then((s) => {
-      if (!mount.isConnected) return;
-      const f = s.findings || {}, a = s.assets || {};
-      const totalAssets = Number(a.total || 0);
-      const atRiskAssets = Number(a.atRisk || 0);
-      const riskPercent = totalAssets ? Math.min(100, Math.round((atRiskAssets / totalAssets) * 100)) : 0;
-      $('#overview-risk-value').textContent = fmtNum(atRiskAssets);
-      $('#overview-risk-caption').textContent = `${fmtNum(totalAssets)} ${t('dashMonitoredBasis')}`;
-      $('#overview-risk-ratio').textContent = `${fmtNum(riskPercent)}%`;
-      $('#overview-risk-bar').style.width = `${riskPercent}%`;
-      $('#overview-risk-bar').setAttribute('aria-valuenow', String(riskPercent));
-      const cards = [
-        ['uiMonitored', totalAssets, t('uiAssets'), '#assets', I.server],
-        ['uiOpen', f.byStatus?.open ?? 0, t('uiFindings'), '#exposure', I.bug],
-        ['uiConfirmed', f.confirmed ?? 0, t('uiConfirmHint'), '#exposure', I.activity],
-      ];
-      mount.innerHTML = cards.map(([label, value, hint, href, icon]) => `<a class="security-kpi-row" href="${href}"><span class="security-kpi-icon">${icon}</span><span class="security-kpi-copy"><small>${t(label)}</small><strong>${fmtNum(value)}</strong></span><span class="security-kpi-hint">${esc(hint)}</span></a>`).join('');
-      const severity = f.bySeverity || {};
-      const max = Math.max(1, ...['critical', 'high', 'medium', 'low', 'none'].map((key) => severity[key] || 0));
-      $('#overview-severity').innerHTML = ['critical', 'high', 'medium', 'low', 'none'].map((key) => `<div class="security-severity-row severity-${key}"><div><span>${key === 'none' ? t('uiUnrated') : t(key)}</span><strong>${fmtNum(severity[key] ?? 0)}</strong></div><span class="security-severity-track" aria-hidden="true"><span style="width:${(severity[key] || 0) / max * 100}%"></span></span></div>`).join('');
-      paintDashAssetRows('#overview-top', (s.topVulnerabilities || []).slice(0, 4));
+    api('/api/exposure/summary').then((summary) => {
+      if (!mounted()) return;
+      const findings = summary.findings || {};
+      const assets = summary.assets || {};
+      paintDashExposure('#dash-exposure', Number(assets.atRisk || 0), Number(assets.total || 0));
+      paintDashSeverity('#dash-severity', findings.bySeverity || {});
+      paintDashStatus('#dash-status', findings.byStatus || {}, Number(findings.confirmed || 0));
+      paintDashTopAdvisories('#dash-top', Array.isArray(summary.topVulnerabilities) ? summary.topVulnerabilities : []);
     }).catch(() => {
-      $('#overview-risk-value').textContent = '—';
-      $('#overview-risk-caption').textContent = t('uiUnavailable');
-      $('#overview-risk-bar').style.width = '0';
-      failed('#overview-kpis'); failed('#overview-severity'); failed('#overview-top');
+      failed('#dash-exposure');
+      failed('#dash-severity');
+      failed('#dash-status');
+      failed('#dash-top');
     }),
     api('/api/assets').then((list) => {
-      if (!mount.isConnected) return;
-      if (!list.length) {
-        $('#overview-assets').innerHTML = `<div class="overview-empty">${I.server}<h3>${t('uiEmptyAssets')}</h3><p>${t('uiEmptyAssetsSub')}</p><button class="btn" id="overview-first">${I.plus} ${t('addAsset')}</button></div>`;
-        $('#overview-first').addEventListener('click', () => openAssetModal());
-        return;
-      }
-      const ranked = list.map((a) => ({ a, c: assetCounts(a), score: a.assessment?.score ?? 0 })).filter((x) => Object.values(x.c).some((n) => n > 0)).sort((x, y) => y.score - x.score).slice(0, 4);
-      $('#overview-assets').innerHTML = ranked.length ? `<div class="security-asset-list">${ranked.map(({ a, c }) => `<a class="security-asset-row" href="#asset/${a.id}"><span class="security-asset-icon">${I.server}</span><span class="security-asset-name"><strong dir="auto">${esc(assetDisplayName(a))}</strong><small dir="ltr">${esc(hostOf(a.url) || a.product || '—')}</small></span><span class="security-asset-findings"><span>${sevDotsHtml(c)}</span><small>${fmtNum(Object.values(c).reduce((sum, count) => sum + Number(count || 0), 0))} ${t('uiFindings')}</small></span><span class="security-asset-level">${levelPill(a.assessment?.level || 'none', true)}</span>${I.chevron}</a>`).join('')}</div>` : `<div class="security-empty-state"><span>${I.shield}</span><p>${t('uiNoRisk')}</p><a class="btn btn-ghost btn-sm" href="#assets">${t('uiAssets')}</a></div>`;
-    }).catch(() => failed('#overview-assets')),
-    Promise.all([
-      api('/api/cves/stats'),
-      can('sync:view') ? api('/api/sync/status') : Promise.resolve(null),
-    ]).then(([stats, sync]) => {
-      if (!mount.isConnected) return;
-      const last = (sync && sync.lastRun) || {};
-      $('#overview-intel').innerHTML = `<div class="security-intel-total"><strong>${fmtNum(stats.total ?? 0)}</strong><span>${t('total')}</span></div><p class="security-intel-context">${t('uiDatabaseSub')}</p>`;
-      const box = $('#dashboard-sync-status');
-      if (!box) return;
-      if (!sync) {
-        // No `sync:view` in this session: the tile stays out of the layout
-        // instead of advertising a page the member cannot open.
-        box.hidden = true;
-        box.innerHTML = '';
-        return;
-      }
-      const syncText = sync.running ? t('syncing') : `${t('lastSync')} ${last.startedAt ? fmtDateTime(last.startedAt) : t('never')}`;
-      box.innerHTML = `<span class="security-sync-mark">${I.activity}</span><span class="security-sync-pulse ${sync.running ? 'is-running' : last.status === 'succeeded' ? 'is-success' : 'is-error'}"></span><span>${esc(syncText)}</span>${isHiddenSurface('sync') ? '' : `<a href="#sync">${t('manageSync')}</a>`}`;
-    }).catch(() => {
-      failed('#overview-intel');
-      const box = $('#dashboard-sync-status');
-      if (box) box.innerHTML = `<span class="security-sync-mark">${I.activity}</span><span>${t('uiUnavailable')}</span>${isHiddenSurface('sync') ? '' : `<a href="#sync">${t('manageSync')}</a>`}`;
+      if (!mounted()) return;
+      paintDashAssets('#dash-assets', Array.isArray(list) ? list : []);
+    }).catch(() => failed('#dash-assets')),
+    Promise.allSettled([
+      can('projects:view') ? api('/api/projects') : Promise.resolve(null),
+      // Delivery endpoints are platform-admin surfaces; a member asking for them
+      // would only collect two 403s on every dashboard load.
+      isAdmin() ? api('/api/delivery/email/status').catch(() => null) : Promise.resolve(null),
+      isAdmin() ? api('/api/delivery/stats?channel=email').catch(() => null) : Promise.resolve(null),
+      can('reports:view') ? api('/api/projects/reports/recent?days=7') : Promise.resolve(null),
+    ]).then(([projects, email, mailStats, reports]) => {
+      if (!mounted()) return;
+      paintDashProjects('#dash-projects', projects.status === 'fulfilled' ? projects.value : null);
+      paintDashMail(
+        '#dash-mail',
+        email.status === 'fulfilled' ? email.value : null,
+        mailStats.status === 'fulfilled' ? mailStats.value : null,
+      );
+      paintDashReports('#dash-reports', reports.status === 'fulfilled' ? reports.value : null);
     }),
   ]);
+}
+
+/** Projects: how many are live, how many are archived, and the busiest few. */
+function paintDashProjects(selector, list) {
+  const el = $(selector);
+  if (!el) return;
+  if (!Array.isArray(list)) {
+    el.innerHTML = `<p class="dash-empty">${t('uiUnavailable')}</p>`;
+    return;
+  }
+  const active = list.filter((row) => row.status === 'active');
+  const archived = list.length - active.length;
+  const top = [...active].sort((a, b) => Number(b.assetCount || 0) - Number(a.assetCount || 0)).slice(0, 3);
+  el.innerHTML = `
+    <div class="dash-metric"><strong>${fmtNum(active.length)}</strong><span>${t('dashProjectsActive')}</span></div>
+    ${top.length ? `<ul class="dash-mini-list">${top.map((row) => `
+      <li><span dir="auto">${esc(row.name)}</span><small>${fmtNum(row.assetCount || 0)} ${t('workspaceAssetsShort')}</small></li>`).join('')}</ul>`
+    : `<p class="dash-empty">${t('dashNoProjects')}</p>`}
+    ${archived ? `<p class="dash-note">${fmtNum(archived)} ${t('dashProjectsArchived')}</p>` : ''}`;
+}
+
+/** Mail: is the relay ready, and did the last week's sends get through. */
+function paintDashMail(selector, status, stats) {
+  const el = $(selector);
+  if (!el) return;
+  if (!status && !stats) {
+    el.innerHTML = `<p class="dash-note">${t(isAdmin() ? 'uiUnavailable' : 'dashMailPlatform')}</p>`;
+    return;
+  }
+  const configured = Boolean(status?.configured);
+  const delivered = Number(stats?.delivered || 0);
+  const pending = Number(stats?.pending || 0) + Number(stats?.delivering || 0);
+  const failed = Number(stats?.dead || 0);
+  el.innerHTML = `
+    <div class="dash-mail-head">
+      <span class="dash-fresh-dot ${configured ? 'is-ok' : 'is-stale'}" aria-hidden="true"></span>
+      <strong>${configured ? t('dashMailReady') : t('dashMailOff')}</strong>
+    </div>
+    <ul class="dash-legend dash-legend-compact">
+      <li><span class="dash-dot st-closed" aria-hidden="true"></span><span class="dash-legend-label">${t('dashMailDelivered')}</span><strong>${fmtNum(delivered)}</strong></li>
+      <li><span class="dash-dot st-triaged" aria-hidden="true"></span><span class="dash-legend-label">${t('dashMailPending')}</span><strong>${fmtNum(pending)}</strong></li>
+      <li><span class="dash-dot sev-critical" aria-hidden="true"></span><span class="dash-legend-label">${t('dashMailFailed')}</span><strong>${fmtNum(failed)}</strong></li>
+    </ul>`;
+}
+
+/** Reports: documents that actually left the platform this week. */
+function paintDashReports(selector, payload) {
+  const el = $(selector);
+  if (!el) return;
+  if (!payload) {
+    el.innerHTML = `<p class="dash-empty">${t('uiUnavailable')}</p>`;
+    return;
+  }
+  const total = Number(payload.total || 0);
+  el.innerHTML = `
+    <div class="dash-metric"><strong>${fmtNum(total)}</strong><span>${t('dashReportsIssued')}</span></div>
+    <p class="dash-note">${payload.lastAt
+      ? `${t('dashReportsLast')} ${fmtDateTime(payload.lastAt)}`
+      : t('dashReportsNone')}</p>`;
+}
+
+/** The one number: the share of registered assets that carry something open. */
+function paintDashExposure(selector, atRisk, total) {
+  const el = $(selector);
+  if (!el) return;
+  const pct = total ? Math.min(100, Math.round((atRisk / total) * 100)) : 0;
+  const radius = 62;
+  const circumference = 2 * Math.PI * radius;
+  const arc = (pct / 100) * circumference;
+  const label = `${fmtNum(atRisk)} ${t('dashOfAssets')} ${fmtNum(total)} · ${pct}%`;
+  el.innerHTML = `
+    <div class="dash-donut-wrap">
+      <svg class="dash-donut" viewBox="0 0 160 160" role="img" aria-label="${esc(label)}">
+        <circle class="dash-donut-track" cx="80" cy="80" r="${radius}" />
+        <circle class="dash-donut-arc${pct === 0 ? ' is-empty' : ''}" cx="80" cy="80" r="${radius}"
+          stroke-dasharray="${arc.toFixed(1)} ${(circumference - arc).toFixed(1)}"
+          transform="rotate(-90 80 80)" />
+      </svg>
+      <div class="dash-donut-center" aria-hidden="true">
+        <strong>${fmtNum(pct)}<span>%</span></strong>
+        <small>${t('dashAtRiskShort')}</small>
+      </div>
+    </div>
+    <dl class="dash-figures">
+      <div><dt>${t('dashAtRiskLead')}</dt><dd>${fmtNum(atRisk)}</dd></div>
+      <div><dt>${t('uiMonitored')}</dt><dd>${fmtNum(total)}</dd></div>
+    </dl>`;
+}
+
+/** Severity as one 100% bar: the shape of the problem at a glance. */
+function paintDashSeverity(selector, bySeverity) {
+  const el = $(selector);
+  if (!el) return;
+  const keys = ['critical', 'high', 'medium', 'low', 'none'];
+  const values = keys.map((key) => Number(bySeverity[key] || 0));
+  const total = values.reduce((sum, value) => sum + value, 0);
+  if (!total) {
+    el.innerHTML = `<p class="dash-empty">${t('dashNoFindings')}</p>`;
+    return;
+  }
+  const summary = keys.map((key, index) => `${key === 'none' ? t('uiUnrated') : t(key)} ${fmtNum(values[index])}`).join(' · ');
+  el.innerHTML = `
+    <div class="dash-metric"><strong>${fmtNum(total)}</strong><span>${t('uiFindings')}</span></div>
+    <div class="dash-stack" role="img" aria-label="${esc(summary)}">
+      ${keys.map((key, index) => values[index]
+        ? `<span class="dash-seg sev-${key}" style="--w:${(values[index] / total * 100).toFixed(2)}%"></span>`
+        : '').join('')}
+    </div>
+    <ul class="dash-legend">
+      ${keys.map((key, index) => `
+        <li>
+          <span class="dash-dot sev-${key}" aria-hidden="true"></span>
+          <span class="dash-legend-label">${key === 'none' ? t('uiUnrated') : t(key)}</span>
+          <strong>${fmtNum(values[index])}</strong>
+          <small>${values[index] ? Math.round(values[index] / total * 100) : 0}%</small>
+        </li>`).join('')}
+    </ul>`;
+}
+
+/** Status split: how much of the queue is still waiting. */
+function paintDashStatus(selector, byStatus, confirmed) {
+  const el = $(selector);
+  if (!el) return;
+  const open = Number(byStatus.open || 0);
+  const triaged = Number(byStatus.triaged || 0);
+  const closed = Number(byStatus.closed || 0) + Number(byStatus.mitigated || 0);
+  const total = open + triaged + closed;
+  if (!total) {
+    el.innerHTML = `<p class="dash-empty">${t('dashNoFindings')}</p>`;
+    return;
+  }
+  const label = `${t('dashStatusOpen')} ${fmtNum(open)} · ${t('dashStatusTriaged')} ${fmtNum(triaged)} · ${t('dashStatusClosed')} ${fmtNum(closed)}`;
+  el.innerHTML = `
+    <div class="dash-metric"><strong>${fmtNum(total)}</strong><span>${t('uiFindings')}</span></div>
+    <div class="dash-stack dash-stack-thin" role="img" aria-label="${esc(label)}">
+      <span class="dash-seg st-open" style="--w:${(open / total * 100).toFixed(2)}%"></span>
+      <span class="dash-seg st-triaged" style="--w:${(triaged / total * 100).toFixed(2)}%"></span>
+      <span class="dash-seg st-closed" style="--w:${(closed / total * 100).toFixed(2)}%"></span>
+    </div>
+    <ul class="dash-legend dash-legend-compact">
+      <li><span class="dash-dot st-open" aria-hidden="true"></span><span class="dash-legend-label">${t('dashStatusOpen')}</span><strong>${fmtNum(open)}</strong></li>
+      <li><span class="dash-dot st-triaged" aria-hidden="true"></span><span class="dash-legend-label">${t('dashStatusTriaged')}</span><strong>${fmtNum(triaged)}</strong></li>
+      <li><span class="dash-dot st-closed" aria-hidden="true"></span><span class="dash-legend-label">${t('dashStatusClosed')}</span><strong>${fmtNum(closed)}</strong></li>
+    </ul>
+    <p class="dash-note">${fmtNum(confirmed)} ${t('uiConfirmHint')}</p>`;
+}
+
+/** Ranked assets, each with its own severity shape. */
+function paintDashAssets(selector, list) {
+  const el = $(selector);
+  if (!el) return;
+  const ranked = list
+    .map((asset) => ({ asset, counts: assetCounts(asset), score: Number(asset.assessment?.score ?? 0) }))
+    .filter((row) => ['critical', 'high', 'medium', 'low'].some((key) => Number(row.counts[key]) > 0))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+  if (!ranked.length) {
+    el.innerHTML = `<div class="dash-empty-state"><p>${t('dashNoFindings')}</p><a class="btn btn-ghost btn-sm" href="#assets">${t('uiAssets')}</a></div>`;
+    return;
+  }
+  const levels = ['critical', 'high', 'medium', 'low'];
+  el.innerHTML = `<div class="dash-asset-list">${ranked.map(({ asset, counts }) => {
+    const parts = levels.map((key) => Number(counts[key] || 0));
+    const total = parts.reduce((sum, value) => sum + value, 0);
+    const label = levels.map((key, index) => `${t(key)} ${fmtNum(parts[index])}`).join(' · ');
+    return `<a class="dash-asset" href="#asset/${asset.id}">
+      <span class="dash-asset-id">
+        <strong dir="auto">${esc(assetDisplayName(asset))}</strong>
+        <small dir="ltr">${esc(hostOf(asset.url) || asset.product || '—')}</small>
+      </span>
+      <span class="dash-asset-shape">
+        <span class="dash-stack dash-stack-mini" role="img" aria-label="${esc(label)}">
+          ${parts.map((value, index) => value ? `<span class="dash-seg sev-${levels[index]}" style="--w:${(value / total * 100).toFixed(2)}%"></span>` : '').join('')}
+        </span>
+        <small>${fmtNum(total)} ${t('uiFindings')}</small>
+      </span>
+      <span class="dash-asset-level">${levelPill(asset.assessment?.level || 'none', true)}</span>
+    </a>`;
+  }).join('')}</div>`;
+}
+
+/** The advisories actually present on these assets, as a compact list. */
+function paintDashTopAdvisories(selector, items) {
+  const el = $(selector);
+  if (!el) return;
+  if (!items.length) {
+    el.innerHTML = `<p class="dash-empty">${t('dashEmpty')}</p>`;
+    return;
+  }
+  el.innerHTML = `<ul class="dash-adv">${items.slice(0, 6).map((item) => {
+    const level = String(item.severity || 'NONE').toUpperCase();
+    return `<li><a href="#cve/${esc(item.cveId)}">
+      <span class="badge ${esc(level)}">${esc(level)}</span>
+      <span class="dash-adv-id mono" dir="ltr">${esc(item.cveId)}</span>
+      <span class="dash-adv-score">${item.cvssScore != null ? Number(item.cvssScore).toFixed(1) : '—'}</span>
+      <span class="dash-adv-count">×${fmtNum(item.findings ?? 0)}</span>
+    </a></li>`;
+  }).join('')}</ul>`;
 }
 
 function paintDashRows(sel, items) {
@@ -19728,7 +27482,7 @@ function renderAssetGrid() {
         <p class="empty-title">${t('noAssets')}</p>
         <button class="btn btn-sm" id="a-empty-add">${I.plus} ${t('addAsset')}</button>
       </div>`;
-    $('#a-empty-add').addEventListener('click', () => openAssetModal());
+    $('#a-empty-add').addEventListener('click', () => { window.location.hash = '#assets/new'; });
     return;
   }
   if (!shown.length) {
@@ -19794,6 +27548,451 @@ function topoServices(topo) {
     (c.services || []).forEach((s) => out.push({ id: s.id, name: s.name, containerId: c.id, containerName: c.name, tasks: s.tasks || [] }));
   });
   return out;
+}
+
+/**
+ * A full page for adding one asset, instead of a modal.
+ *
+ * The modal existed for speed, but adding an asset is a form with a scan behind
+ * it: it deserves a route, a back link, and room for the placement pickers. The
+ * pickers are the same `details` menus the asset filters use - native selects
+ * are not shipped anywhere in this product.
+ */
+/**
+ * A full page for adding one asset, instead of a modal.
+ *
+ * The form says what it will do before it does it: the right rail carries a
+ * live summary of what is being created and the three things that happen after
+ * submit, so the slow technology-detection step is expected rather than a
+ * surprise. Placement uses the same `details` menus as the asset filters -
+ * native selects are not shipped anywhere in this product.
+ */
+async function renderAssetCreate() {
+  const view = $('#view');
+  const state = { containerId: '', serviceId: '', taskId: '' };
+  let topo = assetsState.topo;
+  if (!topo) {
+    try { topo = await api('/api/topology?includeAssets=false'); assetsState.topo = topo; } catch { topo = null; }
+  }
+  const containers = (topo && topo.containers) || [];
+  const services = topoServices(topo);
+
+  view.innerHTML = `
+    <main class="asset-create">
+      <header class="asset-create-head">
+        <a class="link-back" href="#assets">${I.chevron} ${t('uiAssets')}</a>
+        <h1>${t('addAsset')}</h1>
+        <p>${t('uiAddHint')}</p>
+      </header>
+
+      <form class="asset-create-form" id="asset-create-form" novalidate>
+        <div class="asset-create-main">
+          <section class="panel ac-panel" aria-labelledby="ac-identity">
+            <h2 class="ac-legend" id="ac-identity"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i>${t('assetIdentity')}</h2>
+            <div class="field">
+              <label for="ac-name">${t('name')} <span class="req" aria-hidden="true">*</span></label>
+              <input id="ac-name" name="name" required maxlength="200" autocomplete="off" aria-describedby="ac-name-hint" />
+              <small class="muted" id="ac-name-hint">${t('assetNameHint')}</small>
+            </div>
+            <div class="field">
+              <label for="ac-url">${t('url')}</label>
+              <input id="ac-url" name="url" type="url" dir="ltr" placeholder="https://example.com" autocomplete="off" aria-describedby="ac-url-hint" />
+              <small class="muted" id="ac-url-hint">${t('uiScanHint')}</small>
+            </div>
+            <div class="field">
+              <label for="ac-ip">IP address</label>
+              <input id="ac-ip" name="ipAddress" dir="ltr" placeholder="203.0.113.10" autocomplete="off" aria-describedby="ac-ip-hint" />
+              <small class="muted" id="ac-ip-hint">${t('assetIpHint')}</small>
+            </div>
+          </section>
+
+          <section class="panel ac-panel" aria-labelledby="ac-place">
+            <h2 class="ac-legend" id="ac-place"><i class="fa-solid fa-sitemap" aria-hidden="true"></i>${t('uiOptionalPlacement')}</h2>
+            <p class="ac-panel-hint">${t('assetPlacementHint')}</p>
+            <div class="asset-create-pickers" id="ac-pickers">
+              ${['container', 'service', 'task'].map((kind) => `
+                <div class="ac-picker">
+                  <span class="ac-picker-label">${t(kind === 'container' ? 'navContainers' : kind === 'service' ? 'noService' : 'noTask')}</span>
+                  <details class="ac-select" data-place-menu="${kind}">
+                    <summary><span data-place-label="${kind}">—</span>${I.down}</summary>
+                    <div class="ac-select-options" data-place-options="${kind}"></div>
+                  </details>
+                </div>`).join('')}
+            </div>
+          </section>
+
+          <section class="panel ac-panel" aria-labelledby="ac-import-title">
+            <h2 class="ac-legend" id="ac-import-title"><i class="fa-solid fa-file-import" aria-hidden="true"></i>${t('assetImportTitle')}</h2>
+            <p class="ac-panel-hint">${t('assetImportHint')}</p>
+            <div class="ac-import-row">
+              <button type="button" class="btn btn-ghost btn-sm" id="ac-template">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> ${t('assetTemplate')}
+              </button>
+              <label class="ac-drop" for="ac-file">
+                <i class="fa-solid fa-file-excel" aria-hidden="true"></i>
+                <span id="ac-file-name">${t('assetImportChoose')}</span>
+              </label>
+              <input id="ac-file" type="file" accept=".xlsx,.xls,.csv" hidden />
+            </div>
+            <div id="ac-preview" class="ac-preview" hidden></div>
+            <div class="ac-import-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="ac-import" disabled>${t('assetImportRun')}</button>
+              <span class="muted small" id="ac-import-status"></span>
+            </div>
+            <ul class="ac-results" id="ac-results" hidden></ul>
+          </section>
+        </div>
+
+        <aside class="asset-create-side">
+          <section class="panel ac-summary" aria-labelledby="ac-summary-title">
+            <h2 class="ac-legend" id="ac-summary-title"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>${t('assetSummary')}</h2>
+            <dl class="ac-facts">
+              <div><dt>${t('name')}</dt><dd id="ac-sum-name">—</dd></div>
+              <div><dt>${t('assetPlacement')}</dt><dd id="ac-sum-place">—</dd></div>
+            </dl>
+            <p class="ac-next-title">${t('assetNextTitle')}</p>
+            <ol class="ac-next">
+              <li>${t('assetNext1')}</li>
+              <li>${t('assetNext2')}</li>
+              <li>${t('assetNext3')}</li>
+            </ol>
+            <div class="ac-actions">
+              <button class="btn btn-primary" type="submit" id="ac-submit">${t('uiAddScan')}</button>
+              <a class="btn btn-ghost" href="#assets">${t('cancel')}</a>
+            </div>
+            <p class="ac-error" id="ac-error" role="alert" hidden></p>
+          </section>
+        </aside>
+      </form>
+    </main>`;
+
+  const form = $('#asset-create-form');
+  const nameInput = $('#ac-name');
+  const urlInput = $('#ac-url');
+  const ipInput = $('#ac-ip');
+  const error = $('#ac-error');
+  const submit = $('#ac-submit');
+  const sumName = $('#ac-sum-name');
+  const sumPlace = $('#ac-sum-place');
+
+  const placementLabel = () => {
+    const container = containers.find((c) => String(c.id) === state.containerId);
+    const service = services.find((s) => String(s.id) === state.serviceId);
+    const task = service?.tasks.find((tk) => String(tk.id) === state.taskId);
+    const parts = [container?.name, service?.name, task?.name].filter(Boolean);
+    return parts.length ? parts.join(' › ') : t('assetNoPlacement');
+  };
+
+  const refreshSummary = () => {
+    const name = nameInput.value.trim();
+    if (sumName) sumName.textContent = name || '—';
+    if (sumPlace) sumPlace.textContent = placementLabel();
+  };
+
+  const labelFor = (kind) => {
+    const el = $(`[data-place-label="${kind}"]`);
+    if (!el) return;
+    if (kind === 'container') el.textContent = state.containerId ? containers.find((c) => String(c.id) === state.containerId)?.name || '—' : t('noContainer');
+    if (kind === 'service') {
+      const svc = services.find((s) => String(s.id) === state.serviceId);
+      el.textContent = svc ? svc.name : t('noService');
+    }
+    if (kind === 'task') {
+      const svc = services.find((s) => String(s.id) === state.serviceId);
+      const task = svc?.tasks.find((tk) => String(tk.id) === state.taskId);
+      el.textContent = task ? task.name : t('noTask');
+    }
+  };
+
+  const optionButton = (kind, value, label, selected) => `
+    <button type="button" data-place-option="${kind}" data-value="${value}" aria-pressed="${selected}">${esc(label)}</button>`;
+
+  const paintPickers = () => {
+    const containerOptions = $('[data-place-options="container"]');
+    const serviceOptions = $('[data-place-options="service"]');
+    const taskOptions = $('[data-place-options="task"]');
+    if (!containerOptions) return;
+
+    containerOptions.innerHTML = optionButton('container', '', t('noContainer'), state.containerId === '')
+      + containers.map((c) => optionButton('container', String(c.id), c.name, state.containerId === String(c.id))).join('');
+
+    const visibleServices = state.containerId ? services.filter((s) => String(s.containerId) === state.containerId) : services;
+    serviceOptions.innerHTML = optionButton('service', '', t('noService'), state.serviceId === '')
+      + visibleServices.map((s) => optionButton('service', String(s.id), state.containerId ? s.name : `${s.containerName} › ${s.name}`, state.serviceId === String(s.id))).join('');
+
+    const svc = services.find((s) => String(s.id) === state.serviceId);
+    const tasks = svc ? svc.tasks : [];
+    taskOptions.innerHTML = tasks.length
+      ? optionButton('task', '', t('noTask'), state.taskId === '') + tasks.map((tk) => optionButton('task', String(tk.id), tk.name, state.taskId === String(tk.id))).join('')
+      : `<p class="asset-filter-empty">${t('noTask')}</p>`;
+
+    ['container', 'service', 'task'].forEach(labelFor);
+    refreshSummary();
+  };
+
+  $('#ac-pickers').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-place-option]');
+    if (!button) return;
+    // Read the menu before repainting: the button is replaced by paintPickers.
+    const menu = button.closest('details');
+    const kind = button.dataset.placeOption;
+    const value = button.dataset.value;
+    if (kind === 'container') {
+      state.containerId = value;
+      // A service outside the chosen container is no longer a valid child.
+      if (state.serviceId && !services.some((s) => String(s.id) === state.serviceId && String(s.containerId) === value)) {
+        state.serviceId = '';
+        state.taskId = '';
+      }
+    } else if (kind === 'service') {
+      state.serviceId = value;
+      if (state.serviceId) {
+        const svc = services.find((s) => String(s.id) === state.serviceId);
+        if (svc) state.containerId = String(svc.containerId);
+      }
+      state.taskId = '';
+    } else {
+      state.taskId = value;
+    }
+    paintPickers();
+    menu?.removeAttribute('open');
+    menu?.querySelector('summary')?.focus();
+  });
+
+  nameInput.addEventListener('input', refreshSummary);
+  paintPickers();
+  nameInput.focus();
+
+  // ---------------------------------------------------------------- import --
+  const fileInput = $('#ac-file');
+  const preview = $('#ac-preview');
+  const importButton = $('#ac-import');
+  const importStatus = $('#ac-import-status');
+  const results = $('#ac-results');
+  let importRows = [];
+
+  $('#ac-template')?.addEventListener('click', () => downloadAssetTemplate());
+
+  const placementIndex = () => ({
+    containers: new Map(containers.map((c) => [c.name.trim().toLowerCase(), c])),
+    services: new Map(services.map((s) => [s.name.trim().toLowerCase(), s])),
+    tasks: new Map(services.flatMap((s) => s.tasks.map((tk) => [tk.name.trim().toLowerCase(), { id: tk.id, serviceId: s.id }]))),
+  });
+
+  const checkRow = (row, index) => {
+    const problems = [];
+    if (!row.name) problems.push(t('assetRowNoName'));
+    const container = row.container ? index.containers.get(row.container.toLowerCase()) : null;
+    if (row.container && !container) problems.push(`${t('navContainers')}: ${row.container}`);
+    const service = row.service ? index.services.get(row.service.toLowerCase()) : null;
+    if (row.service && !service) problems.push(`${t('noService')}: ${row.service}`);
+    const task = row.task ? index.tasks.get(row.task.toLowerCase()) : null;
+    if (row.task && !task) problems.push(`${t('noTask')}: ${row.task}`);
+    return { row, problems, service, task };
+  };
+
+  const renderPreview = () => {
+    if (!preview) return;
+    if (!importRows.length) {
+      preview.hidden = true;
+      preview.innerHTML = '';
+      importButton.disabled = true;
+      return;
+    }
+    const index = placementIndex();
+    const checked = importRows.map((row) => checkRow(row, index));
+    const invalid = checked.filter((row) => row.problems.length).length;
+    preview.hidden = false;
+    preview.innerHTML = `
+      <p class="ac-preview-head">${t('assetImportPreview', { count: importRows.length })}${invalid ? ` · <span class="ac-preview-bad">${t('assetImportInvalid', { count: invalid })}</span>` : ''}</p>
+      <table class="ac-table">
+        <thead><tr><th>${t('name')}</th><th>${t('url')}</th><th>IP</th><th>${t('assetPlacement')}</th></tr></thead>
+        <tbody>
+          ${checked.slice(0, 5).map(({ row, problems, service, task }) => `
+            <tr${problems.length ? ' class="is-bad"' : ''}>
+              <td>${esc(row.name || '—')}</td>
+              <td dir="ltr">${esc(row.url || '—')}</td>
+              <td dir="ltr">${esc(row.ipAddress || '—')}</td>
+              <td>${esc([row.container, service?.name, task ? row.task : ''].filter(Boolean).join(' › ') || t('assetNoPlacement'))}${problems.length ? ` <span class="ac-preview-bad">${esc(problems.join(' · '))}</span>` : ''}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+    importButton.disabled = false;
+    importStatus.textContent = '';
+    results.hidden = true;
+  };
+
+  fileInput?.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    const label = $('#ac-file-name');
+    if (!file) return;
+    if (label) label.textContent = file.name;
+    try {
+      importRows = await readAssetFile(file);
+      renderPreview();
+      if (!importRows.length) {
+        importStatus.textContent = t('assetImportEmpty');
+        importButton.disabled = true;
+      }
+    } catch (failure) {
+      importRows = [];
+      renderPreview();
+      importStatus.textContent = failure.message || t('assetImportUnreadable');
+    }
+  });
+
+  importButton?.addEventListener('click', async () => {
+    if (!importRows.length) return;
+    const index = placementIndex();
+    const checked = importRows.map((row) => checkRow(row, index));
+    importButton.disabled = true;
+    results.hidden = false;
+    results.innerHTML = '';
+    let created = 0;
+    let failed = 0;
+
+    for (let i = 0; i < checked.length; i += 1) {
+      const { row, problems, service, task } = checked[i];
+      importStatus.textContent = t('assetImportProgress', { done: i + 1, total: checked.length });
+      if (problems.length) {
+        failed += 1;
+        results.insertAdjacentHTML('beforeend', `<li class="is-bad"><strong>${esc(row.name || '—')}</strong> ${esc(problems.join(' · '))}</li>`);
+        continue;
+      }
+      const body = { name: row.name, url: row.url || undefined, ipAddress: row.ipAddress || null };
+      if (task) body.taskId = task.id;
+      else if (service) body.serviceId = service.id;
+      try {
+        await api('/api/assets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        created += 1;
+        results.insertAdjacentHTML('beforeend', `<li><strong>${esc(row.name)}</strong> ${esc(t('assetRowCreated'))}</li>`);
+      } catch (failure) {
+        failed += 1;
+        results.insertAdjacentHTML('beforeend', `<li class="is-bad"><strong>${esc(row.name)}</strong> ${esc(failure.message || t('uiUnavailable'))}</li>`);
+      }
+    }
+
+    importStatus.textContent = t('assetImportDone', { created, failed });
+    importButton.disabled = false;
+    assetsState.topo = null;
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    error.hidden = true;
+    const name = nameInput.value.trim();
+    if (!name) {
+      error.hidden = false;
+      error.textContent = t('nameRequired');
+      nameInput.focus();
+      return;
+    }
+    if (!urlInput.reportValidity()) return;
+
+    const body = { name, url: urlInput.value.trim() || undefined, ipAddress: ipInput.value.trim() || null };
+    if (state.taskId) body.taskId = Number(state.taskId);
+    else if (state.serviceId) body.serviceId = Number(state.serviceId);
+
+    submit.disabled = true;
+    submit.textContent = t('detecting');
+    try {
+      const created = await api('/api/assets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      toast(t('added'));
+      assetsState.topo = null;
+      window.location.hash = created && created.id ? `#asset/${created.id}` : '#assets';
+      navigate();
+    } catch (failure) {
+      error.hidden = false;
+      error.textContent = failure.message || t('uiUnavailable');
+      submit.disabled = false;
+      submit.textContent = t('uiAddScan');
+    }
+  });
+}
+
+/** The columns the import template declares, in order. */
+const ASSET_IMPORT_HEADERS = ['name', 'url', 'ipAddress', 'container', 'service', 'task'];
+
+/**
+ * The template is a real workbook, not a CSV renamed: it carries an example
+ * row and a Read me sheet that explains each column, so the file answers its
+ * own questions.
+ */
+function downloadAssetTemplate() {
+  try {
+    const sheet = XLSX.utils.aoa_to_sheet([
+      ASSET_IMPORT_HEADERS,
+      ['Main store', 'https://store.example.com', '', '', '', ''],
+      ['API with placement', 'https://api.example.com', '203.0.113.10', '', '', ''],
+    ]);
+    sheet['!cols'] = ASSET_IMPORT_HEADERS.map((header) => ({ wch: Math.max(12, header.length + 6) }));
+
+    const readme = XLSX.utils.aoa_to_sheet([
+      ['Column', 'Required', 'Meaning'],
+      ['name', 'yes', 'Any label; it must be unique inside the department'],
+      ['url', 'no', 'Address scanned for technologies; rows with a URL take longer'],
+      ['ipAddress', 'no', 'Inventory value; CVEM does not resolve it'],
+      ['container', 'no', 'Name of an existing container'],
+      ['service', 'no', 'Name of an existing service'],
+      ['task', 'no', 'Name of an existing task'],
+      [],
+      ['Unknown container, service or task names reject that row and leave the rest untouched.'],
+    ]);
+    readme['!cols'] = [{ wch: 14 }, { wch: 10 }, { wch: 68 }];
+
+    const book = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, sheet, 'Assets');
+    XLSX.utils.book_append_sheet(book, readme, 'Read me');
+    XLSX.writeFile(book, 'cvem-assets-template.xlsx');
+  } catch (failure) {
+    toast(failure.message || t('uiUnavailable'), true);
+  }
+}
+
+/**
+ * Reads an uploaded workbook in the browser: the file never leaves the machine
+ * and the server keeps no spreadsheet parser. Headers are matched case and
+ * space insensitively so a hand-edited sheet still works.
+ */
+async function readAssetFile(file) {
+  if (typeof XLSX === 'undefined') throw new Error(t('assetImportUnreadable'));
+  const buffer = await file.arrayBuffer();
+  const book = XLSX.read(buffer, { type: 'array' });
+  const sheetName = book.SheetNames.includes('Assets') ? 'Assets' : book.SheetNames[0];
+  const sheet = sheetName ? book.Sheets[sheetName] : null;
+  if (!sheet) throw new Error(t('assetImportUnreadable'));
+
+  const rows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: false });
+  const key = (value) => String(value ?? '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+  const map = {
+    name: 'name',
+    url: 'url',
+    website: 'url',
+    ipaddress: 'ipAddress',
+    ip: 'ipAddress',
+    container: 'container',
+    service: 'service',
+    task: 'task',
+  };
+
+  return rows
+    .map((row) => {
+      const out = {};
+      for (const [rawKey, rawValue] of Object.entries(row)) {
+        const target = map[key(rawKey)];
+        if (target) out[target] = String(rawValue ?? '').trim();
+      }
+      return out;
+    })
+    .filter((row) => row.name || row.url);
 }
 
 function openAssetModal(asset) {
@@ -19988,27 +28187,50 @@ async function loadAssets() {
 async function renderAssetContainers() {
   const view = $('#view');
   view.innerHTML = `
-    <div class="page-head">
+    <div class="page-head cont-page-head">
       <div>
-        <div class="dash-kicker">ASSETS · CONTAINERS</div>
-        <h2 class="page-title">${I.database} ${t('containersTitle')}</h2>
+        <div class="dash-kicker">${t('navGroupAssets')}</div>
+        <h2 class="page-title">${t('containersTitle')}</h2>
         <p class="page-sub">${t('contSub')}</p>
       </div>
+      <button class="btn btn-primary btn-sm" id="cont-add-open" type="button">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> ${t('addContainer')}
+      </button>
     </div>
-    <div class="dash-kpis" id="cont-kpis">${kpiSkeletons(3)}</div>
-    <div class="panel">
-      <div class="panel-head">
-        <h3 class="panel-title">${I.list} ${t('containersTitle')} <span class="count-badge" id="cont-count"></span></h3>
-      </div>
-      <div class="cont-addrow">
-        <input id="cont-name" maxlength="200" placeholder="${t('containerPh')}" />
-        <button class="btn btn-sm" id="cont-add">${I.plus} ${t('addContainer')}</button>
-      </div>
-      <div id="cont-list">${skeleton(4)}</div>
-    </div>`;
 
-  $('#cont-add').addEventListener('click', createContainer);
-  $('#cont-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') createContainer(); });
+    <form class="cont-add" id="cont-add-form" hidden>
+      <label class="cont-add-label" for="cont-name">${t('containerPh')}</label>
+      <div class="cont-add-row">
+        <input id="cont-name" maxlength="200" autocomplete="off" />
+        <button class="btn btn-primary btn-sm" id="cont-add" type="button">${t('create')}</button>
+        <button class="btn btn-ghost btn-sm" id="cont-add-cancel" type="button">${t('cancel')}</button>
+      </div>
+    </form>
+
+    <div class="cont-stats" id="cont-kpis">${kpiSkeletons(3)}</div>
+
+    <section class="panel cont-panel">
+      <header class="dash-card-head">
+        <h2><i class="fa-solid fa-cubes" aria-hidden="true"></i>${t('containersTitle')} <span class="count-badge" id="cont-count"></span></h2>
+      </header>
+      <div id="cont-list" class="cont-list">${skeleton(4)}</div>
+    </section>`;
+
+  const form = $('#cont-add-form');
+  const openForm = () => {
+    form.hidden = false;
+    $('#cont-name')?.focus();
+  };
+  $('#cont-add-open').addEventListener('click', openForm);
+  $('#cont-add-cancel').addEventListener('click', () => { form.hidden = true; form.reset(); });
+  $('#cont-add').addEventListener('click', async () => {
+    await createContainer();
+    form.hidden = true;
+  });
+  $('#cont-name').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#cont-add').click(); }
+    if (e.key === 'Escape') { form.hidden = true; form.reset(); }
+  });
   await loadContainers();
 }
 
@@ -20039,13 +28261,16 @@ async function loadContainers() {
         + (s.assets || []).length
         + (s.tasks || []).reduce((m, tk) => m + ((tk.assets || []).length), 0), 0);
       kpis.innerHTML = [
-        { cls: 'total', label: t('containersTitle'), value: containers.length },
-        { cls: 'info', label: t('contServices'), value: services.length },
-        { cls: 'info', label: t('contAssets'), value: assetCount },
+        { icon: 'fa-cubes', label: t('containersTitle'), value: containers.length },
+        { icon: 'fa-diagram-project', label: t('contServices'), value: services.length },
+        { icon: 'fa-server', label: t('contAssets'), value: assetCount },
       ].map((k) => `
-        <div class="dash-stat sev-${k.cls}">
-          <div class="dash-stat-label">${esc(k.label)}</div>
-          <div class="dash-stat-value">${fmtNum(k.value)}</div>
+        <div class="cont-stat">
+          <span class="cont-stat-icon"><i class="fa-solid ${k.icon}" aria-hidden="true"></i></span>
+          <span class="cont-stat-copy">
+            <small>${esc(k.label)}</small>
+            <strong>${fmtNum(k.value)}</strong>
+          </span>
         </div>`).join('');
     }
     const cc = $('#cont-count');
@@ -20064,20 +28289,20 @@ function contCardHtml(c) {
   const assets = services.flatMap((s) => [...(s.assets || []), ...((s.tasks || []).flatMap((tk) => tk.assets || []))]);
   const counts = mergeCounts(assets.map((a) => ({ counts: assetCounts(a) })));
   return `<div class="cont-card" data-id="${c.id}">
-    <div class="cont-head">
-      <span class="cont-ico">${I.database}</span>
-      <div class="cont-titles">
+    <a class="cont-link" href="#assets/containers/${c.id}">
+      <span class="cont-ico"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+      <span class="cont-titles">
         <span class="cont-name" data-name>${esc(c.name)}</span>
-        <span class="muted small">${fmtNum(services.length)} ${t('contServices')} · ${fmtNum(tasks.length)} ${t('contTasks')} · ${fmtNum(assets.length)} ${t('contAssets')}</span>
-      </div>
-      <span class="cont-sev">${sevDotsHtml(counts)}</span>
-      <div class="cont-actions">
-        <button class="btn btn-ghost btn-sm" data-act="rename" type="button">${I.edit} ${t('rename')}</button>
-        <button class="btn btn-danger btn-sm" data-act="delete" type="button">${I.trash} ${t('delete')}</button>
-      </div>
+        <span class="cont-meta">${fmtNum(services.length)} ${t('contServices')} · ${fmtNum(tasks.length)} ${t('contTasks')} · ${fmtNum(assets.length)} ${t('contAssets')}</span>
+      </span>
+    </a>
+    <span class="cont-sev">${sevDotsHtml(counts)}</span>
+    <div class="cont-actions">
+      <button class="btn btn-ghost btn-sm" data-act="rename" type="button">${I.edit} ${t('rename')}</button>
+      <button class="btn btn-danger btn-sm" data-act="delete" type="button">${I.trash} ${t('delete')}</button>
     </div>
     <div class="cont-edit" hidden>
-      <input maxlength="200" value="${esc(c.name)}" />
+      <input maxlength="200" value="${esc(c.name)}" aria-label="${t('rename')}" />
       <button class="btn btn-sm" data-act="save" type="button">${t('save')}</button>
       <button class="btn btn-ghost btn-sm" data-act="cancel" type="button">${t('cancel')}</button>
     </div>
@@ -20121,23 +28346,35 @@ function wireContainerCards(box) {
 
 async function renderContainerDetail(id) {
   const view = $('#view');
-  view.innerHTML = `<a class="back-link" href="#assets/containers">${I.back} ${t('navContainers')}</a><div id="cont-detail" data-page="container" data-nid="${id}" data-pid="0">${skeleton(6)}</div>`;
+  view.innerHTML = `<a class="back-link" href="#assets/containers">${I.back} ${t('navContainers')}</a><div id="cont-detail" data-page="container" data-nid="${id}" data-pid="${id}">${skeleton(6)}</div>`;
   const box = $('#cont-detail');
   try {
     const tree = await api('/api/topology');
     const c = ((tree && tree.containers) || []).find((x) => x.id === id);
     if (!box) return;
-    if (!c) { box.innerHTML = `<p class="muted">${t('dashEmpty')}</p>`; return; }
+    if (!c) {
+      // A link to a deleted or foreign container used to end in "Nothing to
+      // show": no reason, no way back.
+      box.innerHTML = `
+        <div class="panel cd-missing">
+          <span class="cd-missing-icon" aria-hidden="true"><i class="fa-solid fa-cube"></i></span>
+          <h2>${t('containerNotFound')}</h2>
+          <p>${t('containerNotFoundSub')}</p>
+          <a class="btn btn-primary btn-sm" href="#assets/containers">${t('backToContainers')}</a>
+        </div>`;
+      return;
+    }
     const services = c.services || [];
     const tasks = services.flatMap((s) => s.tasks || []);
     const assets = services.flatMap((s) => [...(s.assets || []), ...((s.tasks || []).flatMap((tk) => tk.assets || []))]);
     const counts = mergeCounts(assets.map((a) => ({ counts: assetCounts(a) })));
+
     box.innerHTML = `
-      <div class="page-head">
+      <div class="page-head cont-page-head">
         <div>
-          <div class="dash-kicker">ASSETS · CONTAINER</div>
-          <h2 class="page-title">${I.database} <span data-name>${esc(c.name)}</span></h2>
-          <p class="page-sub">${fmtNum(services.length)} ${t('contServices')} · ${fmtNum(tasks.length)} ${t('contTasks')} · ${fmtNum(assets.length)} ${t('contAssets')}</p>
+          <div class="dash-kicker">${t('navGroupAssets')}</div>
+          <h2 class="page-title"><span data-name>${esc(c.name)}</span></h2>
+          <p class="page-sub">${t('containerSub')}</p>
         </div>
         <div class="dash-actions" data-kind="container" data-id="${c.id}">
           <button class="btn btn-ghost btn-sm" data-act="rename" type="button">${I.edit} ${t('rename')}</button>
@@ -20145,26 +28382,81 @@ async function renderContainerDetail(id) {
         </div>
       </div>
       <div class="cont-edit" id="cont-rename-box" hidden>
-        <input maxlength="200" value="${esc(c.name)}" />
+        <input maxlength="200" value="${esc(c.name)}" aria-label="${t('rename')}" />
         <button class="btn btn-sm" data-act="save" type="button" data-kind="container" data-id="${c.id}">${t('save')}</button>
         <button class="btn btn-ghost btn-sm" data-act="cancel" type="button" data-kind="container" data-id="${c.id}">${t('cancel')}</button>
       </div>
-      <div class="dash-kpis" id="cont-d-kpis"></div>
-      <div class="panel">
-        <div class="panel-head">
-          <h3 class="panel-title">${I.list} ${t('contServices')} <span class="count-badge">${fmtNum(services.length)}</span></h3>
-        </div>
-        <div id="cont-svcs">${services.map(svcRowHtml).join('') || `<p class="muted">${t('noServices')}</p>`}</div>
-        <div class="cont-addsvc" data-kind="container" data-id="${c.id}">
-          <input maxlength="200" placeholder="${t('servicePh')}" />
-          <button class="btn btn-sm" data-act="addsvc" type="button">${I.plus} ${t('addService')}</button>
-        </div>
-      </div>`;
-    paintKpiStrip('#cont-d-kpis', [
-      { cls: 'total', label: t('contServices'), value: services.length, sub: t('contTasks') + ' ' + fmtNum(tasks.length) },
-      { cls: 'info', label: t('contTasks'), value: tasks.length, sub: t('contAssets') + ' ' + fmtNum(assets.length) },
-      { cls: 'info', label: t('contAssets'), value: assets.length, sub: sevDotsHtml(counts) },
-    ]);
+
+      <section class="cd-overview">
+        <div class="cont-stats" id="cont-d-kpis">${[
+          { icon: 'fa-diagram-project', label: t('contServices'), value: services.length },
+          { icon: 'fa-list-check', label: t('contTasks'), value: tasks.length },
+          { icon: 'fa-server', label: t('contAssets'), value: assets.length },
+        ].map((k) => `
+          <div class="cont-stat">
+            <span class="cont-stat-icon"><i class="fa-solid ${k.icon}" aria-hidden="true"></i></span>
+            <span class="cont-stat-copy"><small>${esc(k.label)}</small><strong>${fmtNum(k.value)}</strong></span>
+          </div>`).join('')}</div>
+      </section>
+
+      <section class="panel cont-panel cd-services">
+        <header class="dash-card-head">
+          <h2><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>${t('contServices')} <span class="count-badge">${fmtNum(services.length)}</span></h2>
+          <button class="btn btn-primary btn-sm" id="cd-add-service" type="button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> ${t('addService')}
+          </button>
+        </header>
+
+        <form class="cont-addsvc cd-svc-form" id="cd-add-service-form" data-kind="container" data-id="${c.id}" hidden>
+          <label class="cd-svc-form-label" for="cd-add-service-name">${t('servicePh')}</label>
+          <div class="cd-svc-form-row">
+            <input id="cd-add-service-name" maxlength="200" autocomplete="off" />
+            <button class="btn btn-primary btn-sm" data-act="addsvc" type="button">${t('create')}</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-cd="close-service-form">${t('cancel')}</button>
+          </div>
+        </form>
+
+        ${services.length ? `<div class="cd-svc-list">${services.map((service) => {
+          const svcTasks = service.tasks || [];
+          const svcAssets = (service.assets || []).length + svcTasks.reduce((n, tk) => n + ((tk.assets || []).length), 0);
+          const svcCounts = mergeCounts([...(service.assets || []), ...svcTasks.flatMap((tk) => tk.assets || [])].map((a) => ({ counts: assetCounts(a) })));
+          return `<div class="cd-svc" data-kind="service" data-id="${service.id}">
+            <div class="cd-svc-head">
+              <button class="cd-svc-toggle" type="button" data-cd-toggle aria-expanded="false" aria-controls="cd-svc-body-${service.id}">
+                <span class="cd-svc-mark" aria-hidden="true"><i class="fa-solid fa-server"></i></span>
+                <span class="cd-svc-main">
+                  <span class="cd-svc-name" data-name>${esc(service.name)}</span>
+                  <span class="cd-svc-meta">${fmtNum(svcTasks.length)} ${t('contTasks')} · ${fmtNum(svcAssets)} ${t('contAssets')}</span>
+                </span>
+                <span class="cd-svc-sev">${sevDotsHtml(svcCounts)}</span>
+                <i class="fa-solid fa-chevron-down cd-svc-caret" aria-hidden="true"></i>
+              </button>
+              <div class="cd-svc-actions">
+                <button class="btn btn-ghost btn-sm" data-act="rename" type="button">${I.edit} ${t('rename')}</button>
+                <button class="btn btn-danger btn-sm" data-act="delete" type="button">${I.trash} ${t('delete')}</button>
+              </div>
+            </div>
+            <div class="cd-svc-body" id="cd-svc-body-${service.id}" hidden>
+              ${svcTasks.length ? `<ul class="cd-tasks">${svcTasks.map((tk) => {
+                const taskAssets = (tk.assets || []).length;
+                return `<li><a href="#assets/tasks/${tk.id}">
+                  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+                  <span>${esc(tk.name)}</span>
+                  <small>${fmtNum(taskAssets)} ${t('contAssets')}</small>
+                  ${sevDotsHtml(mergeCounts((tk.assets || []).map((a) => ({ counts: assetCounts(a) }))))}
+                </a></li>`;
+              }).join('')}</ul>` : `<p class="cd-svc-empty">${t('cdNoTasks')}</p>`}
+              <a class="cd-svc-open" href="#assets/services/${service.id}">${t('cdOpenService')} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="cont-edit" hidden>
+              <input maxlength="200" value="${esc(service.name)}" aria-label="${t('rename')}" />
+              <button class="btn btn-sm" data-act="save" type="button">${t('save')}</button>
+              <button class="btn btn-ghost btn-sm" data-act="cancel" type="button">${t('cancel')}</button>
+            </div>
+          </div>`;
+        }).join('')}</div>`
+        : `<div class="cd-empty"><p>${t('noServices')}</p><button class="btn btn-primary btn-sm" type="button" data-cd="open-service-form">${t('addService')}</button></div>`}
+      </section>`;
     box.addEventListener('click', onDetailAction);
     wireAddInputs(box);
   } catch (error) {
@@ -20173,6 +28465,42 @@ async function renderContainerDetail(id) {
 }
 
 function wireAddInputs(box) {
+  const form = box.querySelector('#cd-add-service-form');
+  const nameInput = form ? form.querySelector('input') : null;
+  const openForm = () => {
+    if (!form) return;
+    form.hidden = false;
+    nameInput?.focus();
+  };
+  const closeForm = () => {
+    if (!form) return;
+    form.hidden = true;
+    form.reset();
+  };
+
+  box.querySelector('#cd-add-service')?.addEventListener('click', openForm);
+  box.querySelectorAll('[data-cd="close-service-form"], [data-cd="open-service-form"]').forEach((el) => {
+    el.addEventListener('click', () => (el.dataset.cd === 'open-service-form' ? openForm() : closeForm()));
+  });
+
+  // Each service opens its own body; the actions sit beside the toggle so a
+  // click on Rename cannot also collapse the row.
+  box.querySelectorAll('[data-cd-toggle]').forEach((toggle) => {
+    const body = toggle.getAttribute('aria-controls') ? document.getElementById(toggle.getAttribute('aria-controls')) : null;
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      if (body) body.hidden = open;
+    });
+  });
+  nameInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeForm();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      form.querySelector('[data-act="addsvc"]')?.click();
+    }
+  });
+
   box.querySelectorAll('.cont-addsvc input').forEach((inp) => {
     inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -20186,7 +28514,7 @@ function wireAddInputs(box) {
 function svcAssignRowHtml(kind, id, sid, unassigned, hasAssets) {
   if (!unassigned.length && !hasAssets) return '';
   return `<div class="cont-assign" data-kind="${kind}" data-id="${id}"${kind === 'task' ? ` data-sid="${sid}"` : ''}>
-    ${unassigned.length ? `<select><option value="">${t('asSelectAsset')}</option>${unassigned.map((a) => `<option value="${a.id}">${esc(assetDisplayName(a))}</option>`).join('')}</select>
+    ${unassigned.length ? `<select aria-label="${t('asSelectAsset')}"><option value="">${t('asSelectAsset')}</option>${unassigned.map((a) => `<option value="${a.id}">${esc(assetDisplayName(a))}</option>`).join('')}</select>
     <button class="btn btn-ghost btn-sm" data-act="assign" type="button">${I.plus} ${t('assign')}</button>` : ''}
     ${hasAssets ? `<button class="btn btn-ghost btn-sm" data-act="unassign-all" type="button">${I.minus} ${t('asUnassignAll')}</button>` : ''}
   </div>`;
@@ -20246,24 +28574,57 @@ function reachBadgeHtml(url) {
 
 /* Fill every reach slot in the box, probing any URL not checked yet. */
 async function paintReach(box) {
-  const slots = [...box.querySelectorAll('.reach-slot[data-url]')];
-  const paint = () => slots.forEach((el) => { el.innerHTML = reachBadgeHtml(el.dataset.url); });
+  const reachSlots = [...box.querySelectorAll('.reach-slot[data-url]')];
+  const statusSlots = [...box.querySelectorAll('.status-slot[data-url]')];
+  const ipSlots = [...box.querySelectorAll('.ip-slot[data-url]')];
+  const paint = () => {
+    reachSlots.forEach((el) => { el.innerHTML = reachBadgeHtml(el.dataset.url); });
+    statusSlots.forEach((el) => { el.innerHTML = reachStatusHtml(el.dataset.url); });
+    ipSlots.forEach((el) => {
+      // The inventory value wins; the probe only fills a gap.
+      const value = el.dataset.ip || reachCache.get(el.dataset.url)?.ip || '';
+      el.textContent = value || '—';
+      el.classList.toggle('is-muted', !value);
+    });
+  };
   paint();
-  const missing = slots.map((el) => el.dataset.url).filter((u) => u && !reachCache.has(u));
+  const missing = [...reachSlots, ...statusSlots, ...ipSlots]
+    .map((el) => el.dataset.url)
+    .filter((u) => u && !reachCache.has(u));
   if (!missing.length) return;
   await probeUrls(missing);
   paint();
 }
 
+/* Healthy or down, in words: the numeric HTTP code stays in the tooltip. */
+function reachStatusHtml(url) {
+  if (!url) return `<span class="dbadge is-unknown" title="${t('statusNoUrl')}">${t('statusUnknown')}</span>`;
+  const r = reachCache.get(url);
+  if (!r) return `<span class="dbadge is-pending">${t('reachChecking')}</span>`;
+  const detail = esc(r.error || (r.status != null ? String(r.status) : ''));
+  return r.reachable
+    ? `<span class="dbadge is-healthy" title="${detail}"><span class="dbadge-dot"></span>${t('statusHealthy')}</span>`
+    : `<span class="dbadge is-down" title="${detail}"><span class="dbadge-dot"></span>${t('statusDown')}</span>`;
+}
+
+/* An asset row in a task: name, address, and whether the address answers. */
 function assetRow2Html(a) {
   const techs = a.techs || [];
   const techHtml = techs.length
     ? `<span class="asset-techs">${techs.slice(0, 4).map(t => `<span class="tech-chip" title="${esc(t.name)}${t.version ? ' ' + esc(t.version) : ''}">${esc(t.name)}${t.version ? ' <b>' + esc(t.version) + '</b>' : ''}</span>`).join('')}${techs.length > 4 ? ' <span class="tech-more">+' + (techs.length - 4) + '</span>' : ''}</span>`
     : `<span class="muted small">${t('noTechDetected')}</span>`;
-  return `<div class="cont-assetrow" data-kind="asset" data-id="${a.id}">
-    <a href="#asset/${a.id}">${esc(assetDisplayName(a))}</a>
-    <span class="reach-slot" data-url="${esc(a.url || '')}">${reachBadgeHtml(a.url)}</span>
-    ${techHtml}
+  const url = a.url || '';
+  return `<div class="asset-row" data-kind="asset" data-id="${a.id}">
+    <div class="asset-cell asset-name-cell">
+      <a href="#asset/${a.id}">${esc(assetDisplayName(a))}</a>
+      ${techHtml}
+    </div>
+    <div class="asset-cell asset-ip">
+      <span class="ip-slot" data-url="${esc(url)}" data-ip="${esc(a.ipAddress || '')}">${esc(a.ipAddress || '—')}</span>
+    </div>
+    <div class="asset-cell asset-status">
+      <span class="status-slot" data-url="${esc(url)}">${reachStatusHtml(url)}</span>
+    </div>
     <button class="icon-btn" data-act="unassign" type="button" title="${t('asUnassign')}">${I.minus}</button>
   </div>`;
 }
@@ -20410,20 +28771,34 @@ async function renderTaskDetail(tid) {
     ]);
     const found = findTask(tree, tid);
     if (!box) return;
-    if (!found.tk) { box.innerHTML = `<p class="muted">${t('dashEmpty')}</p>`; return; }
+    if (!found.tk) {
+      box.innerHTML = `
+        <div class="panel cd-missing">
+          <span class="cd-missing-icon" aria-hidden="true"><i class="fa-solid fa-folder"></i></span>
+          <h2>${t('taskNotFound')}</h2>
+          <p>${t('taskNotFoundSub')}</p>
+          <a class="btn btn-primary btn-sm" href="#assets/containers">${t('backToContainers')}</a>
+        </div>`;
+      return;
+    }
     const { c, s, tk } = found;
-    box.dataset.pid = String(c.id);
+    // A task lives under a service: deleting it returns to that service, not to
+    // the container the service happens to sit in.
+    box.dataset.pid = String(s.id);
     const back = $('#cont-back');
-    if (back) back.innerHTML = `${I.back} ${esc(s.name)}`;
+    if (back) {
+      back.setAttribute('href', `#assets/services/${s.id}`);
+      back.innerHTML = `${I.back} ${esc(s.name)}`;
+    }
     const assets = tk.assets || [];
     const counts = mergeCounts(assets.map((a) => ({ counts: assetCounts(a) })));
     const unassigned = unassignedAssets(allAssets);
     box.innerHTML = `
-      <div class="page-head">
+      <div class="page-head cont-page-head">
         <div>
-          <div class="dash-kicker">ASSETS · TASK</div>
-          <h2 class="page-title">${I.folder} <span data-name>${esc(tk.name)}</span></h2>
-          <p class="page-sub">${esc(s.name)} · ${fmtNum(assets.length)} ${t('contAssets')}</p>
+          <div class="dash-kicker">${t('navGroupAssets')}</div>
+          <h2 class="page-title"><span data-name>${esc(tk.name)}</span></h2>
+          <p class="page-sub">${esc(s.name)}</p>
         </div>
         <div class="dash-actions" data-kind="task" data-id="${tk.id}">
           <button class="btn btn-ghost btn-sm" data-act="rename" type="button">${I.edit} ${t('rename')}</button>
@@ -20431,22 +28806,34 @@ async function renderTaskDetail(tid) {
         </div>
       </div>
       <div class="cont-edit" id="cont-rename-box" hidden>
-        <input maxlength="200" value="${esc(tk.name)}" />
+        <input maxlength="200" value="${esc(tk.name)}" aria-label="${t('rename')}" />
         <button class="btn btn-sm" data-act="save" type="button" data-kind="task" data-id="${tk.id}">${t('save')}</button>
         <button class="btn btn-ghost btn-sm" data-act="cancel" type="button" data-kind="task" data-id="${tk.id}">${t('cancel')}</button>
       </div>
-      <div class="dash-kpis" id="cont-d-kpis"></div>
-      <div class="panel">
-        <div class="panel-head">
-          <h3 class="panel-title">${I.list} ${t('contAssets')} <span class="count-badge">${fmtNum(assets.length)}</span></h3>
-          <button class="btn btn-ghost btn-sm" data-act="bulk-url" type="button">${I.plus} ${t('bulkAppendUrls')}</button>
+
+      <section class="cd-overview cd-overview-single">
+        <div class="cont-stats">
+          <div class="cont-stat">
+            <span class="cont-stat-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+            <span class="cont-stat-copy"><small>${t('contAssets')}</small><strong>${fmtNum(assets.length)}</strong></span>
+          </div>
         </div>
-        <div>${assets.map(assetRow2Html).join('') || `<p class="muted">${t('dashEmpty')}</p>`}</div>
+      </section>
+
+      <section class="panel cont-panel">
+        <header class="dash-card-head">
+          <h2><i class="fa-solid fa-server" aria-hidden="true"></i>${t('contAssets')} <span class="count-badge">${fmtNum(assets.length)}</span></h2>
+          <div class="cd-panel-actions">
+            <span class="cont-sev-inline">${sevDotsHtml(counts)}</span>
+            <button class="btn btn-ghost btn-sm" data-act="bulk-url" type="button">${I.plus} ${t('bulkAppendUrls')}</button>
+          </div>
+        </header>
+        ${assets.length ? `<div class="asset-table-head" aria-hidden="true">
+          <span>${t('asset')}</span><span>${t('assetIp')}</span><span>${t('assetStatus')}</span><span></span>
+        </div>` : ''}
+        <div class="cd-asset-list">${assets.map(assetRow2Html).join('') || `<p class="muted cont-empty">${t('dashEmpty')}</p>`}</div>
         ${svcAssignRowHtml('task', tk.id, s.id, unassigned, assets.length > 0)}
-      </div>`;
-    paintKpiStrip('#cont-d-kpis', [
-      { cls: 'info', label: t('contAssets'), value: assets.length, sub: sevDotsHtml(counts) },
-    ]);
+      </section>`;
     box.addEventListener('click', onDetailAction);
     paintReach(box);
   } catch (error) {
@@ -20510,9 +28897,14 @@ async function onDetailAction(e) {
     try {
       await api(`/api/${base}/${id}`, { method: 'DELETE' });
       toast(t('deleted'));
-      if (kind === 'container') window.location.hash = '#assets/containers';
-      else if (kind === 'service') window.location.hash = `#assets/containers/${pid}`;
-      else if (kind === 'task') window.location.hash = `#assets/services/${pid}`;
+      // A delete that lands on the page you are already on produces no hash
+      // change, so the row stayed on screen until a manual refresh.
+      const target = kind === 'container' ? '#assets/containers'
+        : kind === 'service' ? `#assets/containers/${pid}`
+        : kind === 'task' ? `#assets/services/${pid}`
+        : null;
+      if (target && window.location.hash === target) await rerenderDetail();
+      else if (target) window.location.hash = target;
       else await rerenderDetail();
     } catch (error) { toast(`${t('fail')} ${error.message}`, true); btn.disabled = false; }
   } else if (act === 'addsvc' || act === 'addtask') {
@@ -20651,7 +29043,7 @@ async function renderAssets() {
     </section>
   </main>`;
 
-  $('#a-open-add')?.addEventListener('click', () => openAssetModal());
+  $('#a-open-add')?.addEventListener('click', () => { window.location.hash = '#assets/new'; });
   $('#a-advanced-toggle').addEventListener('click', (event) => {
     const panel = $('#a-advanced-search');
     panel.hidden = !panel.hidden;
@@ -20730,6 +29122,11 @@ async function renderAssets() {
       if (assetsState.collapsedGroups.has(key)) assetsState.collapsedGroups.delete(key);
       else assetsState.collapsedGroups.add(key);
       applyGroupVisibility();
+      const nowCollapsed = assetsState.collapsedGroups.has(key);
+      document.querySelectorAll('[data-toggle-group]').forEach((button) => {
+        if (button.dataset.toggleGroup !== key) return;
+        button.setAttribute('aria-expanded', String(!nowCollapsed));
+      });
       return;
     }
     const btn = event.target.closest('[data-del],[data-edit],[data-toggle],[data-match]');
@@ -20831,13 +29228,27 @@ function techOpenSeverity(findings) {
   return ['critical', 'high', 'medium', 'low'].find((severity) => counts[severity] > 0) || 'none';
 }
 
+function techLayerMark(layerId, x, y) {
+  const glyphs = {
+    infrastructure: '<rect x="2.2" y="1.6" width="11.6" height="4.4" rx="1"/><rect x="2.2" y="10" width="11.6" height="4.4" rx="1"/>',
+    'web-engine': '<circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11"/><path d="M8 2.6a9 9 0 0 1 2.3 5.4A9 9 0 0 1 8 13.4a9 9 0 0 1-2.3-5.4A9 9 0 0 1 8 2.6z"/>',
+    'third-party': '<path d="M8 1.5 14.2 4.6v6.8L8 14.5 1.8 11.4V4.6z"/><path d="M8 8.2 14.2 4.6M8 8.2 1.8 4.6M8 8.2v6.3"/>',
+    framework: '<path d="M6.1 3 2.2 8l3.9 5"/><path d="M9.9 3 13.8 8l-3.9 5"/>',
+    other: '<rect x="1.8" y="1.8" width="5.2" height="5.2" rx="1"/><rect x="9" y="1.8" width="5.2" height="5.2" rx="1"/><rect x="1.8" y="9" width="5.2" height="5.2" rx="1"/><rect x="9" y="9" width="5.2" height="5.2" rx="1"/>',
+    unattributed: '<circle cx="8" cy="8" r="5.5"/><path d="M8 5.1v3.5"/><path d="M8 11.2h.01"/>',
+  };
+  const icon = glyphs[layerId] || glyphs.other;
+  return `<rect class="tech-tree-layer-mark" x="${x}" y="${y}" width="28" height="28" rx="8"/><g class="tech-tree-layer-glyph" transform="translate(${x + 6} ${y + 6})">${icon}</g>`;
+}
+
 function techLayerSvg(layers, assetName) {
-  const graphWidth = 1540;
-  const layerX = 805;
-  const layerWidth = 275;
-  const techX = 210;
-  const techWidth = 480;
-  const rowHeight = 104;
+  const graphWidth = 1240;
+  const layerX = 620;
+  const layerWidth = 240;
+  const techX = 140;
+  const techWidth = 268;
+  const techCardHeight = 62;
+  const rowHeight = techCardHeight + 22;
   let cursor = 52;
   const groups = layers.map((layer, layerIndex) => {
     const rowCount = Math.max(1, layer.techs.length);
@@ -20854,20 +29265,20 @@ function techLayerSvg(layers, assetName) {
   const rootCenter = groups[0]?.center ?? graphHeight / 2;
   const firstLayer = groups[0]?.center ?? rootCenter;
   const lastLayer = groups[groups.length - 1]?.center ?? rootCenter;
-  const rootBranch = groups.length ? `<path class="tech-tree-link tech-tree-root-link" d="M1300 ${rootCenter} H1216 V${firstLayer}${lastLayer === firstLayer ? '' : ` M1216 ${firstLayer} V${lastLayer}`}"/>${groups.map(({ center }) => `<path class="tech-tree-link tech-tree-root-link" d="M1216 ${center} H1080"/>`).join('')}` : '';
+  const rootBranch = groups.length ? `<path class="tech-tree-link tech-tree-root-link" d="M980 ${rootCenter} H900 V${firstLayer}${lastLayer === firstLayer ? '' : ` M900 ${firstLayer} V${lastLayer}`}"/>${groups.map(({ center }) => `<path class="tech-tree-link tech-tree-root-link" d="M900 ${center} H860"/>`).join('')}` : '';
   const branches = groups.map(({ layer, layerIndex, centers }) => {
     const severity = techOpenSeverity(layer.openFindings || []);
     const layerClass = `layer-${layer.id}`;
-    const childSpine = `<path class="tech-tree-link tech-tree-child-link risk-${severity}" d="M${layerX} ${centers.reduce((sum, value) => sum + value, 0) / centers.length} H742 V${centers[0]}${centers[centers.length - 1] === centers[0] ? '' : ` M742 ${centers[0]} V${centers[centers.length - 1]}`}"/>${centers.map((center) => `<path class="tech-tree-link tech-tree-child-link risk-${severity}" d="M742 ${center} H${techX + techWidth}"/>`).join('')}`;
+    const childSpine = `<path class="tech-tree-link tech-tree-child-link risk-${severity}" d="M${layerX} ${centers.reduce((sum, value) => sum + value, 0) / centers.length} H520 V${centers[0]}${centers[centers.length - 1] === centers[0] ? '' : ` M520 ${centers[0]} V${centers[centers.length - 1]}`}"/>${centers.map((center) => `<path class="tech-tree-link tech-tree-child-link risk-${severity}" d="M520 ${center} H${techX + techWidth}"/>`).join('')}`;
     const techNodes = layer.techs.length ? layer.techs.map((tech, nodeIndex) => {
-      const y = centers[nodeIndex] - 40;
+      const y = centers[nodeIndex] - techCardHeight / 2;
       const findings = layer.findingsByTech.get(tech.id) || [];
       const open = findings.filter((finding) => ['open', 'triaged'].includes(finding.status)).length;
       const nodeSeverity = techOpenSeverity(findings);
       const status = open ? `${fmtNum(open)} ${t('assetOpenFindings')} · ${t(nodeSeverity === 'none' ? 'uiUnrated' : nodeSeverity)}` : t('assetNoOpenFindings');
       const label = `${tech.name}, ${tech.version || t('noVersion')}, ${status}. ${t('assetGraphSelectTech')}`;
-      return `<g class="tech-tree-tech risk-${nodeSeverity}" data-tech-node-id="${esc(tech.id)}" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(label)}" style="--node-index:${nodeIndex}"><title>${esc(label)}</title><rect class="tech-tree-tech-card" x="${techX}" y="${y}" width="${techWidth}" height="80" rx="12"/><circle class="tech-tree-tech-mark" cx="${techX + 25}" cy="${y + 24}" r="5"/><text class="tech-tree-tech-name" x="${techX + techWidth - 22}" y="${y + 28}" text-anchor="end">${techSvgText(tech.name, 38)}</text><text class="tech-tree-tech-version" x="${techX + techWidth - 22}" y="${y + 49}" text-anchor="end">${techSvgText(tech.version ? `v${tech.version}` : t('noVersion'), 34)}</text><text class="tech-tree-tech-status" x="${techX + techWidth - 22}" y="${y + 68}" text-anchor="end">${techSvgText(status, 35)}</text></g>`;
-    }).join('') : `<g class="tech-tree-tech is-empty"><rect class="tech-tree-tech-card" x="${techX}" y="${centers[0] - 34}" width="${techWidth}" height="68" rx="12"/><text class="tech-tree-tech-version" x="${techX + techWidth - 22}" y="${centers[0] + 5}" text-anchor="end">${techSvgText(layer.id === 'unattributed' ? `${fmtNum(layer.findingCount || 0)} ${assetFindingUnit(layer.findingCount || 0)}` : t('assetLayerEmpty'), 56)}</text></g>`;
+      return `<g class="tech-tree-tech ${layerClass} risk-${nodeSeverity}" data-tech-node-id="${esc(tech.id)}" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(label)}" style="--node-index:${nodeIndex}"><title>${esc(label)}</title><rect class="tech-tree-tech-card" x="${techX}" y="${y}" width="${techWidth}" height="${techCardHeight}" rx="10"/><circle class="tech-tree-tech-mark" cx="${techX + 18}" cy="${y + 20}" r="4"/><text class="tech-tree-tech-label" font-weight="400" x="${techX + techWidth - 16}" y="${y + 22}" text-anchor="end">${techSvgText(tech.name, 28)}</text><text class="tech-tree-tech-version" x="${techX + techWidth - 16}" y="${y + 38}" text-anchor="end">${techSvgText(tech.version ? `v${tech.version}` : t('noVersion'), 30)}</text><text class="tech-tree-tech-status" x="${techX + techWidth - 16}" y="${y + 52}" text-anchor="end">${techSvgText(status, 32)}</text></g>`;
+    }).join('') : `<g class="tech-tree-tech is-empty ${layerClass}"><rect class="tech-tree-tech-card" x="${techX}" y="${centers[0] - 24}" width="${techWidth}" height="48" rx="10"/><text class="tech-tree-tech-version" x="${techX + techWidth - 16}" y="${centers[0] + 4}" text-anchor="end">${techSvgText(layer.id === 'unattributed' ? `${fmtNum(layer.findingCount || 0)} ${assetFindingUnit(layer.findingCount || 0)}` : t('assetLayerEmpty'), 40)}</text></g>`;
     return `<g class="tech-tree-branch ${layerClass}" data-tech-branch-for="${layer.id}">${childSpine}${techNodes}</g>`;
   }).join('');
   const layerNodes = groups.map(({ layer, layerIndex, center }) => {
@@ -20875,10 +29286,15 @@ function techLayerSvg(layers, assetName) {
     const layerClass = `layer-${layer.id}`;
     const status = layer.openFindings?.length ? `${fmtNum(layer.openFindings.length)} ${t('assetOpenFindings')} · ${t(severity === 'none' ? 'uiUnrated' : severity)}` : t('assetNoOpenFindings');
     const label = `${t(layer.key)}, ${fmtNum(layer.techs.length)} ${assetTechUnit(layer.techs.length)}, ${status}`;
-    return `<g class="tech-tree-layer ${layerClass} risk-${severity}" data-tech-layer-toggle="${layer.id}" role="button" tabindex="0" aria-expanded="true" aria-label="${esc(label)}" style="--layer-index:${layerIndex}"><title>${esc(label)}</title><rect class="tech-tree-layer-card" x="${layerX}" y="${center - 43}" width="${layerWidth}" height="86" rx="14"/><circle class="tech-tree-layer-mark" cx="${layerX + 27}" cy="${center}" r="11"/><path class="tech-tree-layer-glyph" d="M${layerX + 22} ${center - 5}h10M${layerX + 22} ${center}h10M${layerX + 22} ${center + 5}h10"/><text class="tech-tree-layer-name" x="${layerX + layerWidth - 44}" y="${center - 9}" text-anchor="end">${techSvgText(t(layer.key), 27)}</text><text class="tech-tree-layer-meta" x="${layerX + layerWidth - 44}" y="${center + 15}" text-anchor="end">${fmtNum(layer.techs.length)} ${assetTechUnit(layer.techs.length)} · ${techSvgText(status, 22)}</text><circle class="tech-tree-disclosure" cx="${layerX + layerWidth - 22}" cy="${center}" r="11"/><path class="tech-tree-disclosure-glyph" d="M${layerX + layerWidth - 27} ${center}h10"/></g>`;
+    const openCount = layer.openFindings?.length || 0;
+    const meta = openCount
+      ? `${fmtNum(layer.techs.length)} ${assetTechUnit(layer.techs.length)} · ${fmtNum(openCount)} ${t('assetOpenFindings')}`
+      : `${fmtNum(layer.techs.length)} ${assetTechUnit(layer.techs.length)}`;
+    const disclosure = `<g class="tech-tree-disclosure" transform="translate(${layerX + 18} ${center})"><circle r="9"/><path class="tech-tree-disclosure-glyph" d="M2.6 -3.8 L-1.8 0 L2.6 3.8"/></g>`;
+    return `<g class="tech-tree-layer ${layerClass} risk-${severity}" data-tech-layer-toggle="${layer.id}" role="button" tabindex="0" aria-expanded="true" aria-label="${esc(label)}" style="--layer-index:${layerIndex}"><title>${esc(label)}</title><rect class="tech-tree-layer-card" x="${layerX}" y="${center - 43}" width="${layerWidth}" height="86" rx="14"/>${disclosure}${techLayerMark(layer.id, layerX + 36, center - 14)}<text class="tech-tree-layer-name" x="${layerX + layerWidth - 16}" y="${center - 9}" text-anchor="end">${techSvgText(t(layer.key), 16)}</text><text class="tech-tree-layer-meta" x="${layerX + layerWidth - 16}" y="${center + 15}" text-anchor="end">${esc(meta)}</text></g>`;
   }).join('');
   const technologyCount = layers.reduce((sum, layer) => sum + layer.techs.length, 0);
-  const root = `<g class="tech-tree-root"><title>${esc(assetName)}</title><rect class="tech-tree-root-card" x="1300" y="${rootCenter - 60}" width="220" height="120" rx="18"/><circle class="tech-tree-root-icon" cx="1332" cy="${rootCenter}" r="15"/><path class="tech-tree-root-glyph" d="M1325 ${rootCenter - 5}h14M1325 ${rootCenter}h14M1325 ${rootCenter + 5}h9"/><text class="tech-tree-root-kicker" x="1496" y="${rootCenter - 30}" text-anchor="end">${esc(t('assetGraphRootLabel'))} · CVEM</text><text class="tech-tree-root-name" x="1496" y="${rootCenter - 4}" text-anchor="end">${techSvgText(assetName, 18)}</text><text class="tech-tree-root-meta" x="1496" y="${rootCenter + 21}" text-anchor="end">${fmtNum(technologyCount)} ${assetTechUnit(technologyCount)}</text><text class="tech-tree-root-meta" x="1496" y="${rootCenter + 42}" text-anchor="end">${fmtNum(layers.length)} ${t('assetGraphLayerCount')}</text></g>`;
+  const root = `<g class="tech-tree-root"><title>${esc(assetName)}</title><rect class="tech-tree-root-card" x="960" y="${rootCenter - 62}" width="230" height="124" rx="18"/><circle class="tech-tree-root-icon" cx="992" cy="${rootCenter}" r="15"/><path class="tech-tree-root-glyph" d="M985 ${rootCenter - 5}h14M985 ${rootCenter}h14M985 ${rootCenter + 5}h9"/><text class="tech-tree-root-kicker" x="1164" y="${rootCenter - 30}" text-anchor="end">${esc(t('assetGraphRootLabel'))} · CVEM</text><text class="tech-tree-root-name" x="1164" y="${rootCenter - 4}" text-anchor="end">${techSvgText(assetName, 18)}</text><text class="tech-tree-root-meta" x="1164" y="${rootCenter + 21}" text-anchor="end">${fmtNum(technologyCount)} ${assetTechUnit(technologyCount)}</text><text class="tech-tree-root-meta" x="1164" y="${rootCenter + 42}" text-anchor="end">${fmtNum(layers.length)} ${t('assetGraphLayerCount')}</text></g>`;
   return `<svg class="tech-stack-svg tech-stack-presentation" viewBox="0 0 ${graphWidth} ${graphHeight}" role="group" aria-labelledby="asset-tech-graph-title asset-tech-graph-desc" preserveAspectRatio="xMinYMin meet"><title id="asset-tech-graph-title">${esc(t('assetTechGraphTitle'))}</title><desc id="asset-tech-graph-desc">${esc(`${t('assetTechGraphMethod')} ${assetName}`)}</desc><g class="tech-tree-links">${rootBranch}</g>${branches}${layerNodes}${root}</svg>`;
 }
 
@@ -21168,7 +29584,13 @@ function wireAssetTechGraph(root, asset = null, fullscreen = false) {
     const branch = $$('[data-tech-branch-for]', root).find((node) => node.dataset.techBranchFor === layerId);
     if (!layer || !branch) return;
     layer.setAttribute('aria-expanded', String(expanded));
-    branch.hidden = !expanded;
+    if (expanded) branch.removeAttribute('hidden');
+    else branch.setAttribute('hidden', '');
+    const glyph = $('.tech-tree-disclosure-glyph', layer);
+    if (glyph) {
+      if (expanded) glyph.removeAttribute('transform');
+      else glyph.setAttribute('transform', 'rotate(180)');
+    }
   };
   const explorer = $('.tech-stack-explorer', root);
   const setExplorerLayerExpanded = (layerToggle, expanded) => {
@@ -21414,7 +29836,7 @@ async function renderAssetDetail(assetId, initialTab = 'overview') {
                 <span class="asset-crit crit-${esc(asset.criticality || 'medium')}">${esc(criticalityLabel(asset.criticality))}</span>
               </div>
               <div class="asset-hero-meta">
-                <span class="asset-vp mono" dir="ltr">${esc(vp)}${asset.version ? ` <b class="asset-ver">v${esc(asset.version)}</b>` : ''}</span>
+                ${(asset.vendor || asset.product || asset.version) ? `<span class="asset-vp mono" dir="ltr">${esc(vp)}${asset.version ? ` <b class="asset-ver">v${esc(asset.version)}</b>` : ''}</span>` : ''}
                 ${asset.url
                   ? `<a class="asset-hero-url" href="${esc(asset.url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${I.external}<span>${esc(host)}</span></a>`
                   : `<span class="asset-hero-url is-empty">${esc(t('assetNoAddress'))}</span>`}
@@ -21975,17 +30397,59 @@ function topoApplySelection() {
   });
 }
 
+const TOPO_CONTAINER_CARD = { width: 248, height: 118 };
+
+const TOPO_TONE_KEY = 'cvem-topo-tones';
+
+function topoReadTones() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TOPO_TONE_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function topoToneFor(kind, id) {
+  return topoReadTones()[kind + ':' + id] || 'neutral';
+}
+
+function topoSetTone(kind, id, tone) {
+  const tones = topoReadTones();
+  const key = kind + ':' + id;
+  if (!tone || tone === 'neutral') delete tones[key];
+  else tones[key] = tone;
+  try { localStorage.setItem(TOPO_TONE_KEY, JSON.stringify(tones)); } catch { /* storage unavailable */ }
+  const node = document.querySelector('[data-node-' + kind + '="' + id + '"]');
+  if (node) node.dataset.tone = tone || 'neutral';
+}
+
 function topoNodeMarkup(kind, item, assetsHtml, sevHtml) {
-  const title = `<span class="node-title">${esc(item.name)}</span>`;
   const kindName = kind === 'container' ? t('masterContainer') : kind === 'service' ? t('nodeServiceLbl') : t('nodeTaskLbl');
   const selected = topoIsSelected(kind, item.id);
   const displayScope = kind === 'container' ? item.displayScope === 'self' ? 'topoDisplaySelf' : item.displayScope === 'children' ? 'topoDisplayServices' : 'topoDisplayAll'
     : kind === 'service' ? item.displayScope === 'self' ? 'topoDisplaySelf' : 'topoDisplayTasks' : null;
-  return `
-    <article class="canvas-node node-${kind}${selected ? ' selected' : ''}" data-node-${kind}="${item.id}" data-x="${item.x}" data-y="${item.y}" data-group-id="${item.groupId ?? ''}" style="left:${item.x}px;top:${item.y}px;width:${item.width}px;height:${item.height}px" role="group" aria-label="${esc(`${kindName}: ${item.name}`)}">
+  const width = kind === 'container' ? (Number(item.width) || TOPO_CONTAINER_CARD.width) : item.width;
+  const height = kind === 'container' ? (Number(item.height) || TOPO_CONTAINER_CARD.height) : item.height;
+  if (kind === 'container') {
+    return `
+    <article data-tone="${topoToneFor('container', item.id)}" class="canvas-node node-container node-card${selected ? ' selected' : ''}" data-node-container="${item.id}" data-x="${item.x}" data-y="${item.y}" data-group-id="${item.groupId ?? ''}" style="left:${item.x}px;top:${item.y}px;width:${width}px;height:${height}px" role="group" aria-label="${esc(`${kindName}: ${item.name}`)}">
       <button class="node-head" type="button" aria-pressed="${selected}">
-        <span class="node-icon ${kind === 'container' ? 'c' : kind === 'service' ? 's' : 't'}" aria-hidden="true">${kind === 'container' ? I.database : kind === 'service' ? I.server : I.folder}</span>
-        ${title}
+        <span class="node-icon c" aria-hidden="true">${I.database}</span>
+        <span class="node-head-copy">
+          <span class="node-title">${esc(item.name)}</span>
+          ${displayScope ? `<span class="node-display-scope">${t(displayScope)}</span>` : ''}
+        </span>
+      </button>
+      <div class="node-card-body">${sevHtml || ''}</div>
+      <button class="node-port" type="button" data-port-kind="container" data-port-id="${item.id}" aria-label="${esc(`${t('dragToConnect')}: ${item.name}`)}" title="${t('dragToConnect')}" ${topoTool !== 'connect' ? 'hidden tabindex="-1"' : 'tabindex="0"'}></button>
+    </article>`;
+  }
+  return `
+    <article data-tone="${topoToneFor(kind, item.id)}" class="canvas-node node-${kind}${selected ? ' selected' : ''}" data-node-${kind}="${item.id}" data-x="${item.x}" data-y="${item.y}" data-group-id="${item.groupId ?? ''}" style="left:${item.x}px;top:${item.y}px;width:${width}px;height:${height}px" role="group" aria-label="${esc(`${kindName}: ${item.name}`)}">
+      <button class="node-head" type="button" aria-pressed="${selected}">
+        <span class="node-icon ${kind === 'service' ? 's' : 't'}" aria-hidden="true">${kind === 'service' ? I.server : I.folder}</span>
+        <span class="node-title">${esc(item.name)}</span>
         ${displayScope ? `<span class="node-display-scope">${t(displayScope)}</span>` : ''}
         ${sevHtml || ''}
       </button>
@@ -22016,12 +30480,20 @@ function sumSeverities(assets) {
   return s;
 }
 
-function sevCountsHtml(counts) {
-  const parts = [];
-  if (counts.critical > 0) parts.push(`<span class="sev-count sc-crit">${counts.critical}</span>`);
-  if (counts.high > 0) parts.push(`<span class="sev-count sc-high">${counts.high}</span>`);
-  if (counts.medium > 0) parts.push(`<span class="sev-count sc-med">${counts.medium}</span>`);
-  if (counts.low > 0) parts.push(`<span class="sev-count sc-low">${counts.low}</span>`);
+function sevCountsHtml(counts, options = {}) {
+  const always = Boolean(options.always);
+  const bands = [
+    ['critical', 'sc-crit', 'C'],
+    ['high', 'sc-high', 'H'],
+    ['medium', 'sc-med', 'M'],
+    ['low', 'sc-low', 'L'],
+  ];
+  const parts = bands
+    .filter(([key]) => always || Number(counts[key] || 0) > 0)
+    .map(([key, cls, letter]) => {
+      const value = Number(counts[key] || 0);
+      return `<span class="sev-count ${cls}${value === 0 ? ' is-zero' : ''}" title="${esc(t(key))}: ${fmtNum(value)}" aria-label="${esc(t(key))}: ${fmtNum(value)}"><span class="sev-count-letter" aria-hidden="true">${letter}</span><span class="sev-count-value">${fmtNum(value)}</span></span>`;
+    });
   return parts.length ? `<span class="node-sevcounts" title="${t('sevCountsTitle')}">${parts.join('')}</span>` : '';
 }
 
@@ -22044,11 +30516,18 @@ function assetFaviconHtml(asset) {
     : '';
 }
 
-function topoAssetsHtml(assets) {
+const TOPO_ASSET_CHIP_LIMIT = 3;
+
+function topoAssetsHtml(assets, nodeWidth) {
   if (!assets.length) {
     return `<span class="node-assets-empty muted small">—</span>`;
   }
-  return assets.map((asset) => {
+  // A node is 220-260px wide, so dumping a hundred chips on it buries the
+  // whole canvas. Keep the first few and summarise the rest.
+  const limit = (Number(nodeWidth) || 240) >= 236 ? TOPO_ASSET_CHIP_LIMIT : 2;
+  const shown = assets.slice(0, limit);
+  const hidden = assets.slice(limit);
+  const chips = shown.map((asset) => {
     const assessment = asset.assessment || { level: 'none', certainOpen: 0, possibleOpen: 0 };
     return `<a class="node-asset-chip" draggable="true" data-drag-asset="${asset.id}" href="#asset/${asset.id}" title="${esc(asset.url || asset.name)}">
       ${assetFaviconHtml(asset)}
@@ -22056,7 +30535,12 @@ function topoAssetsHtml(assets) {
       <span class="node-asset-name">${esc(assetDisplayName(asset))}</span>
       <span class="node-asset-count">${assessment.certainOpen + assessment.possibleOpen}</span>
     </a>`;
-  }).join('');
+  });
+  if (hidden.length) {
+    const names = hidden.map((asset) => assetDisplayName(asset)).join(' · ');
+    chips.push(`<span class="node-asset-chip node-asset-more" title="${esc(names)}" aria-label="${esc(names)}">+${fmtNum(hidden.length)}</span>`);
+  }
+  return chips.join('');
 }
 
 function topoEditorMarkup() {
@@ -22145,6 +30629,7 @@ function topoToolbarMarkup() {
       <button class="topo-icon-button" id="topo-zoom-in" type="button" aria-label="${t('zoomIn')}" title="${t('zoomIn')}">${I.plus}</button>
     </div>
     <button class="topo-tool-button topo-utility-button" id="topo-fit" type="button" title="${t('topoFit')}">${topoShapeIcon('fit')}<span>${t('topoFit')}</span></button>
+    <button class="topo-tool-button topo-utility-button" id="topo-auto-layout" type="button" title="${t('topoAutoLayout')}">${topoShapeIcon('pyramid')}<span>${t('topoAutoLayout')}</span></button>
     <button class="topo-tool-button topo-utility-button" id="topo-grid" type="button" aria-pressed="true" title="${t('topoGrid')}">${topoShapeIcon('grid')}<span>${t('topoGrid')}</span></button>
     <button class="topo-tool-button topo-utility-button" id="topo-select-all" type="button" title="${t('topoSelectAll')}">${I.check}<span>${t('topoSelectAll')}</span></button>
     <span class="topo-toolbar-divider" aria-hidden="true"></span>
@@ -22161,6 +30646,7 @@ function topoShapeIcon(kind) {
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/>',
     grid: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>',
     fit: '<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/>',
+    pyramid: '<path d="M12 3 3 20h18L12 3Z"/><path d="M12 3v17M7.5 12h9"/>',
   };
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[kind] || paths.rectangle}</svg>`;
 }
@@ -22367,6 +30853,14 @@ function wireTopologyToolbar() {
   $('#topo-tool-connect')?.addEventListener('click', () => setTopoTool(topoTool === 'connect' ? 'select' : 'connect'));
   $('#topo-select-all')?.addEventListener('click', selectAllTopoElements);
   $('#topo-fit')?.addEventListener('click', fitTopoView);
+  $('#topo-inspector')?.addEventListener('click', (event) => {
+    const swatch = event.target.closest('[data-node-tone]');
+    if (!swatch || !topoSelection) return;
+    if (!['container', 'service', 'task'].includes(topoSelection.kind)) return;
+    topoSetTone(topoSelection.kind, topoSelection.id, swatch.dataset.nodeTone);
+    renderTopologyInspector();
+  });
+  $('#topo-auto-layout')?.addEventListener('click', () => { void autoLayoutTopology(); });
   $('#topo-grid')?.addEventListener('click', (event) => {
     topoGridVisible = !topoGridVisible;
     const button = event.currentTarget;
@@ -22796,6 +31290,9 @@ function renderTopologyInspector() {
   const scopeLabel = (scope) => scope === 'self' ? 'topoDisplaySelf' : scope === 'children' ? 'topoDisplayServices' : topoSelection.kind === 'service' ? 'topoDisplayTasks' : 'topoDisplayAll';
   root.innerHTML = `<div class="topo-inspector-heading"><span class="topo-inspector-type">${esc(kindLabel)}</span><h2>${t('topoSelected')}</h2></div>
     <div class="topo-inspector-field"><label for="topo-domain-name">${t('name')}</label><input id="topo-domain-name" type="text" maxlength="200" value="${esc(item.name)}" /></div>
+    <fieldset class="topo-tone-field"><legend>${t('topoTone')}</legend><div class="topo-tone-options">
+      ${['neutral', 'blue', 'amber', 'green', 'red'].map((tone) => `<button type="button" class="topo-tone tone-${tone}${topoToneFor(topoSelection.kind, item.id) === tone ? ' selected' : ''}" data-node-tone="${tone}" aria-label="${t(`topoTone${tone[0].toUpperCase()}${tone.slice(1)}`)}" aria-pressed="${topoToneFor(topoSelection.kind, item.id) === tone}"><span aria-hidden="true"></span></button>`).join('')}
+    </div></fieldset>
     ${scopeOptions.length ? `<fieldset class="topo-scope-field"><legend>${t('topoDisplayScope')}</legend><p>${t('topoDisplayHint')}</p><div class="topo-scope-options">${scopeOptions.map((scope) => `<button class="topo-scope-option${item.displayScope === scope ? ' selected' : ''}" type="button" data-display-scope="${scope}" aria-pressed="${item.displayScope === scope}">${t(scopeLabel(scope))}</button>`).join('')}</div></fieldset>` : ''}
     <div class="topo-inspector-size"><div class="topo-inspector-field"><label for="topo-domain-width">${t('topoWidth')}</label><input id="topo-domain-width" type="number" min="100" max="800" step="10" value="${item.width}" /></div><div class="topo-inspector-field"><label for="topo-domain-height">${t('topoHeight')}</label><input id="topo-domain-height" type="number" min="80" max="600" step="10" value="${item.height}" /></div></div>
     <div class="topo-inspector-facts"><div><span>${t('topoCoordinates')}</span><strong dir="ltr">${Math.round(item.x)}, ${Math.round(item.y)}</strong></div><div><span>${topoSelection.kind === 'container' ? t('servicesTitle') : t('topoAssetCount')}</span><strong>${fmtNum(assigned)}</strong></div></div>
@@ -22941,15 +31438,18 @@ async function saveTopologyNodeName(kind, id) {
   const name = $('#topo-domain-name')?.value.trim();
   if (!name) return toast(t('nameRequired'), true);
   const endpoint = kind === 'container' ? `/api/containers/${id}` : kind === 'service' ? `/api/services/${id}` : `/api/tasks/${id}`;
+  const displayScope = $('.topo-scope-option.selected')?.dataset.displayScope;
+  const patch = { name, ...(displayScope ? { displayScope } : {}) };
   const width = Number($('#topo-domain-width')?.value);
   const height = Number($('#topo-domain-height')?.value);
-  const displayScope = $('.topo-scope-option.selected')?.dataset.displayScope;
   if (!Number.isFinite(width) || width < 100 || width > 800 || !Number.isFinite(height) || height < 80 || height > 600) {
     return toast(t('topoInvalidDimensions'), true);
   }
+  patch.width = width;
+  patch.height = height;
   setTopoSaveState('saving');
   try {
-    await api(endpoint, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, width, height, ...(displayScope ? { displayScope } : {}) }) });
+    await api(endpoint, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
     setTopoSaveState('saved');
     await loadTopology();
     renderTopologyInspector();
@@ -23011,7 +31511,7 @@ function fitTopoView() {
   const w = maxX - minX + 120;
   const h = maxY - minY + 120;
   const rect = canvas.getBoundingClientRect();
-  const scale = Math.min(2, Math.max(0.5, Math.min(rect.width / w, rect.height / h)));
+  const scale = Math.min(2, Math.max(0.25, Math.min(rect.width / w, rect.height / h)));
   topoCam.scale = scale;
   topoCam.x = (rect.width - w * scale) / 2 - minX * scale + 60 * scale;
   topoCam.y = (rect.height - h * scale) / 2 - minY * scale + 60 * scale;
@@ -23043,7 +31543,7 @@ function setupCanvasControls() {
     const rect = canvas.getBoundingClientRect();
     const mx = rect.width / 2;
     const my = rect.height / 2;
-    const scale = Math.min(2.5, Math.max(0.5, topoCam.scale * factor));
+    const scale = Math.min(2.5, Math.max(0.25, topoCam.scale * factor));
     const k = scale / topoCam.scale;
     topoCam.x = mx - (mx - topoCam.x) * k;
     topoCam.y = my - (my - topoCam.y) * k;
@@ -23501,6 +32001,110 @@ function enableCanvasItemDrag(element, item) {
   });
 }
 
+/* Containers are compact summary cards, not frames around their children.
+   Normalize legacy oversized frames down to the card size and persist that. */
+function topoNormalizeContainerCard(container) {
+  // Containers keep a minimum card size, but a size the user chose in the
+  // inspector must survive the reload (it used to be forced back every time).
+  const width = Number(container.width) || TOPO_CONTAINER_CARD.width;
+  const height = Number(container.height) || TOPO_CONTAINER_CARD.height;
+  const nextWidth = Math.max(TOPO_CONTAINER_CARD.width, width);
+  const nextHeight = Math.max(TOPO_CONTAINER_CARD.height, height);
+  if (Math.abs(width - nextWidth) < 1 && Math.abs(height - nextHeight) < 1) return false;
+  container.width = nextWidth;
+  container.height = nextHeight;
+  return true;
+}
+
+/* Arrange the hierarchy as a pyramid: each container sits above its services,
+   the services form one centred row, and every service keeps its tasks centred
+   underneath. The frame fitting pass then wraps the children. */
+const TOPO_PYRAMID = { top: 96, levelGap: 96, nodeGap: 56, taskGap: 32, groupGap: 120, startX: 80 };
+
+function pyramidLayoutPlan(tree) {
+  const plan = [];
+  let cursorX = TOPO_PYRAMID.startX;
+  (tree.containers || []).forEach((container) => {
+    const services = container.services || [];
+    // Every service owns a column wide enough for its widest child, so two
+    // branches can never overlap horizontally. Tasks stack downwards instead of
+    // fanning sideways, which keeps the canvas readable at any depth.
+    const columns = services.map((service) => {
+      const serviceWidth = Number(service.width) || 240;
+      const taskWidths = (service.tasks || []).map((task) => Number(task.width) || 220);
+      const width = taskWidths.reduce((max, value) => Math.max(max, value), serviceWidth);
+      return { service, serviceWidth, width };
+    });
+    const rowWidth = columns.reduce((sum, column) => sum + column.width, 0)
+      + Math.max(0, columns.length - 1) * TOPO_PYRAMID.nodeGap;
+    const containerWidth = Number(container.width) || 260;
+    plan.push({
+      kind: 'container',
+      id: container.id,
+      x: Math.round(cursorX + Math.max(0, (rowWidth - containerWidth) / 2)),
+      y: TOPO_PYRAMID.top,
+    });
+    let x = cursorX;
+    columns.forEach(({ service, serviceWidth, width }) => {
+      const center = x + width / 2;
+      const serviceHeight = Number(service.height) || 140;
+      const serviceY = TOPO_PYRAMID.top + 140;
+      plan.push({
+        kind: 'service',
+        id: service.id,
+        x: Math.round(center - serviceWidth / 2),
+        y: serviceY,
+      });
+      let taskY = serviceY + serviceHeight + TOPO_PYRAMID.levelGap;
+      (service.tasks || []).forEach((task) => {
+        const taskWidth = Number(task.width) || 220;
+        const taskHeight = Number(task.height) || 130;
+        plan.push({
+          kind: 'task',
+          id: task.id,
+          x: Math.round(center - taskWidth / 2),
+          y: Math.round(taskY),
+        });
+        taskY += taskHeight + TOPO_PYRAMID.taskGap;
+      });
+      x += width + TOPO_PYRAMID.nodeGap;
+    });
+    cursorX += Math.max(rowWidth, containerWidth) + TOPO_PYRAMID.groupGap;
+  });
+  // Wide rows can push a branch past the canvas origin; keep everything positive.
+  const minX = plan.reduce((min, entry) => Math.min(min, entry.x), Infinity);
+  if (Number.isFinite(minX) && minX < TOPO_PYRAMID.startX) {
+    const shift = TOPO_PYRAMID.startX - minX;
+    plan.forEach((entry) => { entry.x += shift; });
+  }
+  return plan;
+}
+
+async function autoLayoutTopology() {
+  if (!topoData) return;
+  const plan = pyramidLayoutPlan(topoData);
+  if (!plan.length) return;
+  setTopoSaveState('saving');
+  try {
+    await Promise.all(plan.map((entry) => {
+      const url = entry.kind === 'container' ? `/api/containers/${entry.id}`
+        : entry.kind === 'service' ? `/api/services/${entry.id}` : `/api/tasks/${entry.id}`;
+      return api(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ x: entry.x, y: entry.y }),
+      });
+    }));
+    await loadTopology();
+    requestAnimationFrame(() => requestAnimationFrame(fitTopoView));
+    setTopoSaveState('saved');
+    toast(t('topoLayoutApplied'));
+  } catch (error) {
+    setTopoSaveState('error');
+    toast(`${t('fail')} ${error.message}`, true);
+  }
+}
+
 async function loadTopology() {
   const nodesBox = $('#topo-nodes');
   if (!nodesBox) return;
@@ -23516,58 +32120,53 @@ async function loadTopology() {
     topoCanvasSettings = settings;
     topoCanvasGroups = groups;
 
-    let changed = 0;
-    tree.containers.forEach((container, ci) => {
-      if (!container.x && !container.y) {
-        container.x = 60 + ci * 500;
-        container.y = 60;
-        changed += 1;
-      }
-      container.services.forEach((service, si) => {
-        if (!service.x && !service.y) {
-          service.x = container.x + 40 + si * 380;
-          service.y = container.y + 260;
-          changed += 1;
-        }
-        service.tasks.forEach((task, ti) => {
-          if (!task.x && !task.y) {
-            task.x = service.x - 100 + ti * 300;
-            task.y = service.y + 240;
-            changed += 1;
-          }
-        });
+    const missingPositions = tree.containers.some((container) => !container.x && !container.y)
+      || tree.containers.some((container) => (container.services || []).some((service) => !service.x && !service.y)
+        || (container.services || []).some((service) => (service.tasks || []).some((task) => !task.x && !task.y)));
+    if (missingPositions) {
+      const plan = pyramidLayoutPlan(tree);
+      plan.forEach((entry) => {
+        const node = topoFindNode(entry.kind, entry.id);
+        if (!node) return;
+        node.x = entry.x;
+        node.y = entry.y;
       });
-    });
-    if (changed > 0) {
-      const updates = [];
-      tree.containers.forEach((container) => updates.push(api(`/api/containers/${container.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ x: container.x, y: container.y }),
-      }).catch(() => null)));
-      tree.containers.forEach((container) => container.services.forEach((service) => updates.push(api(`/api/services/${service.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ x: service.x, y: service.y }),
-      }).catch(() => null))));
-      tree.containers.forEach((container) => container.services.forEach((service) => service.tasks.forEach((task) => updates.push(api(`/api/tasks/${task.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ x: task.x, y: task.y }),
-      }).catch(() => null)))));
-      Promise.all(updates);
+      await Promise.all(plan.map((entry) => {
+        const url = entry.kind === 'container' ? `/api/containers/${entry.id}`
+          : entry.kind === 'service' ? `/api/services/${entry.id}` : `/api/tasks/${entry.id}`;
+        return api(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ x: entry.x, y: entry.y }),
+        }).catch(() => null);
+      }));
+    }
+
+    const resizedContainers = tree.containers.filter((container) => topoNormalizeContainerCard(container));
+    if (resizedContainers.length) {
+      resizedContainers.forEach((container) => {
+        void api(`/api/containers/${container.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ x: container.x, y: container.y, width: container.width, height: container.height }),
+        }).catch(() => null);
+      });
     }
 
     const parts = [];
     tree.containers.forEach((container) => {
       const cAssets = container.services.flatMap((service) => [...service.assets, ...service.tasks.flatMap((task) => task.assets)]);
-      parts.push(topoNodeMarkup('container', container, '', sevCountsHtml(sumSeverities(cAssets))));
+      parts.push(topoNodeMarkup('container', container, '', sevCountsHtml(sumSeverities(cAssets), { always: true })));
       if (container.displayScope !== 'self') {
         container.services.forEach((service) => {
           const sAssets = [...service.assets, ...service.tasks.flatMap((task) => task.assets)];
-          parts.push(topoNodeMarkup('service', service, topoAssetsHtml(service.assets), sevCountsHtml(sumSeverities(sAssets))));
+          // Tasks are only drawn for containers that show descendants. When they are
+          // collapsed, surface their assets on the service so nothing disappears.
+          const showTasks = service.displayScope !== 'self' && container.displayScope === 'descendants';
+          const serviceAssets = showTasks ? service.assets : [...service.assets, ...service.tasks.flatMap((task) => task.assets)];
+          parts.push(topoNodeMarkup('service', service, topoAssetsHtml(serviceAssets, service.width), sevCountsHtml(sumSeverities(sAssets))));
           if (service.displayScope !== 'self' && container.displayScope === 'descendants') {
-            service.tasks.forEach((task) => parts.push(topoNodeMarkup('task', task, topoAssetsHtml(task.assets), sevCountsHtml(sumSeverities(task.assets)))));
+            service.tasks.forEach((task) => parts.push(topoNodeMarkup('task', task, topoAssetsHtml(task.assets, task.width), sevCountsHtml(sumSeverities(task.assets)))));
           }
         });
       }
@@ -23693,6 +32292,18 @@ function drawTopoEdges() {
     return { x: left + el.offsetWidth / 2, y: top + (bottom ? el.offsetHeight : 0) };
   };
 
+
+  // A frame that already surrounds its child does not need a connector line.
+  const encloses = (parentEl, childEl) => {
+    const pl = parseFloat(parentEl.style.left) || 0;
+    const pt = parseFloat(parentEl.style.top) || 0;
+    const cl = parseFloat(childEl.style.left) || 0;
+    const ct = parseFloat(childEl.style.top) || 0;
+    return cl >= pl - 1 && ct >= pt - 1
+      && cl + childEl.offsetWidth <= pl + parentEl.offsetWidth + 1
+      && ct + childEl.offsetHeight <= pt + parentEl.offsetHeight + 1;
+  };
+
   topoData.containers.forEach((container) => {
     const cEl = $(`[data-node-container="${container.id}"]`);
     if (!cEl) return;
@@ -23701,12 +32312,12 @@ function drawTopoEdges() {
     container.services.forEach((service) => {
       const sEl = $(`[data-node-service="${service.id}"]`);
       const sTo = cPoint(sEl, false);
-      if (sTo) paths.push(`<path d="M ${cFrom.x} ${cFrom.y} C ${cFrom.x} ${cFrom.y + 40}, ${sTo.x} ${sTo.y - 40} ${sTo.x} ${sTo.y}" />`);
+      if (sTo && !encloses(cEl, sEl)) paths.push(`<path d="M ${cFrom.x} ${cFrom.y} C ${cFrom.x} ${cFrom.y + 40}, ${sTo.x} ${sTo.y - 40} ${sTo.x} ${sTo.y}" />`);
       const sFrom = cPoint(sEl, true);
       service.tasks.forEach((task) => {
         const tEl = $(`[data-node-task="${task.id}"]`);
         const tTo = cPoint(tEl, false);
-        if (sFrom && tTo) paths.push(`<path d="M ${sFrom.x} ${sFrom.y} C ${sFrom.x} ${sFrom.y + 36}, ${tTo.x} ${tTo.y - 36} ${tTo.x} ${tTo.y}" />`);
+        if (sFrom && tTo && !encloses(sEl, tEl)) paths.push(`<path d="M ${sFrom.x} ${sFrom.y} C ${sFrom.x} ${sFrom.y + 36}, ${tTo.x} ${tTo.y - 36} ${tTo.x} ${tTo.y}" />`);
       });
     });
   });

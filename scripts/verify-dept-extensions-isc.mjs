@@ -12,7 +12,7 @@ const tabs = ['policy', 'transports', 'webhook', 'email', 'telegram', 'ai', 'hea
 const tabNeed = {
   policy: ['.ext-isc-panel[data-ext-panel="policy"]', '#ext-policy-save'],
   transports: ['#ext-smtp-save', '#ext-bot-create', '#ext-server-create'],
-  webhook: ['[data-ext-panel="webhook"]', 'a[href*="/extensions/webhook/new"]'],
+  webhook: ['[data-ext-panel="webhook"]', '[data-ext-add="webhook"]'],
   email: ['[data-ext-panel="email-subs"]'],
   telegram: ['[data-ext-panel="telegram-subs"]'],
   ai: ['#ext-ai-save', '#ext-ai-enabled'],
@@ -91,11 +91,6 @@ const formRoutes = [
     hash: '#/departments/11/extensions/email/new',
     need: ['.ext-isc-form-page', '#email-name', '#email-save', '.ext-isc-summary'],
     shot: 'email-new',
-  },
-  {
-    hash: '#/departments/11/extensions/webhook/new',
-    need: ['.ext-isc-form-page', '#wh-name', '#wh-url', '#wh-save', '.ext-isc-summary', '#wh-events'],
-    shot: 'webhook-new',
   },
 ];
 

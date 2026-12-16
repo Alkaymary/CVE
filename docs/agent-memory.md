@@ -2128,7 +2128,9 @@ Append one entry for each completed fix or design change:
 - **Collapse:** a #sidebar-collapse button in .sidebar-foot toggles data-sidebar="rail" on <html>, persists to localStorage['cvem-sidebar'], flips ria-pressed, and swaps its label between «طيّ الشريط الجانبي» and «توسيع الشريط الجانبي». Collapsed, the sidebar is 76px and the same flyout rules that serve the rail theme apply; expanding restores 264px. The button is hidden below 56.25rem, where the sidebar stays a drawer.
 - **Shared rail CSS:** every [data-theme="rail"] sidebar selector now reads :is([data-theme="rail"], [data-sidebar="rail"]), so both the rail theme and a manually collapsed sidebar get the icon rail and flyout; the header-only rule for the search kbd stays theme-scoped.
 - **Specificity defect found and fixed:** the generic fallback was written #view :where(…), which carries the ID specificity of #view and therefore overrode component rules — it painted every tile white and neutralised the dashboard panels. Rewritten as :where(#view) :where(…) (0 specificity). This is why tile tints now resolve.
-- **Verification (Playwright/Chromium, synthetic auth + fixtures):** sidebar measured 264 → 76 on collapse and back to 264, data-sidebar set/cleared, ria-pressed and label updated, localStorage persisted ail then ull; with the sidebar collapsed the Vulnerability flyout opened at 232px inside the viewport; no console or page errors; document width equals client width at 1440 and 390; mobile drawer still opens. Tiles computed gb(235, 227, 252) (lilac) instead of white after the specificity fix.
+- **Verification (Playwright/Chromium, synthetic auth + fixtures):** sidebar measured 264 → 76 on collapse and back to 264, data-sidebar set/cleared, ria-pressed and label updated, localStorage persisted 
+ail then ull; with the sidebar collapsed the Vulnerability flyout opened at 232px inside the viewport; no console or page errors; document width equals client width at 1440 and 390; mobile drawer still opens. Tiles computed 
+gb(235, 227, 252) (lilac) instead of white after the specificity fix.
 - **Deployment:** docker compose up -d --build --wait app rebuilt and verified cvem-app healthy; /, /styles.css, /design-tokens.css return 200 and serve the tint tokens, tile rules and collapse control.
 - **Still open:** the inner screens (assets list, VulnDB, exposure, settings, projects, topology) remain on the generic fallback and need their own pass.
 ### 2026-11-13 - Dashboard cards rebuilt (#dashboard)
@@ -2164,7 +2166,8 @@ Append one entry for each completed fix or design change:
 
 - **Request:** redesign #exposure with the same care as VulnDB.
 - **Layout:** page head (kicker, title, subtitle, «قائمة الأصول» ghost link); five KPI cards (exposure score, open findings with inline severity counts, assets at risk, confirmation rate, new this week) reusing .dash-stat tints; a four-column facet bar (severity checkboxes with counts, certainty radios, criticality select, last-days select) with hairline dividers instead of one loose form; a toolbar card with the search field and sort select on one row; then the findings table and its pager; finally three panels — top exposed assets, top vulnerabilities, and a 14-column trend chart.
-- **Table:** sticky header styling, priority chip, CVE link with severity pill and CVSS chip, asset link, certainty dot with label, criticality pill, published date and status badge, plus row hover. Status badges now carry variants for open, triaged, closed/fixed and risk-accepted; .prio and .cvss gained isk-crit/high/med/low colours.
+- **Table:** sticky header styling, priority chip, CVE link with severity pill and CVSS chip, asset link, certainty dot with label, criticality pill, published date and status badge, plus row hover. Status badges now carry variants for open, triaged, closed/fixed and risk-accepted; .prio and .cvss gained 
+isk-crit/high/med/low colours.
 - **Two fallback collisions fixed:** [class$="-toolbar"] made the toolbar card a flex container so its inner row shrank to 368px and the sort select wrapped onto a second line (.exp-toolbar { display: block; } restored the full-width row); and the global checkbox/radio rule inherited min-block-size: 34px from the input baseline, inflating the facet checkboxes on mobile — they are now 16px with min-block-size: 0.
 - **Verification (Playwright, synthetic summary + findings fixtures):** no console or page errors; 5 KPI cards, 7 facet controls, 12 table rows, 3 lower panels, 14 trend bars, pager «صفحة 1 من 52 · 1,284»; ticking the critical facet keeps the checkbox checked and reloads the list; changing the sort to newest sticks; document width equals client width at 1440 and 390. Screenshots: exposure-desktop.png, exposure-lower.png, exposure-mobile.png.
 - **Deployment:** docker compose up -d --build --wait app rebuilt cvem-app (healthy); /styles.css serves the new .exp-facets, .exp-table and .trend-bar rules.
@@ -2189,7 +2192,8 @@ Append one entry for each completed fix or design change:
 ### 2026-11-14 - Desktop login redesigned
 
 - **Request:** redesign the desktop login screen at #login.
-- **Note on direction:** enderLogin() in app.js forces English/LTR (LANG='en', lang=en, dir=ltr) before rendering, so the login screen is designed LTR in English even though the app is Arabic/RTL; the rest of the shell is unaffected.
+- **Note on direction:** 
+enderLogin() in app.js forces English/LTR (LANG='en', lang=en, dir=ltr) before rendering, so the login screen is designed LTR in English even though the app is Arabic/RTL; the rest of the shell is unaffected.
 - **Layout:** a full-height two-panel split — a deep-ink story panel (radial blue glow, two decorative rings, brand lockup, 44px headline, supporting line, three numbered steps with hairline dividers, footer) and a white form panel with a 420px card (logo tile, «Sign in», field labels, 42px inputs, 44px primary button, account link). The card is centred vertically in its panel; at 62rem and below the story panel is hidden and the card centres on a plain canvas.
 - **States:** error banner in the danger tint with both fields marked ria-invalid (verified against a 401 response), success state (login-ok button + login-success card + welcome line + mark zoom animation), six-box OTP row with focus/error styling, recovery field and back button, autofill overrides, and focus rings on every control.
 - **Bug fixed:** app.js toggles the MFA section, recovery field and back button with the hidden attribute, but the .login-step / .lr-field / .btn display rules were overriding it, so the login screen showed the «Additional verification» block and the back button on first paint. .login-card [hidden] { display: none !important; } now guarantees the attribute wins.
@@ -2235,7 +2239,9 @@ owCollapsed sync and /styles.css the 	r[hidden] guard.
 - **Symptom:** assets existed in the inventory but the topology canvas showed service nodes with an empty asset row (—).
 - **Verified cause (live database):** 428 assets — 327 carry service_id, 383 carry 	ask_id (an asset moved to a task keeps its service id), 40 have neither. TopologyService.getTree() buckets an asset into **either** yTask or yService (the task branch wins), so a service's own ssets array is empty whenever all of its assets live on tasks. The client only rendered task nodes when container.displayScope === 'descendants', so with a container set to «services only» every task asset vanished from the canvas.
 - **Resolution:** while building the canvas, a service now falls back to service.assets + its tasks' assets whenever its tasks are not being drawn (showTasks is false), so every asset is visible exactly once — on the task node when descendants are expanded, on the service node when they are collapsed. Severity counts were already aggregated this way.
-- **Verification (Playwright, two fixtures with identical data):** with displayScope: 'children' the service renders chips unner-1.test and unner-2.test from its hidden task (2 chips, 0 task nodes); with displayScope: 'descendants' the service shows its one direct chip and the task node shows its two, with no duplication. The unassigned asset appears in the palette list («الأصول غير المسندة» count 1, one row) in both runs; no console errors.
+- **Verification (Playwright, two fixtures with identical data):** with displayScope: 'children' the service renders chips 
+unner-1.test and 
+unner-2.test from its hidden task (2 chips, 0 task nodes); with displayScope: 'descendants' the service shows its one direct chip and the task node shows its two, with no duplication. The unassigned asset appears in the palette list («الأصول غير المسندة» count 1, one row) in both runs; no console errors.
 - **Note:** unassigned assets (40 in the live database) still live only in the palette tray, not on the canvas; dragging one onto a service/task places it.
 - **Deployment:** docker compose up -d --build --wait app rebuilt cvem-app (healthy); /app.js serves the serviceAssets fallback.
 ### 2026-11-14 - Task nodes buried their assets (chip cap)
@@ -2292,7 +2298,8 @@ owCollapsed sync and /styles.css the 	r[hidden] guard.
 
 - **Symptom:** in the English UI the asset hero showed «Website (URL)» at the left edge of its cell while https://store.menta.ae sat at the right edge (and the same for IP/vendor/version), so every label looked far from its value.
 - **Root cause:** the fact values (dd) carry dir="ltr" in the markup because they hold URLs and IPs, and the detail CSS forced direction: rtl on them to right-align in Arabic. In the LTR interface that made 	ext-align: start resolve to the right edge while the dt label stayed left-aligned.
-- **Resolution:** dd now uses direction: inherit (so it follows the page direction) with unicode-bidi: isolate to keep LTR values in order, and the facts grid moved from a fixed three columns to epeat(auto-fit, minmax(190px, 1fr)). The hero meta line also hides the vendor/product placeholder when the asset has neither, so an isolated «—» no longer precedes the host link.
+- **Resolution:** dd now uses direction: inherit (so it follows the page direction) with unicode-bidi: isolate to keep LTR values in order, and the facts grid moved from a fixed three columns to 
+epeat(auto-fit, minmax(190px, 1fr)). The hero meta line also hides the vendor/product placeholder when the asset has neither, so an isolated «—» no longer precedes the host link.
 - **Verification (Playwright, same asset in both languages):** the label and value share identical edges — English dt 313..513 / dd 313..513, 533..732, 752..952; Arabic 927..1127, 708..907, 488..688; no console errors; app.js parses (
 ode --check).
 - **Deployment:** docker compose up -d --build --wait app rebuilt cvem-app (healthy); /app.js and /styles.css serve the guard and the new fact rules.
@@ -2316,13 +2323,20 @@ ode --check).
 - **Verified defects:** containers ignored their stored width/height in three places — 	opoNodeMarkup() forced TOPO_CONTAINER_CARD (248x118), the inspector hid the width/height fields for containers, and saveTopologyNodeName() always patched the card constants — so a container could never be resized. No colour control existed for container/service/task nodes at all (only free canvas items had a tone picker).
 - **Size fix:** the node markup now renders item.width/height (falling back to the card size), the inspector shows the size fields for every node kind, saveTopologyNodeName() validates and patches width/height for containers too (100..800 × 80..600), and 	opoNormalizeContainerCard() only raises a container to the minimum instead of overwriting the user's choice.
 - **Colour:** a five-swatch tone field (neutral/blue/amber/green/red) was added to the node inspector; 	opoToneFor/topoSetTone store the choice under cvem-topo-tones in localStorage and the node renders data-tone, which tints its border, header band and icon chip. The tone is a per-browser display preference because the container/service/task tables have no colour column and the deployment runs with DB_SYNC=false, so a shared value would need a schema migration.
-- **Verification (Playwright):** container inspector shows width 420; saving sends {name, displayScope, width:600, height:320}; a tree stored at 520x300 renders 520px x 300px (no longer forced to 248x118); clicking the blue swatch sets data-tone="blue", header background gb(220, 232, 253) and localStorage.cvem-topo-tones = {"container:1":"blue"}; no console errors.
+- **Verification (Playwright):** container inspector shows width 420; saving sends {name, displayScope, width:600, height:320}; a tree stored at 520x300 renders 520px x 300px (no longer forced to 248x118); clicking the blue swatch sets data-tone="blue", header background 
+gb(220, 232, 253) and localStorage.cvem-topo-tones = {"container:1":"blue"}; no console errors.
 - **Deployment:** docker compose up -d --build --wait app rebuilt cvem-app (healthy); /app.js and /styles.css serve the size and tone changes.
 ### 2026-11-15 - Tech stack: layer colours that mean something, graph scales to its panel
 
 - **Clarification:** «the color not adjustable and also size» refers to the tech stack tab, not the topology nodes.
-- **Colour:** the legend advertised six layer colours but every layer card was painted with the same surface-2, so the colours matched nothing. Layer cards and their marks now take the layer tint (layer-infrastructure blue, layer-web-engine teal, layer-third-party lilac, layer-framework amber, layer-other slate, layer-unattributed rose) and the legend swatches use the same tokens (measured fills: gb(220,232,253), gb(215,238,238), gb(235,227,252), gb(251,233,205)), so the legend now describes the diagram.
-- **Size:** the SVG no longer forces an 880px minimum — it scales to the panel width (1074px inside a 1076px viewport at 1440) and the wrap keeps overflow: auto for narrow screens; text fills were re-scoped under .tech-stack-svg so label colours (white on the ink root card: computed gb(255,255,255) on gb(20,35,55)) survive generic rules.
+- **Colour:** the legend advertised six layer colours but every layer card was painted with the same surface-2, so the colours matched nothing. Layer cards and their marks now take the layer tint (layer-infrastructure blue, layer-web-engine teal, layer-third-party lilac, layer-framework amber, layer-other slate, layer-unattributed rose) and the legend swatches use the same tokens (measured fills: 
+gb(220,232,253), 
+gb(215,238,238), 
+gb(235,227,252), 
+gb(251,233,205)), so the legend now describes the diagram.
+- **Size:** the SVG no longer forces an 880px minimum — it scales to the panel width (1074px inside a 1076px viewport at 1440) and the wrap keeps overflow: auto for narrow screens; text fills were re-scoped under .tech-stack-svg so label colours (white on the ink root card: computed 
+gb(255,255,255) on 
+gb(20,35,55)) survive generic rules.
 - **Verification (Playwright at 1440/1024/390):** no console errors; at 1440 the graph fills its panel (1074 of 1076) with height 488; at 1024 and 390 the panel scrolls horizontally instead of overflowing the document (scrollWidth == clientWidth in all three widths).
 - **Note:** the node *sizes* inside the SVG are computed by 	echLayerSvg() (fixed 480x80 tech cards, 275x86 layer cards) and are not user-editable; the available size control is the zoom bar (in/out/reset). Adding per-node resizing would mean changing the generated geometry.
 - **Deployment:** docker compose up -d --build --wait app rebuilt cvem-app (healthy).
@@ -2391,7 +2405,8 @@ ode --check).
 
 ### 2026-11-16 - Report templates approved
 
-- The three preview templates were approved by the owner: asset-version integrity, new-vulnerability alert, weekly project status (public/report-*.html + eport-preview.css).
+- The three preview templates were approved by the owner: asset-version integrity, new-vulnerability alert, weekly project status (public/report-*.html + 
+eport-preview.css).
 - Next implementation step is the generator side: src/modules/projects/reports/report-types.ts (REPORT_KINDS, REPORT_KIND_CODES), the label catalog, and a section builder per kind in project-report.service.ts using the existing block model (paragraph / stats / table / list / callout / facts). PDF and DOCX read the same sections, so both formats stay identical.
 - Constraint recorded: the service rejects kinds outside REPORT_KINDS, so a kind must be added together with its builder in the same change.
 
@@ -3606,3 +3621,12 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - **Behavior:** POST/PATCH `/workspaces/:id/extensions/webhooks`; create still surfaces `secret` once via `extensionSecret` callout on the webhook tab.
 - **Files:** `site/{app.js,index.html}`, `scripts/verify-dept-extensions-isc.mjs`, `docs/agent-memory.md`.
 - **Verification:** `node --check site/app.js`; docker site rebuild; Playwright verify includes webhook/new.
+
+### 2026-12-16 - Console webhook/new ISC (correction)
+
+- **Correction:** Stitch `/departments/11/extensions/webhook/new (Redesigned)` belongs on the **department console** (`public/` `#settings/integrations/webhooks/new`), not the platform admin (`site/`).
+- **UI:** ISC stepped panels (name, endpoint & signing, events + severity) + sticky summary; secret is server-generated only.
+- **Platform revert:** removed dedicated `#/departments/:id/extensions/webhook/new` form; webhook tab Add stays inline on `site`.
+- **Files:** `public/{app.js,styles.css,index.html}`, `site/app.js`, `scripts/verify-dept-extensions-isc.mjs`, `docs/agent-memory.md`.
+- **Verification:** `node --check public/app.js`; docker `app` rebuild; Playwright console check on `#settings/integrations/webhooks/new`.
+

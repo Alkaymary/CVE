@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="ink" data-pin="off">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="doc-title">Xeander</title>
-  <link rel="stylesheet" href="/design-tokens.css?v=20261028accounts" />
-  <link rel="stylesheet" href="/styles.css?v=20261109loginv2" />
+  <link rel="stylesheet" href="/design-tokens.css?v=20261130shellv2" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=20261130fa1" />
+  <link rel="stylesheet" href="/styles.css?v=20261216webhook-isc" />
   <link rel="stylesheet" href="/webhooks-page.css?v=20261024a" />
   <link rel="icon" href="/logo.png" />
 </head>
@@ -30,11 +31,13 @@
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
       <div class="sidebar-brand">
-        <span class="brand-mark" id="sidebar-brand-mark"><img src="/logo.png" alt="" /></span>
-        <span class="brand-copy">
-          <strong id="sidebar-brand-name" dir="auto" title="International Smart Card QI">International Smart Card QI</strong>
-          <small id="sidebar-brand-sub">Xeander CVE Management</small>
-        </span>
+        <a class="brand-link" href="#main">
+          <span class="brand-mark" id="sidebar-brand-mark"><img src="/logo.png" alt="" /></span>
+          <span class="brand-copy">
+            <strong id="sidebar-brand-name" dir="auto" title="International Smart Card QI">International Smart Card QI</strong>
+            <small id="sidebar-brand-sub">Xeander CVE Management</small>
+          </span>
+        </a>
         <button class="icon-btn mobile-nav-close" id="nav-close" type="button" aria-label="إغلاق القائمة"><svg><use href="#n-close"/></svg></button>
       </div>
 
@@ -92,21 +95,32 @@
       </nav>
 
       <div class="sidebar-foot">
-        <div class="sync-chip" id="sync-chip" hidden><span class="pulse" id="chip-pulse"></span><span id="chip-text">آخر مزامنة</span></div>
+        <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-pressed="false" aria-controls="sidebar" aria-label="طيّ الشريط الجانبي" title="طيّ الشريط الجانبي">
+          <svg aria-hidden="true"><use href="#n-chevron"/></svg><span id="sidebar-collapse-label">طيّ القائمة</span>
+        </button>
       </div>
     </aside>
     <div class="main">
       <header class="topbar" aria-label="شريط الأدوات">
         <div class="topbar-context">
           <button class="icon-btn topbar-menu" id="mobile-nav-trigger" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="فتح القائمة" title="فتح القائمة"><svg><use href="#n-menu"/></svg></button>
-          <nav class="topbar-crumb" aria-label="مسار الصفحة">
-            <span class="crumb-root">Xeander CVE Management</span>
+          <a class="brand-lockup" href="#main" aria-label="Xeander CVE Management">
+            <img src="/logo-shield.svg" alt="" width="26" height="26" />
+            <span class="brand-lockup__copy"><b>Xeander</b><small>CVE Management</small></span>
+          </a>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <nav class="topbar-crumb" aria-label="الموقع الحالي">
+            <span class="crumb-dept" id="topbar-dept" dir="auto"></span>
             <svg class="crumb-sep" aria-hidden="true"><use href="#n-chevron"/></svg>
             <strong id="workspace-name">نظرة عامة</strong>
           </nav>
         </div>
-        <div class="global-search" role="search" aria-label="البحث في قاعدة الثغرات"><svg><use href="#n-search"/></svg><input id="global-search" type="search" autocomplete="off" aria-label="البحث في قاعدة الثغرات" placeholder="Search a CVE or technology" /><kbd>Enter</kbd></div>
+        <div class="global-search" role="search" aria-label="البحث في قاعدة الثغرات"><svg aria-hidden="true"><use href="#n-search"/></svg><input id="global-search" type="search" autocomplete="off" aria-label="البحث في قاعدة الثغرات" placeholder="ابحث عن CVE أو تقنية" /><kbd>Enter</kbd></div>
         <div class="topbar-right">
+          <div class="sync-chip" id="sync-chip" hidden>
+            <span class="pulse" id="chip-pulse" aria-hidden="true"></span>
+            <span id="chip-text" dir="auto"></span>
+          </div>
           <div class="notification-anchor" id="notification-anchor">
             <button class="notification-toggle" id="notifications-toggle" type="button" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded="false" aria-controls="notifications-panel" title="الإشعارات">
               <svg aria-hidden="true"><use href="#n-bell"/></svg><span class="notification-count" id="notifications-count" hidden></span>
@@ -120,14 +134,17 @@
           <div class="user-chip" id="user-chip"></div>
         </div>
       </header>
+
       <main id="view" class="view" tabindex="-1"></main>
     </div>
   </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/vendor/xlsx/xlsx.full.min.js?v=20261130xlsx1"></script>
   <script src="/vendor/mermaid.min.js"></script>
   <script src="/vendor/marked.min.js"></script>
   <script src="/vendor/dompurify.min.js"></script>
-  <script src="/app.js?v=20261109loginv2"></script>
+  <script src="/shell.js?v=20261130autohide1"></script>
+  <script src="/app.js?v=20261216webhook-isc"></script>
   <script src="/webhooks-page.js?v=20261024a"></script>
 </body>
 </html>
