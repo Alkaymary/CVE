@@ -3630,3 +3630,10 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - **Files:** `public/{app.js,styles.css,index.html}`, `site/app.js`, `scripts/verify-dept-extensions-isc.mjs`, `docs/agent-memory.md`.
 - **Verification:** `node --check public/app.js`; docker `app` rebuild; Playwright console check on `#settings/integrations/webhooks/new`.
 
+### 2026-12-16 - Site webhook/new shows event chips
+
+- **Symptom:** Platform department Extensions → Webhooks Add used a free-text Events field; events did not appear as selectable chips (unlike console `#settings/integrations/webhooks/new`).
+- **Fix:** Restored dedicated `#/departments/:id/extensions/webhook/new` ISC form with `extEventChips` from the extensions event catalog, Select all/Clear, severity chips, and sticky summary.
+- **Files:** `site/{app.js,index.html}`, `scripts/verify-dept-extensions-isc.mjs`.
+- **Verification:** Playwright checks `#wh-events .chip` on webhook/new.
+
