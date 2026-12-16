@@ -27,6 +27,10 @@ export interface Plan {
   currency: string;
   /** True when the price is negotiated instead of published. */
   custom: boolean;
+  /** Free trial length applied when a workspace subscribes to this plan. */
+  trialDays: number;
+  /** False hides the plan from new workspace assignments. */
+  active: boolean;
   limits: PlanLimits;
   features: string[];
 }
@@ -51,6 +55,8 @@ export const PLANS: readonly Plan[] = [
     priceMonthly: 0,
     currency: 'USD',
     custom: false,
+    trialDays: 0,
+    active: true,
     limits: {
       maxWorkspaces: 1,
       maxAssets: 100,
@@ -68,6 +74,8 @@ export const PLANS: readonly Plan[] = [
     priceMonthly: 49,
     currency: 'USD',
     custom: false,
+    trialDays: 14,
+    active: true,
     limits: {
       maxWorkspaces: 5,
       maxAssets: 2_500,
@@ -85,6 +93,8 @@ export const PLANS: readonly Plan[] = [
     priceMonthly: 0,
     currency: 'USD',
     custom: true,
+    trialDays: 30,
+    active: true,
     limits: {
       maxWorkspaces: null,
       maxAssets: null,

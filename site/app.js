@@ -5,6 +5,16 @@
     en: {
       skip: 'Skip to content',
       brandTag: 'Platform',
+      navGroupPlatform: 'Platform',
+      navGroupAccess: 'Access & Identity',
+      navGroupCommercial: 'Commercial',
+      navGroupGovernance: 'Governance',
+      shellHealthy: 'Control plane healthy',
+      shellSearch: 'Search platform',
+      shellSearchPlaceholder: 'Search platform...',
+      shellNotify: 'Notifications',
+      shellDocs: 'Documentation',
+      breadcrumb: 'Breadcrumb',
       loginTitle: 'Sign in',
       loginSub: 'Departments and audit, for platform administrators only.',
       loginKicker: 'Platform administration',
@@ -22,8 +32,8 @@
       navigation: 'Navigation',
       menu: 'Menu',
       loginFoot: 'The session ends when this tab closes.',
-      signingIn: 'Signing in…',
-      verifying: 'Verifying…',
+      signingIn: 'Signing in⬦',
+      verifying: 'Verifying⬦',
       verify: 'Verify',
       errCredentials: 'Enter a username and password.',
       errMfaSetup: 'This account must set up two-factor authentication in the application first.',
@@ -56,8 +66,54 @@
       titlePlans: 'Plans',
       plansTitle: 'Plan limits',
       plansSub: 'Tune what each plan allows. Leave a field empty for unlimited.',
-      planSave: 'Save limits',
+      kpiPlans: 'Plans',
+      kpiCustomPlans: 'Custom price',
+      plansHint: 'Leave a field empty for unlimited.',
+      planSave: 'Save',
       planSaved: 'Plan limits saved.',
+      planUpdated: 'Plan saved.',
+      planEditName: 'Name',
+      planEditPrice: 'Price / month',
+      planCreateHint: 'Code is permanent after create.',
+      planCountPill: '{n} plans',
+      planKpiTotal: 'Total Plans',
+      planKpiTotalSub: 'Configured subscription tiers',
+      planKpiActive: 'Active',
+      planKpiActiveSub: 'Available for workspace assignment',
+      planKpiDisabled: 'Disabled',
+      planKpiDisabledSub: 'Hidden from new subscriptions',
+      planAllTitle: 'All plans',
+      planAllHint: 'Select a plan to edit its limits or toggle availability.',
+      planColPlan: 'Plan',
+      planColPrice: 'Price',
+      planColLimits: 'Key Limits',
+      planColWorkspaces: 'Workspaces',
+      planColStatus: 'Status',
+      planColActions: 'Actions',
+      planStatusActive: 'Active',
+      planStatusDisabled: 'Disabled',
+      planDisable: 'Disable',
+      planActivate: 'Activate',
+      planEdit: 'Edit',
+      planBack: 'Back to plans',
+      planCreateTitle: 'Create new plan',
+      planCreateLede: 'Define plan identity, monthly pricing, and resource limits. Leave any limit field empty for unlimited.',
+      planDetailsTitle: 'Plan details',
+      planDetailsSub: 'Basic metadata and billing configuration.',
+      planCodeHint: 'Unique lowercase identifier used in billing and API.',
+      planCodeLocked: 'Plan code cannot be changed after creation.',
+      planNameHint: 'Display name shown to workspace administrators.',
+      planPriceUsd: 'Price / month (USD)',
+      planActiveOnCreate: 'Active on creation',
+      planLimitsTitle: 'Resource limits',
+      planLimitsSub: 'Set numeric quotas per workspace. Leave a field empty for unlimited.',
+      planCancel: 'Cancel',
+      planSaveChanges: 'Save changes',
+      planEditTitle: 'Edit plan: {name}',
+      planEditLede: 'Update pricing, availability, and resource limits for this tier.',
+      planUnlimitedAll: 'Unlimited across all resources',
+      planWsCount: '{n} workspaces',
+      planMonthPrice: '${n} / month',
       planUnlimited: 'Unlimited',
       planPerMonth: 'per month',
       planCustom: 'Custom price',
@@ -83,6 +139,268 @@
       planImplicit: 'implicit free',
       planAssigned: 'Plan assigned.',
       planOverLimit: '{n} over limit',
+      navSubscriptions: 'Subscriptions',
+      navSubscribers: 'Subscribers',
+      navBilling: 'Billing',
+      titleSubscriptions: 'Subscriptions',
+      titleSubscribers: 'Subscribers',
+      titleBilling: 'Billing',
+      subsTitle: 'Subscriptions',
+      subsSub: 'Every workspace subscription, its status and lifecycle actions.',
+      subscribersTitle: 'Subscribers',
+      subscribersSub: 'People who own one or more workspaces.',
+      subscribersAccounts: 'Workspace purchasers',
+      subscribersActiveAccounts: 'Active subscribers',
+      subscribersSearch: 'Search name, username, email or plan',
+      subscribersFilter: 'Filter subscriptions by status',
+      subscribersAll: 'All subscribers',
+      subscribersNoPlan: 'No subscription',
+      subscribersNoMatch: 'No subscribers match these filters.',
+      subscribersEmpty: 'No workspace purchasers are registered yet.',
+      subscribersLoading: 'Loading subscribers…',
+      subscribersLoadError: 'Subscribers could not be loaded. Try again.',
+      subscribersDetails: 'View subscriber details',
+      subscribersRegister: 'Subscriber register',
+      subscribersShowThese: 'Show these',
+      subscribersShowAll: 'Show everyone',
+      subscribersSuspendedFilter: 'Suspended accounts',
+      subscribersResult: '{shown} of {total}',
+      billingTitle: 'Billing',
+      billingSub: 'Invoices, payments and the billing provider.',
+      subStatus: 'Status',
+      subPeriodEnd: 'Period end',
+      subTrialEnds: 'Trial ends',
+      subActions: 'Actions',
+      subUpdated: 'Subscription updated.',
+      subView: 'View',
+      subBack: 'Back',
+      subActivate: 'Activate',
+      subPastDue: 'Mark past due',
+      subCancel: 'Cancel',
+      subscriberMonthly: 'Monthly',
+      subscriberWorkspaces: 'Workspaces',
+      subscriberNotFound: 'Subscriber not found.',
+      statusActive: 'Active',
+      statusTrialing: 'Trialing',
+      statusPastDue: 'Past due',
+      statusCanceled: 'Canceled',
+      kpiSubscribers: 'Subscribers',
+      kpiMrr: 'MRR',
+      kpiArr: 'ARR',
+      kpiTrialing: 'Trialing',
+      kpiPastDue: 'Past due',
+      kpiCanceled30: 'Canceled / 30d',
+      kpiOverLimit: 'Over limit',
+      invoicesTitle: 'Invoices',
+      paymentsTitle: 'Payments',
+      noInvoices: 'No invoices yet.',
+      noPayments: 'No payments yet.',
+      billingProvider: 'Provider',
+      billingProviderNote: 'no payment provider is connected',
+      invoiceAmount: 'Amount',
+      invoiceStatus: 'Status',
+      invoiceDate: 'Date',
+      navWorkspaces: 'Workspaces',
+      titleWorkspaces: 'Workspaces',
+      wsHubTitle: 'Workspaces',
+      wsHubSub: 'Every workspace with its owner, plan and usage. Open one to manage its properties and plan.',
+      wsOwner: 'Owner',
+      wsAssets: 'Assets',
+      wsMembers: 'Members',
+      wsMonthly: 'Monthly',
+      wsManage: 'Manage',
+      wsProperties: 'Properties',
+      wsName: 'Name',
+      wsAddress: 'Address',
+      wsWebsite: 'Website',
+      wsPhone: 'Phone',
+      wsSave: 'Save',
+      wsSaved: 'Workspace updated.',
+      wsPlanBilling: 'Plan & billing',
+      wsUsage: 'Usage',
+      wsMembersList: 'Members',
+      wsRole: 'Role',
+      wsNoMembers: 'No members yet.',
+      wsNoSubscription: 'This workspace has no subscription row yet; assign a plan first.',
+      wsNotFound: 'Workspace not found.',
+      wsBack: 'Back to workspaces',
+      wsSearchPlaceholder: 'Search workspace, owner or plan',
+      subProfile: 'Profile',
+      subCompanies: 'Companies',
+      subAccountStatus: 'Subscriber access',
+      subDetailEyebrow: 'Workspace purchaser',
+      subManageWorkspace: 'Manage workspace',
+      subWorkspaceStatus: 'Workspace status',
+      subWorkspaceOwner: 'Workspace owner',
+      subWorkspaceNoOwner: 'No owner assigned',
+      subTransferOwner: 'Transfer ownership',
+      subTransferTitle: 'Transfer workspace ownership',
+      subTransferHelp: 'Choose an active account with a current manager membership. The change is recorded in the workspace audit history.',
+      subTransferNoTarget: 'Add another active workspace manager before transferring ownership.',
+      subTransferConfirm: 'Transfer ownership',
+      subTransferChanged: 'Workspace ownership transferred.',
+      subWorkspaceSuspend: 'Suspend workspace',
+      subWorkspaceResume: 'Resume workspace',
+      subWorkspaceArchived: 'Archived',
+      subDefaultWorkspaceHint: 'The default workspace must remain active.',
+      subWorkspaceStatusTitleSuspend: 'Suspend workspace',
+      subWorkspaceStatusTitleActivate: 'Resume workspace',
+      subWorkspaceSuspendImpact: 'Access to this workspace will be suspended. Its members, assets, findings and subscription data will be retained.',
+      subWorkspaceResumeImpact: 'Access to this workspace will be restored. Its existing data and subscription remain in place.',
+      subWorkspaceStatusChanged: 'Workspace status updated.',
+      subWorkspaceStatusReasonHint: 'This reason is saved in the workspace audit history.',
+      subNoWorkspaces: 'This purchaser does not own any workspaces.',
+      subWorkspaceContact: 'Workspace contact',
+      subBirthDate: 'Birth date',
+      subNationality: 'Nationality',
+      subAddress: 'Address',
+      subWebsite: 'Website',
+      subPhone: 'Phone',
+      subEditAccount: 'Edit subscriber profile',
+      subPreview: 'Subscriber preview',
+      subSuspendAccount: 'Suspend subscriber',
+      subActivateAccount: 'Resume subscriber',
+      subEditTitle: 'Edit subscriber profile',
+      subSaveProfile: 'Save changes',
+      subCancel: 'Cancel',
+      subDisplayName: 'Display name',
+      subFirstName: 'First name',
+      subLastName: 'Last name',
+      subEditSaved: 'Subscriber profile updated.',
+      subStatusTitleSuspend: 'Suspend subscriber workspaces',
+      subStatusTitleActivate: 'Resume subscriber workspaces',
+      subStatusReason: 'Reason',
+      subStatusReasonHint: 'This reason is saved in the subscriber and workspace audit histories.',
+      subStatusConfirmSuspend: 'Suspend subscriber workspaces',
+      subStatusConfirmActivate: 'Resume subscriber workspaces',
+      subStatusChanged: 'Subscriber workspace access updated.',
+      subStatusUnchanged: 'Subscriber already has this status.',
+      subNoSuspendableWorkspaces: 'No active, non-default owned workspace can be suspended.',
+      subSuspendImpact: 'All active, non-default workspaces owned by this subscriber will be locked. Local accounts, memberships, subscriptions and workspace data will be retained.',
+      subActivateImpact: 'Workspaces suspended by the subscriber action will be resumed. Workspaces suspended separately remain locked.',
+      subHistory: 'History',
+      subAccountChanges: 'Subscriber changes',
+      subActivityHistory: 'Sign-ins and activity',
+      subHistoryEmpty: 'No history is recorded for this subscriber yet.',
+      subHistoryLoading: 'Loading history…',
+      subHistoryError: 'History could not be loaded.',
+      subHistoryRetry: 'Try again',
+      subHistoryMore: 'Load more history',
+      subHistoryActor: 'By',
+      subHistoryReason: 'Reason',
+      subHistoryOutcome: 'Result',
+      subChangedFrom: 'From',
+      subChangedTo: 'To',
+      subHistoryRead: 'Read activity',
+      subHistoryAction: 'Action',
+      subHistoryRequest: 'Request',
+      subHistoryChanges: 'Changed fields',
+      subHistoryTargetHint: 'Subscriber profile and access changes made by platform staff.',
+      subHistoryActivityHint: 'Actions and recorded reads performed by this subscriber.',
+      subValueEmpty: 'Empty',
+      deptOverviewTitle: 'Department overview',
+      ddDeptLabel: 'Department #{id}',
+      ddOpenFindings: 'Open Findings',
+      ddFindingsHint: '{critical} critical · {closed} closed',
+      ddFindingsTitle: 'Findings & risk breakdown',
+      ddFindingsSub: '{open} open findings across {assets} monitored assets',
+      ddViewAssets: 'View assets',
+      ddManageMembers: 'Manage members',
+      ddChangePlan: 'Change plan',
+      ddUsageQuotas: 'Usage & quotas',
+      ddQuotaUnlimited: 'Unlimited quota',
+      ddQuotaOf: 'Quota {n}',
+      ddAssetTotal: 'Total Assets',
+      ddAssetAssignedNote: '{assigned} assigned · {unassigned} unassigned',
+      ddCriticalExposure: 'Critical Exposure',
+      ddCriticalAssetsHint: 'Assets with critical findings',
+      ddOpenFindingsAssets: 'Across {n} assets with findings',
+      ddNoOpenFindings: 'No open findings',
+      ddView: 'View',
+      ddShowingAssets: 'Showing {from}–{to} of {total} assets',
+      ddAssetSearchPh: 'Search asset name, host, or location',
+      ddMemberSearchPh: 'Search member name, handle, or role',
+      ddShowingMembers: 'Showing {shown} of {total} members',
+      ddGrantSearchPh: 'Search grant code, role, or creator',
+      ddGrantEmptyTitle: 'No access grants yet',
+      ddGrantEmptyHint: 'Create a one-time grant code to let someone from another department join with the role, permissions, and deadline you choose.',
+      ddPrev: 'Previous',
+      ddNext: 'Next',
+      ddActTotal: 'Total Events',
+      ddActSucceeded: 'Succeeded',
+      ddActFailed: 'Failed / Alerts',
+      ddActChain: 'Chain Integrity',
+      ddActChainVerified: 'Verified',
+      ddActChainUnchecked: 'Not checked',
+      ddActChainBroken: 'Broken',
+      ddActSearchPh: 'Search actor, action, or reason',
+      ddActFilterAll: 'All',
+      ddActFilterOk: 'Succeeded',
+      ddActFilterFail: 'Failed',
+      ddActHandling: 'Handling',
+      ddActInspect: 'Inspect',
+      ddActInvestigate: 'Investigate',
+      ddActShowing: 'Showing {from}–{to} of {total} events',
+      ddActRate: '{n}% completion rate',
+      ddActMonitorSub: 'Live monitoring and tamper-evident audit stream',
+      ddActBack: 'Back to activity log',
+      ddActDiagnostics: 'Failure Diagnostics & Metadata',
+      ddActChainPanel: 'Audit Chain Verification',
+      ddActChainIntact: 'Chain intact',
+      ddActPrevHash: 'Previous Event Hash',
+      ddActCurrHash: 'Current Event Hash',
+      ddActHandlingTitle: 'Incident Handling',
+      ddActResolution: 'Resolution status',
+      ddActHandler: 'Assigned handler',
+      ddActNotes: 'Handling notes',
+      ddActNotesPh: 'Record root cause or mitigation steps…',
+      ddActSaveHandling: 'Save handling update',
+      ddActHandlingLocal: 'Handling notes are stored in this browser only.',
+      ddActRelated: 'Related Failures',
+      ddActRelatedCount: '{n} related',
+      ddActViewing: 'Viewing',
+      ddActNoIncident: 'No failure events found in the recent audit window.',
+      ddActEndpoint: 'Endpoint',
+      ddActLatency: 'Latency / Status',
+      ddActPayload: 'Request & Error Payload',
+      ddActStatusInvestigating: 'Investigating',
+      ddActStatusResolved: 'Resolved',
+      ddActStatusEscalated: 'Escalated',
+      ddActStatusFalse: 'False positive',
+      ddRepRecent: 'Recent Exports',
+      ddRepRecentEmpty: 'Exports are generated on demand. Use the cards above to download a fresh summary or evidence pack.',
+      ddRepCsvSnap: 'CSV Snapshot',
+      ddRepSha: 'SHA-256 Verified',
+      ddRepChainScope: 'Chain scope',
+      ddRepEventsGaps: '{n} events in latest window',
+      ddRepLatestDigest: 'Latest block digest',
+      ddRepUpdated: 'Updated {date}',
+      ddSetNameLogo: 'Name & Logo',
+      ddSetWorkspaceKey: 'Workspace key',
+      ddSetUploadLogo: 'Upload logo',
+      ddSetLogoHint: 'PNG, JPEG, or WebP up to 1.5 MB.',
+      ddSetSave: 'Save changes',
+      ddSetDanger: 'Danger Zone',
+      ddSetSuspendTitle: 'Suspend department',
+      ddSetActivateTitle: 'Activate department',
+      ddSetDeleteTitle: 'Delete department',
+      ddSetDeleteHint: 'Permanently remove this department, all {assets} assets, and {findings} findings. This action cannot be undone.',
+      ddSetIdLabel: 'ID: {id}',
+      ovLedeSubscribers: 'Subscriber health, workspace load and plan revenue at a glance.',
+      ovStatusSub: 'Share of subscribers by subscription state.',
+      ovSubscribers: 'Newest subscribers',
+      ovSubscribersSub: 'The most recent accounts on the platform.',
+      ovViewAll: 'View all',
+      ovWorkspaces: 'Workspaces needing attention',
+      ovWorkspacesSub: 'Ranked by over-limit usage, then assets.',
+      ovStatusTotal: '{n} with an active subscription',
+      kpiWorkspaces: 'Workspaces',
+      kpiAssets: 'Assets',
+      kpiFindings: 'Findings',
+      kpiMembers: 'Members',
+      kpiScans: 'Scans / 30d',
+      kpiSmtp: 'SMTP servers',
+      kpiEmails: 'Email / 30d',
       navCollapse: 'Collapse sidebar',
       navExpand: 'Expand sidebar',
       navLanguage: 'Language',
@@ -113,6 +431,47 @@
     navUsers: 'Users',
     navAccounts: 'Console accounts',
     titleAccounts: 'Console accounts',
+    navIdentity: 'Site identity',
+    titleIdentity: 'Site identity',
+    identityTitle: 'Site identity',
+    identitySub: 'Brand, login options, form copy and sidebar content for the product sign-in page.',
+    identityProductName: 'Product name',
+    identityProductTag: 'Product tag',
+    identityLoginKicker: 'Sidebar kicker',
+    identityLoginClaim: 'Sidebar headline',
+    identityLoginNote: 'Sidebar supporting text',
+    identityLoginFoot: 'Sidebar footer (left)',
+    identityLoginFootRight: 'Form footer (right)',
+    identitySectionBrand: 'Brand',
+    identitySectionOptions: 'Sign-in options',
+    identitySectionForm: 'Form copy',
+    identitySectionSidebar: 'Sidebar content',
+    identityOptPasskey: 'Passkey sign-in',
+    identityOptForgot: 'Forgot password link',
+    identityOptSignup: 'Create account link',
+    identityOptPillars: 'Sidebar pillars',
+    identityLoginTitle: 'Form title',
+    identityLoginSub: 'Form subtitle',
+    identityForgotLabel: 'Forgot password label',
+    identityForgotNote: 'Forgot password note',
+    identityButtonLabel: 'Sign-in button',
+    identityNoAccount: 'No-account prompt',
+    identitySignupLink: 'Create-account link',
+    identityPasskeyOr: 'Passkey divider',
+    identityPasskeyButton: 'Passkey button',
+    identityPasskeyHint: 'Passkey hint',
+    identityPillar1: 'Pillar 1',
+    identityPillar2: 'Pillar 2',
+    identityPillar3: 'Pillar 3',
+    identityLogo: 'Logo',
+    identityLogoHint: 'PNG, JPEG or WebP. Square works best. Leave empty to keep the shield mark.',
+    identityLogoClear: 'Remove logo',
+    identitySave: 'Save identity',
+    identitySaved: 'Site identity saved.',
+    identityPreview: 'Live preview',
+    identityLoading: 'Loading identity…',
+    identityOn: 'On',
+    identityOff: 'Off',
     accountsSub: 'Accounts that can sign in to this console. They are separate from department users.',
     accountNew: 'New console account',
     accountDisplay: 'Display name',
@@ -148,9 +507,16 @@
     userRemoveMembership: 'Remove from department',
     userRemoveConfirm: 'Remove this department membership?',
     userSuspendConfirm: 'Suspend this account? They will be signed out.',
+    accountSuspendReasonTitle: 'Suspend this local account',
+    accountSuspendReasonHint: 'Enter at least 3 characters. The account holder will see this reason when access is denied.',
     titleUsers: 'Users',
     countUsers: '{n} accounts',
     usersSub: 'Every account on the platform, with its departments and status.',
+    usersActiveSub: 'Verified & enabled accounts',
+    usersSuspendedSub: 'Temporarily restricted access',
+    usersAdminsSub: 'Full console privileges',
+    usersActions: 'Actions',
+    usersMoreDepts: '+{n} more',
     usersPlatformAdmins: 'Platform admins',
     usersDirectory: 'Directory',
     usersSearch: 'Search username, name or department',
@@ -161,6 +527,13 @@
     usersStatus: 'Status',
     usersNoDepartment: 'No department',
     usersMembershipSuspended: 'suspended',
+    usersMembershipReason: 'Reason for suspending this account in the workspace',
+    usersMembershipReasonHint: 'Enter at least 3 characters. The reason is shown when this account tries to sign in.',
+    usersMembershipReasonTitle: 'Suspend this workspace account',
+    usersMembershipReasonCancel: 'Cancel',
+    usersMembershipReasonConfirm: 'Suspend account',
+    usersActiveMemberships: 'Active memberships',
+    usersSuspendedMemberships: 'Suspended memberships',
     usersMembershipExpired: 'expired',
     usersUntil: 'until {date}',
     usersPlatformAdmin: 'Platform admin',
@@ -222,7 +595,7 @@
       ovStatusFailed: 'Provision failed',
       ovStatusSuspended: 'Suspended',
       ovStatusLast: 'Last activity',
-      ovLoading: 'Loading…',
+      ovLoading: 'Loading⬦',
       allDepartments: 'All departments',
       colDepartment: 'Department',
       colCritical: 'Critical',
@@ -302,7 +675,7 @@
       memberSuspend: 'Suspend',
       memberActivate: 'Activate',
       memberSuspended: 'Suspended',
-      memberAdded: 'Member “{name}” created.',
+      memberAdded: 'Member �S{name}⬝ created.',
       memberSections: 'Member sections',
       memberId: 'Member ID',
       scopeAll: 'All assets',
@@ -316,7 +689,7 @@
       memberPasswordHint: 'At least 8 characters.',
       memberStatusSub: 'Suspending blocks sign-in and keeps every audited action.',
       memberMfaRequired: 'Require two-factor authentication',
-      memberReportSub: 'Identity summary or the member’s audited actions.',
+      memberReportSub: 'Identity summary or the member�"s audited actions.',
       memberDownloadActivity: 'Download activity CSV',
       memberActivityNote: '{actions} chained actions and {reads} reads by this account in this department.',
       audDeskTitle: 'Account activity',
@@ -339,7 +712,7 @@
       audCloseDetail: 'Close detail',
       audSelectEvent: 'Select an event to inspect the full log.',
       audAnalyseBehaviour: 'Analyse behaviour',
-      audAnalysing: 'Analysing…',
+      audAnalysing: 'Analysing⬦',
       audAiPatterns: 'Patterns',
       audAiAnomalies: 'Anomalies',
       audAiRisk: 'Follow-ups',
@@ -391,14 +764,14 @@
       extSmtpFallbackTitle: 'Fallback SMTP relay',
       extSmtpFallbackIntro: 'Used when an email channel has no named server. Add as many named servers as you need below.',
       extXeanderEmailTest: 'Xeander email test',
-      extXeanderEmailTestHint: 'Sends the built-in “Xeander Template Integration Test for Emails” message. Custom HTML templates are not used here.',
+      extXeanderEmailTestHint: 'Sends the built-in �SXeander Template Integration Test for Emails⬝ message. Custom HTML templates are not used here.',
       extServersLead: 'Named SMTP servers',
       extServersLeadHint: 'Add one or more relays. Subscriptions pick a server when created.',
       extAddServerLead: 'Add SMTP server',
       extBotsLead: 'Telegram bots',
       extBotsLeadHint: 'Add one or more bots. Subscriptions pick a verified bot.',
       extAddBotLead: 'Add Telegram bot',
-      extXeanderTelegramTest: 'Xeander Telegram test uses Markdown “Xeander Test integrations”.',
+      extXeanderTelegramTest: 'Xeander Telegram test uses Markdown �SXeander Test integrations⬝.',
       extPolicyTitle: 'Capability policy',
       extPolicyIntro: 'Disable a capability without deleting existing channels or secrets. Disabled types refuse create/enable and skip enqueue.',
       extAllowWebhook: 'Allow webhooks',
@@ -528,7 +901,7 @@
       extTgLookupNoIds: 'Enter at least one chat ID first.',
       extTgKnown: 'Known chats',
       extTgKnownHint: 'Chats that recently talked to this bot; click one to add or remove it.',
-      extTgKnownLoading: 'Loading chats…',
+      extTgKnownLoading: 'Loading chats⬦',
       extTgKnownEmpty: 'No recent chats. Send a message to the bot in the group, or add an ID manually.',
       extTgKnownUnavailable: 'Telegram did not return known chats (a webhook may be active). Add IDs manually.',
       extTgSelected: '{n} selected',
@@ -536,6 +909,22 @@
       extSecBot: 'Bot',
       extSecRecipients: 'Recipients',
       extSecEvents: 'Events',
+      extSecEndpoint: 'Endpoint & signing',
+      extNewWebhook: 'New webhook channel',
+      extEditWebhook: 'Edit webhook channel',
+      extWebhookBack: 'Webhooks',
+      extWebhookIntro: 'Stream department security events, findings, and sync updates to an HTTPS endpoint.',
+      extWebhookRequired: 'Name and HTTPS endpoint are required.',
+      extSecretAuto: 'Generated automatically when you save. Shown once after creation.',
+      extSecretPlaceholder: 'whsec_auto_generated_on_save',
+      extSecretHint: 'Payloads are signed with HMAC-SHA256. The secret is stored encrypted and never shown again after creation.',
+      extSigningAlgo: 'HMAC-SHA256',
+      extRetries: 'Retries',
+      extRetriesValue: '3x exponential',
+      extEndpointSummary: 'Endpoint',
+      extSigningSummary: 'Signing',
+      extSelectAllEvents: 'Select all',
+      extClearEvents: 'Clear',
       extServersTitle: 'SMTP servers',
       extServersHint: 'The relay above is the department default. Extra servers appear as choices when creating an email subscription.',
       extAddServer: 'Add server',
@@ -577,6 +966,16 @@
       extEditSubscription: 'Edit subscription',
       extSubscriptionNotFound: 'Subscription not found.',
       extEventsChipsHint: 'No selection means every event.',
+      extEventsUnavailable: 'Event catalog unavailable.',
+      extEventCategoryVulnerability: 'Vulnerability',
+      extEventCategoryAsset: 'Asset',
+      extEventCategoryFinding: 'Finding',
+      extEventCategorySync: 'Synchronization',
+      extEventCategoryAuth: 'Authentication',
+      extEventCategoryUser: 'User account',
+      extEventCategoryCorpus: 'Vulnerability corpus',
+      extEventCategoryIntegration: 'Integration',
+      extEventCategoryOther: 'Other',
       settingsSubDept: 'Name, logo, status and removal.',
       renameTitle: 'Name',
       savedToast: 'Saved.',
@@ -661,7 +1060,7 @@
       statusSuspended: 'Suspended',
       statusArchived: 'Archived',
 
-      deleteConfirm: 'Delete “{name}” and its schema permanently?',
+      deleteConfirm: 'Delete �S{name}⬝ and its schema permanently?',
       deleted: 'Department deleted.',
       suspendedToast: 'Department suspended (read-only).',
       activatedToast: 'Department reactivated.',
@@ -682,7 +1081,7 @@
       next: 'Continue',
       back: 'Back',
       wizManagerTitle: 'Department manager',
-      wizManagerSub: 'Optional — you can assign one later from the application.',
+      wizManagerSub: 'Optional � you can assign one later from the application.',
       wizUsername: 'Username',
       wizUsernamePlaceholder: 'e.g. payments-admin',
       wizPassword: 'Password',
@@ -700,8 +1099,8 @@
       rvWhatManager: 'The department record is created, its schema is provisioned, and the manager account is created.',
       rvWhatNoManager: 'The department record is created and its schema is provisioned. You can add members later.',
       createDepartment: 'Create department',
-      creating: 'Creating…',
-      createdToast: 'Department “{name}” created.',
+      creating: 'Creating⬦',
+      createdToast: 'Department �S{name}⬝ created.',
       provisionWarning: 'Department created, but provisioning the schema failed: {error}',
       managerWarning: 'Department created, but the manager account failed: {error}',
 
@@ -786,7 +1185,7 @@
       colReason: 'Reason',
       noEntries: 'No entries in this period.',
       chooseDepartment: 'Choose a department.',
-      chainOk: 'Chain is intact — {n} entries',
+      chainOk: 'Chain is intact � {n} entries',
       chainLegacy: '{n} of them predate content verification',
       chainBroken: 'Chain is broken at entry #{id}: {reason}',
       exportFailed: 'Export failed (HTTP {status})',
@@ -802,805 +1201,1279 @@
       listSeparator: ', ',
     },
     ar: {
-      skip: 'تخطَّ إلى المحتوى',
-      brandTag: 'المنصة',
-      loginTitle: 'تسجيل الدخول',
-      loginSub: 'لوحة إدارة الأقسام والتدقيق، لمسؤولي المنصة فقط.',
-      loginKicker: 'إدارة المنصة',
-      loginClaim: 'لوحة واحدة لكل الأقسام.',
-      loginNote: 'أنشئ الأقسام، وأدر أعضاءها، واقرأ سجل التدقيق دون مغادرة هذه اللوحة.',
-      loginAsideFoot: 'منصة Xeander',
-      username: 'اسم المستخدم',
-      password: 'كلمة المرور',
-      mfaCode: 'رمز المصادقة الثنائية',
-      signIn: 'دخول',
-      signOut: 'تسجيل الخروج',
-      themeMorning: 'الوضع الصباحي',
-      themeNight: 'الوضع الليلي',
-      rolePlatform: 'مسؤول المنصة',
-      navigation: 'التنقل',
-      menu: 'القائمة',
-      loginFoot: 'تنتهي الجلسة عند إغلاق التبويب.',
-      signingIn: 'جارٍ الدخول…',
-      verifying: 'جارٍ التحقق…',
-      verify: 'تحقق',
-      errCredentials: 'أدخل اسم المستخدم وكلمة المرور.',
-      errMfaSetup: 'يتطلب هذا الحساب إعداد المصادقة الثنائية من تطبيق المنصة أولاً.',
-      errAdminOnly: 'هذه اللوحة مخصصة لمسؤول المنصة.',
-      errSession: 'انتهت الجلسة. سجّل الدخول من جديد.',
-      errUnauthorized: 'بيانات الدخول غير صحيحة، أو الحساب غير مفعّل.',
-      mfaPrompt: 'أدخل رمز المصادقة الثنائية لإكمال الدخول.',
+      subscribersAccounts: 'حسابات على المنصة',
+      subscribersActiveAccounts: 'حسابات مفعّلة',
+      subscribersSearch: 'ابحث بالاسم أو اسم المستخدم أو البريد أو الخطة',
+      subscribersFilter: 'تصفية الاشتراكات حسب الحالة',
+      subscribersAll: 'كل المشتركين',
+      subscribersNoPlan: 'بلا اشتراك',
+      subscribersNoMatch: 'لا يوجد مشترك يطابق عوامل التصفية.',
+      subscribersEmpty: 'لا يوجد مشتركون في المنصة حتى الآن.',
+      subscribersLoading: 'جارٍ تحميل المشتركين…',
+      subscribersLoadError: 'تعذر تحميل المشتركين. حاول مرة أخرى.',
+      subscribersDetails: 'عرض تفاصيل المشترك',
+      skip: 'تخط�}� إ��0 ا��&حت���0',
+      brandTag: 'ا��&� صة',
+      navGroupPlatform: 'المنصة',
+      navGroupAccess: 'الوصول والهوية',
+      navGroupCommercial: 'التجاري',
+      navGroupGovernance: 'الحوكمة',
+      shellHealthy: 'مستوى التحكم سليم',
+      shellSearch: 'بحث في المنصة',
+      shellSearchPlaceholder: 'ابحث في المنصة...',
+      shellNotify: 'الإشعارات',
+      shellDocs: 'التوثيق',
+      breadcrumb: 'مسار التنقل',
+      loginTitle: 'تسج�`� ا�دخ���',
+      loginSub: '���حة إدارة ا�أ�سا�& ��ا�تد��`��R ��&سؤ����` ا��&� صة ف�ط.',
+      loginKicker: 'إدارة ا��&� صة',
+      loginClaim: '���حة ��احدة ��� ا�أ�سا�&.',
+      loginNote: 'أ� شئ ا�أ�سا�&�R ��أدر أعضاء�!ا�R ��ا�رأ سج� ا�تد��`� د���  �&غادرة �!ذ�! ا����حة.',
+      loginAsideFoot: '�&� صة Xeander',
+      username: 'اس�& ا��&ستخد�&',
+      password: '���&ة ا��&ر��ر',
+      mfaCode: 'ر�&ز ا��&صاد�ة ا�ث� ائ�`ة',
+      signIn: 'دخ���',
+      signOut: 'تسج�`� ا�خر��ج',
+      themeMorning: 'ا���ضع ا�صباح�`',
+      themeNight: 'ا���ضع ا���`��`',
+      rolePlatform: '�&سؤ��� ا��&� صة',
+      navigation: 'ا�ت� ��',
+      menu: 'ا��ائ�&ة',
+      loginFoot: 'ت� ت�!�` ا�ج�سة ع� د إغ�ا� ا�تب���`ب.',
+      signingIn: 'جارٍ ا�دخ���⬦',
+      verifying: 'جارٍ ا�تح��⬦',
+      verify: 'تح��',
+      errCredentials: 'أدخ� اس�& ا��&ستخد�& �����&ة ا��&ر��ر.',
+      errMfaSetup: '�`تط�ب �!ذا ا�حساب إعداد ا��&صاد�ة ا�ث� ائ�`ة �&�  تطب�`� ا��&� صة أ���ا�9.',
+      errAdminOnly: '�!ذ�! ا����حة �&خصصة ��&سؤ��� ا��&� صة.',
+      errSession: 'ا� ت�!ت ا�ج�سة. سج�� ا�دخ��� �&�  جد�`د.',
+      errUnauthorized: 'ب�`ا� ات ا�دخ��� غ�`ر صح�`حة�R أ�� ا�حساب غ�`ر �&فع��.',
+      mfaPrompt: 'أدخ� ر�&ز ا��&صاد�ة ا�ث� ائ�`ة �إ��&ا� ا�دخ���.',
 
-      navOverview: 'نظرة عامة',
-      navDepartments: 'الأقسام',
-      navNew: 'قسم جديد',
-      navAudit: 'التدقيق',
-      navSignups: 'طلبات التسجيل',
-      titleSignups: 'طلبات التسجيل',
-      signupPendingTitle: 'طلبات تسجيل معلّقة',
-      signupPendingSub: 'اعتماد الطلب ينشئ الحساب ومساحته وخطة free.',
-      signupPendingCount: '{n} في الانتظار',
-      signupEmpty: 'لا توجد طلبات معلّقة.',
-      signupUser: 'الحساب',
-      signupEmail: 'البريد',
-      signupWorkspace: 'المساحة',
-      signupRequested: 'وقت الطلب',
-      signupExpires: 'ينتهي',
-      signupPlan: 'الباقة',
-      signupApprove: 'اعتماد',
+      navOverview: '� ظرة عا�&ة',
+      navDepartments: 'ا�أ�سا�&',
+      navNew: '�س�& جد�`د',
+      navAudit: 'ا�تد��`�',
+      navSignups: 'ط�بات ا�تسج�`�',
+      titleSignups: 'ط�بات ا�تسج�`�',
+      signupPendingTitle: 'ط�بات تسج�`� �&ع���ة',
+      signupPendingSub: 'اعت�&اد ا�ط�ب �`� شئ ا�حساب ���&ساحت�! ��خطة free.',
+      signupPendingCount: '{n} ف�` ا�ا� تظار',
+      signupEmpty: '�ا ت��جد ط�بات �&ع���ة.',
+      signupUser: 'ا�حساب',
+      signupEmail: 'ا�بر�`د',
+      signupWorkspace: 'ا��&ساحة',
+      signupRequested: '���ت ا�ط�ب',
+      signupExpires: '�`� ت�!�`',
+      signupPlan: 'ا�با�ة',
+      signupApprove: 'اعت�&اد',
       signupReject: 'رفض',
-      signupApproved: 'تم اعتماد الطلب.',
-      signupRejected: 'تم رفض الطلب.',
-      navPlans: 'الباقات',
-      titlePlans: 'الباقات',
-      plansTitle: 'حدود الباقات',
-      plansSub: 'اضبط ما تسمح به كل باقة. اترك الحقل فارغاً لبلا حدود.',
-      planSave: 'حفظ الحدود',
-      planSaved: 'تم حفظ حدود الباقة.',
-      planUnlimited: 'بلا حدود',
-      planPerMonth: 'شهرياً',
-      planCustom: 'سعر مخصص',
-      limitMaxWorkspaces: 'المساحات',
-      limitMaxAssets: 'الأصول',
-      limitMaxFindings: 'الثغرات',
-      limitMaxMembers: 'الأعضاء',
-      limitMaxScans: 'عمليات فحص / 30 يوم',
-      limitMaxSmtpServers: 'سيرفرات SMTP',
-      limitMaxEmailSends: 'رسائل بريد / 30 يوم',
-      planNewTitle: 'باقة جديدة',
-      planCode: 'الرمز',
-      planName: 'الاسم',
-      planPrice: 'السعر شهرياً',
-      planCustomPrice: 'سعر مخصص',
-      planCreate: 'إنشاء الباقة',
-      planCreated: 'تم إنشاء الباقة.',
-      planCreateErr: 'تعذّر إنشاء الباقة.',
-      planWorkspaceTitle: 'باقات المساحات',
-      planWorkspaceSub: 'عيّن الباقة التي تعمل عليها كل مساحة.',
-      planCurrent: 'الباقة الحالية',
-      planChange: 'التبديل إلى',
-      planImplicit: 'free ضمنية',
-      planAssigned: 'تم تعيين الباقة.',
-      planOverLimit: '{n} فوق الحد',
-      navCollapse: 'طي الشريط الجانبي',
-      navExpand: 'توسيع الشريط الجانبي',
-      navLanguage: 'اللغة',
-      accountMenu: 'قائمة الحساب',
-      titleOverview: 'نظرة عامة',
-      welcome: 'مرحباً {username}',
-      deptHeroTitle: 'الأقسام',
-      deptListTitle: 'قائمة الأقسام التابعة',
-      newSub: 'سمِّ القسم، ثم أضف مسؤولاً أولياً فقط إذا كنت تعرفه الآن.',
-      newDetailsTitle: 'القسم',
-      newAdminTitle: 'المسؤول الأولي',
-      newRequired: 'مطلوب',
-      newOptional: 'اختياري',
-      wizPasswordConfirm: 'تأكيد كلمة المرور',
-      wizPasswordMismatch: 'كلمتا المرور غير متطابقتين.',
-      newShowPassword: 'إظهار كلمة المرور',
-      newPageTitle: 'تأسيس قسم',
-      newFoundBack: 'العودة إلى الأقسام',
-      newFoundRail: 'ماذا يُنشأ',
-      newFoundStep1: 'قسم مسمّى في لوحة المنصة.',
-      newFoundStep2: 'مخطط قاعدة بيانات مخصص بعد التجهيز.',
-      newFoundStep3: 'حساب مسؤول اختياري مقتصر على هذا القسم فقط.',
-      newFoundNameLive: 'اسم القسم',
-      newHidePassword: 'إخفاء كلمة المرور',
-      titleDepartments: 'الأقسام',
-      titleNew: 'قسم جديد',
-      titleAudit: 'التدقيق',
-    navUsers: 'المستخدمون',
+      signupApproved: 'ت�& اعت�&اد ا�ط�ب.',
+      signupRejected: 'ت�& رفض ا�ط�ب.',
+      navPlans: 'ا�با�ات',
+      titlePlans: 'ا�با�ات',
+      plansTitle: 'حد��د ا�با�ات',
+      plansSub: 'اضبط �&ا تس�&ح ب�! �� با�ة. اتر� ا�ح�� فارغا�9 �ب�ا حد��د.',
+      kpiPlans: 'الباقات',
+      kpiCustomPlans: 'سعر مخصص',
+      plansHint: 'اترك الحقل فارغاً لبلا حدود.',
+      planSave: 'حفظ ا�حد��د',
+      planSaved: 'ت�& حفظ حد��د ا�با�ة.',
+      planUpdated: 'تم حفظ الباقة.',
+      planEditName: 'الاسم',
+      planEditPrice: 'السعر شهرياً',
+      planCreateHint: 'الرمز ثابت بعد الإنشاء.',
+      planCountPill: '{n} باقات',
+      planKpiTotal: 'إجمالي الباقات',
+      planKpiTotalSub: 'مستويات الاشتراك المضبوطة',
+      planKpiActive: 'نشطة',
+      planKpiActiveSub: 'متاحة لتعيين المساحات',
+      planKpiDisabled: 'معطّلة',
+      planKpiDisabledSub: 'مخفية عن الاشتراكات الجديدة',
+      planAllTitle: 'كل الباقات',
+      planAllHint: 'اختر باقة لتعديل حدودها أو تفعيلها.',
+      planColPlan: 'الباقة',
+      planColPrice: 'السعر',
+      planColLimits: 'الحدود',
+      planColWorkspaces: 'المساحات',
+      planColStatus: 'الحالة',
+      planColActions: 'إجراءات',
+      planStatusActive: 'نشطة',
+      planStatusDisabled: 'معطّلة',
+      planDisable: 'تعطيل',
+      planActivate: 'تفعيل',
+      planEdit: 'تعديل',
+      planBack: 'العودة للباقات',
+      planCreateTitle: 'إنشاء باقة جديدة',
+      planCreateLede: 'عرّف هوية الباقة والسعر الشهري والحدود. اترك أي حقل فارغاً لبلا حدود.',
+      planDetailsTitle: 'تفاصيل الباقة',
+      planDetailsSub: 'البيانات الأساسية وإعداد الفوترة.',
+      planCodeHint: 'معرّف صغير ثابت يُستخدم في الفوترة وواجهة البرمجة.',
+      planCodeLocked: 'لا يمكن تغيير رمز الباقة بعد الإنشاء.',
+      planNameHint: 'الاسم المعروض لمسؤولي المساحات.',
+      planPriceUsd: 'السعر شهرياً (USD)',
+      planActiveOnCreate: 'نشطة عند الإنشاء',
+      planLimitsTitle: 'حدود الموارد',
+      planLimitsSub: 'حصص رقمية لكل مساحة. اترك الحقل فارغاً لبلا حدود.',
+      planCancel: 'إلغاء',
+      planSaveChanges: 'حفظ التغييرات',
+      planEditTitle: 'تعديل الباقة: {name}',
+      planEditLede: 'حدّث التسعير والتوفر وحدود الموارد لهذا المستوى.',
+      planUnlimitedAll: 'بلا حدود على كل الموارد',
+      planWsCount: '{n} مساحات',
+      planMonthPrice: '${n} / شهر',
+      planUnlimited: 'ب�ا حد��د',
+      planPerMonth: 'ش�!ر�`ا�9',
+      planCustom: 'سعر �&خصص',
+      limitMaxWorkspaces: 'ا��&ساحات',
+      limitMaxAssets: 'ا�أص���',
+      limitMaxFindings: 'ا�ثغرات',
+      limitMaxMembers: 'ا�أعضاء',
+      limitMaxScans: 'ع�&��`ات فحص / 30 �`���&',
+      limitMaxSmtpServers: 'س�`رفرات SMTP',
+      limitMaxEmailSends: 'رسائ� بر�`د / 30 �`���&',
+      planNewTitle: 'با�ة جد�`دة',
+      planCode: 'ا�ر�&ز',
+      planName: 'ا�اس�&',
+      planPrice: 'ا�سعر ش�!ر�`ا�9',
+      planCustomPrice: 'سعر �&خصص',
+      planCreate: 'إ� شاء ا�با�ة',
+      planCreated: 'ت�& إ� شاء ا�با�ة.',
+      planCreateErr: 'تعذ�ر إ� شاء ا�با�ة.',
+      planWorkspaceTitle: 'با�ات ا��&ساحات',
+      planWorkspaceSub: 'ع�`��  ا�با�ة ا�ت�` تع�&� ع��`�!ا �� �&ساحة.',
+      planCurrent: 'ا�با�ة ا�حا��`ة',
+      planChange: 'ا�تبد�`� إ��0',
+      planImplicit: 'free ض�&� �`ة',
+      planAssigned: 'ت�& تع�`�`�  ا�با�ة.',
+      planOverLimit: '{n} ف��� ا�حد',
+      navSubscriptions: 'ا�اشترا�ات',
+      navSubscribers: 'ا��&شتر���� ',
+      navBilling: 'ا�ف��ترة',
+      titleSubscriptions: 'ا�اشترا�ات',
+      titleSubscribers: 'ا��&شتر���� ',
+      titleBilling: 'ا�ف��ترة',
+      subsTitle: 'ا�اشترا�ات',
+      subsSub: '�� اشترا� �&ساحة ��حا�ت�! ��إجراءات د��رة ح�`ات�!.',
+      subscribersTitle: 'ا��&شتر���� ',
+      subscribersSub: 'ا�حسابات ا�ت�` ت�&�� ا��&ساحات أ�� ت� ض�& إ��`�!ا.',
+      billingTitle: 'ا�ف��ترة',
+      billingSub: 'ا�ف��ات�`ر ��ا��&دف��عات ���&ز��د ا�ف��ترة.',
+      subStatus: 'ا�حا�ة',
+      subPeriodEnd: '� �!ا�`ة ا�فترة',
+      subTrialEnds: 'ت� ت�!�` ا�تجربة',
+      subActions: 'إجراءات',
+      subUpdated: 'ت�& تحد�`ث ا�اشترا�.',
+      subView: 'عرض',
+      subBack: 'رج��ع',
+      subActivate: 'تفع�`�',
+      subPastDue: 'تأخ�`ر ا�سداد',
+      subCancel: 'إ�غاء',
+      subscriberMonthly: 'ش�!ر�`ا�9',
+      subscriberWorkspaces: 'ا��&ساحات',
+      subscriberNotFound: 'ا��&شتر� غ�`ر �&��ج��د.',
+      statusActive: '� شط',
+      statusTrialing: 'تجر�`ب�`',
+      statusPastDue: '�&تأخر',
+      statusCanceled: '�&�غ�0',
+      kpiSubscribers: 'ا��&شتر���� ',
+      kpiMrr: 'ا�إ�`راد ا�ش�!ر�`',
+      kpiArr: 'ا�إ�`راد ا�س� ���`',
+      kpiTrialing: 'تجر�`ب�`',
+      kpiPastDue: '�&تأخر',
+      kpiCanceled30: '�&�غ�0 / 30 �`���&',
+      kpiOverLimit: 'ف��� ا�حد',
+      invoicesTitle: 'ا�ف��ات�`ر',
+      paymentsTitle: 'ا��&دف��عات',
+      noInvoices: '�ا ت��جد ف��ات�`ر بعد.',
+      noPayments: '�ا ت��جد �&دف��عات بعد.',
+      billingProvider: 'ا��&ز��د',
+      billingProviderNote: '�ا �&ز��د دفع �&تص�',
+      invoiceAmount: 'ا��&ب�غ',
+      invoiceStatus: 'ا�حا�ة',
+      invoiceDate: 'ا�تار�`خ',
+      navWorkspaces: 'ا��&ساحات',
+      titleWorkspaces: 'ا��&ساحات',
+      wsHubTitle: 'ا��&ساحات',
+      wsHubSub: '�� �&ساحة �&ع �&ا���!ا ��با�ت�!ا ��استخدا�&�!ا. افتح ��احدة �إدارة خصائص�!ا ��با�ت�!ا.',
+      wsOwner: 'ا��&ا��',
+      wsAssets: 'ا�أص���',
+      wsMembers: 'ا�أعضاء',
+      wsMonthly: 'ش�!ر�`ا�9',
+      wsManage: 'إدارة',
+      wsProperties: 'ا�خصائص',
+      wsName: 'ا�اس�&',
+      wsAddress: 'ا�ع� ��ا� ',
+      wsWebsite: 'ا��&���ع',
+      wsPhone: 'ا��!اتف',
+      wsSave: 'حفظ',
+      wsSaved: 'ت�& تحد�`ث ا��&ساحة.',
+      wsPlanBilling: 'ا�با�ة ��ا�ف��ترة',
+      wsUsage: 'ا�استخدا�&',
+      wsMembersList: 'ا�أعضاء',
+      wsRole: 'ا�د��ر',
+      wsNoMembers: '�ا �`��جد أعضاء بعد.',
+      wsNoSubscription: '�ا �`��جد اشترا� ��!ذ�! ا��&ساحة بعد�: ع�`��  با�ة أ���ا�9.',
+      wsNotFound: 'ا��&ساحة غ�`ر �&��ج��دة.',
+      wsBack: 'رج��ع إ��0 ا��&ساحات',
+      wsSearchPlaceholder: 'ابحث ع�  �&ساحة أ�� �&ا�� أ�� با�ة',
+      subProfile: 'الملف الشخصي',
+      subCompanies: 'الشركات',
+      subBirthDate: 'تاريخ الميلاد',
+      subNationality: 'الجنسية',
+      subAddress: 'العنوان',
+      subWebsite: 'الموقع',
+      subPhone: 'الهاتف',
+      deptOverviewTitle: 'نظرة عامة على القسم',
+      ddDeptLabel: 'القسم #{id}',
+      ddOpenFindings: 'الثغرات المفتوحة',
+      ddFindingsHint: '{critical} حرجة · {closed} مغلقة',
+      ddFindingsTitle: 'تفصيل الثغرات والمخاطر',
+      ddFindingsSub: '{open} ثغرة مفتوحة عبر {assets} أصول مراقبة',
+      ddViewAssets: 'عرض الأصول',
+      ddManageMembers: 'إدارة الأعضاء',
+      ddChangePlan: 'تغيير الباقة',
+      ddUsageQuotas: 'الاستخدام والحصص',
+      ddQuotaUnlimited: 'حصة بلا حدود',
+      ddQuotaOf: 'الحصة {n}',
+      ddAssetTotal: 'إجمالي الأصول',
+      ddAssetAssignedNote: '{assigned} مسند · {unassigned} غير مسند',
+      ddCriticalExposure: 'تعرض حرج',
+      ddCriticalAssetsHint: 'أصول فيها نتائج حرجة',
+      ddOpenFindingsAssets: 'عبر {n} أصول فيها نتائج',
+      ddNoOpenFindings: 'لا نتائج مفتوحة',
+      ddView: 'عرض',
+      ddShowingAssets: 'عرض {from}–{to} من {total} أصول',
+      ddAssetSearchPh: 'ابحث باسم الأصل أو المضيف أو الموقع',
+      ddMemberSearchPh: 'ابحث باسم العضو أو المعرف أو الدور',
+      ddShowingMembers: 'عرض {shown} من {total} أعضاء',
+      ddGrantSearchPh: 'ابحث برمز المنحة أو الدور أو المنشئ',
+      ddGrantEmptyTitle: 'لا منح وصول بعد',
+      ddGrantEmptyHint: 'أنشئ رمز منحة لمرة واحدة ليتمكن شخص من قسم آخر من الانضمام بالدور والصلاحيات والموعد الذي تختاره.',
+      ddPrev: 'السابق',
+      ddNext: 'التالي',
+      ddActTotal: 'إجمالي الأحداث',
+      ddActSucceeded: 'ناجحة',
+      ddActFailed: 'فشل / تنبيهات',
+      ddActChain: 'سلامة السلسلة',
+      ddActChainVerified: 'موثّقة',
+      ddActChainUnchecked: 'لم تُفحص',
+      ddActChainBroken: 'مكسورة',
+      ddActSearchPh: 'ابحث بالمنفّذ أو الإجراء أو السبب',
+      ddActFilterAll: 'الكل',
+      ddActFilterOk: 'ناجحة',
+      ddActFilterFail: 'فاشلة',
+      ddActHandling: 'المعالجة',
+      ddActInspect: 'فحص',
+      ddActInvestigate: 'تحقيق',
+      ddActShowing: 'عرض {from}–{to} من {total} أحداث',
+      ddActRate: 'نسبة إكمال {n}%',
+      ddActMonitorSub: 'مراقبة مباشرة ومسار تدقيق مقاوم للتلاعب',
+      ddActBack: 'العودة إلى سجل النشاط',
+      ddActDiagnostics: 'تشخيص الفشل والبيانات',
+      ddActChainPanel: 'التحقق من سلسلة التدقيق',
+      ddActChainIntact: 'السلسلة سليمة',
+      ddActPrevHash: 'هاش الحدث السابق',
+      ddActCurrHash: 'هاش الحدث الحالي',
+      ddActHandlingTitle: 'معالجة الحادثة',
+      ddActResolution: 'حالة الحل',
+      ddActHandler: 'المسؤول المعيّن',
+      ddActNotes: 'ملاحظات المعالجة',
+      ddActNotesPh: 'سجّل السبب الجذري أو خطوات التخفيف…',
+      ddActSaveHandling: 'حفظ تحديث المعالجة',
+      ddActHandlingLocal: 'تُحفظ ملاحظات المعالجة في هذا المتصفح فقط.',
+      ddActRelated: 'إخفاقات مرتبطة',
+      ddActRelatedCount: '{n} مرتبطة',
+      ddActViewing: 'يُعرض',
+      ddActNoIncident: 'لا توجد أحداث فشل في نافذة التدقيق الأخيرة.',
+      ddActEndpoint: 'المسار',
+      ddActLatency: 'الكمون / الحالة',
+      ddActPayload: 'طلب وحمولة الخطأ',
+      ddActStatusInvestigating: 'قيد التحقيق',
+      ddActStatusResolved: 'محلول',
+      ddActStatusEscalated: 'مُصعَّد',
+      ddActStatusFalse: 'إيجابي كاذب',
+      ddRepRecent: 'أحدث التصديرات',
+      ddRepRecentEmpty: 'تُنشأ التصديرات عند الطلب. استخدم البطاقات أعلاه لتنزيل ملخص أو حزمة أدلة جديدة.',
+      ddRepCsvSnap: 'لقطة CSV',
+      ddRepSha: 'موثّق SHA-256',
+      ddRepChainScope: 'نطاق السلسلة',
+      ddRepEventsGaps: '{n} أحداث في النافذة الأخيرة',
+      ddRepLatestDigest: 'آخر ملخص كتلة',
+      ddRepUpdated: 'حدّث {date}',
+      ddSetNameLogo: 'الاسم والشعار',
+      ddSetWorkspaceKey: 'مفتاح مساحة العمل',
+      ddSetUploadLogo: 'رفع شعار',
+      ddSetLogoHint: 'PNG أو JPEG أو WebP حتى 1.5 ميجابايت.',
+      ddSetSave: 'حفظ التغييرات',
+      ddSetDanger: 'منطقة الخطر',
+      ddSetSuspendTitle: 'إيقاف القسم',
+      ddSetActivateTitle: 'تفعيل القسم',
+      ddSetDeleteTitle: 'حذف القسم',
+      ddSetDeleteHint: 'إزالة هذا القسم نهائياً مع كل أصوله ({assets}) ونتائجه ({findings}). لا يمكن التراجع.',
+      ddSetIdLabel: 'المعرّف: {id}',
+      ovLedeSubscribers: 'صحة ا��&شترْ�`�  ��ضغط ا��&ساحات ��إ�`راد ا�با�ات ف�` �&ْا�  ��احد.',
+      ovStatusSub: 'ت��ز�`ع ا��&شترْ�`�  حسب حا�ة ا�اشتراْ.',
+      ovSubscribers: 'أحدث ا��&شترْ�`� ',
+      ovSubscribersSub: 'أحدث ا�حسابات ع��0 ا��&� صة.',
+      ovViewAll: 'عرض الكل',
+      ovWorkspaces: '�&ساحات تحتاج ا� تبا�!ا�9',
+      ovWorkspacesSub: '�&رت�بة حسب تجا��ز ا�حد ث�& ا�أص���.',
+      ovStatusTotal: '{n} باشتراْ � شط',
+      kpiWorkspaces: 'ا��&ساحات',
+      kpiAssets: 'ا�أص���',
+      kpiFindings: 'ا�ثغرات',
+      kpiMembers: 'ا�أعضاء',
+      kpiScans: 'فح��صات / 30 �`���&',
+      kpiSmtp: 'س�`رفرات SMTP',
+      kpiEmails: 'بر�`د / 30 �`���&',
+      navCollapse: 'ط�` ا�شر�`ط ا�جا� ب�`',
+      navExpand: 'ت��س�`ع ا�شر�`ط ا�جا� ب�`',
+      navLanguage: 'ا��غة',
+      accountMenu: '�ائ�&ة ا�حساب',
+      titleOverview: '� ظرة عا�&ة',
+      welcome: '�&رحبا�9 {username}',
+      deptHeroTitle: 'ا�أ�سا�&',
+      deptListTitle: '�ائ�&ة ا�أ�سا�& ا�تابعة',
+      newSub: 'س�&�ِ ا��س�&�R ث�& أضف �&سؤ���ا�9 أ����`ا�9 ف�ط إذا �� ت تعرف�! ا�آ� .',
+      newDetailsTitle: 'ا��س�&',
+      newAdminTitle: 'ا��&سؤ��� ا�أ����`',
+      newRequired: '�&ط���ب',
+      newOptional: 'اخت�`ار�`',
+      wizPasswordConfirm: 'تأ��`د ���&ة ا��&ر��ر',
+      wizPasswordMismatch: '���&تا ا��&ر��ر غ�`ر �&تطاب�ت�`� .',
+      newShowPassword: 'إظ�!ار ���&ة ا��&ر��ر',
+      newPageTitle: 'تأس�`س �س�&',
+      newFoundBack: 'ا�ع��دة إ��0 ا�أ�سا�&',
+      newFoundRail: '�&اذا �`ُ� شأ',
+      newFoundStep1: '�س�& �&س�&��0 ف�` ���حة ا��&� صة.',
+      newFoundStep2: '�&خطط �اعدة ب�`ا� ات �&خصص بعد ا�تج�!�`ز.',
+      newFoundStep3: 'حساب �&سؤ��� اخت�`ار�` �&�تصر ع��0 �!ذا ا��س�& ف�ط.',
+      newFoundNameLive: 'اس�& ا��س�&',
+      newHidePassword: 'إخفاء ���&ة ا��&ر��ر',
+      titleDepartments: 'ا�أ�سا�&',
+      titleNew: '�س�& جد�`د',
+      titleAudit: 'ا�تد��`�',
+    navUsers: 'ا��&ستخد�&��� ',
     navAccounts: 'حسابات اللوحة',
     titleAccounts: 'حسابات اللوحة',
-    accountsSub: 'الحسابات التي تستطيع الدخول إلى هذه اللوحة، وهي منفصلة عن مستخدمي الأقسام.',
-    accountNew: 'حساب لوحة جديد',
-    accountDisplay: 'الاسم الظاهر',
-    accountCreate: 'إنشاء الحساب',
-    accountsList: 'حسابات اللوحة',
-    accountCreated: 'تاريخ الإنشاء',
-    accountActive: 'نشط',
-    accountDisabled: 'معطل',
-    accountDisable: 'تعطيل',
-    accountEnable: 'تفعيل',
-    accountPassword: 'كلمة المرور',
-    accountNewPassword: 'كلمة مرور جديدة',
-    accountCreatedToast: 'تم إنشاء حساب اللوحة',
-    accountUpdatedToast: 'تم تحديث حساب اللوحة',
-    accountsEmpty: 'لا توجد حسابات لوحة بعد.',
+    navIdentity: 'هوية الموقع',
+    titleIdentity: 'هوية الموقع',
+    identityTitle: 'هوية الموقع',
+    identitySub: 'العلامة وخيارات الدخول ونصوص النموذج ومحتوى الشريط الجانبي لصفحة تسجيل الدخول.',
+    identityProductName: 'اسم المنتج',
+    identityProductTag: 'وسم المنتج',
+    identityLoginKicker: 'تسمية الشريط الجانبي',
+    identityLoginClaim: 'عنوان الشريط الجانبي',
+    identityLoginNote: 'النص الداعم للشريط',
+    identityLoginFoot: 'تذييل الشريط (يسار)',
+    identityLoginFootRight: 'تذييل النموذج (يمين)',
+    identitySectionBrand: 'العلامة',
+    identitySectionOptions: 'خيارات تسجيل الدخول',
+    identitySectionForm: 'نصوص النموذج',
+    identitySectionSidebar: 'محتوى الشريط الجانبي',
+    identityOptPasskey: 'تسجيل الدخول بمفتاح المرور',
+    identityOptForgot: 'رابط نسيت كلمة المرور',
+    identityOptSignup: 'رابط إنشاء حساب',
+    identityOptPillars: 'أعمدة الشريط الجانبي',
+    identityLoginTitle: 'عنوان النموذج',
+    identityLoginSub: 'وصف النموذج',
+    identityForgotLabel: 'نص نسيت كلمة المرور',
+    identityForgotNote: 'ملاحظة نسيت كلمة المرور',
+    identityButtonLabel: 'زر تسجيل الدخول',
+    identityNoAccount: 'نص لا يوجد حساب',
+    identitySignupLink: 'رابط إنشاء حساب',
+    identityPasskeyOr: 'فاصل مفتاح المرور',
+    identityPasskeyButton: 'زر مفتاح المرور',
+    identityPasskeyHint: 'تلميح مفتاح المرور',
+    identityPillar1: 'العمود 1',
+    identityPillar2: 'العمود 2',
+    identityPillar3: 'العمود 3',
+    identityLogo: 'الشعار',
+    identityLogoHint: 'PNG أو JPEG أو WebP. الأفضل مربع. اتركه فارغاً للإبقاء على علامة الدرع.',
+    identityLogoClear: 'إزالة الشعار',
+    identitySave: 'حفظ الهوية',
+    identitySaved: 'تم حفظ هوية الموقع.',
+    identityPreview: 'معاينة مباشرة',
+    identityLoading: 'جارٍ تحميل الهوية…',
+    identityOn: 'مفعّل',
+    identityOff: 'معطّل',
+    accountsSub: 'الحسابات التي تستطيع الدخول إلى هذه اللوحة. وهي منفصلة عن مستخدمي الأقسام.',
+    accountNew: 'حساب ���حة جد�`د',
+    accountDisplay: 'ا�اس�& ا�ظا�!ر',
+    accountCreate: 'إ� شاء ا�حساب',
+    accountsList: 'حسابات ا����حة',
+    accountCreated: 'تار�`خ ا�إ� شاء',
+    accountActive: '� شط',
+    accountDisabled: '�&عط�',
+    accountDisable: 'تعط�`�',
+    accountEnable: 'تفع�`�',
+    accountPassword: '���&ة ا��&ر��ر',
+    accountNewPassword: '���&ة �&ر��ر جد�`دة',
+    accountCreatedToast: 'ت�& إ� شاء حساب ا����حة',
+    accountUpdatedToast: 'ت�& تحد�`ث حساب ا����حة',
+    accountsEmpty: '�ا ت��جد حسابات ���حة بعد.',
     actions: 'إجراءات',
     userManage: 'إدارة',
-    userSaveAccount: 'حفظ الحساب',
-    userBack: 'كل المستخدمين',
-    userNotFound: 'هذا الحساب لم يعد موجودًا.',
-    userAccount: 'الحساب',
-    userDisplayName: 'الاسم الظاهر',
-    userStatus: 'حالة الحساب',
-    userMfaPolicy: 'إلزام التحقق الثنائي',
-    userPassword: 'إعادة تعيين كلمة المرور',
-    userPasswordHint: 'كلمة المرور 8 أحرف على الأقل',
-    userPasswordSave: 'تعيين كلمة المرور',
-    userPermissions: 'الصلاحيات',
-    userPermissionsHint: 'عدم تحديد أي صلاحية يعني تطبيق صلاحيات الدور.',
-    userFromPreset: 'من دور المستخدم',
-    userPlatformNote: 'مديرو المنصة ليسوا أعضاء في أي قسم، وصلاحياتهم ثابتة.',
-    userAddMembership: 'إضافة إلى قسم',
-    userRemoveMembership: 'إزالة من القسم',
-    userRemoveConfirm: 'إزالة عضوية هذا القسم؟',
-    userSuspendConfirm: 'تعليق هذا الحساب؟ سيتم إنهاء جلسته.',
-    titleUsers: 'المستخدمون',
+    userSaveAccount: 'حفظ ا�حساب',
+    userBack: '�� ا��&ستخد�&�`� ',
+    userNotFound: '�!ذا ا�حساب ��& �`عد �&��ج��د�9ا.',
+    userAccount: 'ا�حساب',
+    userDisplayName: 'ا�اس�& ا�ظا�!ر',
+    userStatus: 'حا�ة ا�حساب',
+    userMfaPolicy: 'إ�زا�& ا�تح�� ا�ث� ائ�`',
+    userPassword: 'إعادة تع�`�`�  ���&ة ا��&ر��ر',
+    userPasswordHint: '���&ة ا��&ر��ر 8 أحرف ع��0 ا�أ��',
+    userPasswordSave: 'تع�`�`�  ���&ة ا��&ر��ر',
+    userPermissions: 'ا�ص�اح�`ات',
+    userPermissionsHint: 'عد�& تحد�`د أ�` ص�اح�`ة �`ع� �` تطب�`� ص�اح�`ات ا�د��ر.',
+    userFromPreset: '�&�  د��ر ا��&ستخد�&',
+    userPlatformNote: '�&د�`ر�� ا��&� صة ��`س��ا أعضاء ف�` أ�` �س�&�R ��ص�اح�`ات�!�& ثابتة.',
+    userAddMembership: 'إضافة إ��0 �س�&',
+    userRemoveMembership: 'إزا�ة �&�  ا��س�&',
+    userRemoveConfirm: 'إزا�ة عض���`ة �!ذا ا��س�&�x',
+    userSuspendConfirm: 'تع��`� �!ذا ا�حساب�x س�`ت�& إ� �!اء ج�ست�!.',
+    titleUsers: 'ا��&ستخد�&��� ',
     countUsers: '{n} حساب',
-    usersSub: 'كل حسابات المنصة مع أقسامها وحالتها.',
-    usersPlatformAdmins: 'مديرو المنصة',
-    usersDirectory: 'الدليل',
-    usersSearch: 'ابحث باسم المستخدم أو الاسم أو القسم',
-    usersFilterAll: 'الكل',
-    usersType: 'النوع',
-    usersDepartments: 'الأقسام',
-    usersMfa: 'التحقق الثنائي',
-    usersStatus: 'الحالة',
-    usersNoDepartment: 'بلا قسم',
-    usersMembershipSuspended: 'موقوف',
-    usersMembershipExpired: 'منتهٍ',
-    usersUntil: 'حتى {date}',
-    usersPlatformAdmin: 'مدير منصة',
-    usersMemberAccount: 'عضو قسم',
-    usersMfaOn: 'مفعّل',
-    usersMfaRequired: 'مطلوب',
-    usersMfaOff: 'معطّل',
-    usersNoMatch: 'لا يوجد حساب يطابق هذا التصفية.',
+    usersSub: '�� حسابات ا��&� صة �&ع أ�سا�&�!ا ��حا�ت�!ا.',
+    usersPlatformAdmins: '�&د�`ر�� ا��&� صة',
+    usersActiveSub: 'حسابات مفعّلة ومتحقق منها',
+    usersSuspendedSub: 'وصول مقيّد مؤقتاً',
+    usersAdminsSub: 'صلاحيات كاملة على الكونسول',
+    usersActions: 'إجراءات',
+    usersMoreDepts: '+{n} أخرى',
+    usersDirectory: 'ا�د��`�',
+    usersSearch: 'ابحث باس�& ا��&ستخد�& أ�� ا�اس�& أ�� ا��س�&',
+    usersFilterAll: 'ا���',
+    usersType: 'ا�� ��ع',
+    usersDepartments: 'ا�أ�سا�&',
+    usersMfa: 'ا�تح�� ا�ث� ائ�`',
+    usersStatus: 'ا�حا�ة',
+    usersNoDepartment: 'ب�ا �س�&',
+    usersMembershipSuspended: 'معلّق',
+    usersMembershipReason: 'سبب تعليق الحساب في هذه المساحة',
+    usersMembershipReasonHint: 'أدخل 3 أحرف على الأقل. سيظهر السبب عند محاولة هذا الحساب تسجيل الدخول.',
+    usersMembershipExpired: '�&� ت�!ٍ',
+    usersUntil: 'حت�0 {date}',
+    usersPlatformAdmin: '�&د�`ر �&� صة',
+    usersMemberAccount: 'عض�� �س�&',
+    usersMfaOn: '�&فع��',
+    usersMfaRequired: '�&ط���ب',
+    usersMfaOff: '�&عط��',
+    usersNoMatch: '�ا �`��جد حساب �`طاب� �!ذا ا�تصف�`ة.',
 
-      refresh: 'تحديث',
-      newDepartment: 'قسم جديد',
-      overviewSub: 'حالة كل الأقسام في مكان واحد.',
-      heroKicker: 'منصة Xeander',
-      heroTitle: 'مرحبًا، {name}',
-      heroLine: 'أدر أقسامك، راقب تعرّضها، ودقّق كل تغيير يحدث فيها.',
-      openAudit: 'فتح التدقيق',
-      statDepartments: 'الأقسام',
-      statAssets: 'الأصول',
-      statCritical: 'حرجة مفتوحة',
-      kpiActive: 'أقسام نشطة',
-      kpiHeld: 'موقوفة أو مؤرشفة',
-      kpiMembers: 'الأعضاء',
-      kpiOpen: 'نتائج مفتوحة',
-      attentionTitle: 'أقسام تحتاج انتباهًا',
-      attentionSub: 'مرتبة بعدد الثغرات الحرجة المفتوحة',
-      ovLede: '{critical} نتيجة حرجة مفتوحة في {departments} أقسام.',
-      ovThreat: 'حقل الهجوم',
-      ovThreatSub: 'مسارات واردة تصل إلى المحيط. هذا الرسم ليس حركة حية.',
-      ovThreatInbound: 'وارد',
-      ovThreatHeld: 'المحيط',
-      ovAcross: 'في {n} أقسام',
-      ovOtherOpen: 'مفتوحة أخرى',
-      ovReview: 'مراجعة الأقسام',
-      ovInventory: 'جرد المنصة',
-      ovAccountsCount: 'حسابات اللوحة',
-      ovAccountsNote: 'منفصلة عن مستخدمي الأقسام',
-      ovAssetsNote: 'في كل الأقسام',
-      ovActiveCount: '{n} نشط',
-      ovSuspendedCount: '{n} موقوف',
-      ovActivity: 'آخر النشاط',
-      ovActivityEmpty: 'لا يوجد نشاط حديث بعد.',
-      ovPlatform: 'المنصة',
-      ovUnknownActor: 'غير معروف',
+      refresh: 'تحد�`ث',
+      newDepartment: '�س�& جد�`د',
+      overviewSub: 'حا�ة �� ا�أ�سا�& ف�` �&�ا�  ��احد.',
+      heroKicker: '�&� صة Xeander',
+      heroTitle: '�&رحب�9ا�R {name}',
+      heroLine: 'أدر أ�سا�&��R را�ب تعر�ض�!ا�R ��د��� �� تغ�`�`ر �`حدث ف�`�!ا.',
+      openAudit: 'فتح ا�تد��`�',
+      statDepartments: 'ا�أ�سا�&',
+      statAssets: 'ا�أص���',
+      statCritical: 'حرجة �&فت��حة',
+      kpiActive: 'أ�سا�& � شطة',
+      kpiHeld: '�&�����فة أ�� �&ؤرشفة',
+      kpiMembers: 'ا�أعضاء',
+      kpiOpen: '� تائج �&فت��حة',
+      attentionTitle: 'أ�سا�& تحتاج ا� تبا�!�9ا',
+      attentionSub: '�&رتبة بعدد ا�ثغرات ا�حرجة ا��&فت��حة',
+      ovLede: '{critical} � ت�`جة حرجة �&فت��حة ف�` {departments} أ�سا�&.',
+      ovThreat: 'ح�� ا��!ج���&',
+      ovThreatSub: '�&سارات ��اردة تص� إ��0 ا��&ح�`ط. �!ذا ا�رس�& ��`س حر�ة ح�`ة.',
+      ovThreatInbound: '��ارد',
+      ovThreatHeld: 'ا��&ح�`ط',
+      ovAcross: 'ف�` {n} أ�سا�&',
+      ovOtherOpen: '�&فت��حة أخر�0',
+      ovReview: '�&راجعة ا�أ�سا�&',
+      ovInventory: 'جرد ا��&� صة',
+      ovAccountsCount: 'حسابات ا����حة',
+      ovAccountsNote: '�&� فص�ة ع�  �&ستخد�&�` ا�أ�سا�&',
+      ovAssetsNote: 'ف�` �� ا�أ�سا�&',
+      ovActiveCount: '{n} � شط',
+      ovSuspendedCount: '{n} �&�����ف',
+      ovActivity: 'آخر ا�� شاط',
+      ovActivityEmpty: '�ا �`��جد � شاط حد�`ث بعد.',
+      ovPlatform: 'ا��&� صة',
+      ovUnknownActor: 'غ�`ر �&عر��ف',
       ovShortcuts: 'اختصارات',
-      ovSevInfo: 'معلومة',
-      ovSevNotice: 'ملاحظة',
-      ovSevWarning: 'تحذير',
+      ovSevInfo: '�&ع����&ة',
+      ovSevNotice: '�&�احظة',
+      ovSevWarning: 'تحذ�`ر',
       ovSevCritical: 'حرج',
-      ovRiskAria: 'نسبة النتائج الحرجة من النتائج المفتوحة',
-      ovAffected: '{n} أقسام فيها نتائج حرجة',
-      ovUpdated: 'محدّث {time}',
-      ovExposure: 'التعرّض حسب القسم',
-      ovExposureSub: 'النتائج المفتوحة في كل قسم، مع إبراز الحصة الحرجة.',
-      ovNoExposure: 'لا توجد نتائج مفتوحة على المنصة.',
-      ovOpenOfTotal: '{open} من {total} نتيجة ما زالت مفتوحة',
-      ovStatus: 'حالة المنصة',
-      ovStatusReady: 'مهيّأة',
-      ovStatusPending: 'قيد التهيئة',
-      ovStatusFailed: 'فشلت التهيئة',
-      ovStatusSuspended: 'موقوفة',
-      ovStatusLast: 'آخر نشاط',
-      ovLoading: 'جار التحميل…',
-      allDepartments: 'كل الأقسام',
-      colDepartment: 'القسم',
+      ovRiskAria: '� سبة ا�� تائج ا�حرجة �&�  ا�� تائج ا��&فت��حة',
+      ovAffected: '{n} أ�سا�& ف�`�!ا � تائج حرجة',
+      ovUpdated: '�&حد�ث {time}',
+      ovExposure: 'ا�تعر�ض حسب ا��س�&',
+      ovExposureSub: 'ا�� تائج ا��&فت��حة ف�` �� �س�&�R �&ع إبراز ا�حصة ا�حرجة.',
+      ovNoExposure: '�ا ت��جد � تائج �&فت��حة ع��0 ا��&� صة.',
+      ovOpenOfTotal: '{open} �&�  {total} � ت�`جة �&ا زا�ت �&فت��حة',
+      ovStatus: 'حا�ة ا��&� صة',
+      ovStatusReady: '�&�!�`�أة',
+      ovStatusPending: '��`د ا�ت�!�`ئة',
+      ovStatusFailed: 'فش�ت ا�ت�!�`ئة',
+      ovStatusSuspended: '�&�����فة',
+      ovStatusLast: 'آخر � شاط',
+      ovLoading: 'جار ا�تح�&�`�⬦',
+      allDepartments: '�� ا�أ�سا�&',
+      colDepartment: 'ا��س�&',
       colCritical: 'حرجة',
-      colOpen: 'مفتوحة',
-      colAssets: 'الأصول',
-      noCritical: 'لا توجد ثغرات حرجة مفتوحة الآن.',
+      colOpen: '�&فت��حة',
+      colAssets: 'ا�أص���',
+      noCritical: '�ا ت��جد ثغرات حرجة �&فت��حة ا�آ� .',
 
-      departmentsSub: 'لكل قسم شعاره ومساحته وأصوله، مع الإيقاف والتدقيق.',
-      countDepartments: '{n} أقسام',
-      departmentsNote: 'فتح بيانات قسم من هنا يحتاج منحة وصول موثّقة (break-glass) من تطبيق المنصة.',
-      defaultStayActive: 'القسم الافتراضي يجب أن يبقى نشطًا.',
-      deptSections: 'أقسام القسم',
-      secOverview: 'نظرة عامة',
-      secAssets: 'الأصول',
-      secMembers: 'الأعضاء',
-      secGrants: 'منح الوصول',
-      grantsSub: 'أكواد لمرة واحدة تسمح لشخص من قسم آخر بالدخول بالدور والصلاحيات والمدة التي تحددها.',
-      newGrant: 'منحة جديدة',
-      grantRole: 'الدور',
-      grantDuration: 'المدة',
-      grantPermissions: 'الصلاحيات (اختياري)',
-      grantPermissionsHint: 'بلا تحديد تُستخدم صلاحيات الدور الافتراضية.',
-      grantRolePreset: 'صلاحيات الدور الافتراضية',
-      grantExpires: 'تنتهي {date}',
-      grantUsedAt: 'استُخدمت {date}',
-      grantActive: 'فعّالة',
-      grantUsed: 'مستخدمة',
-      grantRevoked: 'ملغاة',
-      grantExpired: 'منتهية',
-      grantRevoke: 'إلغاء',
-      grantRevokeConfirm: 'إلغاء هذه المنحة؟ لن يعمل كودها.',
-      grantRevokeUsedConfirm: 'إلغاء هذه المنحة؟ الشخص الذي استخدمها سيفقد الوصول إلى هذا القسم.',
-      grantNoGrants: 'لا توجد منح بعد.',
-      grantCodeTitle: 'كود الوصول',
-      grantCodeOnce: 'يُعرض مرة واحدة. شاركه مع الشخص المقصود فقط.',
-      secExtensions: 'الإضافات',
-      secSettings: 'الإعدادات',
-      secActivity: 'أحدث النشاط',
-      secReports: 'التقارير',
-      assetsSub: 'كل المواقع في هذا القسم، مع موضعها في الهيكل والنتائج المفتوحة.',
-      assetSearch: 'ابحث بالاسم أو المضيف',
-      assetViewRegister: 'السجل',
-      assetViewTree: 'الهيكل',
-      assetFilterAll: 'الكل',
+      departmentsSub: '��� �س�& شعار�! ���&ساحت�! ��أص����!�R �&ع ا�إ�`�اف ��ا�تد��`�.',
+      countDepartments: '{n} أ�سا�&',
+      departmentsNote: 'فتح ب�`ا� ات �س�& �&�  �!� ا �`حتاج �&� حة ��ص��� �&��ث��ة (break-glass) �&�  تطب�`� ا��&� صة.',
+      defaultStayActive: 'ا��س�& ا�افتراض�` �`جب أ�  �`ب��0 � شط�9ا.',
+      deptSections: 'أ�سا�& ا��س�&',
+      secOverview: '� ظرة عا�&ة',
+      secAssets: 'ا�أص���',
+      secMembers: 'ا�أعضاء',
+      secGrants: '�&� ح ا���ص���',
+      grantsSub: 'أ���اد ��&رة ��احدة تس�&ح �شخص �&�  �س�& آخر با�دخ��� با�د��ر ��ا�ص�اح�`ات ��ا��&دة ا�ت�` تحدد�!ا.',
+      newGrant: '�&� حة جد�`دة',
+      grantRole: 'ا�د��ر',
+      grantDuration: 'ا��&دة',
+      grantPermissions: 'ا�ص�اح�`ات (اخت�`ار�`)',
+      grantPermissionsHint: 'ب�ا تحد�`د تُستخد�& ص�اح�`ات ا�د��ر ا�افتراض�`ة.',
+      grantRolePreset: 'ص�اح�`ات ا�د��ر ا�افتراض�`ة',
+      grantExpires: 'ت� ت�!�` {date}',
+      grantUsedAt: 'استُخد�&ت {date}',
+      grantActive: 'فع�ا�ة',
+      grantUsed: '�&ستخد�&ة',
+      grantRevoked: '�&�غاة',
+      grantExpired: '�&� ت�!�`ة',
+      grantRevoke: 'إ�غاء',
+      grantRevokeConfirm: 'إ�غاء �!ذ�! ا��&� حة�x ��  �`ع�&� ���د�!ا.',
+      grantRevokeUsedConfirm: 'إ�غاء �!ذ�! ا��&� حة�x ا�شخص ا�ذ�` استخد�&�!ا س�`ف�د ا���ص��� إ��0 �!ذا ا��س�&.',
+      grantNoGrants: '�ا ت��جد �&� ح بعد.',
+      grantCodeTitle: '���د ا���ص���',
+      grantCodeOnce: '�`ُعرض �&رة ��احدة. شار��! �&ع ا�شخص ا��&�ص��د ف�ط.',
+      secExtensions: 'ا�إضافات',
+      secSettings: 'ا�إعدادات',
+      secActivity: 'أحدث ا�� شاط',
+      secReports: 'ا�ت�ار�`ر',
+      assetsSub: '�� ا��&��ا�ع ف�` �!ذا ا��س�&�R �&ع �&��ضع�!ا ف�` ا��!�`�� ��ا�� تائج ا��&فت��حة.',
+      assetSearch: 'ابحث با�اس�& أ�� ا��&ض�`ف',
+      assetViewRegister: 'ا�سج�',
+      assetViewTree: 'ا��!�`��',
+      assetFilterAll: 'ا���',
       assetFilterCritical: 'حرجة',
-      assetFilterOpen: 'فيها نتائج',
-      assetFilterUnassigned: 'غير مسند',
-      assetSortName: 'الاسم',
-      assetSortCritical: 'الحرجة',
-      colName: 'الاسم',
-      colHost: 'المضيف',
-      colLocation: 'الموضع',
-      assetsShowing: '{shown} من {total}',
-      assetNone: 'لا توجد أصول تطابق هذا البحث.',
-      noAssetsYet: 'لا توجد مواقع في هذا القسم بعد.',
-      kvContainers: 'الحاويات',
-      kvServices: 'الخدمات',
-      kvTasks: 'المهام',
-      unassigned: 'غير مسند',
-      noStructure: 'لا توجد حاويات أو خدمات أو مهام بعد.',
-      noTasks: 'لا توجد مهام في هذه الخدمة.',
-      noServices: 'لا توجد خدمات في هذه الحاوية.',
-      expandAll: 'توسيع الكل',
-      collapseAll: 'طي الكل',
+      assetFilterOpen: 'ف�`�!ا � تائج',
+      assetFilterUnassigned: 'غ�`ر �&س� د',
+      assetSortName: 'ا�اس�&',
+      assetSortCritical: 'ا�حرجة',
+      colName: 'ا�اس�&',
+      colHost: 'ا��&ض�`ف',
+      colLocation: 'ا��&��ضع',
+      assetsShowing: '{shown} �&�  {total}',
+      assetNone: '�ا ت��جد أص��� تطاب� �!ذا ا�بحث.',
+      noAssetsYet: '�ا ت��جد �&��ا�ع ف�` �!ذا ا��س�& بعد.',
+      kvContainers: 'ا�حا���`ات',
+      kvServices: 'ا�خد�&ات',
+      kvTasks: 'ا��&�!ا�&',
+      unassigned: 'غ�`ر �&س� د',
+      noStructure: '�ا ت��جد حا���`ات أ�� خد�&ات أ�� �&�!ا�& بعد.',
+      noTasks: '�ا ت��جد �&�!ا�& ف�` �!ذ�! ا�خد�&ة.',
+      noServices: '�ا ت��جد خد�&ات ف�` �!ذ�! ا�حا���`ة.',
+      expandAll: 'ت��س�`ع ا���',
+      collapseAll: 'ط�` ا���',
       sevCritical: 'حرجة',
-      sevHigh: 'عالية',
-      sevMedium: 'متوسطة',
-      sevInfo: 'معلوماتية',
-      noAssetsInNode: 'لا توجد مواقع هنا.',
-      directAssets: 'أصول مباشرة',
-      notProvisioned: 'لا توجد مساحة بيانات لهذا القسم بعد، لذلك لا يمكن قراءة هيكله.',
-      membersSub: 'كل من يستطيع الدخول إلى هذا القسم.',
-      memberAdd: 'إضافة عضو',
-      memberCreate: 'إنشاء عضو',
-      memberRole: 'الدور',
-      memberStatus: 'الحالة',
-      memberSuspend: 'إيقاف',
-      memberActivate: 'تفعيل',
-      memberSuspended: 'موقوف',
-      memberAdded: 'أُنشئ العضو «{name}».',
-      memberSections: 'أقسام العضو',
-      memberId: 'رقم العضو',
-      scopeAll: 'كل الأصول',
-      scopeScoped: 'أصول محددة',
-      memberNotFound: 'العضو غير موجود في هذا القسم.',
-      memberIdentity: 'الهوية',
-      memberMfa: 'المصادقة الثنائية',
-      memberPermissions: 'الصلاحيات',
-      memberScope: 'نطاق الأصول',
-      memberPassword: 'كلمة مرور جديدة',
-      memberPasswordHint: '8 أحرف على الأقل.',
-      memberStatusSub: 'الإيقاف يمنع الدخول ويحفظ كل عملية مدققة.',
-      memberMfaRequired: 'إلزام المصادقة الثنائية',
-      memberReportSub: 'ملخص الهوية أو العمليات المدققة للعضو.',
-      memberDownloadActivity: 'تنزيل نشاط CSV',
-      memberActivityNote: '{actions} إجراء متسلسل و{reads} قراءة لهذا الحساب في هذا القسم.',
-      audDeskTitle: 'نشاط الحساب',
-      audDeskSub: 'راجع كل كتابة وقراءة تركها هذا الحساب خلال الفترة المحددة.',
-      audCaseBack: 'العودة إلى المستخدمين',
-      audCaseStats: 'إجمالي الفترة',
-      audCaseInspector: 'مفتش الحدث',
-      audCaseEmptyInspect: 'اختر صفاً من الخط الزمني لفتح سجل الطلب كاملاً هنا.',
-      audPeriod: 'الفترة',
-      audPeriodFrom: 'من',
-      audPeriodTo: 'إلى',
-      audPeriodApply: 'عرض النشاط',
-      audPeriodToday: 'اليوم',
+      sevHigh: 'عا��`ة',
+      sevMedium: '�&ت��سطة',
+      sevInfo: '�&ع����&ات�`ة',
+      noAssetsInNode: '�ا ت��جد �&��ا�ع �!� ا.',
+      directAssets: 'أص��� �&باشرة',
+      notProvisioned: '�ا ت��جد �&ساحة ب�`ا� ات ��!ذا ا��س�& بعد�R �ذ�� �ا �`�&��  �راءة �!�`���!.',
+      membersSub: '�� �&�  �`ستط�`ع ا�دخ��� إ��0 �!ذا ا��س�&.',
+      memberAdd: 'إضافة عض��',
+      memberCreate: 'إ� شاء عض��',
+      memberRole: 'ا�د��ر',
+      memberStatus: 'ا�حا�ة',
+      memberSuspend: 'إ�`�اف',
+      memberActivate: 'تفع�`�',
+      memberSuspended: '�&�����ف',
+      memberAdded: 'أُ� شئ ا�عض�� «{name}».',
+      memberSections: 'أ�سا�& ا�عض��',
+      memberId: 'ر��& ا�عض��',
+      scopeAll: '�� ا�أص���',
+      scopeScoped: 'أص��� �&حددة',
+      memberNotFound: 'ا�عض�� غ�`ر �&��ج��د ف�` �!ذا ا��س�&.',
+      memberIdentity: 'ا��!���`ة',
+      memberMfa: 'ا��&صاد�ة ا�ث� ائ�`ة',
+      memberPermissions: 'ا�ص�اح�`ات',
+      memberScope: '� طا� ا�أص���',
+      memberPassword: '���&ة �&ر��ر جد�`دة',
+      memberPasswordHint: '8 أحرف ع��0 ا�أ��.',
+      memberStatusSub: 'ا�إ�`�اف �`�&� ع ا�دخ��� ���`حفظ �� ع�&��`ة �&د��ة.',
+      memberMfaRequired: 'إ�زا�& ا��&صاد�ة ا�ث� ائ�`ة',
+      memberReportSub: '�&�خص ا��!���`ة أ�� ا�ع�&��`ات ا��&د��ة ��عض��.',
+      memberDownloadActivity: 'ت� ز�`� � شاط CSV',
+      memberActivityNote: '{actions} إجراء �&تس�س� ��{reads} �راءة ��!ذا ا�حساب ف�` �!ذا ا��س�&.',
+      audDeskTitle: '� شاط ا�حساب',
+      audDeskSub: 'راجع �� �تابة ���راءة تر��!ا �!ذا ا�حساب خ�ا� ا�فترة ا��&حددة.',
+      audCaseBack: 'ا�ع��دة إ��0 ا��&ستخد�&�`� ',
+      audCaseStats: 'إج�&ا��` ا�فترة',
+      audCaseInspector: '�&فتش ا�حدث',
+      audCaseEmptyInspect: 'اختر صفا�9 �&�  ا�خط ا�ز�&� �` �فتح سج� ا�ط�ب �ا�&�ا�9 �!� ا.',
+      audPeriod: 'ا�فترة',
+      audPeriodFrom: '�&� ',
+      audPeriodTo: 'إ��0',
+      audPeriodApply: 'عرض ا�� شاط',
+      audPeriodToday: 'ا��`���&',
       audPeriod24h: 'آخر 24 ساعة',
-      audPeriod7d: 'آخر 7 أيام',
-      audPeriod30d: 'آخر 30 يوماً',
-      audPeriodAll: 'كل الوقت',
-      audEventsTab: 'الأحداث',
-      audEventDetail: 'تفاصيل الحدث',
-      audCloseDetail: 'إغلاق التفاصيل',
-      audSelectEvent: 'اختر حدثاً لعرض سجلّه بالكامل.',
-      audAnalyseBehaviour: 'تحليل السلوك',
-      audAnalysing: 'جارٍ التحليل…',
-      audAiPatterns: 'الأنماط',
-      audAiAnomalies: 'الشذوذات',
-      audAiRisk: 'متابعات',
-      audAiEmpty: 'لا يوجد تحليل بعد. حدّد الفترة ثم شغّل DeepSeek.',
-      audAiUnavailable: 'DeepSeek غير مهيأ في هذه البيئة.',
-      audProfileMeta: 'الحساب',
-      audActions: 'الإجراءات',
-      audReads: 'القراءات',
-      audFailures: 'الإخفاقات',
-      audLastSeen: 'آخر ظهور',
-      audIp: 'عنوان IP',
-      audAgent: 'العميل',
-      audRequest: 'الطلب',
-      audSession: 'الجلسة',
-      audChanges: 'التغييرات',
-      audTarget: 'الهدف',
-      audSummary: 'الملخص',
-      audNoChanges: 'لا توجد تغييرات حقول مسجّلة.',
-      audNoReads: 'لا توجد قراءات مسجّلة لهذا الحساب.',
-      audDomain: 'نشاط الأصل',
-      audWhoChanged: 'من غيّره',
-      audWhoLooked: 'من اطّلع عليه',
-      audBackAssets: 'العودة إلى الأصول',
-      audAssetMissing: 'هذا الأصل غير موجود في سجل القسم.',
-      colMethod: 'الطريقة',
-      colPath: 'المسار',
-      colStatus: 'الحالة',
-      colDuration: 'المدة',
-      memberActivated: 'فُعّل العضو.',
-      memberSuspendedToast: 'أُوقف العضو.',
-      role_analyst: 'محلل',
-      role_viewer: 'مشاهد',
-      role_auditor: 'مدقق',
-      role_manager: 'مسؤول قسم',
-      extensionsSub: 'حدود التحكم لهذا القسم: السياسة، النقل، القنوات والذكاء.',
-      extAi: 'التحليل الذكي',
-      extDelivery: 'قنوات التسليم',
-      configured: 'مهيّأ',
-      notConfigured: 'غير مهيّأ',
-      channelsWord: 'قناة',
-      platformWide: 'يُهيّأ على مستوى المنصة ويُشارك بين كل الأقسام.',
-      extensionsNote: 'كل قناة هنا تخص هذا القسم وتستقبل أحداثه وحدها. القنوات العامة على مستوى المنصة تبقى تستقبل كل شيء.',
-      extAiTitle: 'إعداد الذكاء الاصطناعي',
-      extTabPolicy: 'السياسة',
-      extTabTransports: 'النقل',
-      extTabHealth: 'الصحة',
-      extTabAi: 'الذكاء',
+      audPeriod7d: 'آخر 7 أ�`ا�&',
+      audPeriod30d: 'آخر 30 �`���&ا�9',
+      audPeriodAll: '�� ا����ت',
+      audEventsTab: 'ا�أحداث',
+      audEventDetail: 'تفاص�`� ا�حدث',
+      audCloseDetail: 'إغ�ا� ا�تفاص�`�',
+      audSelectEvent: 'اختر حدثا�9 �عرض سج���! با��ا�&�.',
+      audAnalyseBehaviour: 'تح��`� ا�س����',
+      audAnalysing: 'جارٍ ا�تح��`�⬦',
+      audAiPatterns: 'ا�أ� �&اط',
+      audAiAnomalies: 'ا�شذ��ذات',
+      audAiRisk: '�&تابعات',
+      audAiEmpty: '�ا �`��جد تح��`� بعد. حد�د ا�فترة ث�& شغ�� DeepSeek.',
+      audAiUnavailable: 'DeepSeek غ�`ر �&�!�`أ ف�` �!ذ�! ا�ب�`ئة.',
+      audProfileMeta: 'ا�حساب',
+      audActions: 'ا�إجراءات',
+      audReads: 'ا��راءات',
+      audFailures: 'ا�إخفا�ات',
+      audLastSeen: 'آخر ظ�!��ر',
+      audIp: 'ع� ��ا�  IP',
+      audAgent: 'ا�ع�&�`�',
+      audRequest: 'ا�ط�ب',
+      audSession: 'ا�ج�سة',
+      audChanges: 'ا�تغ�`�`رات',
+      audTarget: 'ا��!دف',
+      audSummary: 'ا��&�خص',
+      audNoChanges: '�ا ت��جد تغ�`�`رات ح���� �&سج��ة.',
+      audNoReads: '�ا ت��جد �راءات �&سج��ة ��!ذا ا�حساب.',
+      audDomain: '� شاط ا�أص�',
+      audWhoChanged: '�&�  غ�`�ر�!',
+      audWhoLooked: '�&�  اط��ع ع��`�!',
+      audBackAssets: 'ا�ع��دة إ��0 ا�أص���',
+      audAssetMissing: '�!ذا ا�أص� غ�`ر �&��ج��د ف�` سج� ا��س�&.',
+      colMethod: 'ا�طر�`�ة',
+      colPath: 'ا��&سار',
+      colStatus: 'ا�حا�ة',
+      colDuration: 'ا��&دة',
+      memberActivated: 'فُع�� ا�عض��.',
+      memberSuspendedToast: 'أُ���ف ا�عض��.',
+      role_analyst: '�&ح��',
+      role_viewer: '�&شا�!د',
+      role_auditor: '�&د��',
+      role_manager: '�&سؤ��� �س�&',
+      extensionsSub: 'حد��د ا�تح��& ��!ذا ا��س�&: ا�س�`اسة�R ا�� ���R ا��� ��ات ��ا�ذ�اء.',
+      extAi: 'ا�تح��`� ا�ذ��`',
+      extDelivery: '�� ��ات ا�تس��`�&',
+      configured: '�&�!�`�أ',
+      notConfigured: 'غ�`ر �&�!�`�أ',
+      channelsWord: '�� اة',
+      platformWide: '�`ُ�!�`�أ ع��0 �&ست���0 ا��&� صة ���`ُشار� ب�`�  �� ا�أ�سا�&.',
+      extensionsNote: '�� �� اة �!� ا تخص �!ذا ا��س�& ��تست�ب� أحداث�! ��حد�!ا. ا��� ��ات ا�عا�&ة ع��0 �&ست���0 ا��&� صة تب��0 تست�ب� �� ش�`ء.',
+      extAiTitle: 'إعداد ا�ذ�اء ا�اصط� اع�`',
+      extTabPolicy: 'ا�س�`اسة',
+      extTabTransports: 'ا�� ��',
+      extTabHealth: 'ا�صحة',
+      extTabAi: 'ا�ذ�اء',
       extTabSmtp: 'SMTP',
-      extSmtpFallbackTitle: 'خادم SMTP الاحتياطي',
-      extSmtpFallbackIntro: 'يُستخدم عندما لا تختار قناة البريد خادماً مسمّى. أضف أي عدد من الخوادم أدناه.',
-      extXeanderEmailTest: 'اختبار بريد Xeander',
-      extXeanderEmailTestHint: 'يرسل قالب Xeander الجاهز لاختبار البريد. قوالب HTML المخصّصة لا تُستخدم هنا.',
-      extServersLead: 'خوادم SMTP المسماة',
-      extServersLeadHint: 'أضف خادماً أو أكثر. الاشتراكات تختار خادماً عند الإنشاء.',
-      extAddServerLead: 'إضافة خادم SMTP',
-      extBotsLead: 'بوتات Telegram',
-      extBotsLeadHint: 'أضف بوتاً أو أكثر. الاشتراكات تختار بوتاً موثّقاً.',
-      extAddBotLead: 'إضافة بوت Telegram',
-      extXeanderTelegramTest: 'اختبار Telegram يستخدم Markdown بعنوان Xeander Test integrations.',
-      extPolicyTitle: 'سياسة القدرات',
-      extPolicyIntro: 'عطّل قدرة دون حذف القنوات أو الأسرار. الأنواع المعطّلة ترفض الإنشاء/التفعيل وتتخطى الإرسال.',
-      extAllowWebhook: 'السماح بـ Webhooks',
-      extAllowEmail: 'السماح بقنوات البريد',
-      extAllowTelegram: 'السماح بـ Telegram',
-      extAllowAi: 'السماح بتجاوز الذكاء',
-      extPolicySave: 'حفظ السياسة',
-      extPolicySourceDefault: 'افتراضات مفتوحة (لا صف محفوظ)',
-      extPolicySourceStored: 'سياسة محفوظة',
-      extHealthTitle: 'صحة الإضافات',
-      extHealthIntro: 'القنوات النشطة وجاهزية النقل لهذا القسم. الأسرار لا تُعرض.',
-      extHealthWebhook: 'Webhooks نشطة',
-      extHealthEmail: 'قنوات بريد نشطة',
-      extHealthTelegram: 'قنوات Telegram نشطة',
-      extHealthBots: 'بوتات Telegram',
-      extHealthServers: 'خوادم SMTP مسماة',
-      extHealthEmailTransport: 'نقل البريد',
-      extHealthTelegramTransport: 'نقل Telegram',
-      extHealthAi: 'تجاوز الذكاء',
-      extAiIntro: 'عند تفعيل المفتاح يستخدم التحليل مفتاح القسم وموديله وحدوده، وعند إطفائه يُستخدم مفتاح المنصة.',
-      extUseDeptKey: 'استخدام إعداد هذا القسم',
-      extUseDeptKeyHint: 'عند الإطفاء: يورث مفتاح المنصة وموديلها وحدودها، وتُهمَل مفاتيح الميزات أدناه.',
-      extModel: 'الموديل',
-      extBaseUrl: 'عنوان الخدمة',
-      extApiKey: 'مفتاح API',
-      extApiKeyStored: 'يوجد مفتاح محفوظ. اتركه فارغاً للإبقاء عليه.',
-      extApiKeyEmpty: 'لا يوجد مفتاح محفوظ بعد.',
-      extApiKeyHint: 'يُخزَّن مشفّراً ولا يُعرض بعد الحفظ.',
-      extDailyLimit: 'حد الطلبات اليومي',
-      extDailyLimitHint: 'فارغ يعني بلا حد. تُحسب الطلبات لكل قسم.',
-      extFeatureReport: 'تقارير DOCX',
-      extFeatureVerify: 'خطط التحقق',
-      extFeaturePoc: 'سكربتات PoC بلغة Python',
-      extSave: 'حفظ إعدادات الذكاء',
-      extReset: 'العودة إلى المنصة',
-      extResetConfirm: 'حذف إعدادات هذا القسم والمفتاح المحفوظ؟',
-      extSourceDepartment: 'مفتاح القسم',
-      extSourcePlatform: 'مفتاح المنصة',
-      extSourceNone: 'غير مهيّأ',
-      extUsedToday: 'اليوم: {n} طلباً',
+      extSmtpFallbackTitle: 'خاد�& SMTP ا�احت�`اط�`',
+      extSmtpFallbackIntro: '�`ُستخد�& ع� د�&ا �ا تختار �� اة ا�بر�`د خاد�&ا�9 �&س�&��0. أضف أ�` عدد �&�  ا�خ��اد�& أد� ا�!.',
+      extXeanderEmailTest: 'اختبار بر�`د Xeander',
+      extXeanderEmailTestHint: '�`رس� �ا�ب Xeander ا�جا�!ز �اختبار ا�بر�`د. ���ا�ب HTML ا��&خص�صة �ا تُستخد�& �!� ا.',
+      extServersLead: 'خ��اد�& SMTP ا��&س�&اة',
+      extServersLeadHint: 'أضف خاد�&ا�9 أ�� أ�ثر. ا�اشترا�ات تختار خاد�&ا�9 ع� د ا�إ� شاء.',
+      extAddServerLead: 'إضافة خاد�& SMTP',
+      extBotsLead: 'ب��تات Telegram',
+      extBotsLeadHint: 'أضف ب��تا�9 أ�� أ�ثر. ا�اشترا�ات تختار ب��تا�9 �&��ث��ا�9.',
+      extAddBotLead: 'إضافة ب��ت Telegram',
+      extXeanderTelegramTest: 'اختبار Telegram �`ستخد�& Markdown بع� ��ا�  Xeander Test integrations.',
+      extPolicyTitle: 'س�`اسة ا��درات',
+      extPolicyIntro: 'عط�� �درة د���  حذف ا��� ��ات أ�� ا�أسرار. ا�أ� ��اع ا��&عط��ة ترفض ا�إ� شاء/ا�تفع�`� ��تتخط�0 ا�إرسا�.',
+      extAllowWebhook: 'ا�س�&اح ب٬ Webhooks',
+      extAllowEmail: 'ا�س�&اح ب�� ��ات ا�بر�`د',
+      extAllowTelegram: 'ا�س�&اح ب٬ Telegram',
+      extAllowAi: 'ا�س�&اح بتجا��ز ا�ذ�اء',
+      extPolicySave: 'حفظ ا�س�`اسة',
+      extPolicySourceDefault: 'افتراضات �&فت��حة (�ا صف �&حف��ظ)',
+      extPolicySourceStored: 'س�`اسة �&حف��ظة',
+      extHealthTitle: 'صحة ا�إضافات',
+      extHealthIntro: 'ا��� ��ات ا�� شطة ��جا�!ز�`ة ا�� �� ��!ذا ا��س�&. ا�أسرار �ا تُعرض.',
+      extHealthWebhook: 'Webhooks � شطة',
+      extHealthEmail: '�� ��ات بر�`د � شطة',
+      extHealthTelegram: '�� ��ات Telegram � شطة',
+      extHealthBots: 'ب��تات Telegram',
+      extHealthServers: 'خ��اد�& SMTP �&س�&اة',
+      extHealthEmailTransport: '� �� ا�بر�`د',
+      extHealthTelegramTransport: '� �� Telegram',
+      extHealthAi: 'تجا��ز ا�ذ�اء',
+      extAiIntro: 'ع� د تفع�`� ا��&فتاح �`ستخد�& ا�تح��`� �&فتاح ا��س�& ���&��د�`��! ��حد��د�!�R ��ع� د إطفائ�! �`ُستخد�& �&فتاح ا��&� صة.',
+      extUseDeptKey: 'استخدا�& إعداد �!ذا ا��س�&',
+      extUseDeptKeyHint: 'ع� د ا�إطفاء: �`��رث �&فتاح ا��&� صة ���&��د�`��!ا ��حد��د�!ا�R ��تُ�!�&�}� �&فات�`ح ا��&�`زات أد� ا�!.',
+      extModel: 'ا��&��د�`�',
+      extBaseUrl: 'ع� ��ا�  ا�خد�&ة',
+      extApiKey: '�&فتاح API',
+      extApiKeyStored: '�`��جد �&فتاح �&حف��ظ. اتر��! فارغا�9 ��إب�اء ع��`�!.',
+      extApiKeyEmpty: '�ا �`��جد �&فتاح �&حف��ظ بعد.',
+      extApiKeyHint: '�`ُخز�}��  �&شف�را�9 ���ا �`ُعرض بعد ا�حفظ.',
+      extDailyLimit: 'حد ا�ط�بات ا��`���&�`',
+      extDailyLimitHint: 'فارغ �`ع� �` ب�ا حد. تُحسب ا�ط�بات ��� �س�&.',
+      extFeatureReport: 'ت�ار�`ر DOCX',
+      extFeatureVerify: 'خطط ا�تح��',
+      extFeaturePoc: 'س�ربتات PoC ب�غة Python',
+      extSave: 'حفظ إعدادات ا�ذ�اء',
+      extReset: 'ا�ع��دة إ��0 ا��&� صة',
+      extResetConfirm: 'حذف إعدادات �!ذا ا��س�& ��ا��&فتاح ا��&حف��ظ�x',
+      extSourceDepartment: '�&فتاح ا��س�&',
+      extSourcePlatform: '�&فتاح ا��&� صة',
+      extSourceNone: 'غ�`ر �&�!�`�أ',
+      extUsedToday: 'ا��`���&: {n} ط�با�9',
       extWebhook: 'Webhooks',
-      extEmail: 'البريد',
+      extEmail: 'ا�بر�`د',
       extTelegram: 'Telegram',
       extAdd: 'إضافة',
-      extCancel: 'إلغاء',
-      extName: 'الاسم',
-      extUrl: 'عنوان HTTPS',
-      extRecipients: 'المستلمون',
-      extRecipientsHint: 'مستلم في كل سطر، أو مفصولة بفواصل أو مسافات. بحد أقصى 20.',
-      extChatIds: 'معرّفات المحادثات',
-      extChatIdsHint: 'معرّف في كل سطر، أو مفصولة بفواصل أو مسافات. القيم السالبة للمجموعات.',
-      extBotToken: 'توكن البوت',
-      extBotTokenHint: 'يُخزَّن مشفّراً ولا يُعرض بعدها.',
-      extEvents: 'الأحداث',
-      extEventsHint: 'مفصولة بفواصل. فارغ يعني كل الأحداث.',
+      extCancel: 'إ�غاء',
+      extName: 'ا�اس�&',
+      extUrl: 'ع� ��ا�  HTTPS',
+      extRecipients: 'ا��&ست��&��� ',
+      extRecipientsHint: '�&ست��& ف�` �� سطر�R أ�� �&فص���ة بف��اص� أ�� �&سافات. بحد أ�ص�0 20.',
+      extChatIds: '�&عر�فات ا��&حادثات',
+      extChatIdsHint: '�&عر�ف ف�` �� سطر�R أ�� �&فص���ة بف��اص� أ�� �&سافات. ا���`�& ا�سا�بة ���&ج�&��عات.',
+      extBotToken: 'ت����  ا�ب��ت',
+      extBotTokenHint: '�`ُخز�}��  �&شف�را�9 ���ا �`ُعرض بعد�!ا.',
+      extEvents: 'ا�أحداث',
+      extEventsHint: '�&فص���ة بف��اص�. فارغ �`ع� �` �� ا�أحداث.',
       extTest: 'اختبار',
-      extEnable: 'تفعيل',
-      extDisable: 'تعطيل',
+      extEnable: 'تفع�`�',
+      extDisable: 'تعط�`�',
       extDelete: 'حذف',
-      extDeleteConfirm: 'حذف هذه القناة؟ يبقى سجل التسليم محفوظاً.',
-      extSecretTitle: 'مفتاح التوقيع',
-      extSecretOnce: 'انسخه الآن: يُعرض مرة واحدة ولا يمكن استرجاعه.',
-      extNoChannels: 'لا توجد قنوات بعد.',
-      extSmtpMissing: 'لا يوجد خادم SMTP مهيّأ لهذا القسم ولا للمنصة، فقنوات البريد لا تستطيع التسليم.',
-      extTelegramMissing: 'لا يوجد توكن بوت Telegram على المنصة، فقنوات Telegram لا تستطيع التسليم.',
-      extChannelCount: '{n} قنوات',
-      extChannelOne: 'قناة واحدة',
-      extEventsAll: 'كل الأحداث',
-      extSmtpTitle: 'إرسال البريد (SMTP)',
-      extSmtpIntro: 'الخادم الذي ترسل عبره قنوات بريد هذا القسم. عند إطفاء المفتاح يُستخدم خادم المنصة.',
-      extUseSmtp: 'استخدام خادم SMTP الخاص بالقسم',
-      extUseSmtpHint: 'عند الإطفاء: يورث خادم المنصة. كلمة المرور المحفوظة لا تُعرض أبداً.',
-      extSmtpHost: 'المضيف',
-      extSmtpPort: 'المنفذ',
+      extDeleteConfirm: 'حذف �!ذ�! ا��� اة�x �`ب��0 سج� ا�تس��`�& �&حف��ظا�9.',
+      extSecretTitle: '�&فتاح ا�ت����`ع',
+      extSecretOnce: 'ا� سخ�! ا�آ� : �`ُعرض �&رة ��احدة ���ا �`�&��  استرجاع�!.',
+      extNoChannels: '�ا ت��جد �� ��ات بعد.',
+      extSmtpMissing: '�ا �`��جد خاد�& SMTP �&�!�`�أ ��!ذا ا��س�& ���ا ���&� صة�R ف�� ��ات ا�بر�`د �ا تستط�`ع ا�تس��`�&.',
+      extTelegramMissing: '�ا �`��جد ت����  ب��ت Telegram ع��0 ا��&� صة�R ف�� ��ات Telegram �ا تستط�`ع ا�تس��`�&.',
+      extChannelCount: '{n} �� ��ات',
+      extChannelOne: '�� اة ��احدة',
+      extEventsAll: '�� ا�أحداث',
+      extSmtpTitle: 'إرسا� ا�بر�`د (SMTP)',
+      extSmtpIntro: 'ا�خاد�& ا�ذ�` ترس� عبر�! �� ��ات بر�`د �!ذا ا��س�&. ع� د إطفاء ا��&فتاح �`ُستخد�& خاد�& ا��&� صة.',
+      extUseSmtp: 'استخدا�& خاد�& SMTP ا�خاص با��س�&',
+      extUseSmtpHint: 'ع� د ا�إطفاء: �`��رث خاد�& ا��&� صة. ���&ة ا��&ر��ر ا��&حف��ظة �ا تُعرض أبدا�9.',
+      extSmtpHost: 'ا��&ض�`ف',
+      extSmtpPort: 'ا��&� فذ',
       extSmtpSecure: 'TLS',
-      extSmtpSecureLabel: 'TLS مباشر (المنفذ 465)',
-      extSmtpUser: 'اسم المستخدم',
-      extSmtpPass: 'كلمة المرور',
-      extSmtpPassStored: 'توجد كلمة مرور محفوظة. اتركه فارغاً للإبقاء عليها.',
-      extSmtpPassEmpty: 'لا توجد كلمة مرور محفوظة بعد.',
-      extSmtpFrom: 'عنوان المرسل',
-      extSmtpSave: 'حفظ الخادم',
-      extSmtpTest: 'حفظ واختبار الخادم',
-      extSmtpTestOk: 'استجاب الخادم {host}:{port} ونجح الاتصال.',
-      extTmplTitle: 'قالب الرسالة',
-      extTmplOptional: 'اختياري',
-      extTmplHint: 'اتركه فارغاً لاستخدام الرسالة النصية المدمجة. المتغيرات {{title}} و{{summary}} و{{badge}} و{{facts}} تُترجم لكل حدث.',
-      extTmplSubject: 'الموضوع',
-      extTmplHtml: 'نص HTML',
-      extTmplVarsHint: 'اضغط متغيراً لإدراجه في الحقل النشط.',
-      extTmplSample: 'محتوى الاختبار',
-      extTmplSampleVuln: 'مثال ثغرة',
-      extTmplSampleEvent: 'حدث عام',
-      extTmplSendTo: 'إرسال اختبار إلى',
-      extTmplSend: 'إرسال بريد اختباري',
-      extTmplSendToRequired: 'أدخل عنوان المستلم أولاً.',
-      extTmplSent: 'أُرسل بريد اختباري إلى {to}.',
-      extSmtpReset: 'العودة إلى المنصة',
-      extSmtpResetConfirm: 'حذف خادم القسم وكلمة المرور المحفوظة؟',
-      extSmtpSourceDepartment: 'خادم القسم',
-      extSmtpSourcePlatform: 'خادم المنصة',
-      extSmtpSourceNone: 'غير مهيّأ',
-      extTgBots: 'البوتات',
-      extOneBot: 'بوت واحد',
-      extBotCount: '{n} بوتات',
-      extAddBot: 'إضافة بوت',
-      extNoUsername: 'لم يُتحقق بعد',
-      extVerified: 'موثّق',
-      extVerifiedShort: 'موثّق',
-      extNotVerified: 'غير موثّق',
-      extVerify: 'تحقق',
-      extNoBots: 'لا توجد بوتات بعد. أضف توكن بوت أولاً.',
-      extBotName: 'اسم البوت',
-      extBotToken: 'توكن البوت',
-      extBotTokenHint: 'يُتحقق منه مع Telegram عند الحفظ، ويُخزَّن مشفّراً ولا يُعرض بعدها.',
-      extTgSubscriptions: 'الاشتراكات',
-      extOneSubscription: 'اشتراك واحد',
-      extSubscriptionCount: '{n} اشتراكات',
-      extNoSubscriptions: 'لا توجد اشتراكات بعد.',
-      extNoBotsHint: 'أضف بوتاً أولاً؛ كل اشتراك يرسل عبر بوت واحد.',
-      extTgBot: 'البوت',
-      extTgChats: 'معرّفات المحادثات',
-      extTgNames: 'الأسماء',
-      extTgLookup: 'جلب الأسماء',
-      extTgLookupHint: 'تُجلب الأسماء والصور تلقائياً. يجب أن يكون البوت عضواً في المحادثة.',
-      extTgLookupUnknown: 'لم يُجلب الاسم',
-      extTgLookupNoIds: 'أدخل معرّف محادثة واحداً على الأقل أولاً.',
-      extTgKnown: 'المحادثات المعروفة',
-      extTgKnownHint: 'المحادثات التي تحدثت مع هذا البوت مؤخراً؛ اضغط واحدة لإضافتها أو إزالتها.',
-      extTgKnownLoading: 'جارٍ تحميل المحادثات…',
-      extTgKnownEmpty: 'لا محادثات حديثة. أرسل رسالة للبوت داخل المجموعة، أو أضف المعرّف يدوياً.',
-      extTgKnownUnavailable: 'لم يُرجع Telegram المحادثات المعروفة (قد يكون webhook مفعّلاً). أضف المعرّفات يدوياً.',
-      extTgSelected: '{n} محددة',
-      extSecIdentity: 'الهوية',
-      extSecBot: 'البوت',
-      extSecRecipients: 'المستلمون',
-      extSecEvents: 'الأحداث',
-      extServersTitle: 'خوادم SMTP',
-      extServersHint: 'الخادم أعلاه هو الافتراضي للقسم. الخوادم الإضافية تظهر كخيارات عند إنشاء اشتراك بريد.',
-      extAddServer: 'إضافة خادم',
-      extNoServers: 'لا توجد خوادم إضافية بعد.',
-      extServerCount: '{n} خوادم',
-      extOneServer: 'خادم واحد',
-      extServerName: 'الاسم',
-      extServerHost: 'المضيف',
-      extServerPort: 'المنفذ',
-      extServerFrom: 'عنوان المرسل',
-      extServerUser: 'اسم المستخدم',
-      extServerPass: 'كلمة المرور',
-      extServerTls: 'TLS مباشر (المنفذ 465)',
+      extSmtpSecureLabel: 'TLS �&باشر (ا��&� فذ 465)',
+      extSmtpUser: 'اس�& ا��&ستخد�&',
+      extSmtpPass: '���&ة ا��&ر��ر',
+      extSmtpPassStored: 'ت��جد ���&ة �&ر��ر �&حف��ظة. اتر��! فارغا�9 ��إب�اء ع��`�!ا.',
+      extSmtpPassEmpty: '�ا ت��جد ���&ة �&ر��ر �&حف��ظة بعد.',
+      extSmtpFrom: 'ع� ��ا�  ا��&رس�',
+      extSmtpSave: 'حفظ ا�خاد�&',
+      extSmtpTest: 'حفظ ��اختبار ا�خاد�&',
+      extSmtpTestOk: 'استجاب ا�خاد�& {host}:{port} ��� جح ا�اتصا�.',
+      extTmplTitle: '�ا�ب ا�رسا�ة',
+      extTmplOptional: 'اخت�`ار�`',
+      extTmplHint: 'اتر��! فارغا�9 �استخدا�& ا�رسا�ة ا�� ص�`ة ا��&د�&جة. ا��&تغ�`رات {{title}} ��{{summary}} ��{{badge}} ��{{facts}} تُترج�& ��� حدث.',
+      extTmplSubject: 'ا��&��ض��ع',
+      extTmplHtml: '� ص HTML',
+      extTmplVarsHint: 'اضغط �&تغ�`را�9 �إدراج�! ف�` ا�ح�� ا�� شط.',
+      extTmplSample: '�&حت���0 ا�اختبار',
+      extTmplSampleVuln: '�&ثا� ثغرة',
+      extTmplSampleEvent: 'حدث عا�&',
+      extTmplSendTo: 'إرسا� اختبار إ��0',
+      extTmplSend: 'إرسا� بر�`د اختبار�`',
+      extTmplSendToRequired: 'أدخ� ع� ��ا�  ا��&ست��& أ���ا�9.',
+      extTmplSent: 'أُرس� بر�`د اختبار�` إ��0 {to}.',
+      extSmtpReset: 'ا�ع��دة إ��0 ا��&� صة',
+      extSmtpResetConfirm: 'حذف خاد�& ا��س�& �����&ة ا��&ر��ر ا��&حف��ظة�x',
+      extSmtpSourceDepartment: 'خاد�& ا��س�&',
+      extSmtpSourcePlatform: 'خاد�& ا��&� صة',
+      extSmtpSourceNone: 'غ�`ر �&�!�`�أ',
+      extTgBots: 'ا�ب��تات',
+      extOneBot: 'ب��ت ��احد',
+      extBotCount: '{n} ب��تات',
+      extAddBot: 'إضافة ب��ت',
+      extNoUsername: '��& �`ُتح�� بعد',
+      extVerified: '�&��ث��',
+      extVerifiedShort: '�&��ث��',
+      extNotVerified: 'غ�`ر �&��ث��',
+      extVerify: 'تح��',
+      extNoBots: '�ا ت��جد ب��تات بعد. أضف ت����  ب��ت أ���ا�9.',
+      extBotName: 'اس�& ا�ب��ت',
+      extBotToken: 'ت����  ا�ب��ت',
+      extBotTokenHint: '�`ُتح�� �&� �! �&ع Telegram ع� د ا�حفظ�R ���`ُخز�}��  �&شف�را�9 ���ا �`ُعرض بعد�!ا.',
+      extTgSubscriptions: 'ا�اشترا�ات',
+      extOneSubscription: 'اشترا� ��احد',
+      extSubscriptionCount: '{n} اشترا�ات',
+      extNoSubscriptions: '�ا ت��جد اشترا�ات بعد.',
+      extNoBotsHint: 'أضف ب��تا�9 أ���ا�9�: �� اشترا� �`رس� عبر ب��ت ��احد.',
+      extTgBot: 'ا�ب��ت',
+      extTgChats: '�&عر�فات ا��&حادثات',
+      extTgNames: 'ا�أس�&اء',
+      extTgLookup: 'ج�ب ا�أس�&اء',
+      extTgLookupHint: 'تُج�ب ا�أس�&اء ��ا�ص��ر ت��ائ�`ا�9. �`جب أ�  �`����  ا�ب��ت عض��ا�9 ف�` ا��&حادثة.',
+      extTgLookupUnknown: '��& �`ُج�ب ا�اس�&',
+      extTgLookupNoIds: 'أدخ� �&عر�ف �&حادثة ��احدا�9 ع��0 ا�أ�� أ���ا�9.',
+      extTgKnown: 'ا��&حادثات ا��&عر��فة',
+      extTgKnownHint: 'ا��&حادثات ا�ت�` تحدثت �&ع �!ذا ا�ب��ت �&ؤخرا�9�: اضغط ��احدة �إضافت�!ا أ�� إزا�ت�!ا.',
+      extTgKnownLoading: 'جارٍ تح�&�`� ا��&حادثات⬦',
+      extTgKnownEmpty: '�ا �&حادثات حد�`ثة. أرس� رسا�ة ��ب��ت داخ� ا��&ج�&��عة�R أ�� أضف ا��&عر�ف �`د���`ا�9.',
+      extTgKnownUnavailable: '��& �`ُرجع Telegram ا��&حادثات ا��&عر��فة (�د �`����  webhook �&فع��ا�9). أضف ا��&عر�فات �`د���`ا�9.',
+      extTgSelected: '{n} �&حددة',
+      extSecIdentity: 'ا��!���`ة',
+      extSecBot: 'ا�ب��ت',
+      extSecRecipients: 'ا��&ست��&��� ',
+      extSecEvents: 'ا�أحداث',
+      extSecEndpoint: 'نقطة النهاية والتوقيع',
+      extNewWebhook: 'قناة webhook جديدة',
+      extEditWebhook: 'تعديل قناة webhook',
+      extWebhookBack: 'Webhooks',
+      extWebhookIntro: 'أرسل أحداث القسم والنتائج وتحديثات المزامنة إلى نقطة نهاية HTTPS.',
+      extWebhookRequired: 'الاسم وعنوان HTTPS مطلوبان.',
+      extSecretAuto: 'يُولَّد تلقائياً عند الحفظ. يُعرض مرة واحدة بعد الإنشاء.',
+      extSecretPlaceholder: 'whsec_auto_generated_on_save',
+      extSecretHint: 'تُوقَّع الحمولات بـ HMAC-SHA256. يُخزَّن المفتاح مشفراً ولا يُعرض بعد الإنشاء.',
+      extSigningAlgo: 'HMAC-SHA256',
+      extRetries: 'إعادة المحاولة',
+      extRetriesValue: '3 مرات متصاعدة',
+      extEndpointSummary: 'نقطة النهاية',
+      extSigningSummary: 'التوقيع',
+      extSelectAllEvents: 'تحديد الكل',
+      extClearEvents: 'مسح',
+      extServersTitle: 'خ��اد�& SMTP',
+      extServersHint: 'ا�خاد�& أع�ا�! �!�� ا�افتراض�` ���س�&. ا�خ��اد�& ا�إضاف�`ة تظ�!ر �خ�`ارات ع� د إ� شاء اشترا� بر�`د.',
+      extAddServer: 'إضافة خاد�&',
+      extNoServers: '�ا ت��جد خ��اد�& إضاف�`ة بعد.',
+      extServerCount: '{n} خ��اد�&',
+      extOneServer: 'خاد�& ��احد',
+      extServerName: 'ا�اس�&',
+      extServerHost: 'ا��&ض�`ف',
+      extServerPort: 'ا��&� فذ',
+      extServerFrom: 'ع� ��ا�  ا��&رس�',
+      extServerUser: 'اس�& ا��&ستخد�&',
+      extServerPass: '���&ة ا��&ر��ر',
+      extServerTls: 'TLS �&باشر (ا��&� فذ 465)',
       extServerTest: 'اختبار',
-      extServerDeleteConfirm: 'حذف هذا الخادم؟ الاشتراكات التي تستخدمه تعود إلى خادم القسم الافتراضي.',
-      extServerRequired: 'الاسم والمضيف وعنوان المرسل مطلوبة.',
-      extEmailSubs: 'اشتراكات البريد',
-      extNewEmailSub: 'اشتراك بريد جديد',
-      extEditEmailSub: 'تعديل اشتراك البريد',
-      extEmailBack: 'اشتراكات البريد',
-      extSecRelay: 'الخادم',
-      extEmailDefaultRelay: 'افتراضي القسم',
-      extEmailDefaultHint: 'الافتراضي يستخدم خادم تبويب SMTP، أو خادم المنصة.',
-      extEmailSubRequired: 'الاسم ومستلم واحد على الأقل مطلوبان.',
-      extSeverityFilter: 'الشدة (للثغرات)',
-      extSeverityHint: 'تُطبَّق على أحداث الثغرات فقط. بلا تحديد تعني كل الشدات.',
-      sevLow: 'منخفض',
-      extSummary: 'الملخص',
-      extNoBot: 'توكن مضمّن',
-      extSuspend: 'إيقاف الإرسال',
-      extResume: 'استئناف الإرسال',
-      extEdit: 'تعديل',
-      extBotDeleteConfirm: 'حذف هذا البوت؟ يجب نقل الاشتراكات التي تستخدمه أولاً.',
-      extTgRequired: 'الاسم ومعرّف محادثة واحد على الأقل مطلوبان.',
-      extTgBotRequired: 'اختر البوت الذي يرسل عبره هذا الاشتراك.',
-      extBotRequired: 'اسم البوت والتوكن مطلوبان.',
-      extTgBack: 'اشتراكات Telegram',
-      extNewSubscription: 'اشتراك جديد',
-      extEditSubscription: 'تعديل الاشتراك',
-      extSubscriptionNotFound: 'الاشتراك غير موجود.',
-      extEventsChipsHint: 'بلا تحديد تعني كل الأحداث.',
-      settingsSubDept: 'الاسم والشعار والحالة والحذف.',
-      renameTitle: 'الاسم',
+      extServerDeleteConfirm: 'حذف �!ذا ا�خاد�&�x ا�اشترا�ات ا�ت�` تستخد�&�! تع��د إ��0 خاد�& ا��س�& ا�افتراض�`.',
+      extServerRequired: 'ا�اس�& ��ا��&ض�`ف ��ع� ��ا�  ا��&رس� �&ط���بة.',
+      extEmailSubs: 'اشترا�ات ا�بر�`د',
+      extNewEmailSub: 'اشترا� بر�`د جد�`د',
+      extEditEmailSub: 'تعد�`� اشترا� ا�بر�`د',
+      extEmailBack: 'اشترا�ات ا�بر�`د',
+      extSecRelay: 'ا�خاد�&',
+      extEmailDefaultRelay: 'افتراض�` ا��س�&',
+      extEmailDefaultHint: 'ا�افتراض�` �`ستخد�& خاد�& تب���`ب SMTP�R أ�� خاد�& ا��&� صة.',
+      extEmailSubRequired: 'ا�اس�& ���&ست��& ��احد ع��0 ا�أ�� �&ط���با� .',
+      extSeverityFilter: 'ا�شدة (��ثغرات)',
+      extSeverityHint: 'تُطب�}�� ع��0 أحداث ا�ثغرات ف�ط. ب�ا تحد�`د تع� �` �� ا�شدات.',
+      sevLow: '�&� خفض',
+      extSummary: 'ا��&�خص',
+      extNoBot: 'ت����  �&ض�&�� ',
+      extSuspend: 'إ�`�اف ا�إرسا�',
+      extResume: 'استئ� اف ا�إرسا�',
+      extEdit: 'تعد�`�',
+      extBotDeleteConfirm: 'حذف �!ذا ا�ب��ت�x �`جب � �� ا�اشترا�ات ا�ت�` تستخد�&�! أ���ا�9.',
+      extTgRequired: 'ا�اس�& ���&عر�ف �&حادثة ��احد ع��0 ا�أ�� �&ط���با� .',
+      extTgBotRequired: 'اختر ا�ب��ت ا�ذ�` �`رس� عبر�! �!ذا ا�اشترا�.',
+      extBotRequired: 'اس�& ا�ب��ت ��ا�ت����  �&ط���با� .',
+      extTgBack: 'اشترا�ات Telegram',
+      extNewSubscription: 'اشترا� جد�`د',
+      extEditSubscription: 'تعد�`� ا�اشترا�',
+      extSubscriptionNotFound: 'ا�اشترا� غ�`ر �&��ج��د.',
+      extEventsChipsHint: 'ب�ا تحد�`د تع� �` �� ا�أحداث.',
+      extEventsUnavailable: 'كتالوج الأحداث غير متاح.',
+      extEventCategoryVulnerability: 'الثغرات',
+      extEventCategoryAsset: 'الأصول',
+      extEventCategoryFinding: 'الاكتشافات',
+      extEventCategorySync: 'المزامنة',
+      extEventCategoryAuth: 'المصادقة',
+      extEventCategoryUser: 'حساب المستخدم',
+      extEventCategoryCorpus: 'مستودع الثغرات',
+      extEventCategoryIntegration: 'التكامل',
+      extEventCategoryOther: 'أخرى',
+
+      settingsSubDept: 'ا�اس�& ��ا�شعار ��ا�حا�ة ��ا�حذف.',
+      renameTitle: 'ا�اس�&',
       savedToast: 'حُفظ.',
-      statusTitle: 'الحالة',
-      statusSub: 'الإيقاف يحفظ كل الأصول والنتائج ويجعل القسم للقراءة فقط.',
-      reportsSub: 'استخراج ملخص أو أدلة مدققة لهذا القسم.',
-      reportSummary: 'ملخص القسم',
-      reportSummarySub: 'صف واحد بالعدّادات الحالية وتاريخ آخر نشاط.',
-      downloadCsv: 'تنزيل CSV',
+      statusTitle: 'ا�حا�ة',
+      statusSub: 'ا�إ�`�اف �`حفظ �� ا�أص��� ��ا�� تائج ���`جع� ا��س�& ���راءة ف�ط.',
+      reportsSub: 'استخراج �&�خص أ�� أد�ة �&د��ة ��!ذا ا��س�&.',
+      reportSummary: '�&�خص ا��س�&',
+      reportSummarySub: 'صف ��احد با�عد�ادات ا�حا��`ة ��تار�`خ آخر � شاط.',
+      downloadCsv: 'ت� ز�`� CSV',
       manageDepartment: 'إدارة',
-      severityMix: 'توزيع الشدة',
-      masterStatus: 'الحالة',
-      totalDepartments: 'إجمالي الأقسام',
-      registryTitle: 'السجل',
+      severityMix: 'ت��ز�`ع ا�شدة',
+      masterStatus: 'ا�حا�ة',
+      totalDepartments: 'إج�&ا��` ا�أ�سا�&',
+      registryTitle: 'ا�سج�',
       colActions: 'إجراءات',
-      departmentsHeroLine: 'افتح قسمًا لإدارة أصوله وأعضائه وسجل تدقيقه.',
-      departmentsHeroTitle: 'مكان واحد لإدارة كل الأقسام.',
-      backToDepartments: 'كل الأقسام',
-      deptNotFound: 'القسم غير موجود.',
-      detailsTitle: 'التفاصيل',
-      rvId: 'رقم القسم',
-      rvProvision: 'التزويد',
-      rvCreated: 'أُنشئ',
-      membersTitle: 'الأعضاء',
-      memberDisabled: 'معطّل',
-      noMembers: 'لا يوجد أعضاء في هذا القسم بعد.',
-      recentActivity: 'أحدث النشاط',
-      recentActivitySub: 'آخر ست عمليات مدققة في هذا القسم.',
-      viewFullAudit: 'فتح سجل التدقيق الكامل',
-      noActivity: 'لا يوجد نشاط مسجّل بعد.',
-      deptAssets: 'الأصول',
-      deptFindings: 'الثغرات',
-      deptMembers: 'المستخدمون',
-      deptLastActivity: 'آخر نشاط',
-      deptAudit: 'تدقيق',
-      deptLede: '{total} أقسام، منها {affected} فيها نتائج حرجة مفتوحة.',
-      deptSearch: 'ابحث بالاسم أو المخطط',
-      deptAll: 'الكل',
-      deptAllStatuses: 'كل الحالات',
-      deptSort: 'الترتيب',
-      deptSortCritical: 'الحرّ أولاً',
-      deptSortName: 'الاسم',
-      deptSortRecent: 'آخر نشاط',
-      deptShowing: '{shown} من {total}',
-      deptNoMatch: 'لا يوجد قسم يطابق هذا الفلتر.',
-      deptRiskShare: '{share}% من {open} نتيجة مفتوحة',
-      deptRiskBarAria: 'النتائج الحرجة والمفتوحة الأخرى والمغلقة',
-      deptClosed: 'مغلقة',
-      deptChartTitle: 'نشاط التدقيق · 14 يوماً',
-      deptChartMeta: '{n} حدثاً',
-      deptChartAria: 'أحداث التدقيق يومياً خلال آخر 14 يوماً',
-      deptChartEmpty: 'لا أحداث تدقيق في آخر 14 يوماً.',
-      deptAllMembers: 'كل الأعضاء',
-      deptNoMembers: 'لا يوجد أعضاء بعد.',
-      deptOperations: 'التشغيل',
-      colFrom: 'من',
-      colTo: 'إلى',
-      apply: 'تطبيق',
-      reportEvidence: 'أدلة التدقيق',
-      reportEvidenceSub: 'السلسلة الموقّعة لهذا القسم، جاهزة للمدقق.',
-      defaultDeptNote: 'لا يمكن إيقاف القسم الافتراضي أو حذفه.',
-      memberManagers: 'المديرون',
-      memberAll: 'الكل',
-      memberExpired: 'منتهي',
-      memberNoMatch: 'لا يوجد عضو يطابق هذا الفلتر.',
-      memberFilterLabel: 'تصفية بالحالة',
-      memberAccountOff: 'الحساب معطّل',
+      departmentsHeroLine: 'افتح �س�&�9ا �إدارة أص����! ��أعضائ�! ��سج� تد��`��!.',
+      departmentsHeroTitle: '�&�ا�  ��احد �إدارة �� ا�أ�سا�&.',
+      backToDepartments: '�� ا�أ�سا�&',
+      deptNotFound: 'ا��س�& غ�`ر �&��ج��د.',
+      detailsTitle: 'ا�تفاص�`�',
+      rvId: 'ر��& ا��س�&',
+      rvProvision: 'ا�تز���`د',
+      rvCreated: 'أُ� شئ',
+      membersTitle: 'ا�أعضاء',
+      memberDisabled: '�&عط��',
+      noMembers: '�ا �`��جد أعضاء ف�` �!ذا ا��س�& بعد.',
+      recentActivity: 'أحدث ا�� شاط',
+      recentActivitySub: 'آخر ست ع�&��`ات �&د��ة ف�` �!ذا ا��س�&.',
+      viewFullAudit: 'فتح سج� ا�تد��`� ا��ا�&�',
+      noActivity: '�ا �`��جد � شاط �&سج�� بعد.',
+      deptAssets: 'ا�أص���',
+      deptFindings: 'ا�ثغرات',
+      deptMembers: 'ا��&ستخد�&��� ',
+      deptLastActivity: 'آخر � شاط',
+      deptAudit: 'تد��`�',
+      deptLede: '{total} أ�سا�&�R �&� �!ا {affected} ف�`�!ا � تائج حرجة �&فت��حة.',
+      deptSearch: 'ابحث با�اس�& أ�� ا��&خطط',
+      deptAll: 'ا���',
+      deptAllStatuses: '�� ا�حا�ات',
+      deptSort: 'ا�ترت�`ب',
+      deptSortCritical: 'ا�حر� أ���ا�9',
+      deptSortName: 'ا�اس�&',
+      deptSortRecent: 'آخر � شاط',
+      deptShowing: '{shown} �&�  {total}',
+      deptNoMatch: '�ا �`��جد �س�& �`طاب� �!ذا ا�ف�تر.',
+      deptRiskShare: '{share}% �&�  {open} � ت�`جة �&فت��حة',
+      deptRiskBarAria: 'ا�� تائج ا�حرجة ��ا��&فت��حة ا�أخر�0 ��ا��&غ��ة',
+      deptClosed: '�&غ��ة',
+      deptChartTitle: '� شاط ا�تد��`� · 14 �`���&ا�9',
+      deptChartMeta: '{n} حدثا�9',
+      deptChartAria: 'أحداث ا�تد��`� �`���&�`ا�9 خ�ا� آخر 14 �`���&ا�9',
+      deptChartEmpty: '�ا أحداث تد��`� ف�` آخر 14 �`���&ا�9.',
+      deptAllMembers: '�� ا�أعضاء',
+      deptNoMembers: '�ا �`��جد أعضاء بعد.',
+      deptOperations: 'ا�تشغ�`�',
+      colFrom: '�&� ',
+      colTo: 'إ��0',
+      apply: 'تطب�`�',
+      reportEvidence: 'أد�ة ا�تد��`�',
+      reportEvidenceSub: 'ا�س�س�ة ا��&����عة ��!ذا ا��س�&�R جا�!زة ���&د��.',
+      defaultDeptNote: '�ا �`�&��  إ�`�اف ا��س�& ا�افتراض�` أ�� حذف�!.',
+      memberManagers: 'ا��&د�`ر��� ',
+      memberAll: 'ا���',
+      memberExpired: '�&� ت�!�`',
+      memberNoMatch: '�ا �`��جد عض�� �`طاب� �!ذا ا�ف�تر.',
+      memberFilterLabel: 'تصف�`ة با�حا�ة',
+      memberAccountOff: 'ا�حساب �&عط��',
       countMembers: '{n} أعضاء',
-      ovInactiveCount: '{n} غير نشط',
-      deptLogoRemove: 'إزالة الشعار',
-      deptLogo: 'الشعار',
-      deptSuspend: 'إيقاف',
-      deptActivate: 'تفعيل',
+      ovInactiveCount: '{n} غ�`ر � شط',
+      deptLogoRemove: 'إزا�ة ا�شعار',
+      deptLogo: 'ا�شعار',
+      deptSuspend: 'إ�`�اف',
+      deptActivate: 'تفع�`�',
       deptDelete: 'حذف',
-      deptDefault: 'افتراضي',
-      noSchema: 'بدون مساحة',
-      noDepartments: 'لا توجد أقسام بعد.',
-      createFirst: 'أنشئ أول قسم',
+      deptDefault: 'افتراض�`',
+      noSchema: 'بد���  �&ساحة',
+      noDepartments: '�ا ت��جد أ�سا�& بعد.',
+      createFirst: 'أ� شئ أ��� �س�&',
       criticalShort: '{n} حرجة',
 
-      statusActive: 'نشط',
-      statusSuspended: 'موقوف',
-      statusArchived: 'مؤرشف',
+      statusActive: '� شط',
+      statusSuspended: '�&�����ف',
+      statusArchived: '�&ؤرشف',
 
-      deleteConfirm: 'حذف قسم «{name}» ومساحته نهائيًا؟',
-      deleted: 'حُذف القسم.',
-      suspendedToast: 'أُوقف القسم (قراءة فقط).',
-      activatedToast: 'أُعيد تفعيل القسم.',
-      logoUpdated: 'حُدّث شعار القسم.',
+      deleteConfirm: 'حذف �س�& «{name}» ���&ساحت�! � �!ائ�`�9ا�x',
+      deleted: 'حُذف ا��س�&.',
+      suspendedToast: 'أُ���ف ا��س�& (�راءة ف�ط).',
+      activatedToast: 'أُع�`د تفع�`� ا��س�&.',
+      logoUpdated: 'حُد�ث شعار ا��س�&.',
 
-      wizardSub: 'ثلاث خطوات: الهوية، المسؤول، ثم المراجعة.',
-      cancel: 'إلغاء',
+      wizardSub: 'ث�اث خط��ات: ا��!���`ة�R ا��&سؤ����R ث�& ا��&راجعة.',
+      cancel: 'إ�غاء',
       save: 'حفظ',
-      stepIdentity: 'هوية القسم',
-      stepManager: 'مسؤول القسم',
-      stepReview: 'المراجعة',
-      wizIdentityTitle: 'اسم القسم',
-      wizIdentitySub: 'يظهر في القائمة وفي سجل التدقيق.',
-      wizName: 'الاسم',
-      wizNamePlaceholder: 'مثال: قسم المدفوعات',
-      wizNameHint: 'اسم فريد بين الأقسام، من 2 إلى 120 حرفًا.',
-      wizNameError: 'أدخل اسمًا من حرفين على الأقل.',
-      next: 'متابعة',
-      back: 'رجوع',
-      wizManagerTitle: 'مسؤول القسم',
-      wizManagerSub: 'اختياري — يمكنك تعيينه لاحقًا من تطبيق المنصة.',
-      wizUsername: 'اسم المستخدم',
-      wizUsernamePlaceholder: 'مثال: payments-admin',
-      wizPassword: 'كلمة المرور',
-      wizPasswordPlaceholder: '8 أحرف على الأقل',
-      wizManagerHint: 'يُمنح الحساب دور «مسؤول قسم» داخل هذا القسم فقط.',
-      wizManagerError: 'اسم المستخدم 3 أحرف على الأقل، وكلمة المرور 8 على الأقل.',
-      wizReviewTitle: 'المراجعة والإنشاء',
-      wizReviewSub: 'تحقق من التفاصيل قبل التنفيذ.',
-      rvName: 'اسم القسم',
-      rvSchema: 'مساحة البيانات',
-      rvSchemaValue: 'تُنشأ تلقائيًا (ws_<رقم>)',
-      rvManager: 'مسؤول القسم',
-      rvNone: 'بدون',
-      rvWhat: 'ماذا سيحدث',
-      rvWhatManager: 'يُنشأ سجل القسم، تُجهَّز مساحته، ويُنشأ حساب مسؤول القسم.',
-      rvWhatNoManager: 'يُنشأ سجل القسم وتُجهَّز مساحته، ويمكنك إضافة الأعضاء لاحقًا.',
-      createDepartment: 'إنشاء القسم',
-      creating: 'جارٍ الإنشاء…',
-      createdToast: 'أُنشئ القسم «{name}».',
-      provisionWarning: 'أُنشئ القسم، لكن تزويد المساحة فشل: {error}',
-      managerWarning: 'أُنشئ القسم، لكن حساب المسؤول فشل: {error}',
+      stepIdentity: '�!���`ة ا��س�&',
+      stepManager: '�&سؤ��� ا��س�&',
+      stepReview: 'ا��&راجعة',
+      wizIdentityTitle: 'اس�& ا��س�&',
+      wizIdentitySub: '�`ظ�!ر ف�` ا��ائ�&ة ��ف�` سج� ا�تد��`�.',
+      wizName: 'ا�اس�&',
+      wizNamePlaceholder: '�&ثا�: �س�& ا��&دف��عات',
+      wizNameHint: 'اس�& فر�`د ب�`�  ا�أ�سا�&�R �&�  2 إ��0 120 حرف�9ا.',
+      wizNameError: 'أدخ� اس�&�9ا �&�  حرف�`�  ع��0 ا�أ��.',
+      next: '�&تابعة',
+      back: 'رج��ع',
+      wizManagerTitle: '�&سؤ��� ا��س�&',
+      wizManagerSub: 'اخت�`ار�` � �`�&�� � تع�`�`� �! �اح��9ا �&�  تطب�`� ا��&� صة.',
+      wizUsername: 'اس�& ا��&ستخد�&',
+      wizUsernamePlaceholder: '�&ثا�: payments-admin',
+      wizPassword: '���&ة ا��&ر��ر',
+      wizPasswordPlaceholder: '8 أحرف ع��0 ا�أ��',
+      wizManagerHint: '�`ُ�&� ح ا�حساب د��ر «�&سؤ��� �س�&» داخ� �!ذا ا��س�& ف�ط.',
+      wizManagerError: 'اس�& ا��&ستخد�& 3 أحرف ع��0 ا�أ���R �����&ة ا��&ر��ر 8 ع��0 ا�أ��.',
+      wizReviewTitle: 'ا��&راجعة ��ا�إ� شاء',
+      wizReviewSub: 'تح�� �&�  ا�تفاص�`� �ب� ا�ت� ف�`ذ.',
+      rvName: 'اس�& ا��س�&',
+      rvSchema: '�&ساحة ا�ب�`ا� ات',
+      rvSchemaValue: 'تُ� شأ ت��ائ�`�9ا (ws_<ر��&>)',
+      rvManager: '�&سؤ��� ا��س�&',
+      rvNone: 'بد��� ',
+      rvWhat: '�&اذا س�`حدث',
+      rvWhatManager: '�`ُ� شأ سج� ا��س�&�R تُج�!�}�ز �&ساحت�!�R ���`ُ� شأ حساب �&سؤ��� ا��س�&.',
+      rvWhatNoManager: '�`ُ� شأ سج� ا��س�& ��تُج�!�}�ز �&ساحت�!�R ���`�&�� � إضافة ا�أعضاء �اح��9ا.',
+      createDepartment: 'إ� شاء ا��س�&',
+      creating: 'جارٍ ا�إ� شاء⬦',
+      createdToast: 'أُ� شئ ا��س�& «{name}».',
+      provisionWarning: 'أُ� شئ ا��س�&�R ���  تز���`د ا��&ساحة فش�: {error}',
+      managerWarning: 'أُ� شئ ا��س�&�R ���  حساب ا��&سؤ��� فش�: {error}',
 
-      auditSub: 'اختر قسماً.',
-      audStepDept: 'القسم',
-      audStepLedger: 'السجل',
-      audDeptSearch: 'ابحث عن قسم',
-      audDeptNone: 'لا يوجد قسم يطابق هذا البحث.',
-      audPickDept: 'اختر قسماً لفتح مساحة التدقيق.',
-      audStageNav: 'سجلات التدقيق',
-      audStageSearchUsers: 'ابحث عن أشخاص في هذا القسم',
-      audStageSearchAssets: 'ابحث عن أصول في هذا القسم',
-      audChangeDept: 'تغيير القسم',
-      audLedgerTitle: 'أي سجل؟',
-      audLedgerUsers: 'المستخدمون',
-      audLedgerUsersSub: 'اختر حساباً لفتح لوحة نشاطه.',
-      audLedgerAssets: 'الأصول',
-      audLedgerAssetsSub: 'كل ما سُجّل عن أصل: نشاطه، من غيّره، ومن اطّلع عليه.',
+      auditSub: 'اختر �س�&ا�9.',
+      audStepDept: 'ا��س�&',
+      audStepLedger: 'ا�سج�',
+      audDeptSearch: 'ابحث ع�  �س�&',
+      audDeptNone: '�ا �`��جد �س�& �`طاب� �!ذا ا�بحث.',
+      audPickDept: 'اختر �س�&ا�9 �فتح �&ساحة ا�تد��`�.',
+      audStageNav: 'سج�ات ا�تد��`�',
+      audStageSearchUsers: 'ابحث ع�  أشخاص ف�` �!ذا ا��س�&',
+      audStageSearchAssets: 'ابحث ع�  أص��� ف�` �!ذا ا��س�&',
+      audChangeDept: 'تغ�`�`ر ا��س�&',
+      audLedgerTitle: 'أ�` سج��x',
+      audLedgerUsers: 'ا��&ستخد�&��� ',
+      audLedgerUsersSub: 'اختر حسابا�9 �فتح ���حة � شاط�!.',
+      audLedgerAssets: 'ا�أص���',
+      audLedgerAssetsSub: '�� �&ا سُج�� ع�  أص�: � شاط�!�R �&�  غ�`�ر�!�R ���&�  اط��ع ع��`�!.',
       audOpenLedger: 'فتح',
-      audUserSearch: 'ابحث عن عضو',
-      audAssetSearch: 'ابحث عن أصل',
-      audNoUsers: 'لا يوجد أعضاء في هذا القسم بعد.',
-      audNoAssets: 'لا توجد أصول في هذا القسم بعد.',
-      audBackHub: 'التدقيق',
-      audBackUsers: 'العودة إلى المستخدمين',
-      audRosterCount: 'في هذا القسم',
-      audAssetsCount: 'أصول في هذا القسم',
-      audFilterAll: 'الكل',
-      audFilterActive: 'نشط',
-      audFilterSuspended: 'موقوف',
-      audFilterPlaced: 'في الطوبولوجيا',
-      audFilterUnassigned: 'غير معيّن',
-      audUserNoMatch: 'لا يوجد عضو يطابق هذا البحث.',
-      audAssetNoMatch: 'لا يوجد أصل يطابق هذا البحث.',
-      audRosterOpen: 'فتح النشاط',
-      audAssetOpen: 'فتح تدقيق الأصل',
-      audLedgerAssetsSubShort: 'اختر أصلاً لفتح سجل تدقيقه.',
-      audDeptMissing: 'هذا القسم غير موجود في هذه اللوحة.',
-      audMethod: 'الميثود',
-      audKindAll: 'الكل',
+      audUserSearch: 'ابحث ع�  عض��',
+      audAssetSearch: 'ابحث ع�  أص�',
+      audNoUsers: '�ا �`��جد أعضاء ف�` �!ذا ا��س�& بعد.',
+      audNoAssets: '�ا ت��جد أص��� ف�` �!ذا ا��س�& بعد.',
+      audBackHub: 'ا�تد��`�',
+      audBackUsers: 'ا�ع��دة إ��0 ا��&ستخد�&�`� ',
+      audRosterCount: 'ف�` �!ذا ا��س�&',
+      audAssetsCount: 'أص��� ف�` �!ذا ا��س�&',
+      audFilterAll: 'ا���',
+      audFilterActive: '� شط',
+      audFilterSuspended: '�&�����ف',
+      audFilterPlaced: 'ف�` ا�ط��ب�����ج�`ا',
+      audFilterUnassigned: 'غ�`ر �&ع�`�� ',
+      audUserNoMatch: '�ا �`��جد عض�� �`طاب� �!ذا ا�بحث.',
+      audAssetNoMatch: '�ا �`��جد أص� �`طاب� �!ذا ا�بحث.',
+      audRosterOpen: 'فتح ا�� شاط',
+      audAssetOpen: 'فتح تد��`� ا�أص�',
+      audLedgerAssetsSubShort: 'اختر أص�ا�9 �فتح سج� تد��`��!.',
+      audDeptMissing: '�!ذا ا��س�& غ�`ر �&��ج��د ف�` �!ذ�! ا����حة.',
+      audMethod: 'ا��&�`ث��د',
+      audKindAll: 'ا���',
       audKindWrites: 'إجراءات',
       audKindReads: 'عرض',
-      audKindDomain: 'نشاط',
-      audProblems: 'المشاكل فقط',
-      audSortNewest: 'الأحدث',
-      audSortOldest: 'الأقدم',
-      audSortAction: 'الإجراء',
-      audSortPath: 'المسار',
-      audSortName: 'الاسم',
-      audSortMembers: 'الأعضاء',
-      audSortAssets: 'الأصول',
-      audSortRole: 'الدور',
-      audSortStatus: 'الحالة',
-      audSortHost: 'المضيف',
-      audFilterKind: 'نوع الحدث',
-      audFilterOutcome: 'النتيجة',
-      audFilterSort: 'الترتيب',
-      audLogSearch: 'صفِّ بالإجراء أو المسار أو الميثود',
-      audToday: 'اليوم',
-      audYesterday: 'أمس',
-      audNoMatch: 'لا شيء يطابق هذه المرشحات.',
-      audEndpoint: 'النقطة النهاية',
-      audPath: 'المسار',
-      audReferer: 'من',
-      audQuery: 'الاستعلام',
-      audPayload: 'جسم الطلب',
-      audResponse: 'جسم الاستجابة',
-      audHeaders: 'ترويسات الطلب',
-      audFiles: 'المرفقات',
-      audStatus: 'حالة HTTP',
-      audHost: 'المضيف',
-      audOrigin: 'الأصل',
-      from: 'من',
-      to: 'إلى',
-      verifyChain: 'تحقق من السلسلة',
-      exportJson: 'تصدير JSON',
-      exportCsv: 'تصدير CSV',
-      colTime: 'الوقت',
-      colActor: 'المنفّذ',
-      colEntry: 'الإجراء',
-      colOutcome: 'النتيجة',
-      colReason: 'السبب',
-      noEntries: 'لا توجد مدخلات في هذه الفترة.',
-      chooseDepartment: 'اختر قسمًا.',
-      chainOk: 'السلسلة سليمة — {n} مدخلًا',
-      chainLegacy: 'منها {n} قديمة غير قابلة للتحقق',
-      chainBroken: 'السلسلة مكسورة عند المدخل #{id}: {reason}',
-      exportFailed: 'فشل التصدير (HTTP {status})',
-      outcomeSuccess: 'ناجح',
-      outcomeDenied: 'مرفوض',
-      outcomeFailure: 'فشل',
+      audKindDomain: '� شاط',
+      audProblems: 'ا��&شا�� ف�ط',
+      audSortNewest: 'ا�أحدث',
+      audSortOldest: 'ا�أ�د�&',
+      audSortAction: 'ا�إجراء',
+      audSortPath: 'ا��&سار',
+      audSortName: 'ا�اس�&',
+      audSortMembers: 'ا�أعضاء',
+      audSortAssets: 'ا�أص���',
+      audSortRole: 'ا�د��ر',
+      audSortStatus: 'ا�حا�ة',
+      audSortHost: 'ا��&ض�`ف',
+      audFilterKind: '� ��ع ا�حدث',
+      audFilterOutcome: 'ا�� ت�`جة',
+      audFilterSort: 'ا�ترت�`ب',
+      audLogSearch: 'صف�ِ با�إجراء أ�� ا��&سار أ�� ا��&�`ث��د',
+      audToday: 'ا��`���&',
+      audYesterday: 'أ�&س',
+      audNoMatch: '�ا ش�`ء �`طاب� �!ذ�! ا��&رشحات.',
+      audEndpoint: 'ا�� �طة ا�� �!ا�`ة',
+      audPath: 'ا��&سار',
+      audReferer: '�&� ',
+      audQuery: 'ا�استع�ا�&',
+      audPayload: 'جس�& ا�ط�ب',
+      audResponse: 'جس�& ا�استجابة',
+      audHeaders: 'تر���`سات ا�ط�ب',
+      audFiles: 'ا��&رف�ات',
+      audStatus: 'حا�ة HTTP',
+      audHost: 'ا��&ض�`ف',
+      audOrigin: 'ا�أص�',
+      from: '�&� ',
+      to: 'إ��0',
+      verifyChain: 'تح�� �&�  ا�س�س�ة',
+      exportJson: 'تصد�`ر JSON',
+      exportCsv: 'تصد�`ر CSV',
+      colTime: 'ا����ت',
+      colActor: 'ا��&� ف�ذ',
+      colEntry: 'ا�إجراء',
+      colOutcome: 'ا�� ت�`جة',
+      colReason: 'ا�سبب',
+      noEntries: '�ا ت��جد �&دخ�ات ف�` �!ذ�! ا�فترة.',
+      chooseDepartment: 'اختر �س�&�9ا.',
+      chainOk: 'ا�س�س�ة س��`�&ة � {n} �&دخ��9ا',
+      chainLegacy: '�&� �!ا {n} �د�`�&ة غ�`ر �اب�ة ��تح��',
+      chainBroken: 'ا�س�س�ة �&�س��رة ع� د ا��&دخ� #{id}: {reason}',
+      exportFailed: 'فش� ا�تصد�`ر (HTTP {status})',
+      outcomeSuccess: '� اجح',
+      outcomeDenied: '�&رف��ض',
+      outcomeFailure: 'فش�',
 
-      logoInvalidType: 'اختر صورة PNG أو JPEG أو WebP.',
-      logoTooLarge: 'حجم الصورة أكبر من 1.5 ميغابايت.',
-      logoUnreadable: 'تعذّرت قراءة الملف.',
-      logoInvalidImage: 'ملف الصورة غير صالح.',
+      logoInvalidType: 'اختر ص��رة PNG أ�� JPEG أ�� WebP.',
+      logoTooLarge: 'حج�& ا�ص��رة أ�بر �&�  1.5 �&�`غابا�`ت.',
+      logoUnreadable: 'تعذ�رت �راءة ا��&�ف.',
+      logoInvalidImage: '�&�ف ا�ص��رة غ�`ر صا�ح.',
 
-      listSeparator: '، ',
+      listSeparator: '�R ',
     },
   };
+
+  Object.assign(STR.ar, {
+    usersMembershipReasonTitle: 'تعليق حساب في هذه المساحة',
+    usersMembershipReasonCancel: 'إلغاء',
+    usersMembershipReasonConfirm: 'تعليق الحساب',
+    usersActiveMemberships: 'الحسابات المحلية النشطة',
+    usersSuspendedMemberships: 'الحسابات المحلية المعلّقة',
+    accountSuspendReasonTitle: 'تعليق هذا الحساب المحلي',
+    accountSuspendReasonHint: 'أدخل 3 أحرف على الأقل. سيظهر السبب عند منع صاحب الحساب من الدخول.',
+    subStatusReason: 'السبب',
+    subCancel: 'إلغاء',
+    subscribersSub: 'الأشخاص الذين يملكون مساحة عمل واحدة أو أكثر.',
+    subscribersAccounts: 'مشترو مساحات العمل',
+    subscribersActiveAccounts: 'المشتركون النشطون',
+    subAccountStatus: 'وصول المشترك',
+    subDetailEyebrow: 'مشتري مساحة العمل',
+    subEditAccount: 'تعديل ملف المشترك',
+    subPreview: 'معاينة المشترك',
+    subSuspendAccount: 'تعليق المشترك',
+    subActivateAccount: 'إعادة تفعيل المشترك',
+    subEditTitle: 'تعديل ملف المشترك',
+    subStatusTitleSuspend: 'تعليق مساحات المشترك',
+    subStatusTitleActivate: 'إعادة تفعيل مساحات المشترك',
+    subStatusReasonHint: 'يُحفظ السبب في سجل تدقيق المشترك والمساحات.',
+    subStatusConfirmSuspend: 'تعليق مساحات المشترك',
+    subStatusConfirmActivate: 'إعادة تفعيل مساحات المشترك',
+    subStatusChanged: 'تم تحديث وصول مساحات المشترك.',
+    subStatusUnchanged: 'المشترك لديه هذه الحالة بالفعل.',
+    subSuspendImpact: 'سيتم قفل كل المساحات النشطة غير الافتراضية التي يملكها هذا المشترك. تبقى الحسابات المحلية والعضويات والاشتراكات والبيانات محفوظة.',
+    subActivateImpact: 'ستُعاد المساحات التي عُلّقت بإجراء تعليق المشترك. وتبقى المساحات المعلّقة بإجراء مستقل مقفلة.',
+    navSubscribers: 'المشتركون',
+    titleSubscribers: 'المشتركون',
+    subscribersTitle: 'المشتركون',
+    subscribersSub: 'الأشخاص الذين يملكون مساحة عمل واحدة أو أكثر.',
+    subscribersAccounts: 'مشترو مساحات العمل',
+    subscribersActiveAccounts: 'المشتركون النشطون',
+    subscribersSearch: 'ابحث بالاسم أو اسم المستخدم أو البريد أو الخطة',
+    subscribersFilter: 'تصفية الاشتراكات حسب الحالة',
+    subscribersAll: 'كل المشتركين',
+    subscribersNoPlan: 'بلا اشتراك',
+    subscribersNoMatch: 'لا يوجد مشترك يطابق عوامل التصفية.',
+    subscribersEmpty: 'لا يوجد مشترون لمساحات عمل مسجلون بعد.',
+    subscribersLoading: 'جارٍ تحميل المشتركين…',
+    subscribersLoadError: 'تعذر تحميل المشتركين. حاول مرة أخرى.',
+    subscribersDetails: 'عرض تفاصيل المشترك',
+    subscribersRegister: 'سجل المشتركين',
+    subscribersShowThese: 'عرض هؤلاء',
+    subscribersShowAll: 'عرض الجميع',
+    subscribersSuspendedFilter: 'حسابات موقوفة',
+    subscribersResult: '{shown} من {total}',
+    userStatus: 'حالة الحساب',
+    statusActive: 'نشط',
+    statusSuspended: 'موقوف',
+    statusTrialing: 'تجريبي',
+    statusPastDue: 'متأخر السداد',
+    statusCanceled: 'ملغى',
+    signupPlan: 'الخطة',
+    subStatus: 'حالة الاشتراك',
+    subscriberMonthly: 'شهرياً',
+    subscriberWorkspaces: 'المساحات',
+    subView: 'عرض',
+    subBack: 'العودة',
+    subProfile: 'الملف الشخصي',
+    subCompanies: 'بيانات المساحات',
+    subBirthDate: 'تاريخ الميلاد',
+    subNationality: 'الجنسية',
+    subAddress: 'العنوان',
+    subWebsite: 'الموقع الإلكتروني',
+    subPhone: 'الهاتف',
+    subAccountStatus: 'وصول المشترك',
+    subDetailEyebrow: 'مشتري مساحة العمل',
+    subManageWorkspace: 'إدارة المساحة',
+    subNoWorkspaces: 'لا يملك هذا المشتري أي مساحة عمل.',
+    subWorkspaceContact: 'بيانات التواصل',
+    subPeriodEnd: 'نهاية الفترة',
+    subscriberNotFound: 'المشترك غير موجود.',
+    signupUser: 'اسم المستخدم',
+    signupEmail: 'البريد الإلكتروني',
+    signupWorkspace: 'المساحة',
+    signupPlan: 'الخطة',
+    wsRole: 'الدور',
+    wsManage: 'إدارة',
+    role_analyst: 'محلل',
+    role_viewer: 'مشاهد',
+    role_auditor: 'مدقق',
+    role_manager: 'مدير المساحة',
+    refresh: 'تحديث',
+  });
+
+  Object.assign(STR.ar, {
+    subNoSuspendableWorkspaces: 'لا توجد مساحة مملوكة نشطة وغير افتراضية يمكن تعليقها.',
+    subEditAccount: 'تعديل ملف المشترك',
+    subPreview: 'معاينة المشترك',
+    subSuspendAccount: 'تعليق المشترك',
+    subActivateAccount: 'إعادة تفعيل المشترك',
+    subEditTitle: 'تعديل ملف المشترك',
+    subSaveProfile: 'حفظ التغييرات',
+    subCancel: 'إلغاء',
+    subDisplayName: 'الاسم المعروض',
+    subFirstName: 'الاسم الأول',
+    subLastName: 'اسم العائلة',
+    subEditSaved: 'تم تحديث حساب المشترك.',
+    subStatusTitleSuspend: 'تعليق مساحات المشترك',
+    subStatusTitleActivate: 'إعادة تفعيل مساحات المشترك',
+    subStatusReason: 'السبب',
+    subStatusReasonHint: 'يُحفظ السبب في سجل تدقيق المشترك والمساحات.',
+    subStatusConfirmSuspend: 'تعليق مساحات المشترك',
+    subStatusConfirmActivate: 'إعادة تفعيل مساحات المشترك',
+    subStatusChanged: 'تم تحديث وصول مساحات المشترك.',
+    subStatusUnchanged: 'المشترك لديه هذه الحالة بالفعل.',
+    subSuspendImpact: 'سيتم قفل كل المساحات النشطة غير الافتراضية التي يملكها هذا المشترك. تبقى الحسابات المحلية والعضويات والاشتراكات والبيانات محفوظة.',
+    subActivateImpact: 'ستُعاد المساحات التي عُلّقت بإجراء تعليق المشترك. وتبقى المساحات المعلّقة بإجراء مستقل مقفلة.',
+    subHistory: 'السجل',
+    subAccountChanges: 'تغييرات المشترك',
+    subActivityHistory: 'تسجيل الدخول والنشاط',
+    subHistoryEmpty: 'لا يوجد سجل محفوظ لهذا المشترك حتى الآن.',
+    subHistoryLoading: 'جارٍ تحميل السجل…',
+    subHistoryError: 'تعذر تحميل السجل.',
+    subHistoryRetry: 'إعادة المحاولة',
+    subHistoryMore: 'تحميل المزيد من السجل',
+    subHistoryActor: 'بواسطة',
+    subHistoryReason: 'السبب',
+    subHistoryOutcome: 'النتيجة',
+    subChangedFrom: 'من',
+    subChangedTo: 'إلى',
+    subHistoryRead: 'نشاط قراءة',
+    subHistoryAction: 'الإجراء',
+    subHistoryRequest: 'الطلب',
+    subHistoryChanges: 'الحقول التي تغيرت',
+    subHistoryTargetHint: 'تغييرات ملف المشترك ووصوله التي أجراها فريق المنصة.',
+    subHistoryActivityHint: 'إجراءات المشترك وعمليات القراءة المسجلة.',
+    subValueEmpty: 'فارغ',
+    subWorkspaceStatus: 'حالة المساحة',
+    subWorkspaceOwner: 'مالك المساحة',
+    subWorkspaceNoOwner: 'لا يوجد مالك محدد',
+    subTransferOwner: 'نقل الملكية',
+    subTransferTitle: 'نقل ملكية المساحة',
+    subTransferHelp: 'اختر حساباً نشطاً لديه عضوية مدير سارية في هذه المساحة. سيُسجل التغيير في سجل تدقيق المساحة.',
+    subTransferNoTarget: 'أضف مديراً نشطاً آخر إلى المساحة قبل نقل الملكية.',
+    subTransferConfirm: 'تأكيد نقل الملكية',
+    subTransferChanged: 'تم نقل ملكية المساحة.',
+    subWorkspaceSuspend: 'تعليق المساحة',
+    subWorkspaceResume: 'استئناف المساحة',
+    subWorkspaceArchived: 'مؤرشفة',
+    subDefaultWorkspaceHint: 'يجب أن تبقى المساحة الافتراضية نشطة.',
+    subWorkspaceStatusTitleSuspend: 'تعليق المساحة',
+    subWorkspaceStatusTitleActivate: 'استئناف المساحة',
+    subWorkspaceSuspendImpact: 'سيُعلّق الوصول إلى هذه المساحة مع الاحتفاظ بالأعضاء والأصول والنتائج وبيانات الاشتراك.',
+    subWorkspaceResumeImpact: 'سيُستعاد الوصول إلى هذه المساحة مع الإبقاء على بياناتها واشتراكها الحالي.',
+    subWorkspaceStatusChanged: 'تم تحديث حالة المساحة.',
+    subWorkspaceStatusReasonHint: 'سيُحفظ السبب في سجل تدقيق المساحة.',
+  });
 
   const SESSION_KEY = 'cvem-master-session';
   const LANG_KEY = 'cvem-master-lang';
@@ -1616,7 +2489,11 @@
     loaded: false,
     auditWorkspaceId: null,
     period: { from: '', to: '' },
+    identity: null,
   };
+
+  const DEFAULT_MARK_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6.2c0 4.6-3.2 7.8-8 9.3-4.8-1.5-8-4.7-8-9.3V6l8-3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.1l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 
   function t(key, vars) {
     const table = STR[state.lang] || STR.en;
@@ -1629,6 +2506,46 @@
     return value;
   }
 
+  function collectSuspensionReason(title, hint) {
+    return new Promise((resolve) => {
+      const previousFocus = document.activeElement;
+      const dialog = document.createElement('dialog');
+      dialog.className = 'subscriber-dialog subscriber-status-dialog';
+      dialog.setAttribute('aria-labelledby', 'account-suspension-reason-title');
+      dialog.innerHTML = `
+        <form class="subscriber-dialog-form">
+          <header class="subscriber-dialog-head"><div><h2 id="account-suspension-reason-title">${esc(title)}</h2></div></header>
+          <label class="field"><span>${esc(t('subStatusReason'))}</span><textarea name="reason" minlength="3" maxlength="500" rows="4" required aria-describedby="account-suspension-reason-hint"></textarea></label>
+          <p class="form-hint" id="account-suspension-reason-hint">${esc(hint)}</p>
+          <footer class="subscriber-dialog-actions"><button class="btn" type="button" data-reason-cancel>${esc(t('subCancel'))}</button><button class="btn btn-danger" type="submit">${esc(t('accountSuspendReasonTitle'))}</button></footer>
+        </form>`;
+      const form = dialog.querySelector('form');
+      const field = dialog.querySelector('textarea');
+      const finish = (value) => {
+        if (dialog.open) dialog.close();
+        dialog.remove();
+        if (previousFocus?.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus();
+        resolve(value);
+      };
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (field.value.trim().length < 3) {
+          field.setCustomValidity(t('accountSuspendReasonHint'));
+          field.reportValidity();
+          return;
+        }
+        finish(field.value.trim());
+      });
+      field.addEventListener('input', () => field.setCustomValidity(''));
+      dialog.querySelector('[data-reason-cancel]').addEventListener('click', () => finish(null));
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) finish(null); });
+      dialog.addEventListener('cancel', (event) => { event.preventDefault(); finish(null); });
+      document.body.append(dialog);
+      dialog.showModal();
+      field.focus();
+    });
+  }
+
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -1636,10 +2553,10 @@
   const num = (value) => Number(value ?? 0).toLocaleString('en-US');
   const fmtDate = (value) => value
     ? new Date(value).toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' })
-    : '—';
+    : '�';
   const dateLocale = () => (state.lang === 'ar' ? 'ar-EG' : 'en-GB');
   const fmtTime = (value) => {
-    if (!value) return '—';
+    if (!value) return '�';
     return new Date(value).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' });
   };
   const fmtDay = (value) => {
@@ -1680,7 +2597,7 @@
     document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
       element.setAttribute('aria-label', t(element.dataset.i18nAria));
     });
-    const label = state.lang === 'en' ? 'العربية' : 'English';
+    const label = state.lang === 'en' ? 'ا�عرب�`ة' : 'English';
     const toggle = $('#lang-toggle');
     const toggleLabel = toggle?.querySelector('[data-lang-label]');
     if (toggleLabel) toggleLabel.textContent = label;
@@ -1818,8 +2735,317 @@
     $('#app-view').hidden = false;
     $('#who-name').textContent = state.user?.username || '';
     $('#avatar').textContent = (state.user?.username || 'M').slice(0, 1).toUpperCase();
+    applyPlatformIdentity(state.identity);
     if (!window.location.hash) window.location.hash = '#/overview';
     void renderRoute();
+  }
+
+  async function loadPlatformIdentity() {
+    try {
+      const identity = await api('/platform/identity');
+      state.identity = identity;
+      applyPlatformIdentity(identity);
+      return identity;
+    } catch (failure) {
+      console.warn('platform identity unavailable', failure.message);
+      return null;
+    }
+  }
+
+  function applyPlatformIdentity(identity) {
+    if (!identity) return;
+    const name = identity.productName || 'Xeander';
+    const tag = identity.productTag || 'Platform';
+    document.title = name + ' ' + tag;
+    document.querySelectorAll('.brand-text').forEach((el) => { el.textContent = name; });
+    document.querySelectorAll('.auth-side-brand b').forEach((el) => { el.textContent = name; });
+    document.querySelectorAll('.brand-tag, .auth-side-brand small').forEach((el) => { el.textContent = tag; });
+    const kicker = $('.auth-kicker');
+    if (kicker) kicker.textContent = identity.loginKicker || t('loginKicker');
+    const claim = $('.auth-claim');
+    if (claim) claim.textContent = identity.loginClaim || t('loginClaim');
+    const note = $('.auth-note');
+    if (note) note.textContent = identity.loginNote || t('loginNote');
+    const foot = $('.auth-side-foot');
+    if (foot) foot.textContent = identity.loginAsideFoot || t('loginAsideFoot');
+    const markHtml = identity.logoDataUrl
+      ? '<img src="' + identity.logoDataUrl + '" alt="" width="22" height="22" />'
+      : DEFAULT_MARK_SVG;
+    document.querySelectorAll('.sidebar-head > .mark, .topbar-brand .mark, .auth-side-mark, .auth-mark').forEach((el) => {
+      el.innerHTML = markHtml;
+    });
+  }
+
+  async function resizeImageFile(file) {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error(t('logoInvalidType'));
+    if (file.size > 1_500_000) throw new Error(t('logoTooLarge'));
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error(t('logoUnreadable')));
+      reader.readAsDataURL(file);
+    });
+    const image = await new Promise((resolve, reject) => {
+      const element = new Image();
+      element.onload = () => resolve(element);
+      element.onerror = () => reject(new Error(t('logoInvalidImage')));
+      element.src = dataUrl;
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+    const context = canvas.getContext('2d');
+    const side = Math.min(image.width, image.height);
+    context.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, 128, 128);
+    return canvas.toDataURL('image/png');
+  }
+
+  async function renderIdentityPage(main) {
+    main.innerHTML = '<div class="dash"><p class="muted">' + esc(t('identityLoading')) + '</p></div>';
+    const identity = await loadPlatformIdentity() || {
+      productName: 'Xeander',
+      productTag: 'Platform',
+      logoDataUrl: null,
+      loginPasskeyEnabled: true,
+      loginForgotEnabled: true,
+      loginSignupEnabled: true,
+      loginPillarsEnabled: true,
+      loginKicker: t('loginKicker'),
+      loginClaim: t('loginClaim'),
+      loginNote: t('loginNote'),
+      loginAsideFoot: t('loginAsideFoot'),
+      loginFootRight: 'Passkeys · TOTP',
+      loginTitle: 'Sign in to workspace',
+      loginSub: 'Sign in to access the vulnerability management platform',
+      loginForgotLabel: 'Forgot password?',
+      loginForgotNote: 'Password resets are issued by your workspace administrator.',
+      loginButtonLabel: 'Sign in',
+      loginNoAccount: 'New here?',
+      loginSignupLink: 'Create an account',
+      loginPasskeyOr: 'or',
+      loginPasskeyButton: 'Sign in with a passkey',
+      loginPasskeyHint: 'Fingerprint, face, or your device PIN.',
+      loginPillar1: 'CVE triage',
+      loginPillar2: 'Exposure scoring',
+      loginPillar3: 'Audit trail',
+    };
+
+    const boolOn = (value) => value !== false;
+    const logoPreview = identity.logoDataUrl
+      ? '<img class="identity-logo-preview" src="' + esc(identity.logoDataUrl) + '" alt="" width="64" height="64" />'
+      : '<span class="identity-logo-fallback" aria-hidden="true">' + DEFAULT_MARK_SVG + '</span>';
+
+    const switchRow = (id, labelKey, checked) =>
+      '<label class="switch">'
+      + '<input type="checkbox" id="' + id + '" ' + (checked ? 'checked' : '') + ' />'
+      + '<span class="track" aria-hidden="true"></span>'
+      + '<span class="text"><strong>' + esc(t(labelKey)) + '</strong></span>'
+      + '<span class="state" data-switch-state>' + esc(checked ? t('identityOn') : t('identityOff')) + '</span>'
+      + '</label>';
+
+    const field = (id, labelKey, value, max, multiline) =>
+      '<label class="field"><span>' + esc(t(labelKey)) + '</span>'
+      + (multiline
+        ? '<textarea id="' + id + '" maxlength="' + max + '" rows="3" required>' + esc(value || '') + '</textarea>'
+        : '<input id="' + id + '" maxlength="' + max + '" required value="' + esc(value || '') + '" />')
+      + '</label>';
+
+    main.innerHTML =
+      '<div class="dash">'
+      + '<div class="dash-head"><div class="dash-head-copy">'
+      + '<h1 class="dash-title">' + esc(t('identityTitle')) + '</h1>'
+      + '<p class="dash-lede">' + esc(t('identitySub')) + '</p>'
+      + '</div></div>'
+      + '<div class="identity-layout">'
+      + '<form class="card card-pad identity-form" id="identity-form" novalidate>'
+      + '<section class="identity-section" aria-labelledby="identity-sec-brand">'
+      + '<h2 class="block-title" id="identity-sec-brand">' + esc(t('identitySectionBrand')) + '</h2>'
+      + field('identity-name', 'identityProductName', identity.productName, 80)
+      + field('identity-tag', 'identityProductTag', identity.productTag, 40)
+      + '<div class="field"><span>' + esc(t('identityLogo')) + '</span>'
+      + '<div class="identity-logo-row"><span id="identity-logo-slot">' + logoPreview + '</span>'
+      + '<input id="identity-logo" type="file" accept="image/png,image/jpeg,image/webp" />'
+      + '<button class="btn btn-sm" type="button" id="identity-logo-clear">' + esc(t('identityLogoClear')) + '</button></div>'
+      + '<p class="hint">' + esc(t('identityLogoHint')) + '</p></div>'
+      + '</section>'
+      + '<section class="identity-section" aria-labelledby="identity-sec-opts">'
+      + '<h2 class="block-title" id="identity-sec-opts">' + esc(t('identitySectionOptions')) + '</h2>'
+      + '<div class="identity-switches ext-switches">'
+      + switchRow('identity-opt-passkey', 'identityOptPasskey', boolOn(identity.loginPasskeyEnabled))
+      + switchRow('identity-opt-forgot', 'identityOptForgot', boolOn(identity.loginForgotEnabled))
+      + switchRow('identity-opt-signup', 'identityOptSignup', boolOn(identity.loginSignupEnabled))
+      + switchRow('identity-opt-pillars', 'identityOptPillars', boolOn(identity.loginPillarsEnabled))
+      + '</div></section>'
+      + '<section class="identity-section" aria-labelledby="identity-sec-form">'
+      + '<h2 class="block-title" id="identity-sec-form">' + esc(t('identitySectionForm')) + '</h2>'
+      + field('identity-title', 'identityLoginTitle', identity.loginTitle, 120)
+      + field('identity-sub', 'identityLoginSub', identity.loginSub, 240, true)
+      + field('identity-forgot-label', 'identityForgotLabel', identity.loginForgotLabel, 80)
+      + field('identity-forgot-note', 'identityForgotNote', identity.loginForgotNote, 240, true)
+      + field('identity-btn', 'identityButtonLabel', identity.loginButtonLabel, 60)
+      + field('identity-no-account', 'identityNoAccount', identity.loginNoAccount, 80)
+      + field('identity-signup-link', 'identitySignupLink', identity.loginSignupLink, 80)
+      + field('identity-passkey-or', 'identityPasskeyOr', identity.loginPasskeyOr, 40)
+      + field('identity-passkey-btn', 'identityPasskeyButton', identity.loginPasskeyButton, 80)
+      + field('identity-passkey-hint', 'identityPasskeyHint', identity.loginPasskeyHint, 160)
+      + field('identity-foot-right', 'identityLoginFootRight', identity.loginFootRight, 80)
+      + '</section>'
+      + '<section class="identity-section" aria-labelledby="identity-sec-side">'
+      + '<h2 class="block-title" id="identity-sec-side">' + esc(t('identitySectionSidebar')) + '</h2>'
+      + field('identity-kicker', 'identityLoginKicker', identity.loginKicker, 120)
+      + field('identity-claim', 'identityLoginClaim', identity.loginClaim, 200)
+      + field('identity-note', 'identityLoginNote', identity.loginNote, 400, true)
+      + field('identity-foot', 'identityLoginFoot', identity.loginAsideFoot, 120)
+      + field('identity-pillar-1', 'identityPillar1', identity.loginPillar1, 60)
+      + field('identity-pillar-2', 'identityPillar2', identity.loginPillar2, 60)
+      + field('identity-pillar-3', 'identityPillar3', identity.loginPillar3, 60)
+      + '</section>'
+      + '<p class="form-error" id="identity-error" role="alert" hidden></p>'
+      + '<div class="dash-actions"><button class="btn btn-primary" type="submit" id="identity-save">' + esc(t('identitySave')) + '</button></div>'
+      + '</form>'
+      + '<aside class="card card-pad identity-preview" aria-label="' + esc(t('identityPreview')) + '">'
+      + '<h2 class="block-title">' + esc(t('identityPreview')) + '</h2>'
+      + '<div class="identity-preview-brand"><span class="mark" id="identity-preview-mark">' + logoPreview + '</span>'
+      + '<div><strong id="identity-preview-name">' + esc(identity.productName || '') + '</strong>'
+      + '<small id="identity-preview-tag">' + esc(identity.productTag || '') + '</small></div></div>'
+      + '<p class="identity-preview-kicker" id="identity-preview-kicker">' + esc(identity.loginKicker || '') + '</p>'
+      + '<p class="identity-preview-claim" id="identity-preview-claim">' + esc(identity.loginClaim || '') + '</p>'
+      + '<p class="muted" id="identity-preview-note">' + esc(identity.loginNote || '') + '</p>'
+      + '<ul class="identity-preview-pillars" id="identity-preview-pillars">'
+      + '<li id="identity-preview-p1">' + esc(identity.loginPillar1 || '') + '</li>'
+      + '<li id="identity-preview-p2">' + esc(identity.loginPillar2 || '') + '</li>'
+      + '<li id="identity-preview-p3">' + esc(identity.loginPillar3 || '') + '</li>'
+      + '</ul>'
+      + '<p class="identity-preview-foot" id="identity-preview-foot">' + esc(identity.loginAsideFoot || '') + '</p>'
+      + '<p class="muted" id="identity-preview-form">' + esc(identity.loginTitle || '') + ' · ' + esc(identity.loginButtonLabel || '') + '</p>'
+      + '<p class="muted" id="identity-preview-opts"></p>'
+      + '</aside></div></div>';
+
+    let pendingLogo = identity.logoDataUrl || null;
+    let clearLogo = false;
+
+    const syncPreview = () => {
+      $('#identity-preview-name').textContent = $('#identity-name').value.trim() || 'Xeander';
+      $('#identity-preview-tag').textContent = $('#identity-tag').value.trim() || 'Platform';
+      $('#identity-preview-kicker').textContent = $('#identity-kicker').value.trim();
+      $('#identity-preview-claim').textContent = $('#identity-claim').value.trim();
+      $('#identity-preview-note').textContent = $('#identity-note').value.trim();
+      $('#identity-preview-foot').textContent = $('#identity-foot').value.trim();
+      $('#identity-preview-p1').textContent = $('#identity-pillar-1').value.trim();
+      $('#identity-preview-p2').textContent = $('#identity-pillar-2').value.trim();
+      $('#identity-preview-p3').textContent = $('#identity-pillar-3').value.trim();
+      const pillarsOn = $('#identity-opt-pillars')?.checked !== false;
+      const pillars = $('#identity-preview-pillars');
+      if (pillars) pillars.hidden = !pillarsOn;
+      $('#identity-preview-form').textContent =
+        ($('#identity-title').value.trim() || 'Sign in') + ' · ' + ($('#identity-btn').value.trim() || 'Sign in');
+      const opts = [];
+      if ($('#identity-opt-passkey')?.checked) opts.push(t('identityOptPasskey'));
+      if ($('#identity-opt-forgot')?.checked) opts.push(t('identityOptForgot'));
+      if ($('#identity-opt-signup')?.checked) opts.push(t('identityOptSignup'));
+      if (pillarsOn) opts.push(t('identityOptPillars'));
+      $('#identity-preview-opts').textContent = opts.join(' · ') || t('identityOff');
+      const mark = pendingLogo && !clearLogo
+        ? '<img class="identity-logo-preview" src="' + pendingLogo + '" alt="" width="64" height="64" />'
+        : '<span class="identity-logo-fallback" aria-hidden="true">' + DEFAULT_MARK_SVG + '</span>';
+      $('#identity-logo-slot').innerHTML = mark;
+      $('#identity-preview-mark').innerHTML = mark;
+    };
+
+    const wireSwitch = (id) => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const state = input.closest('.switch')?.querySelector('[data-switch-state]');
+      const refresh = () => {
+        if (state) state.textContent = input.checked ? t('identityOn') : t('identityOff');
+        syncPreview();
+      };
+      input.addEventListener('change', refresh);
+      refresh();
+    };
+
+    ['identity-opt-passkey', 'identity-opt-forgot', 'identity-opt-signup', 'identity-opt-pillars']
+      .forEach(wireSwitch);
+
+    [
+      'identity-name', 'identity-tag', 'identity-kicker', 'identity-claim', 'identity-note', 'identity-foot',
+      'identity-title', 'identity-sub', 'identity-forgot-label', 'identity-forgot-note', 'identity-btn',
+      'identity-no-account', 'identity-signup-link', 'identity-passkey-or', 'identity-passkey-btn',
+      'identity-passkey-hint', 'identity-foot-right', 'identity-pillar-1', 'identity-pillar-2', 'identity-pillar-3',
+    ].forEach((id) => document.getElementById(id)?.addEventListener('input', syncPreview));
+
+    $('#identity-logo')?.addEventListener('change', async (event) => {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        pendingLogo = await resizeImageFile(file);
+        clearLogo = false;
+        syncPreview();
+      } catch (failure) {
+        toast(failure.message, 'error');
+      } finally {
+        input.value = '';
+      }
+    });
+
+    $('#identity-logo-clear')?.addEventListener('click', () => {
+      pendingLogo = null;
+      clearLogo = true;
+      syncPreview();
+    });
+
+    $('#identity-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const error = $('#identity-error');
+      const button = $('#identity-save');
+      error.hidden = true;
+      button.disabled = true;
+      try {
+        const body = {
+          productName: $('#identity-name').value,
+          productTag: $('#identity-tag').value,
+          loginKicker: $('#identity-kicker').value,
+          loginClaim: $('#identity-claim').value,
+          loginNote: $('#identity-note').value,
+          loginAsideFoot: $('#identity-foot').value,
+          loginFootRight: $('#identity-foot-right').value,
+          loginPasskeyEnabled: !!$('#identity-opt-passkey')?.checked,
+          loginForgotEnabled: !!$('#identity-opt-forgot')?.checked,
+          loginSignupEnabled: !!$('#identity-opt-signup')?.checked,
+          loginPillarsEnabled: !!$('#identity-opt-pillars')?.checked,
+          loginTitle: $('#identity-title').value,
+          loginSub: $('#identity-sub').value,
+          loginForgotLabel: $('#identity-forgot-label').value,
+          loginForgotNote: $('#identity-forgot-note').value,
+          loginButtonLabel: $('#identity-btn').value,
+          loginNoAccount: $('#identity-no-account').value,
+          loginSignupLink: $('#identity-signup-link').value,
+          loginPasskeyOr: $('#identity-passkey-or').value,
+          loginPasskeyButton: $('#identity-passkey-btn').value,
+          loginPasskeyHint: $('#identity-passkey-hint').value,
+          loginPillar1: $('#identity-pillar-1').value,
+          loginPillar2: $('#identity-pillar-2').value,
+          loginPillar3: $('#identity-pillar-3').value,
+        };
+        if (clearLogo) body.logoDataUrl = null;
+        else if (pendingLogo) body.logoDataUrl = pendingLogo;
+        const saved = await api('/platform/identity', { method: 'PATCH', body: JSON.stringify(body) });
+        state.identity = saved;
+        applyPlatformIdentity(saved);
+        clearLogo = false;
+        pendingLogo = saved.logoDataUrl || null;
+        toast(t('identitySaved'));
+        syncPreview();
+      } catch (failure) {
+        error.hidden = false;
+        error.textContent = failure.message || 'Request failed';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    syncPreview();
   }
 
   async function submitLogin(event) {
@@ -1913,95 +3139,120 @@
     const active = rows.filter((user) => user.isActive).length;
     const suspended = rows.length - active;
     const admins = rows.filter((user) => user.role === 'admin').length;
+    const ic = {
+      refresh: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 12.7-5.4M19.5 12a7.5 7.5 0 0 1-12.7 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.2 4.8V8.5H13.5M6.8 19.2v-3.7H10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      pause: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5v5M14 9.5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+      shield: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.2 2.7 7.8 7 9 4.3-1.2 7-4.8 7-9V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M9.2 15.2c.8-1.2 1.8-1.8 2.8-1.8s2 .6 2.8 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      search: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    };
 
     main.innerHTML = `
-      <header class="page-head">
-        <div class="title-row">
-          <h1 class="page-title">${esc(t('titleUsers'))}</h1>
-          <div class="topbar-actions">
-            <span class="count-pill">${esc(t('countUsers', { n: num(rows.length) }))}</span>
-            <button class="btn btn-ghost" id="users-refresh" type="button">${esc(t('refresh'))}</button>
-          </div>
-        </div>
-        <p class="page-sub">${esc(t('usersSub'))}</p>
-      </header>
-
-      <section class="cards is-three" aria-label="${esc(t('titleUsers'))}">
-        <article class="card is-active">
-          <span class="card-label">${esc(t('statusActive'))}</span>
-          <span class="card-value">${num(active)}</span>
-          ${cardWatermark('ok')}
-        </article>
-        <article class="card is-suspended">
-          <span class="card-label">${esc(t('statusSuspended'))}</span>
-          <span class="card-value">${num(suspended)}</span>
-          ${cardWatermark('paused')}
-        </article>
-        <article class="card">
-          <span class="card-label">${esc(t('usersPlatformAdmins'))}</span>
-          <span class="card-value">${num(admins)}</span>
-          ${cardWatermark('members')}
-        </article>
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <h2 class="block-title">${esc(t('usersDirectory'))}</h2>
-          <div class="users-filters">
-            <label class="field field-inline">
-              <span class="sr-only">${esc(t('usersSearch'))}</span>
-              <input id="users-search" type="search" placeholder="${esc(t('usersSearch'))}" autocomplete="off" />
-            </label>
-            <div class="chips" id="users-status" role="group" aria-label="${esc(t('usersStatus'))}">
-              <label class="chip"><input type="radio" name="users-status" value="all" checked /><span>${esc(t('usersFilterAll'))}</span></label>
-              <label class="chip"><input type="radio" name="users-status" value="active" /><span>${esc(t('statusActive'))}</span></label>
-              <label class="chip"><input type="radio" name="users-status" value="suspended" /><span>${esc(t('statusSuspended'))}</span></label>
+      <div class="users-isc">
+        <header class="users-isc-head">
+          <div>
+            <div class="users-isc-title-row">
+              <h1 class="dash-title">${esc(t('titleUsers'))}</h1>
+              <span class="users-isc-count">${esc(t('countUsers', { n: num(rows.length) }))}</span>
             </div>
+            <p class="dash-lede">${esc(t('usersSub'))}</p>
           </div>
-        </div>
+          <button class="btn users-isc-refresh" id="users-refresh" type="button">${ic.refresh}<span>${esc(t('refresh'))}</span></button>
+        </header>
 
-        <div class="card">
-          <div class="table-wrap">
-            <table>
+        <section class="users-isc-kpis" aria-label="${esc(t('titleUsers'))}">
+          <article class="users-isc-kpi">
+            <div>
+              <span class="users-isc-kpi-label">${esc(t('statusActive'))}</span>
+              <b class="is-ok" dir="ltr">${num(active)}</b>
+              <small>${esc(t('usersActiveSub'))}</small>
+            </div>
+            <span class="users-isc-kpi-icon is-ok" aria-hidden="true">${ic.check}</span>
+          </article>
+          <article class="users-isc-kpi">
+            <div>
+              <span class="users-isc-kpi-label">${esc(t('statusSuspended'))}</span>
+              <b class="is-warn" dir="ltr">${num(suspended)}</b>
+              <small>${esc(t('usersSuspendedSub'))}</small>
+            </div>
+            <span class="users-isc-kpi-icon is-warn" aria-hidden="true">${ic.pause}</span>
+          </article>
+          <article class="users-isc-kpi">
+            <div>
+              <span class="users-isc-kpi-label">${esc(t('usersPlatformAdmins'))}</span>
+              <b dir="ltr">${num(admins)}</b>
+              <small>${esc(t('usersAdminsSub'))}</small>
+            </div>
+            <span class="users-isc-kpi-icon is-brand" aria-hidden="true">${ic.shield}</span>
+          </article>
+        </section>
+
+        <section class="dash-card users-isc-panel">
+          <header class="users-isc-panel-head">
+            <h2>${esc(t('usersDirectory'))}</h2>
+            <div class="users-isc-toolbar">
+              <label class="reg-search users-isc-search">
+                <span class="visually-hidden">${esc(t('usersSearch'))}</span>
+                ${ic.search}
+                <input id="users-search" type="search" placeholder="${esc(t('usersSearch'))}" autocomplete="off" />
+              </label>
+              <div class="users-isc-seg" id="users-status" role="group" aria-label="${esc(t('usersStatus'))}">
+                <button type="button" data-filter="all" aria-pressed="true">${esc(t('usersFilterAll'))}</button>
+                <button type="button" data-filter="active" aria-pressed="false">${esc(t('statusActive'))}</button>
+                <button type="button" data-filter="suspended" aria-pressed="false">${esc(t('statusSuspended'))}</button>
+              </div>
+            </div>
+          </header>
+          <div class="dash-scroll">
+            <table class="dash-table users-isc-table">
               <thead><tr>
                 <th>${esc(t('wizUsername'))}</th>
                 <th>${esc(t('usersType'))}</th>
                 <th>${esc(t('usersDepartments'))}</th>
                 <th>${esc(t('usersMfa'))}</th>
                 <th>${esc(t('usersStatus'))}</th>
-                <th></th>
+                <th class="num">${esc(t('usersActions') || 'Actions')}</th>
               </tr></thead>
               <tbody id="users-body"></tbody>
             </table>
           </div>
-        </div>
-      </section>`;
+        </section>
+      </div>`;
 
     const body = $('#users-body');
     const search = $('#users-search');
+    let statusFilter = 'all';
+
+    const membershipLine = (row) => {
+      const expired = row.expiresAt ? new Date(row.expiresAt).getTime() <= Date.now() : false;
+      const flags = [
+        !row.isActive ? t('usersMembershipSuspended') : '',
+        expired ? t('usersMembershipExpired') : '',
+      ].filter(Boolean);
+      const meta = `${t(`role_${row.role}`)}${flags.length ? ` · ${flags.join(' · ')}` : ''}${row.expiresAt ? ` · ${t('usersUntil', { date: fmtDate(row.expiresAt) })}` : ''}`;
+      return { name: row.workspaceName || '', meta };
+    };
 
     const membershipsFor = (user) => {
       const list = Array.isArray(user.memberships) ? user.memberships : [];
       if (!list.length) return `<span class="muted">${esc(t('usersNoDepartment'))}</span>`;
-      return list.map((row) => {
-        const expired = row.expiresAt ? new Date(row.expiresAt).getTime() <= Date.now() : false;
-        const flags = [
-          !row.isActive ? t('usersMembershipSuspended') : '',
-          expired ? t('usersMembershipExpired') : '',
-        ].filter(Boolean);
-        return `<span class="users-dept" title="${esc(row.workspaceName)}">
-          <b>${esc(row.workspaceName)}</b>
-          <small>${esc(t(`role_${row.role}`))}${flags.length ? ` · ${esc(flags.join(' · '))}` : ''}${row.expiresAt ? ` · ${esc(t('usersUntil', { date: fmtDate(row.expiresAt) }))}` : ''}</small>
+      const primary = membershipLine(list[0]);
+      const extra = list.length - 1;
+      const tip = list.map((row) => {
+        const line = membershipLine(row);
+        return `${line.name} (${line.meta})`;
+      }).join('\n');
+      return `<span class="users-dept" title="${esc(tip)}">
+          <b>${esc(primary.name)}</b>
+          <small>${esc(primary.meta)}${extra > 0 ? ` · ${esc(t('usersMoreDepts', { n: num(extra) }))}` : ''}</small>
         </span>`;
-      }).join('');
     };
 
     const paint = () => {
       const query = (search.value || '').trim().toLowerCase();
-      const status = document.querySelector('input[name="users-status"]:checked')?.value ?? 'all';
       const filtered = rows.filter((user) => {
-        if (status === 'active' && !user.isActive) return false;
-        if (status === 'suspended' && user.isActive) return false;
+        if (statusFilter === 'active' && !user.isActive) return false;
+        if (statusFilter === 'suspended' && user.isActive) return false;
         if (!query) return true;
         const haystack = [user.username, user.displayName, ...(user.memberships || []).map((row) => row.workspaceName)]
           .filter(Boolean).join(' ').toLowerCase();
@@ -2009,13 +3260,15 @@
       });
 
       body.innerHTML = filtered.length ? filtered.map((user) => `
-        <tr>
+        <tr data-status="${user.isActive ? 'active' : 'suspended'}">
           <td>
-            <span class="name">${esc(user.username)}</span>
-            ${user.displayName && user.displayName !== user.username ? `<small class="muted block">${esc(user.displayName)}</small>` : ''}
+            <div class="users-isc-user">
+              <b>${esc(user.username)}</b>
+              ${user.displayName && user.displayName !== user.username ? `<small>${esc(user.displayName)}</small>` : ''}
+            </div>
           </td>
           <td>${user.role === 'admin'
-            ? `<span class="pill">${esc(t('usersPlatformAdmin'))}</span>`
+            ? `<span class="users-type-pill">${esc(t('usersPlatformAdmin'))}</span>`
             : `<span class="muted">${esc(t('usersMemberAccount'))}</span>`}</td>
           <td><div class="users-depts">${membershipsFor(user)}</div></td>
           <td>${user.mfaEnabled
@@ -2026,25 +3279,36 @@
           <td>${user.isActive
             ? `<span class="pill ok">${esc(t('statusActive'))}</span>`
             : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}</td>
-          <td><div class="row-actions">
-            <a class="btn btn-ghost btn-sm" href="#/users/${user.id}">${esc(t('userManage'))}</a>
-            <button class="btn ${user.isActive ? 'btn-danger' : 'btn-ghost'} btn-sm" data-user-toggle="${user.id}" data-active="${user.isActive}" type="button">${esc(user.isActive ? t('memberSuspend') : t('memberActivate'))}</button>
-          </div></td>
+          <td class="num">
+            <div class="users-isc-actions">
+              <a class="users-isc-link" href="#/users/${user.id}">${esc(t('userManage'))}</a>
+              <button class="users-isc-toggle ${user.isActive ? 'is-danger' : 'is-brand'}" data-user-toggle="${user.id}" data-active="${user.isActive}" type="button">${esc(user.isActive ? t('memberSuspend') : t('memberActivate'))}</button>
+            </div>
+          </td>
         </tr>`).join('')
         : `<tr><td colspan="6" class="muted">${esc(t('usersNoMatch'))}</td></tr>`;
     };
 
     search.addEventListener('input', paint);
-    document.querySelectorAll('input[name="users-status"]').forEach((input) => input.addEventListener('change', paint));
+    document.querySelectorAll('#users-status [data-filter]').forEach((button) => {
+      button.addEventListener('click', () => {
+        statusFilter = button.dataset.filter;
+        document.querySelectorAll('#users-status [data-filter]').forEach((el) => {
+          el.setAttribute('aria-pressed', String(el === button));
+        });
+        paint();
+      });
+    });
     $('#users-refresh').addEventListener('click', () => renderUsersPage(main));
     body.addEventListener('click', async (event) => {
       const button = event.target.closest('[data-user-toggle]');
       if (!button) return;
       const next = button.dataset.active !== 'true';
-      if (!next && !window.confirm(t('userSuspendConfirm'))) return;
+      const reason = next ? undefined : await collectSuspensionReason(t('accountSuspendReasonTitle'), t('accountSuspendReasonHint'));
+      if (!next && reason === null) return;
       button.disabled = true;
       try {
-        await api(`/users/${button.dataset.userToggle}`, { method: 'PATCH', body: JSON.stringify({ isActive: next }) });
+        await api(`/users/${button.dataset.userToggle}/status`, { method: 'PATCH', body: JSON.stringify({ isActive: next, ...(reason ? { reason } : {}) }) });
         toast(t('saved'));
         await renderUsersPage(main);
       } catch (failure) {
@@ -2173,9 +3437,8 @@
   /* ----------------------------- user detail ----------------------------- */
 
   /**
-   * Full control over one account: status, MFA policy, password, and each
-   * department membership's role and explicit permissions. Role presets stay the
-   * default until a permission is deliberately pinned.
+   * Full control over one local account: each workspace membership's status,
+   * role and explicit permissions, plus its MFA policy and credentials.
    */
   async function renderUserDetail(main, userId) {
     const [directory, catalog, workspaces] = await Promise.all([
@@ -2185,114 +3448,141 @@
     ]);
     const user = (Array.isArray(directory) ? directory : []).find((row) => row.id === userId);
     if (!user) {
-      main.innerHTML = `<div class="card card-pad"><p class="muted">${esc(t('userNotFound'))}</p><a class="btn btn-ghost" href="#/users">${esc(t('userBack'))}</a></div>`;
+      setActiveNav(currentRoute(), { current: t('userNotFound') });
+      main.innerHTML = `<div class="uid-isc"><div class="uid-isc-panel"><div class="uid-isc-panel-head"><h2>${esc(t('titleUsers'))}</h2></div><div class="uid-isc-empty-pad"><p class="uid-isc-empty">${esc(t('userNotFound'))}</p><a class="btn btn-ghost" href="#/users">${esc(t('userBack'))}</a></div></div></div>`;
       return;
     }
+    setActiveNav(currentRoute(), { current: user.displayName || user.username });
     const groups = [...new Set((catalog?.permissions || []).map((entry) => entry.group))];
     const presets = catalog?.presets || {};
     const memberships = Array.isArray(user.memberships) ? user.memberships : [];
     const heldIds = new Set(memberships.map((row) => row.workspaceId));
     const available = (Array.isArray(workspaces) ? workspaces : []).filter((row) => !heldIds.has(row.id));
+    const backIcon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
+    const addIcon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
+    const statusPill = user.isActive
+      ? `<span class="uid-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>`
+      : `<span class="uid-isc-pill is-danger"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`;
+    const typePill = `<span class="uid-isc-pill">${user.role === 'admin' ? esc(t('usersPlatformAdmin')) : esc(t('usersMemberAccount'))}</span>`;
+    const subtitle = user.displayName && user.displayName !== user.username
+      ? `${esc(user.displayName)} · ${esc(user.username)}`
+      : esc(user.username);
 
     main.innerHTML = `
-      <header class="page-head">
-        <p class="eyebrow"><a href="#/users">${esc(t('userBack'))}</a></p>
-        <div class="title-row">
-          <h1 class="page-title">${esc(user.username)}</h1>
-          <div class="topbar-actions">
-            ${user.isActive ? `<span class="pill ok">${esc(t('statusActive'))}</span>` : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}
-            <span class="pill">${user.role === 'admin' ? esc(t('usersPlatformAdmin')) : esc(t('usersMemberAccount'))}</span>
+      <div class="uid-isc">
+        <a class="uid-isc-back" href="#/users">${backIcon}<span>${esc(t('userBack'))}</span></a>
+        <header class="uid-isc-hero">
+          <div class="uid-isc-hero-copy">
+            <h1 class="uid-isc-title">${esc(user.username)}</h1>
+            <p class="uid-isc-sub">${subtitle}</p>
           </div>
-        </div>
-        <p class="page-sub">${esc(user.displayName || user.username)}</p>
-      </header>
+          <div class="uid-isc-pills">${statusPill}${typePill}</div>
+        </header>
 
-      <section class="card card-pad" aria-labelledby="account-title">
-        <h2 class="block-title" id="account-title">${esc(t('userAccount'))}</h2>
-        <div class="user-grid">
-          <label class="field"><span>${esc(t('userDisplayName'))}</span>
-            <input id="user-display" maxlength="100" value="${esc(user.displayName || '')}" />
-          </label>
-          <div class="field">
-            <span>${esc(t('userStatus'))}</span>
-            <button class="btn ${user.isActive ? 'btn-danger' : 'btn-ghost'} btn-sm" id="user-toggle" type="button">${esc(user.isActive ? t('memberSuspend') : t('memberActivate'))}</button>
+        <section class="uid-isc-panel" aria-labelledby="account-title">
+          <div class="uid-isc-panel-head">
+            <h2 id="account-title">${esc(t('userAccount'))}</h2>
           </div>
-          <div class="field">
-            <span>${esc(t('usersMfa'))}</span>
-            <label class="check-line"><input id="user-mfa-required" type="checkbox" ${user.mfaRequired ? 'checked' : ''} ${user.role === 'admin' ? 'disabled' : ''} /> ${esc(t('userMfaPolicy'))}</label>
-          </div>
-        </div>
-        <div class="user-grid">
-          <label class="field"><span>${esc(t('userPassword'))}</span>
-            <input id="user-password" type="password" maxlength="128" autocomplete="new-password" placeholder="${esc(t('userPasswordHint'))}" />
-          </label>
-          <div class="field">
-            <span>&nbsp;</span>
-            <button class="btn btn-ghost btn-sm" id="user-password-save" type="button">${esc(t('userPasswordSave'))}</button>
-          </div>
-        </div>
-        <p class="form-error" id="user-error" hidden></p>
-        <div class="dept-hero-actions"><button class="btn btn-primary" id="user-save" type="button">${esc(t('userSaveAccount'))}</button></div>
-      </section>
-
-      <section class="card card-pad" aria-labelledby="memberships-title">
-        <h2 class="block-title" id="memberships-title">${esc(t('usersDepartments'))}</h2>
-        ${user.role === 'admin'
-          ? `<p class="muted">${esc(t('userPlatformNote'))}</p>`
-          : memberships.length
-            ? memberships.map((row) => membershipEditor(row, groups, presets)).join('')
-            : `<p class="muted">${esc(t('usersNoDepartment'))}</p>`}
-        ${user.role !== 'admin' && available.length ? `
-          <details class="user-add">
-            <summary>${esc(t('userAddMembership'))}</summary>
-            <div class="user-grid">
-              <label class="field"><span>${esc(t('usersDepartments'))}</span>
-                <div class="chips" id="add-department">
-                  ${available.map((row, index) => `<label class="chip"><input type="radio" name="add-dept" value="${row.id}" ${index === 0 ? 'checked' : ''} /><span>${esc(row.name)}</span></label>`).join('')}
-                </div>
-              </label>
-              <label class="field"><span>${esc(t('memberRole'))}</span>
-                <div class="chips" id="add-role">
-                  ${['analyst', 'viewer', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="add-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
-                </div>
-              </label>
+          <div class="uid-isc-account">
+            <label class="uid-isc-field">
+              <span>${esc(t('userDisplayName'))}</span>
+              <input id="user-display" maxlength="100" value="${esc(user.displayName || '')}" />
+            </label>
+            <div class="uid-isc-field">
+              <span>${esc(t('userStatus'))}</span>
+              <div class="uid-isc-status-row">
+                <span class="uid-isc-status-copy">${esc(user.isActive ? t('statusActive') : t('statusSuspended'))}</span>
+                <button class="btn ${user.isActive ? 'btn-danger' : 'btn-ghost'} btn-sm" id="user-toggle" type="button">${esc(user.isActive ? t('memberSuspend') : t('memberActivate'))}</button>
+              </div>
             </div>
-            <button class="btn btn-ghost btn-sm" id="add-membership" type="button">${esc(t('userAddMembership'))}</button>
-          </details>` : ''}
-      </section>`;
+            <div class="uid-isc-field uid-isc-field--full">
+              <label class="check-line"><input id="user-mfa-required" type="checkbox" ${user.mfaRequired ? 'checked' : ''} ${user.role === 'admin' ? 'disabled' : ''} /> ${esc(t('userMfaPolicy'))}</label>
+            </div>
+            <div class="uid-isc-field uid-isc-field--full">
+              <span>${esc(t('userPassword'))}</span>
+              <div class="uid-isc-password-row">
+                <input id="user-password" type="password" maxlength="128" autocomplete="new-password" placeholder="${esc(t('userPasswordHint'))}" />
+                <button class="btn btn-ghost" id="user-password-save" type="button">${esc(t('userPasswordSave'))}</button>
+              </div>
+            </div>
+          </div>
+          <div class="uid-isc-panel-foot">
+            <p class="form-error" id="user-error" hidden></p>
+            <button class="btn btn-primary" id="user-save" type="button">${esc(t('userSaveAccount'))}</button>
+          </div>
+        </section>
+
+        <section class="uid-isc-panel" aria-labelledby="memberships-title">
+          <div class="uid-isc-panel-head">
+            <h2 id="memberships-title">${esc(t('usersDepartments'))}</h2>
+          </div>
+          <div class="uid-isc-members">
+            ${user.role === 'admin'
+              ? `<p class="uid-isc-empty">${esc(t('userPlatformNote'))}</p>`
+              : memberships.length
+                ? memberships.map((row) => membershipEditor(row, groups, presets)).join('')
+                : `<p class="uid-isc-empty">${esc(t('usersNoDepartment'))}</p>`}
+            ${user.role !== 'admin' && available.length ? `
+              <details class="user-add uid-isc-add">
+                <summary>${addIcon}<span>${esc(t('userAddMembership'))}</span></summary>
+                <div class="uid-isc-add-body">
+                  <div class="uid-isc-field">
+                    <span>${esc(t('usersDepartments'))}</span>
+                    <div class="chips uid-isc-chips" id="add-department">
+                      ${available.map((row, index) => `<label class="chip"><input type="radio" name="add-dept" value="${row.id}" ${index === 0 ? 'checked' : ''} /><span>${esc(row.name)}</span></label>`).join('')}
+                    </div>
+                  </div>
+                  <div class="uid-isc-field">
+                    <span>${esc(t('memberRole'))}</span>
+                    <div class="chips uid-isc-chips" id="add-role">
+                      ${['analyst', 'viewer', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="add-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost" id="add-membership" type="button">${esc(t('userAddMembership'))}</button>
+                </div>
+              </details>` : ''}
+          </div>
+        </section>
+      </div>`;
 
     function membershipEditor(row, permissionGroups, rolePresets) {
       const stored = Array.isArray(row.storedPermissions) ? row.storedPermissions : [];
       const effective = new Set(Array.isArray(row.permissions) ? row.permissions : []);
       const expired = row.expiresAt ? new Date(row.expiresAt).getTime() <= Date.now() : false;
-      return `<details class="user-membership" data-workspace="${row.workspaceId}">
+      const meta = `${esc(t(`role_${row.role}`))}${!row.isActive ? ` · ${esc(t('usersMembershipSuspended'))}` : ''}${expired ? ` · ${esc(t('usersMembershipExpired'))}` : ''}${row.expiresAt ? ` · ${esc(t('usersUntil', { date: fmtDate(row.expiresAt) }))}` : ''}`;
+      return `<details class="user-membership uid-isc-mem" data-workspace="${row.workspaceId}">
         <summary>
           <b>${esc(row.workspaceName)}</b>
-          <span class="muted small">${esc(t(`role_${row.role}`))}${!row.isActive ? ` · ${esc(t('usersMembershipSuspended'))}` : ''}${expired ? ` · ${esc(t('usersMembershipExpired'))}` : ''}${row.expiresAt ? ` · ${esc(t('usersUntil', { date: fmtDate(row.expiresAt) }))}` : ''}</span>
+          <span class="uid-isc-mem-meta">${meta}</span>
         </summary>
-        <div class="user-grid">
-          <label class="field"><span>${esc(t('memberRole'))}</span>
-            <div class="chips" data-role-group>
+        <div class="uid-isc-mem-body">
+          <div class="uid-isc-field">
+            <span>${esc(t('memberRole'))}</span>
+            <div class="chips uid-isc-chips" data-role-group>
               ${['analyst', 'viewer', 'auditor', 'manager'].map((role) => `<label class="chip"><input type="radio" name="role-${row.workspaceId}" value="${role}" ${row.role === role ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
             </div>
+          </div>
+          <div class="uid-isc-field">
+            <label class="check-line"><input type="checkbox" data-membership-active data-original-active="${row.isActive}" ${row.isActive ? 'checked' : ''} /> ${esc(t('statusActive'))}</label>
+          </div>
+          <label class="uid-isc-field" data-membership-reason-wrap hidden>
+            <span>${esc(t('usersMembershipReason'))}</span>
+            <textarea data-membership-reason minlength="3" maxlength="500" rows="3" aria-describedby="membership-reason-hint-${row.workspaceId}"></textarea>
+            <small class="muted" id="membership-reason-hint-${row.workspaceId}">${esc(t('usersMembershipReasonHint'))}</small>
           </label>
-          <div class="field">
-            <span>${esc(t('usersStatus'))}</span>
-            <label class="check-line"><input type="checkbox" data-membership-active ${row.isActive ? 'checked' : ''} /> ${esc(t('statusActive'))}</label>
+          <div class="uid-isc-field">
+            <span>${esc(t('userPermissions'))}</span>
+            <p class="uid-isc-hint">${esc(t('userPermissionsHint'))}</p>
+            <div class="perm-groups uid-isc-perms">
+              ${permissionGroups.map((group) => `<fieldset class="perm-group"><legend>${esc(group)}</legend>
+                ${(catalog.permissions || []).filter((entry) => entry.group === group).map((entry) => `<label class="check-line"><input type="checkbox" data-perm="${esc(entry.key)}" ${stored.includes(entry.key) ? 'checked' : ''} /> ${esc(entry.label)}${effective.has(entry.key) && !stored.includes(entry.key) ? ` <small class="muted">(${esc(t('userFromPreset'))})</small>` : ''}</label>`).join('')}
+              </fieldset>`).join('')}
+            </div>
           </div>
-        </div>
-        <div class="field">
-          <span>${esc(t('userPermissions'))}</span>
-          <p class="muted small">${esc(t('userPermissionsHint'))}</p>
-          <div class="perm-groups">
-            ${permissionGroups.map((group) => `<fieldset class="perm-group"><legend>${esc(group)}</legend>
-              ${(catalog.permissions || []).filter((entry) => entry.group === group).map((entry) => `<label class="check-line"><input type="checkbox" data-perm="${esc(entry.key)}" ${stored.includes(entry.key) ? 'checked' : ''} /> ${esc(entry.label)}${effective.has(entry.key) && !stored.includes(entry.key) ? ` <small class="muted">(${esc(t('userFromPreset'))})</small>` : ''}</label>`).join('')}
-            </fieldset>`).join('')}
+          <div class="uid-isc-mem-actions">
+            <button class="btn btn-primary" data-membership-save type="button">${esc(t('save'))}</button>
+            <button class="btn btn-danger" data-membership-remove type="button">${esc(t('userRemoveMembership'))}</button>
           </div>
-        </div>
-        <div class="dept-hero-actions">
-          <button class="btn btn-primary btn-sm" data-membership-save type="button">${esc(t('save'))}</button>
-          <button class="btn btn-danger btn-sm" data-membership-remove type="button">${esc(t('userRemoveMembership'))}</button>
         </div>
       </details>`;
     }
@@ -2311,9 +3601,14 @@
       catch (failure) { flash(failure.message); }
     });
     $('#user-toggle').addEventListener('click', async () => {
-      if (user.isActive && !window.confirm(t('userSuspendConfirm'))) return;
-      try { await patchUser({ isActive: !user.isActive }); }
-      catch (failure) { flash(failure.message); }
+      const next = !user.isActive;
+      const reason = next ? undefined : await collectSuspensionReason(t('accountSuspendReasonTitle'), t('accountSuspendReasonHint'));
+      if (!next && reason === null) return;
+      try {
+        await api(`/users/${user.id}/status`, { method: 'PATCH', body: JSON.stringify({ isActive: next, ...(reason ? { reason } : {}) }) });
+        toast(t('saved'));
+        await renderUserDetail(main, userId);
+      } catch (failure) { flash(failure.message); }
     });
     $('#user-mfa-required').addEventListener('change', async (event) => {
       try { await patchUser({ mfaRequired: event.target.checked }); }
@@ -2328,12 +3623,28 @@
 
     main.querySelectorAll('.user-membership').forEach((panel) => {
       const workspaceId = Number(panel.dataset.workspace);
+      const membershipActive = panel.querySelector('[data-membership-active]');
+      const reasonWrap = panel.querySelector('[data-membership-reason-wrap]');
+      const reasonInput = panel.querySelector('[data-membership-reason]');
+      const syncReasonField = () => {
+        const needsReason = membershipActive.dataset.originalActive === 'true' && !membershipActive.checked;
+        reasonWrap.hidden = !needsReason;
+        reasonInput.required = needsReason;
+      };
+      membershipActive.addEventListener('change', syncReasonField);
       panel.querySelector('[data-membership-save]')?.addEventListener('click', async () => {
         const role = panel.querySelector('[data-role-group] input:checked')?.value;
         const permissions = [...panel.querySelectorAll('[data-perm]:checked')].map((input) => input.dataset.perm);
-        const isActive = panel.querySelector('[data-membership-active]').checked;
+        const isActive = membershipActive.checked;
+        const reason = !isActive && membershipActive.dataset.originalActive === 'true' ? reasonInput.value.trim() : undefined;
+        if (reason !== undefined && reason.length < 3) {
+          reasonInput.setCustomValidity(t('usersMembershipReasonHint'));
+          reasonInput.reportValidity();
+          return;
+        }
+        reasonInput.setCustomValidity('');
         try {
-          await api(`/users/${user.id}/memberships/${workspaceId}`, { method: 'PATCH', body: JSON.stringify({ role, permissions, isActive }) });
+          await api(`/users/${user.id}/memberships/${workspaceId}`, { method: 'PATCH', body: JSON.stringify({ role, permissions, isActive, ...(reason !== undefined ? { reason } : {}) }) });
           toast(t('saved'));
           await renderUserDetail(main, userId);
         } catch (failure) { flash(failure.message); }
@@ -2369,20 +3680,145 @@
     return { page: parts[0] || 'overview', param: parts[1] || '', section: parts[2] || '', parts };
   }
 
-  function setActiveNav(route) {
+  const CRUMB_HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const CRUMB_SEP_SVG = '<svg class="crumb-sep" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+
+  function paintShellCrumbs(segments) {
+    const nav = $('#crumbs');
+    if (!nav) return;
+    const items = Array.isArray(segments) && segments.length
+      ? segments
+      : [{ label: t('titleOverview') }];
+    const html = [
+      `<a class="crumb-home" href="#/overview" title="${esc(t('navOverview'))}" aria-label="${esc(t('navOverview'))}">${CRUMB_HOME_SVG}</a>`,
+    ];
+    items.forEach((segment, index) => {
+      const label = String(segment?.label || '').trim() || t('titleOverview');
+      const isLast = index === items.length - 1;
+      html.push(CRUMB_SEP_SVG);
+      if (!isLast && segment.href) {
+        html.push(`<a class="crumb-link" href="${esc(segment.href)}">${esc(label)}</a>`);
+      } else {
+        html.push(`<span class="crumb-current" id="crumb-current">${esc(label)}</span>`);
+      }
+    });
+    nav.innerHTML = html.join('');
+  }
+
+  function departmentCrumbLabel(id) {
+    const row = (state.departments || []).find((item) => Number(item.id) === Number(id));
+    if (row?.name) return row.name;
+    return t('ddDeptLabel', { id });
+  }
+
+  function shellCrumbsForRoute(route, overrides = {}) {
+    const page = route.page || 'overview';
+    const param = route.param || '';
+    const section = route.section || '';
+    const parts = route.parts || [];
+
+    if (page === 'departments' && param === 'new') {
+      return [
+        { label: t('titleDepartments'), href: '#/departments' },
+        { label: overrides.current || t('titleNew') },
+      ];
+    }
+    if (page === 'departments' && /^\d+$/.test(param)) {
+      const deptLabel = overrides.department || departmentCrumbLabel(param);
+      const crumbs = [
+        { label: t('titleWorkspaces'), href: '#/workspaces' },
+        { label: deptLabel, href: `#/departments/${param}` },
+      ];
+      if (parts[2] === 'members' && parts[3]) {
+        crumbs.push({ label: t('secMembers'), href: `#/departments/${param}/members` });
+        crumbs.push({ label: overrides.member || `#${parts[3]}` });
+        return crumbs;
+      }
+      if (section && section !== 'overview') {
+        const sectionKeys = {
+          overview: 'secOverview',
+          assets: 'secAssets',
+          members: 'secMembers',
+          grants: 'secGrants',
+          extensions: 'secExtensions',
+          settings: 'secSettings',
+          activity: 'secActivity',
+          reports: 'secReports',
+        };
+        const sectionKey = sectionKeys[section] || null;
+        crumbs.push({ label: overrides.section || (sectionKey ? t(sectionKey) : section) });
+        return crumbs;
+      }
+      if (!overrides.keepDeptLink) crumbs[crumbs.length - 1] = { label: deptLabel };
+      return crumbs;
+    }
+    if (page === 'users' && /^\d+$/.test(param)) {
+      return [
+        { label: t('titleUsers'), href: '#/users' },
+        { label: overrides.current || `#${param}` },
+      ];
+    }
+    if (page === 'workspaces' && /^\d+$/.test(param)) {
+      return [
+        { label: t('titleWorkspaces'), href: '#/workspaces' },
+        { label: overrides.current || departmentCrumbLabel(param) },
+      ];
+    }
+    if (page === 'subscribers' && /^\d+$/.test(param)) {
+      return [
+        { label: t('titleSubscribers'), href: '#/subscribers' },
+        { label: overrides.current || `#${param}` },
+      ];
+    }
+    if (page === 'plans' && param === 'new') {
+      return [
+        { label: t('titlePlans'), href: '#/plans' },
+        { label: overrides.current || t('planNewTitle') },
+      ];
+    }
+    if (page === 'plans' && param && section === 'edit') {
+      return [
+        { label: t('titlePlans'), href: '#/plans' },
+        { label: overrides.current || param },
+      ];
+    }
+    if (page === 'audit' && param) {
+      return [
+        { label: t('titleAudit'), href: '#/audit' },
+        { label: overrides.current || departmentCrumbLabel(param) },
+      ];
+    }
+
+    const titleKey = {
+      overview: 'titleOverview',
+      departments: 'titleDepartments',
+      users: 'titleUsers',
+      accounts: 'titleAccounts',
+      identity: 'titleIdentity',
+      audit: 'titleAudit',
+      signups: 'titleSignups',
+      plans: 'titlePlans',
+      subscriptions: 'titleSubscriptions',
+      subscribers: 'titleSubscribers',
+      billing: 'titleBilling',
+      workspaces: 'titleWorkspaces',
+    }[page] || 'titleOverview';
+    return [{ label: overrides.current || t(titleKey) }];
+  }
+
+  function setActiveNav(route, crumbOverrides) {
     const isDetail = route.page === 'departments' && /^\d+$/.test(route.param);
     const key = route.page === 'departments' && route.param === 'new'
       ? 'departments/new'
       : isDetail ? 'departments' : route.page;
-    const map = { overview: 'overview', departments: 'departments', 'departments/new': 'create', users: 'users', accounts: 'accounts', audit: 'audit', signups: 'signups', plans: 'plans' };
+    const map = { overview: 'overview', departments: 'departments', 'departments/new': 'create', users: 'users', accounts: 'accounts', identity: 'identity', audit: 'audit', signups: 'signups', plans: 'plans', subscriptions: 'subscriptions', subscribers: 'subscribers', billing: 'billing', workspaces: 'workspaces' };
     const active = map[key] || 'overview';
     document.querySelectorAll('[data-nav]').forEach((link) => {
       link.classList.toggle('is-active', link.dataset.nav === active);
       if (link.dataset.nav === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    const titleKey = { overview: 'titleOverview', departments: 'titleDepartments', 'departments/new': 'titleNew', users: 'titleUsers', accounts: 'titleAccounts', audit: 'titleAudit', signups: 'titleSignups', plans: 'titlePlans' }[key] || 'titleOverview';
-    $('#crumbs').textContent = t(titleKey);
+    paintShellCrumbs(shellCrumbsForRoute(route, crumbOverrides || {}));
   }
 
   let routeToken = 0;
@@ -2399,18 +3835,28 @@
       if (route.page === 'users' && /^\d+$/.test(route.param)) return await renderUserDetail(main, Number(route.param));
       if (route.page === 'users') return await renderUsersPage(main);
       if (route.page === 'accounts') return await renderAccountsPage(main);
+      if (route.page === 'identity') return await renderIdentityPage(main);
       if (route.page === 'signups') return await renderSignupsPage(main);
+      if (route.page === 'workspaces' && /^\d+$/.test(route.param)) return await renderWorkspaceManage(main, Number(route.param));
+      if (route.page === 'workspaces') return await renderWorkspacesHub(main);
+      if (route.page === 'subscriptions') return await renderSubscriptionsPage(main);
+      if (route.page === 'subscribers' && /^\d+$/.test(route.param)) return await renderSubscriberDetail(main, Number(route.param));
+      if (route.page === 'subscribers') return await renderSubscribersPage(main);
+      if (route.page === 'billing') return await renderBillingPage(main);
+      if (route.page === 'plans' && route.param === 'new') return await renderPlanCreatePage(main);
+      if (route.page === 'plans' && route.param && route.section === 'edit') return await renderPlanEditPage(main, route.param);
       if (route.page === 'plans') return await renderPlansPage(main);
       if (route.page === 'departments' && route.param === 'new') return await renderCreateWizard(main);
       await loadDepartments();
       if (token !== routeToken) return;
+      setActiveNav(route);
       if (route.page === 'audit') return await renderAuditPage(main, route);
       if (route.page === 'departments' && /^\d+$/.test(route.param)) {
         const [, , third, fourth, fifth] = route.parts;
         if (third === 'members' && fourth) {
           return await renderMemberDetail(main, Number(route.param), Number(fourth), fifth || 'overview');
         }
-        return await renderDepartmentDetail(main, Number(route.param), route.section, route.parts[3] || '', route.parts[4] || '');
+        return await renderDepartmentDetail(main, Number(route.param), route.section || 'overview', route.parts[3] || '', route.parts[4] || '');
       }
       if (route.page === 'departments') return renderDepartmentsPage(main);
       return await renderOverview(main);
@@ -2477,7 +3923,7 @@
               </thead>
               <tbody>
                 ${rows.map((row) => `<tr>
-                  <td><b>${esc(row.username)}</b><br /><span class="muted small">${esc([row.firstName, row.lastName].filter(Boolean).join(' ') || '—')}</span></td>
+                  <td><b>${esc(row.username)}</b><br /><span class="muted small">${esc(row.displayName || '')}</span></td>
                   <td dir="ltr">${esc(row.email)}</td>
                   <td>${esc(row.workspaceName)}</td>
                   <td>${esc(row.planCode)}</td>
@@ -2520,188 +3966,1687 @@
     await paint();
   }
 
-  /* ------------------------------- plans ------------------------------- */
+  /* ------------------------- workspaces hub ------------------------- */
 
-  /** Editable per-plan limits: assets, scans, SMTP, email sends and the rest. */
-  async function renderPlansPage(main) {
-    const LIMITS = [
-      ['maxWorkspaces', 'limitMaxWorkspaces'],
-      ['maxAssets', 'limitMaxAssets'],
-      ['maxFindings', 'limitMaxFindings'],
-      ['maxMembers', 'limitMaxMembers'],
-      ['maxScans', 'limitMaxScans'],
-      ['maxSmtpServers', 'limitMaxSmtpServers'],
-      ['maxEmailSends', 'limitMaxEmailSends'],
-    ];
+const USAGE_METRICS = [
+  ['assets', 'kpiAssets', 'maxAssets'],
+  ['findings', 'kpiFindings', 'maxFindings'],
+  ['members', 'kpiMembers', 'maxMembers'],
+  ['scans', 'kpiScans', 'maxScans'],
+  ['smtpServers', 'kpiSmtp', 'maxSmtpServers'],
+  ['emailSends', 'kpiEmails', 'maxEmailSends'],
+];
 
-    main.innerHTML = `
-      <div class="dash">
-        <div class="dash-head">
-          <div class="dash-head-copy">
-            <h1 class="dash-title">${esc(t('plansTitle'))}</h1>
-            <p class="dash-lede">${esc(t('plansSub'))}</p>
-          </div>
-          <div class="dash-actions">
-            <button class="btn btn-sm" id="plans-refresh" type="button">${esc(t('refresh'))}</button>
-          </div>
+function usageBar(label, used, limit) {
+  const ratio = limit === null || limit === 0 ? 0 : Math.min(100, Math.round((used / limit) * 100));
+  const step = Math.round(ratio / 5) * 5;
+  const over = limit !== null && used > limit;
+  return `<div class="usage-row">
+    <span class="usage-label">${esc(label)}</span>
+    <span class="usage-value">${num(used)}<i>${limit === null ? ' / ��~' : ` / ${num(limit)}`}</i></span>
+    <span class="usage-track${over ? ' is-over' : ''}"><span class="usage-fill w-${step}"></span></span>
+  </div>`;
+}
+
+async function renderWorkspacesHub(main) {
+  const ic = {
+    search: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>',
+    building: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-6h6v6M9 10h.01M12 10h.01M15 10h.01M9 13h.01M12 13h.01M15 13h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 11a3.5 3.5 0 1 0-3.5-3.5A3.5 3.5 0 0 0 16 11Zm-8 0a3.5 3.5 0 1 0-3.5-3.5A3.5 3.5 0 0 0 8 11Zm0 2c-2.8 0-5.2 1.4-5.2 3.6V19h10.4v-2.4C13.2 14.4 10.8 13 8 13Zm8 0c-.4 0-.8 0-1.2.1 1.4.8 2.4 2 2.4 3.5V19H21v-2.4c0-2.2-2.4-3.6-5-3.6Z" fill="currentColor"/></svg>',
+    cash: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M7 12h.01M17 12h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 2.8 19h18.4L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 16.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  };
+
+  main.innerHTML = `
+    <div class="ws-isc">
+      <header class="ws-isc-head">
+        <div>
+          <h1 class="dash-title">${esc(t('wsHubTitle'))}</h1>
+          <p class="dash-lede">${esc(t('wsHubSub'))}</p>
         </div>
-        <section class="dash-card plan-new">
-          <div class="dash-card-head">
-            <h2 class="dash-card-title">${esc(t('planNewTitle'))}</h2>
-          </div>
-          <div class="dash-card-body plan-new-form">
-            <label class="plan-field"><span>${esc(t('planCode'))}</span><input id="plan-code" maxlength="31" placeholder="growth" /></label>
-            <label class="plan-field"><span>${esc(t('planName'))}</span><input id="plan-name" maxlength="60" placeholder="Growth" /></label>
-            <label class="plan-field"><span>${esc(t('planPrice'))}</span><input id="plan-price" type="number" min="0" step="1" value="0" /></label>
-            <label class="plan-check"><input id="plan-custom" type="checkbox" /><span>${esc(t('planCustomPrice'))}</span></label>
-            <button class="btn btn-sm btn-primary" id="plan-create" type="button">${esc(t('planCreate'))}</button>
+        <div class="ws-isc-controls">
+          <label class="reg-search ws-isc-search">
+            <span class="visually-hidden">${esc(t('wsSearchPlaceholder'))}</span>
+            ${ic.search}
+            <input id="ws-search" type="search" placeholder="${esc(t('wsSearchPlaceholder'))}" autocomplete="off" />
+          </label>
+          <button class="btn ws-isc-refresh" id="ws-refresh" type="button">${ic.refresh}<span>${esc(t('refresh'))}</span></button>
+        </div>
+      </header>
+      <div id="ws-hub-kpis" class="ws-isc-kpis" aria-label="${esc(t('wsHubTitle'))}"></div>
+      <section class="dash-card ws-isc-panel">
+        <div class="dash-scroll" id="ws-hub-body"></div>
+      </section>
+    </div>`;
+
+  let rows = [];
+
+  function paintRows() {
+    const term = ($('#ws-search')?.value || '').trim().toLowerCase();
+    const visible = term
+      ? rows.filter((row) =>
+        row.name.toLowerCase().includes(term)
+        || (row.owner?.displayName || '').toLowerCase().includes(term)
+        || (row.owner?.username || '').toLowerCase().includes(term)
+        || row.planName.toLowerCase().includes(term))
+      : rows;
+
+    if (!visible.length) {
+      $('#ws-hub-body').innerHTML = `<div class="aud-roster-empty"><p class="muted">${esc(t('wsNoMatch') || 'No workspace matches this filter.')}</p></div>`;
+      return;
+    }
+
+    $('#ws-hub-body').innerHTML = `<table class="dash-table ws-isc-table">
+      <thead><tr>
+        <th>${esc(t('signupWorkspace'))}</th>
+        <th>${esc(t('wsOwner'))}</th>
+        <th>${esc(t('signupPlan'))}</th>
+        <th>${esc(t('subStatus') || t('statusTitle') || 'Status')}</th>
+        <th class="num">${esc(t('wsAssets'))}</th>
+        <th class="num">${esc(t('wsMembers'))}</th>
+        <th class="num">${esc(t('wsMonthly'))}</th>
+        <th class="num"><span class="visually-hidden">${esc(t('wsManage'))}</span></th>
+      </tr></thead>
+      <tbody>${visible.map((row) => {
+        const ownerName = row.owner?.displayName || '';
+        const ownerUser = row.owner?.username || '';
+        const ownerHtml = row.owner
+          ? `<div class="ws-isc-owner">${ownerName && ownerName !== ownerUser ? `<b>${esc(ownerName)}</b>` : ''}<small class="mono">@${esc(ownerUser || '—')}</small></div>`
+          : '<span class="muted">—</span>';
+        return `<tr>
+          <td>
+            <div class="ws-isc-name">
+              <div class="ws-isc-name-line">
+                <b>${esc(row.name)}</b>
+                ${row.overLimit ? `<span class="ws-over-pill">${esc(t('planOverLimit', { n: row.overLimit }))}</span>` : ''}
+              </div>
+              <small>${esc(row.status || '—')}</small>
+            </div>
+          </td>
+          <td>${ownerHtml}</td>
+          <td>${esc(row.planName)}</td>
+          <td>${subscriptionPill(row.subscriptionStatus)}</td>
+          <td class="num mono">${num(row.assets)}</td>
+          <td class="num mono">${num(row.members)}</td>
+          <td class="num mono">$${num(row.monthly)}</td>
+          <td class="num"><a class="ws-isc-manage" href="#/workspaces/${row.id}">${esc(t('wsManage'))}</a></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+  }
+
+  async function paint() {
+    const [directory, analytics] = await Promise.all([
+      api('/billing/workspaces').catch(() => []),
+      api('/billing/analytics').catch(() => null),
+    ]);
+    rows = Array.isArray(directory) ? directory : [];
+    if (analytics) {
+      $('#ws-hub-kpis').innerHTML = `
+        <article class="ws-isc-kpi">
+          <div class="ws-isc-kpi-copy"><span class="ws-isc-kpi-label">${esc(t('kpiWorkspaces'))}</span><b dir="ltr">${num(analytics.workspaces)}</b></div>
+          <span class="ws-isc-kpi-icon is-brand" aria-hidden="true">${ic.building}</span>
+        </article>
+        <article class="ws-isc-kpi">
+          <div class="ws-isc-kpi-copy"><span class="ws-isc-kpi-label">${esc(t('kpiSubscribers'))}</span><b dir="ltr">${num(analytics.subscribers)}</b></div>
+          <span class="ws-isc-kpi-icon is-ok" aria-hidden="true">${ic.users}</span>
+        </article>
+        <article class="ws-isc-kpi">
+          <div class="ws-isc-kpi-copy"><span class="ws-isc-kpi-label">${esc(t('kpiMrr'))}</span><b dir="ltr">$${num(analytics.mrr)}</b></div>
+          <span class="ws-isc-kpi-icon is-brand" aria-hidden="true">${ic.cash}</span>
+        </article>
+        <article class="ws-isc-kpi">
+          <div class="ws-isc-kpi-copy"><span class="ws-isc-kpi-label">${esc(t('kpiOverLimit'))}</span><b class="is-warn" dir="ltr">${num(analytics.overLimit)}</b></div>
+          <span class="ws-isc-kpi-icon is-warn" aria-hidden="true">${ic.alert}</span>
+        </article>`;
+    } else {
+      $('#ws-hub-kpis').innerHTML = '';
+    }
+    paintRows();
+  }
+
+  $('#ws-search').addEventListener('input', paintRows);
+  $('#ws-refresh').addEventListener('click', paint);
+  await paint();
+}
+
+function deptTabs(id, active = '') {
+  return `<nav class="section-nav" aria-label="${esc(t('deptSections'))}">${DEPT_SECTIONS.map((key) => {
+    const href = `#/departments/${id}${key === 'overview' ? '' : `/${key}`}`;
+    return `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${SECTION_ICONS[key]}<span>${esc(t(SECTION_LABELS[key]))}</span></a>`;
+  }).join('')}</nav>`;
+}
+
+async function renderWorkspaceManage(main, id) {
+  const row = await api(`/billing/workspaces/${id}`).catch(() => null);
+  if (!row) {
+    setActiveNav(currentRoute(), { current: t('wsNotFound') });
+    main.innerHTML = `<div class="dash"><p class="muted">${esc(t('wsNotFound'))}</p><a class="btn btn-sm" href="#/workspaces">${esc(t('wsBack'))}</a></div>`;
+    return;
+  }
+  const plans = await api('/billing/plans').catch(() => []);
+  await loadDepartments();
+  setActiveNav(currentRoute(), { current: row.name });
+
+  main.innerHTML = `
+    <div class="dash">
+      <div class="dash-head">
+        <div class="dash-head-copy">
+          <p class="page-eyebrow">${esc(t('signupWorkspace'))} #${row.id}</p>
+          <h1 class="dash-title">${esc(row.name)}</h1>
+          <p class="dash-lede">
+            ${subscriptionPill(row.subscriptionStatus)}
+            <span class="pill">${esc(row.planName)}</span>
+            ${row.owner ? ` · ${esc(row.owner.displayName)}` : ''}
+          </p>
+        </div>
+        <div class="dash-actions"><a class="btn btn-sm" href="#/workspaces">${esc(t('wsBack'))}</a></div>
+      </div>
+
+      ${deptTabs(row.id)}
+      <div class="adm-grid">
+        <section class="dash-card">
+          <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('wsProperties'))}</h2></div>
+          <div class="dash-card-body adm-form">
+            <label class="field"><span>${esc(t('wsName'))}</span><input class="input" id="ws-prop-name" value="${esc(row.name)}" maxlength="120" /></label>
+            <label class="field"><span>${esc(t('wsAddress'))}</span><input class="input" id="ws-prop-address" value="${esc(row.address || '')}" maxlength="300" /></label>
+            <label class="field"><span>${esc(t('wsWebsite'))}</span><input class="input" id="ws-prop-website" value="${esc(row.website || '')}" maxlength="200" dir="ltr" /></label>
+            <label class="field"><span>${esc(t('wsPhone'))}</span><input class="input" id="ws-prop-phone" value="${esc(row.phone || '')}" maxlength="32" dir="ltr" /></label>
+            <button class="btn btn--primary btn-sm" id="ws-prop-save" type="button">${esc(t('wsSave'))}</button>
           </div>
         </section>
-        <div id="plans-body"></div>
-        <div id="workspace-plans"></div>
-      </div>`;
 
-    async function paint() {
-      const body = $('#plans-body');
-      if (!body) return;
-      let plans;
-      try {
-        plans = await api('/billing/plans');
-      } catch (failure) {
-        body.innerHTML = `<div class="card card-pad"><p class="muted">${esc(failure.message)}</p></div>`;
-        return;
-      }
-      body.innerHTML = `<div class="plans-grid">${plans.map((plan) => `
-        <section class="dash-card plan-card" data-plan="${esc(plan.code)}">
-          <div class="dash-card-head">
-            <div>
-              <h2 class="dash-card-title">${esc(plan.name)}</h2>
-              <span class="dash-card-sub">${plan.custom ? esc(t('planCustom')) : `$${num(plan.priceMonthly)} ${esc(t('planPerMonth'))}`}</span>
+        <section class="dash-card">
+          <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('wsPlanBilling'))}</h2></div>
+          <div class="dash-card-body adm-form">
+            <p class="muted small">${esc(t('planCurrent'))}: <b>${esc(row.planName)}</b> · $${num(row.monthly)}</p>
+            <p class="muted small">${esc(t('subPeriodEnd'))}: ${row.periodEnd ? esc(fmtDate(row.periodEnd)) : '—'}${row.trialEndsAt ? ` · ${esc(t('subTrialEnds'))} ${esc(fmtDate(row.trialEndsAt))}` : ''}</p>
+            <div class="row row--tight">
+              ${plans.filter((plan) => plan.code !== row.planCode).map((plan) => `
+                <button class="btn btn-sm" type="button" data-ws-assign="${row.id}" data-plan="${esc(plan.code)}">${esc(plan.name)}</button>`).join('')}
+            </div>
+            <div class="row row--tight">
+              ${row.subscriptionStatus === 'trialing' ? `<button class="btn btn-sm" type="button" data-ws-status="${id}" data-next="active">${esc(t('subActivate'))}</button>` : ''}
+              ${row.subscriptionStatus === 'active' ? `<button class="btn btn-sm" type="button" data-ws-status="${id}" data-next="past_due">${esc(t('subPastDue'))}</button>` : ''}
+              ${row.subscriptionStatus === 'past_due' ? `<button class="btn btn-sm" type="button" data-ws-status="${id}" data-next="active">${esc(t('subActivate'))}</button>` : ''}
+              ${row.subscriptionStatus !== 'canceled' ? `<button class="btn btn-sm" type="button" data-ws-status="${id}" data-next="canceled">${esc(t('subCancel'))}</button>` : ''}
             </div>
           </div>
-          <div class="dash-card-body plan-limits">
-            ${LIMITS.map(([key, label]) => `<label class="plan-limit">
-              <span>${esc(t(label))}</span>
-              <input type="number" min="0" step="1" inputmode="numeric" data-limit="${key}" value="${plan.limits[key] === null ? '' : plan.limits[key]}" placeholder="${esc(t('planUnlimited'))}" />
-            </label>`).join('')}
+        </section>
+
+        <section class="dash-card">
+          <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('wsUsage'))}</h2></div>
+          <div class="dash-card-body">
+            ${USAGE_METRICS.map(([metric, labelKey, limitKey]) => usageBar(t(labelKey), row.usage[metric], row.limits[limitKey])).join('')}
           </div>
-          <div class="plan-actions">
-            <button class="btn btn-sm btn-primary" type="button" data-save-plan="${esc(plan.code)}">${esc(t('planSave'))}</button>
-          </div>
-        </section>`).join('')}</div>`;
+        </section>
 
-      await paintWorkspacePlans(plans);
-      body.querySelectorAll('[data-save-plan]').forEach((button) => {
-        button.addEventListener('click', () => save(button));
+        <section class="dash-card">
+          <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('wsMembersList'))}</h2></div>
+          <div class="dash-scroll"><table class="dash-table">
+            <thead><tr><th>${esc(t('signupUser'))}</th><th>${esc(t('wsRole'))}</th></tr></thead>
+            <tbody>${row.membersList.map((member) => `<tr>
+              <td><b>${esc(member.displayName)}</b><br /><span class="muted small">@${esc(member.username)}</span></td>
+              <td>${esc(member.role)}${member.active ? '' : ` · <span class="muted">inactive</span>`}</td>
+            </tr>`).join('') || `<tr><td colspan="2" class="muted small">${esc(t('wsNoMembers'))}</td></tr>`}</tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>`;
+
+  const reload = async () => {
+    main.innerHTML = '';
+    await renderWorkspaceManage(main, id);
+  };
+
+  $('#ws-prop-save').addEventListener('click', async () => {
+    const button = $('#ws-prop-save');
+    button.disabled = true;
+    try {
+      await api(`/billing/workspaces/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          name: $('#ws-prop-name').value.trim(),
+          address: $('#ws-prop-address').value.trim(),
+          website: $('#ws-prop-website').value.trim(),
+          phone: $('#ws-prop-phone').value.trim(),
+        }),
       });
+      toast(t('wsSaved'));
+      await reload();
+    } catch (failure) {
+      toast(failure.message);
+      button.disabled = false;
     }
+  });
 
-    /** Workspace ↔ plan table: shows the current plan and lets an admin switch it. */
-    async function paintWorkspacePlans(plans) {
-      const box = $('#workspace-plans');
-      if (!box) return;
-      let rows;
-      try {
-        rows = await api('/billing/subscriptions');
-      } catch (failure) {
-        box.innerHTML = `<div class="card card-pad"><p class="muted">${esc(failure.message)}</p></div>`;
-        return;
-      }
-      const usage = await api('/billing/usage').catch(() => null);
-      const violations = new Map((usage?.workspaces ?? []).map((item) => [item.workspaceId, item.violations.length]));
-
-      box.innerHTML = `<section class="dash-card" aria-labelledby="workspace-plans-title">
-        <div class="dash-card-head">
-          <h2 class="dash-card-title" id="workspace-plans-title">${esc(t('planWorkspaceTitle'))}</h2>
-          <span class="dash-card-sub">${esc(t('planWorkspaceSub'))}</span>
-        </div>
-        <div class="dash-scroll">
-          <table class="dash-table">
-            <thead><tr>
-              <th>${esc(t('signupWorkspace'))}</th>
-              <th>${esc(t('planCurrent'))}</th>
-              <th>${esc(t('planChange'))}</th>
-            </tr></thead>
-            <tbody>
-              ${rows.map((row) => {
-                const over = violations.get(row.workspaceId) ?? 0;
-                return `<tr>
-                  <td><b>${esc(row.workspaceName)}</b>${over ? ` <span class="pill warn">${esc(t('planOverLimit', { n: over }))}</span>` : ''}</td>
-                  <td>${esc(row.planName)}${row.assigned ? '' : ` <span class="muted small">(${esc(t('planImplicit'))})</span>`}</td>
-                  <td>
-                    <div class="dash-actions">
-                      ${plans.filter((plan) => plan.code !== row.planCode).map((plan) => `<button class="btn btn-sm" type="button" data-ws="${row.workspaceId}" data-plan="${esc(plan.code)}">${esc(plan.name)}</button>`).join('')}
-                    </div>
-                  </td>
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      </section>`;
-
-      box.querySelectorAll('[data-ws]').forEach((button) => {
-        button.addEventListener('click', () => assignWorkspacePlan(button));
-      });
-    }
-
-    async function assignWorkspacePlan(button) {
+  main.querySelectorAll('[data-ws-assign]').forEach((button) => {
+    button.addEventListener('click', async () => {
       button.disabled = true;
       try {
         await api('/billing/subscriptions', {
           method: 'POST',
-          body: JSON.stringify({ workspaceId: Number(button.dataset.ws), planCode: button.dataset.plan }),
+          body: JSON.stringify({ workspaceId: Number(button.dataset.wsAssign), planCode: button.dataset.plan }),
         });
         toast(t('planAssigned'));
-        await paint();
+        await reload();
       } catch (failure) {
         toast(failure.message);
-        button.disabled = false;
-      }
-    }
-
-    async function save(button) {
-      const card = button.closest('[data-plan]');
-      if (!card) return;
-      const code = button.dataset.savePlan;
-      const payload = {};
-      card.querySelectorAll('[data-limit]').forEach((input) => {
-        payload[input.dataset.limit] = input.value.trim() === '' ? null : Number(input.value);
-      });
-      button.disabled = true;
-      try {
-        await api(`/billing/plans/${code}/limits`, { method: 'PATCH', body: JSON.stringify(payload) });
-        toast(t('planSaved'));
-        await paint();
-      } catch (failure) {
-        toast(failure.message);
-        button.disabled = false;
-      }
-    }
-
-    $('#plans-refresh').addEventListener('click', paint);
-    $('#plan-create').addEventListener('click', async () => {
-      const button = $('#plan-create');
-      button.disabled = true;
-      try {
-        await api('/billing/plans', {
-          method: 'POST',
-          body: JSON.stringify({
-            code: $('#plan-code').value.trim(),
-            name: $('#plan-name').value.trim(),
-            priceMonthly: Number($('#plan-price').value || 0),
-            custom: $('#plan-custom').checked,
-          }),
-        });
-        toast(t('planCreated'));
-        await paint();
-      } catch (failure) {
-        toast(failure.message || t('planCreateErr'));
-      } finally {
         button.disabled = false;
       }
     });
+  });
+
+  main.querySelectorAll('[data-ws-status]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        const current = await api('/billing/subscriptions').catch(() => []);
+        const mine = current.find((item) => item.workspaceId === Number(button.dataset.wsStatus));
+        if (!mine || !mine.id) throw new Error(t('wsNoSubscription'));
+        await api(`/billing/subscriptions/${mine.id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: button.dataset.next }),
+        });
+        toast(t('subUpdated'));
+        await reload();
+      } catch (failure) {
+        toast(failure.message);
+        button.disabled = false;
+      }
+    });
+  });
+}
+
+/* ------------------------- subscriptions ------------------------- */
+
+const SUB_TONE = { active: 'ok', trialing: 'ok', past_due: 'warn', canceled: 'muted' };
+const SUB_LABEL = { active: 'statusActive', trialing: 'statusTrialing', past_due: 'statusPastDue', canceled: 'statusCanceled' };
+
+function subscriptionPill(status) {
+  const key = SUB_LABEL[status] || 'statusActive';
+  return `<span class="pill ${SUB_TONE[status] || 'muted'}">${esc(t(key))}</span>`;
+}
+
+function kpiGrid(items) {
+  return `<div class="adm-kpis">${items.map((item) => {
+    const label = item[0];
+    const value = item[1];
+    const tone = item[2] || '';
+    const icon = item[3] || '';
+    return `<div class="adm-kpi${tone ? ` is-${tone}` : ''}">
+      <div class="adm-kpi-top">
+        <span class="adm-kpi-label">${esc(label)}</span>
+        ${icon ? `<span class="adm-kpi-icon" aria-hidden="true">${icon}</span>` : ''}
+      </div>
+      <b>${esc(value)}</b>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function subscriptionActions(row, plans) {
+  if (!row.assigned || !row.id) {
+    return plans.filter((plan) => plan.code !== row.planCode).map((plan) => `
+      <button class="btn btn-sm" type="button" data-assign="${row.workspaceId}" data-plan="${esc(plan.code)}">${esc(plan.name)}</button>`).join('');
+  }
+  const buttons = [];
+  if (row.status === 'trialing') buttons.push(['active', 'subActivate']);
+  if (row.status === 'active') buttons.push(['past_due', 'subPastDue']);
+  if (row.status === 'past_due') buttons.push(['active', 'subActivate']);
+  let markup = buttons.map(([next, key]) => `
+    <button class="btn btn-sm" type="button" data-sub="${row.id}" data-next="${next}">${esc(t(key))}</button>`).join('');
+  if (row.status !== 'canceled') {
+    markup += `<button class="btn btn-sm" type="button" data-sub="${row.id}" data-next="canceled">${esc(t('subCancel'))}</button>`;
+  } else {
+    return plans.filter((plan) => plan.code !== row.planCode).map((plan) => `
+      <button class="btn btn-sm" type="button" data-assign="${row.workspaceId}" data-plan="${esc(plan.code)}">${esc(plan.name)}</button>`).join('');
+  }
+  return markup;
+}
+
+async function renderSubscriptionsPage(main) {
+  main.innerHTML = `
+    <div class="dash">
+      <div class="dash-head">
+        <div class="dash-head-copy">
+          <h1 class="dash-title">${esc(t('subsTitle'))}</h1>
+          <p class="dash-lede">${esc(t('subsSub'))}</p>
+        </div>
+        <div class="dash-actions"><button class="btn btn-sm" id="subs-refresh" type="button">${esc(t('refresh'))}</button></div>
+      </div>
+      <div id="subs-kpis"></div>
+      <div id="subs-body"></div>
+    </div>`;
+
+  async function paint() {
+    const [rows, analytics, plans] = await Promise.all([
+      api('/billing/subscriptions').catch(() => []),
+      api('/billing/analytics').catch(() => null),
+      api('/billing/plans').catch(() => []),
+    ]);
+    if (analytics) {
+      $('#subs-kpis').innerHTML = kpiGrid([
+        [t('kpiSubscribers'), num(analytics.subscribers)],
+        [t('kpiMrr'), `$${num(analytics.mrr)}`],
+        [t('kpiTrialing'), num(analytics.trialing)],
+        [t('kpiPastDue'), num(analytics.pastDue)],
+      ]);
+    }
+    $('#subs-body').innerHTML = `<section class="dash-card">
+      <div class="dash-scroll"><table class="dash-table">
+        <thead><tr>
+          <th>${esc(t('signupWorkspace'))}</th>
+          <th>${esc(t('planCurrent'))}</th>
+          <th>${esc(t('subStatus'))}</th>
+          <th>${esc(t('subPeriodEnd'))}</th>
+          <th>${esc(t('subActions'))}</th>
+        </tr></thead>
+        <tbody>${rows.map((row) => `<tr>
+          <td><b>${esc(row.workspaceName)}</b></td>
+          <td>${esc(row.planName)}${row.assigned ? '' : ` <span class="muted small">(${esc(t('planImplicit'))})</span>`}</td>
+          <td>${subscriptionPill(row.status)}</td>
+          <td>${row.periodEnd ? esc(fmtDate(row.periodEnd)) : '�'}${row.trialEndsAt ? `<br /><span class="muted small">${esc(t('subTrialEnds'))} ${esc(fmtDate(row.trialEndsAt))}</span>` : ''}</td>
+          <td><div class="dash-actions">${subscriptionActions(row, plans)}</div></td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </section>`;
+
+    main.querySelectorAll('[data-sub]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          await api(`/billing/subscriptions/${button.dataset.sub}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status: button.dataset.next }),
+          });
+          toast(t('subUpdated'));
+          await paint();
+        } catch (failure) {
+          toast(failure.message);
+          button.disabled = false;
+        }
+      });
+    });
+    main.querySelectorAll('[data-assign]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          await api('/billing/subscriptions', {
+            method: 'POST',
+            body: JSON.stringify({ workspaceId: Number(button.dataset.assign), planCode: button.dataset.plan }),
+          });
+          toast(t('planAssigned'));
+          await paint();
+        } catch (failure) {
+          toast(failure.message);
+          button.disabled = false;
+        }
+      });
+    });
+  }
+
+  $('#subs-refresh').addEventListener('click', paint);
+  await paint();
+}
+
+/* -------------------------- subscribers -------------------------- */
+
+async function renderSubscribersPageLegacy(main) {
+  main.innerHTML = `
+    <div class="dash">
+      <div class="dash-head">
+        <div class="dash-head-copy">
+          <h1 class="dash-title">${esc(t('subscribersTitle'))}</h1>
+          <p class="dash-lede">${esc(t('subscribersSub'))}</p>
+        </div>
+        <div class="dash-actions"><button class="btn btn-sm" id="subs-refresh" type="button">${esc(t('refresh'))}</button></div>
+      </div>
+      <div id="subscribers-body"></div>
+    </div>`;
+
+  async function paint() {
+    const rows = await api('/billing/subscribers').catch(() => []);
+    $('#subscribers-body').innerHTML = `<section class="dash-card">
+      <div class="dash-scroll"><table class="dash-table">
+        <thead><tr>
+          <th>${esc(t('signupUser'))}</th>
+          <th>${esc(t('signupEmail'))}</th>
+          <th>${esc(t('signupPlan'))}</th>
+          <th>${esc(t('subStatus'))}</th>
+          <th>${esc(t('subscriberMonthly'))}</th>
+          <th></th>
+        </tr></thead>
+        <tbody>${rows.map((row) => `<tr>
+          <td><b>${esc(row.displayName || row.username)}</b><br /><span class="muted small">@${esc(row.username)}</span></td>
+          <td dir="ltr">${esc(row.email || '�')}</td>
+          <td>${esc(row.planName || '�')}</td>
+          <td>${row.status ? subscriptionPill(row.status) : '<span class="muted">�</span>'}</td>
+          <td>$${num(row.monthly)}</td>
+          <td><a class="btn btn-sm" href="#/subscribers/${row.id}">${esc(t('subView'))}</a></td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </section>`;
+  }
+
+  $('#subs-refresh').addEventListener('click', paint);
+  await paint();
+}
+
+async function renderSubscribersPage(main) {
+  main.innerHTML = `
+    <div class="dash subscribers-page" aria-busy="true">
+      <div class="dash-head">
+        <div class="dash-head-copy">
+          <h1 class="dash-title">${esc(t('subscribersTitle'))}</h1>
+          <p class="dash-lede">${esc(t('subscribersSub'))}</p>
+        </div>
+        <div class="dash-actions"><button class="btn btn-sm" id="subs-refresh" type="button">${esc(t('refresh'))}</button></div>
+      </div>
+      <section class="subscribers-attention" id="subscribers-attention" hidden></section>
+      <div class="subscribers-tools">
+        <div class="subscribers-tools-row">
+          <label class="subscribers-search">
+            <span class="visually-hidden">${esc(t('subscribersSearch'))}</span>
+            <input id="subscribers-search" type="search" autocomplete="off" placeholder="${esc(t('subscribersSearch'))}" />
+          </label>
+          <p class="subscribers-result" id="subscribers-result-count" aria-live="polite"></p>
+        </div>
+        <fieldset class="subscribers-filters">
+          <legend class="visually-hidden">${esc(t('subscribersFilter'))}</legend>
+          <div id="subscribers-filter-options"></div>
+        </fieldset>
+      </div>
+      <section class="subscribers-register" aria-labelledby="subscribers-register-title">
+        <h2 id="subscribers-register-title" class="visually-hidden">${esc(t('subscribersRegister'))}</h2>
+        <div class="subscriber-columns" aria-hidden="true">
+          <span>${esc(t('signupUser'))}</span>
+          <span>${esc(t('signupPlan'))}</span>
+          <span>${esc(t('subStatus'))}</span>
+          <span>${esc(t('userStatus'))}</span>
+          <span>${esc(t('subscriberWorkspaces'))}</span>
+          <span>${esc(t('subscriberMonthly'))}</span>
+        </div>
+        <div id="subscribers-body" aria-live="polite"></div>
+      </section>
+    </div>`;
+
+  const page = $('.subscribers-page', main);
+  const refreshButton = $('#subs-refresh', page);
+  const search = $('#subscribers-search', page);
+  const body = $('#subscribers-body', page);
+  const attention = $('#subscribers-attention', page);
+  const statusNames = {
+    active: 'statusActive',
+    trialing: 'statusTrialing',
+    past_due: 'statusPastDue',
+    canceled: 'statusCanceled',
+    none: 'subscribersNoPlan',
+  };
+  const statusOrder = ['active', 'trialing', 'past_due', 'canceled', 'none'];
+  let rows = [];
+  let statusFilter = 'all';
+  let query = '';
+
+  const rowStatus = (row) => row.status || 'none';
+  const statusClass = (status) => status === 'active' ? 'ok'
+    : status === 'past_due' ? 'warn'
+      : status === 'canceled' || status === 'none' ? 'muted' : 'brand';
+  const matchesQuery = (row, needle) => !needle || [row.displayName, row.username, row.email, row.planName]
+    .some((value) => String(value ?? '').toLocaleLowerCase().includes(needle));
+  const matchesFilter = (row) => {
+    if (statusFilter === 'all') return true;
+    if (statusFilter === 'suspended') return !row.active;
+    return rowStatus(row) === statusFilter;
+  };
+
+  function attentionNames(list) {
+    const shown = list.slice(0, 8);
+    const links = shown.map((row) => {
+      const name = row.displayName || row.username;
+      return `<a href="#/subscribers/${row.id}">${esc(name)}</a>`;
+    }).join('');
+    const rest = list.length - shown.length;
+    return `<p class="subscribers-attention-names">${links}${rest > 0 ? `<span class="subscribers-attention-more">+${num(rest)}</span>` : ''}</p>`;
+  }
+
+  function attentionBlock(kind, list) {
+    const showing = statusFilter === kind;
+    const title = kind === 'past_due' ? t('statusPastDue') : t('subscribersSuspendedFilter');
+    return `<div class="subscribers-attention-block">
+      <div class="subscribers-attention-copy">
+        <h2>${esc(title)} <b>${num(list.length)}</b></h2>
+        ${attentionNames(list)}
+      </div>
+      <button class="btn btn-sm" type="button" data-attention-filter="${showing ? 'all' : kind}">${esc(t(showing ? 'subscribersShowAll' : 'subscribersShowThese'))}</button>
+    </div>`;
+  }
+
+  function renderAttention() {
+    const pastDue = rows.filter((row) => rowStatus(row) === 'past_due');
+    const suspended = rows.filter((row) => !row.active);
+    if (!pastDue.length && !suspended.length) {
+      attention.hidden = true;
+      attention.innerHTML = '';
+      attention.classList.remove('is-held-only');
+      return;
+    }
+    attention.hidden = false;
+    attention.classList.toggle('is-held-only', !pastDue.length);
+    attention.innerHTML = [
+      pastDue.length ? attentionBlock('past_due', pastDue) : '',
+      suspended.length ? attentionBlock('suspended', suspended) : '',
+    ].join('');
+  }
+
+  function renderRows() {
+    const needle = query.trim().toLocaleLowerCase();
+    const filtered = rows.filter((row) => matchesFilter(row) && matchesQuery(row, needle));
+    $('#subscribers-result-count', page).textContent = t('subscribersResult', {
+      shown: num(filtered.length),
+      total: num(rows.length),
+    });
+    if (!filtered.length) {
+      body.innerHTML = `<div class="subscribers-empty"><strong>${esc(rows.length ? t('subscribersNoMatch') : t('subscribersEmpty'))}</strong></div>`;
+      return;
+    }
+
+    body.innerHTML = `<ul class="subscriber-list">
+      ${filtered.map((row) => {
+        const name = row.displayName || row.username;
+        const initials = String(name).trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toLocaleUpperCase();
+        const status = rowStatus(row);
+        const accountKey = row.active ? 'statusActive' : 'statusSuspended';
+        return `<li><a class="subscriber-row" href="#/subscribers/${row.id}">
+          <span class="subscriber-identity">
+            <span class="subscriber-avatar" aria-hidden="true">${esc(initials || '?')}</span>
+            <span class="subscriber-identity-copy">
+              <span class="subscriber-name">${esc(name)}</span>
+              <span class="subscriber-username" dir="ltr">@${esc(row.username)}</span>
+              ${row.email ? `<span class="subscriber-email" dir="ltr">${esc(row.email)}</span>` : ''}
+            </span>
+          </span>
+          <span class="subscriber-facts">
+            <span class="subscriber-plan"><span class="subscriber-cell-label">${esc(t('signupPlan'))}</span><strong>${esc(row.planName || t('subscribersNoPlan'))}</strong></span>
+            <span class="subscriber-status"><span class="subscriber-cell-label">${esc(t('subStatus'))}</span><span class="pill ${statusClass(status)}">${esc(t(statusNames[status] || 'statusActive'))}</span></span>
+            <span class="subscriber-account ${row.active ? 'is-quiet' : 'is-held'}"><span class="subscriber-cell-label">${esc(t('userStatus'))}</span><strong>${esc(t(accountKey))}</strong></span>
+            <span class="subscriber-metric"><span class="subscriber-cell-label">${esc(t('subscriberWorkspaces'))}</span><strong>${num(row.workspaces)}</strong></span>
+            <span class="subscriber-metric subscriber-metric-money"><span class="subscriber-cell-label">${esc(t('subscriberMonthly'))}</span><strong dir="ltr">$${num(row.monthly)}</strong></span>
+          </span>
+        </a></li>`;
+      }).join('')}
+    </ul>`;
+  }
+
+  function renderSummary() {
+    const counts = new Map(statusOrder.map((status) => [status, 0]));
+    rows.forEach((row) => counts.set(rowStatus(row), (counts.get(rowStatus(row)) || 0) + 1));
+    const suspendedCount = rows.filter((row) => !row.active).length;
+    if (statusFilter === 'suspended' ? !suspendedCount : statusFilter !== 'all' && !counts.get(statusFilter)) statusFilter = 'all';
+
+    const filters = [
+      ['all', t('subscribersAll'), rows.length],
+      ...statusOrder.filter((status) => counts.get(status)).map((status) => [status, t(statusNames[status]), counts.get(status)]),
+    ];
+    if (suspendedCount) filters.push(['suspended', t('subscribersSuspendedFilter'), suspendedCount]);
+    $('#subscribers-filter-options', page).innerHTML = filters.map(([status, label, count]) => `
+      <label class="subscriber-filter ${statusFilter === status ? 'is-selected' : ''}">
+        <input type="radio" name="subscriber-status" value="${status}" ${statusFilter === status ? 'checked' : ''} />
+        <span>${esc(label)}<b>${num(count)}</b></span>
+      </label>`).join('');
+    renderAttention();
+  }
+
+  async function loadSubscribers() {
+    refreshButton.disabled = true;
+    search.disabled = true;
+    page.setAttribute('aria-busy', 'true');
+    body.innerHTML = `<div class="subscribers-loading" role="status">${esc(t('subscribersLoading'))}</div>`;
+    try {
+      const result = await api('/billing/subscribers');
+      if (!Array.isArray(result)) throw new Error(t('subscribersLoadError'));
+      rows = result;
+      renderSummary();
+      renderRows();
+    } catch {
+      attention.hidden = true;
+      attention.innerHTML = '';
+      $('#subscribers-result-count', page).textContent = '';
+      body.innerHTML = `<div class="subscribers-empty subscribers-error" role="alert"><strong>${esc(t('subscribersLoadError'))}</strong><button class="btn btn-sm" id="subscribers-retry" type="button">${esc(t('refresh'))}</button></div>`;
+      $('#subscribers-retry', page)?.addEventListener('click', loadSubscribers, { once: true });
+    } finally {
+      refreshButton.disabled = false;
+      search.disabled = false;
+      page.removeAttribute('aria-busy');
+    }
+  }
+
+  refreshButton.addEventListener('click', loadSubscribers);
+  search.addEventListener('input', () => {
+    query = search.value;
+    renderRows();
+  });
+  $('#subscribers-filter-options', page).addEventListener('change', (event) => {
+    const input = event.target.closest('input[name="subscriber-status"]');
+    if (!input) return;
+    statusFilter = input.value;
+    renderSummary();
+    renderRows();
+  });
+  attention.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-attention-filter]');
+    if (!button) return;
+    statusFilter = button.dataset.attentionFilter;
+    renderSummary();
+    renderRows();
+  });
+  await loadSubscribers();
+}
+
+async function renderSubscriberDetailLegacy(main, id) {
+  const row = await api(`/billing/subscribers/${id}`).catch(() => null);
+  if (!row) {
+    main.innerHTML = `<div class="dash"><p class="muted">${esc(t('subscriberNotFound'))}</p></div>`;
+    return;
+  }
+  const value = (input) => (input ? esc(input) : '<span class="muted">-</span>');
+  main.innerHTML = `
+    <div class="dash">
+      <div class="dash-head">
+        <div class="dash-head-copy">
+          <p class="page-eyebrow">@${esc(row.username)}</p>
+          <h1 class="dash-title">${esc(row.displayName)}</h1>
+          <p class="dash-lede">${value(row.email)}${row.phone ? ` � ${esc(row.phone)}` : ''}</p>
+        </div>
+        <div class="dash-actions"><a class="btn btn-sm" href="#/subscribers">${esc(t('subBack'))}</a></div>
+      </div>
+
+      ${kpiGrid([
+        [t('subscriberWorkspaces'), num(row.workspaces)],
+        [t('signupPlan'), row.planName || '-'],
+        [t('subStatus'), row.status ? t(SUB_LABEL[row.status] || 'statusActive') : '-'],
+        [t('subscriberMonthly'), `$${num(row.monthly)}`],
+      ])}
+
+      <div class="adm-grid">
+        <section class="dash-card">
+          <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('subProfile'))}</h2></div>
+          <div class="dash-card-body">
+            <dl class="kv">
+              <div><dt>${esc(t('signupUser'))}</dt><dd dir="ltr">@${esc(row.username)}</dd></div>
+              <div><dt>${esc(t('signupEmail'))}</dt><dd dir="ltr">${value(row.email)}</dd></div>
+              <div><dt>${esc(t('subPhone'))}</dt><dd dir="ltr">${value(row.phone)}</dd></div>
+              <div><dt>${esc(t('subBirthDate'))}</dt><dd>${value(row.birthDate)}</dd></div>
+              <div><dt>${esc(t('subNationality'))}</dt><dd>${value(row.nationality)}</dd></div>
+              <div><dt>${esc(t('subAddress'))}</dt><dd>${value(row.addressLine)}</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="dash-card">
+          <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('subCompanies'))}</h2></div>
+          <div class="dash-card-body">
+            ${row.memberships.map((item) => `
+              <div class="company">
+                <p class="company-name">${esc(item.workspaceName)}</p>
+                <dl class="kv kv--tight">
+                  <div><dt>${esc(t('subAddress'))}</dt><dd>${value(item.address)}</dd></div>
+                  <div><dt>${esc(t('subWebsite'))}</dt><dd dir="ltr">${value(item.website)}</dd></div>
+                  <div><dt>${esc(t('subPhone'))}</dt><dd dir="ltr">${value(item.phone)}</dd></div>
+                </dl>
+              </div>`).join('') || `<p class="muted small">${esc(t('wsNoMembers'))}</p>`}
+          </div>
+        </section>
+      </div>
+
+      <section class="dash-card">
+        <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('subscriberWorkspaces'))}</h2></div>
+        <div class="dash-scroll"><table class="dash-table">
+          <thead><tr>
+            <th>${esc(t('signupWorkspace'))}</th>
+            <th>${esc(t('wsRole'))}</th>
+            <th>${esc(t('signupPlan'))}</th>
+            <th>${esc(t('subStatus'))}</th>
+            <th>${esc(t('subscriberMonthly'))}</th>
+            <th></th>
+          </tr></thead>
+          <tbody>${row.memberships.map((item) => `<tr>
+            <td><b>${esc(item.workspaceName)}</b></td>
+            <td>${esc(item.role)}</td>
+            <td>${esc(item.planName)}</td>
+            <td>${subscriptionPill(item.status)}</td>
+            <td>$${num(item.monthly)}</td>
+            <td><a class="btn btn-sm" href="#/workspaces/${item.workspaceId}">${esc(t('wsManage'))}</a></td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </section>
+    </div>`;
+}
+
+async function renderSubscriberDetail(main, id) {
+  const row = await api(`/billing/subscribers/${id}`).catch(() => null);
+  if (!row) {
+    setActiveNav(currentRoute(), { current: t('subscriberNotFound') });
+    main.innerHTML = `<div class="sid-isc"><div class="sid-isc-panel"><div class="sid-isc-panel-head"><h2>${esc(t('subscribersTitle'))}</h2></div><div class="sid-isc-empty-pad"><p class="sid-isc-empty">${esc(t('subscriberNotFound'))}</p><a class="btn btn-ghost" href="#/subscribers">${esc(t('subBack'))}</a></div></div></div>`;
+    return;
+  }
+
+  const value = (input) => input === null || input === undefined || String(input).trim() === ''
+    ? '<span class="muted">—</span>'
+    : esc(input);
+  const name = row.displayName || row.username;
+  setActiveNav(currentRoute(), { current: name });
+  const memberships = Array.isArray(row.memberships) ? row.memberships : [];
+  const canSuspendSubscriber = memberships.some((workspace) => !workspace.workspaceIsDefault && workspace.workspaceStatus === 'active');
+  const backIcon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
+  const accountPill = row.active
+    ? `<span class="sid-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>`
+    : `<span class="sid-isc-pill is-danger"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`;
+  const planPill = row.status
+    ? `<span class="sid-isc-pill ${row.status === 'past_due' ? 'is-warn' : row.status === 'canceled' ? '' : 'is-ok'}"><i aria-hidden="true"></i>${esc(t(SUB_LABEL[row.status] || 'statusActive'))}</span>`
+    : `<span class="sid-isc-pill">${esc(t('subscribersNoPlan'))}</span>`;
+  const subtitleParts = [
+    row.displayName && row.displayName !== row.username ? row.displayName : null,
+    row.email || null,
+    `@${row.username}`,
+  ].filter(Boolean);
+  const historyFieldLabels = {
+    username: t('signupUser'), displayName: t('subDisplayName'), email: t('signupEmail'), phone: t('subPhone'),
+    firstName: t('subFirstName'), lastName: t('subLastName'), birthDate: t('subBirthDate'),
+    nationality: t('subNationality'), addressLine: t('subAddress'), isActive: t('userStatus'),
+  };
+  const targetHistory = [];
+  const activityHistory = [];
+  let targetBefore = null;
+  let activityBefore = null;
+  let readsBefore = null;
+  let targetLoading = false;
+  let activityLoading = false;
+
+  const historyRows = (entries, isActivity = false) => entries.length
+    ? `<ol class="sid-isc-history-list">${entries.map((entry) => {
+      const action = entry.action || entry.eventName || t('subHistoryAction');
+      const actor = entry.actorUsername || entry.actorDisplayName || t('subscribersNoPlan');
+      const summary = entry.summary || action;
+      const changes = Array.isArray(entry.changes) ? entry.changes : [];
+      return `<li class="sid-isc-history-entry">
+        <div class="sid-isc-history-entry-head">
+          <time datetime="${esc(entry.occurredAt || entry.createdAt || '')}">${esc(fmtDate(entry.occurredAt || entry.createdAt))}</time>
+          <span class="sid-isc-history-kind">${esc(isActivity && entry.historyKind === 'read' ? t('subHistoryRead') : entry.category || entry.eventCategory || t('subHistory'))}</span>
+        </div>
+        <h3>${esc(action)}</h3>
+        <p class="sid-isc-history-summary">${esc(summary)}</p>
+        <dl class="sid-isc-history-meta">
+          <div><dt>${esc(t('subHistoryActor'))}</dt><dd dir="auto">${esc(actor)}</dd></div>
+          ${entry.outcome ? `<div><dt>${esc(t('subHistoryOutcome'))}</dt><dd>${esc(entry.outcome)}</dd></div>` : ''}
+          ${entry.reason ? `<div class="sid-isc-history-reason"><dt>${esc(t('subHistoryReason'))}</dt><dd>${esc(entry.reason)}</dd></div>` : ''}
+        </dl>
+          ${changes.length ? `<details class="sid-isc-history-changes"><summary>${esc(t('subHistoryChanges'))}</summary><dl>${changes.map((change) => `<div><dt>${esc(historyFieldLabels[change.field] || change.field || t('subHistoryAction'))}</dt><dd><span>${esc(t('subChangedFrom'))}: ${esc(change.before === null || change.before === undefined ? t('subValueEmpty') : String(change.before))}</span><span>${esc(t('subChangedTo'))}: ${esc(change.after === null || change.after === undefined ? t('subValueEmpty') : String(change.after))}</span></dd></div>`).join('')}</dl></details>` : ''}
+      </li>`;
+    }).join('')}</ol>`
+    : '';
+
+  const paintHistory = (root, entries, cursor, loading, error) => {
+    const list = $('[data-history-list]', root);
+    const status = $('[data-history-status]', root);
+    const more = $('[data-history-more]', root);
+    root.setAttribute('aria-busy', String(loading));
+    more.disabled = loading;
+    more.hidden = !cursor;
+    more.textContent = loading ? t('subHistoryLoading') : t('subHistoryMore');
+    if (error) {
+      list.innerHTML = historyRows(entries, root.dataset.history === 'activity');
+      status.innerHTML = `${esc(t('subHistoryError'))} <button class="btn btn-sm" type="button" data-history-retry>${esc(t('subHistoryRetry'))}</button>`;
+    } else if (entries.length) {
+      list.innerHTML = historyRows(entries, root.dataset.history === 'activity');
+      status.textContent = '';
+    } else if (loading) {
+      list.innerHTML = '';
+      status.textContent = t('subHistoryLoading');
+    } else {
+      list.innerHTML = '';
+      status.textContent = t('subHistoryEmpty');
+    }
+  };
+
+  const workspaceCards = memberships.length
+    ? memberships.map((item) => {
+      const roleKey = `role_${item.role}`;
+      const role = t(roleKey) === roleKey ? item.role : t(roleKey);
+      const workspaceStatusKey = item.workspaceStatus === 'archived'
+        ? 'subWorkspaceArchived'
+        : item.workspaceStatus === 'suspended' ? 'statusSuspended' : 'statusActive';
+      const possibleOwners = (item.eligibleOwners || []).filter((candidate) => candidate.id !== item.ownerUserId);
+      const workspacePill = item.workspaceStatus === 'active'
+        ? `<span class="sid-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t(workspaceStatusKey))}</span>`
+        : `<span class="sid-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t(workspaceStatusKey))}</span>`;
+      const meta = [
+        role,
+        item.planName || null,
+        item.status ? t(SUB_LABEL[item.status] || 'statusActive') : null,
+      ].filter(Boolean).join(' · ');
+      return `<details class="sid-isc-mem" open>
+          <summary>
+            <b>${esc(item.workspaceName)}</b>
+            <span class="sid-isc-mem-meta">${esc(meta)}</span>
+          </summary>
+          <div class="sid-isc-mem-body">
+            <dl class="sid-isc-facts">
+              <div><dt>${esc(t('subWorkspaceStatus'))}</dt><dd>${workspacePill}</dd></div>
+              <div><dt>${esc(t('subWorkspaceOwner'))}</dt><dd>${item.ownerDisplayName ? `${esc(item.ownerDisplayName)} <span class="muted" dir="ltr">@${esc(item.ownerUsername)}</span>` : `<span class="muted">${esc(t('subWorkspaceNoOwner'))}</span>`}</dd></div>
+              <div><dt>${esc(t('signupPlan'))}</dt><dd>${esc(item.planName || t('subscribersNoPlan'))}</dd></div>
+              <div><dt>${esc(t('subStatus'))}</dt><dd>${subscriptionPill(item.status)}</dd></div>
+              <div><dt>${esc(t('subscriberMonthly'))}</dt><dd dir="ltr">$${num(item.monthly)}</dd></div>
+              <div><dt>${esc(t('subPeriodEnd'))}</dt><dd dir="ltr">${item.periodEnd ? esc(fmtDate(item.periodEnd)) : '<span class="muted">—</span>'}</dd></div>
+            </dl>
+            <div class="sid-isc-contact">
+              <h3>${esc(t('subWorkspaceContact'))}</h3>
+              <dl class="sid-isc-facts">
+                <div><dt>${esc(t('subAddress'))}</dt><dd>${value(item.address)}</dd></div>
+                <div><dt>${esc(t('subWebsite'))}</dt><dd dir="ltr">${value(item.website)}</dd></div>
+                <div><dt>${esc(t('subPhone'))}</dt><dd dir="ltr">${value(item.phone)}</dd></div>
+              </dl>
+            </div>
+            ${item.workspaceIsDefault && item.workspaceStatus === 'active' ? `<p class="sid-isc-note">${esc(t('subDefaultWorkspaceHint'))}</p>` : ''}
+            ${possibleOwners.length === 0 ? `<p class="sid-isc-note">${esc(t('subTransferNoTarget'))}</p>` : ''}
+            <div class="sid-isc-mem-actions">
+              <a class="btn btn-sm" href="#/workspaces/${item.workspaceId}">${esc(t('subManageWorkspace'))}</a>
+              <button class="btn btn-sm" type="button" data-workspace-action="transfer" data-workspace-id="${item.workspaceId}" ${possibleOwners.length ? '' : 'disabled'}>${esc(t('subTransferOwner'))}</button>
+              ${item.workspaceStatus === 'active' && !item.workspaceIsDefault ? `<button class="btn btn-sm btn-danger" type="button" data-workspace-action="suspend" data-workspace-id="${item.workspaceId}">${esc(t('subWorkspaceSuspend'))}</button>` : ''}
+              ${item.workspaceStatus === 'suspended' ? `<button class="btn btn-sm btn-primary" type="button" data-workspace-action="resume" data-workspace-id="${item.workspaceId}">${esc(t('subWorkspaceResume'))}</button>` : ''}
+            </div>
+          </div>
+        </details>`;
+    }).join('')
+    : `<p class="sid-isc-empty">${esc(t('subNoWorkspaces'))}</p>`;
+
+  main.innerHTML = `
+    <div class="sid-isc">
+      <a class="sid-isc-back" href="#/subscribers">${backIcon}<span>${esc(t('subBack'))}</span></a>
+      <header class="sid-isc-hero">
+        <div class="sid-isc-hero-copy">
+          <h1 class="sid-isc-title" id="subscriber-detail-name">${esc(name)}</h1>
+          <p class="sid-isc-sub" dir="auto">${subtitleParts.map((part) => esc(part)).join(' · ')}</p>
+        </div>
+        <div class="sid-isc-pills">${accountPill}${planPill}</div>
+      </header>
+
+      <div class="sid-isc-toolbar" aria-label="${esc(t('subAccountStatus'))}">
+        <button class="btn" id="subscriber-preview-button" type="button">${esc(t('subPreview'))}</button>
+        <button class="btn btn-primary" id="subscriber-edit-button" type="button">${esc(t('subEditAccount'))}</button>
+        <button class="btn ${row.active ? 'btn-danger' : 'btn-ghost'}" id="subscriber-status-button" type="button" ${row.active && !canSuspendSubscriber ? 'disabled' : ''} ${row.active && !canSuspendSubscriber ? `title="${esc(t('subNoSuspendableWorkspaces'))}"` : ''}>${esc(t(row.active ? 'subSuspendAccount' : 'subActivateAccount'))}</button>
+      </div>
+
+      <section class="sid-isc-summary" aria-label="${esc(t('subsTitle'))}">
+        <div class="sid-isc-summary-lead">
+          <span>${esc(t('subscriberMonthly'))}</span>
+          <strong dir="ltr">$${num(row.monthly)}</strong>
+        </div>
+        <dl class="sid-isc-summary-facts">
+          <div><dt>${esc(t('subscriberWorkspaces'))}</dt><dd>${num(row.workspaces)}</dd></div>
+          <div><dt>${esc(t('signupPlan'))}</dt><dd>${esc(row.planName || t('subscribersNoPlan'))}</dd></div>
+          <div><dt>${esc(t('subStatus'))}</dt><dd>${row.status ? esc(t(SUB_LABEL[row.status] || 'statusActive')) : esc(t('subscribersNoPlan'))}</dd></div>
+        </dl>
+      </section>
+
+      <div class="sid-isc-columns">
+        <section class="sid-isc-panel" id="subscriber-preview" tabindex="-1" aria-labelledby="subscriber-profile-title">
+          <div class="sid-isc-panel-head"><h2 id="subscriber-profile-title">${esc(t('subProfile'))}</h2></div>
+          <dl class="sid-isc-profile">
+            <div><dt>${esc(t('signupUser'))}</dt><dd dir="ltr">@${esc(row.username)}</dd></div>
+            <div><dt>${esc(t('signupEmail'))}</dt><dd dir="ltr">${value(row.email)}</dd></div>
+            <div><dt>${esc(t('subPhone'))}</dt><dd dir="ltr">${value(row.phone)}</dd></div>
+            <div><dt>${esc(t('subBirthDate'))}</dt><dd dir="ltr">${value(row.birthDate)}</dd></div>
+            <div><dt>${esc(t('subNationality'))}</dt><dd>${value(row.nationality)}</dd></div>
+            <div class="sid-isc-profile-wide"><dt>${esc(t('subAddress'))}</dt><dd>${value(row.addressLine)}</dd></div>
+          </dl>
+        </section>
+
+        <section class="sid-isc-panel" aria-labelledby="subscriber-workspaces-title">
+          <div class="sid-isc-panel-head sid-isc-panel-head--split">
+            <h2 id="subscriber-workspaces-title">${esc(t('subscriberWorkspaces'))}</h2>
+            <span class="sid-isc-count">${num(memberships.length)}</span>
+          </div>
+          <div class="sid-isc-members">${workspaceCards}</div>
+        </section>
+      </div>
+
+      <div class="sid-isc-history-grid">
+        <section class="sid-isc-panel sid-isc-history" data-history="target" aria-labelledby="subscriber-account-history-title" aria-busy="true">
+          <div class="sid-isc-panel-head">
+            <h2 id="subscriber-account-history-title">${esc(t('subAccountChanges'))}</h2>
+            <p class="sid-isc-panel-hint">${esc(t('subHistoryTargetHint'))}</p>
+          </div>
+          <div class="sid-isc-history-body">
+            <p class="sid-isc-history-status" data-history-status role="status" aria-live="polite">${esc(t('subHistoryLoading'))}</p>
+            <div data-history-list></div>
+            <button class="btn sid-isc-history-more" data-history-more type="button" hidden>${esc(t('subHistoryMore'))}</button>
+          </div>
+        </section>
+        <section class="sid-isc-panel sid-isc-history" data-history="activity" aria-labelledby="subscriber-activity-history-title" aria-busy="true">
+          <div class="sid-isc-panel-head">
+            <h2 id="subscriber-activity-history-title">${esc(t('subActivityHistory'))}</h2>
+            <p class="sid-isc-panel-hint">${esc(t('subHistoryActivityHint'))}</p>
+          </div>
+          <div class="sid-isc-history-body">
+            <p class="sid-isc-history-status" data-history-status role="status" aria-live="polite">${esc(t('subHistoryLoading'))}</p>
+            <div data-history-list></div>
+            <button class="btn sid-isc-history-more" data-history-more type="button" hidden>${esc(t('subHistoryMore'))}</button>
+          </div>
+        </section>
+      </div>
+
+      <dialog class="subscriber-dialog" id="subscriber-edit-dialog" aria-labelledby="subscriber-edit-title">
+        <form id="subscriber-edit-form" class="subscriber-dialog-form">
+          <header class="subscriber-dialog-head"><div><p class="subscriber-detail-kicker">${esc(t('subPreview'))}</p><h2 id="subscriber-edit-title">${esc(t('subEditTitle'))}</h2></div><button class="icon-btn" type="button" data-dialog-close aria-label="${esc(t('subCancel'))}">×</button></header>
+          <div class="subscriber-edit-grid">
+            <label class="field"><span>${esc(t('signupUser'))}</span><input name="username" value="${esc(row.username)}" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}" autocomplete="username" required /></label>
+            <label class="field"><span>${esc(t('subDisplayName'))}</span><input name="displayName" value="${esc(row.displayName || '')}" maxlength="100" autocomplete="name" required /></label>
+            <label class="field"><span>${esc(t('subFirstName'))}</span><input name="firstName" value="${esc(row.firstName || '')}" maxlength="60" autocomplete="given-name" /></label>
+            <label class="field"><span>${esc(t('subLastName'))}</span><input name="lastName" value="${esc(row.lastName || '')}" maxlength="60" autocomplete="family-name" /></label>
+            <label class="field"><span>${esc(t('signupEmail'))}</span><input name="email" type="email" value="${esc(row.email || '')}" maxlength="254" autocomplete="email" /></label>
+            <label class="field"><span>${esc(t('subPhone'))}</span><input name="phone" type="tel" value="${esc(row.phone || '')}" maxlength="32" autocomplete="tel" /></label>
+            <label class="field"><span>${esc(t('subBirthDate'))}</span><input name="birthDate" type="date" value="${esc(row.birthDate || '')}" /></label>
+            <label class="field"><span>${esc(t('subNationality'))}</span><input name="nationality" value="${esc(row.nationality || '')}" maxlength="60" /></label>
+            <label class="field subscriber-edit-address"><span>${esc(t('subAddress'))}</span><input name="addressLine" value="${esc(row.addressLine || '')}" maxlength="300" autocomplete="street-address" /></label>
+          </div>
+          <footer class="subscriber-dialog-actions"><button class="btn" type="button" data-dialog-close>${esc(t('subCancel'))}</button><button class="btn btn-primary" type="submit">${esc(t('subSaveProfile'))}</button></footer>
+        </form>
+      </dialog>
+
+      <dialog class="subscriber-dialog subscriber-status-dialog" id="subscriber-status-dialog" aria-labelledby="subscriber-status-title">
+        <form id="subscriber-status-form" class="subscriber-dialog-form">
+          <header class="subscriber-dialog-head"><div><p class="subscriber-detail-kicker">${esc(t('subAccountStatus'))}</p><h2 id="subscriber-status-title"></h2></div><button class="icon-btn" type="button" data-dialog-close aria-label="${esc(t('subCancel'))}">×</button></header>
+          <p class="subscriber-status-impact" id="subscriber-status-impact"></p>
+          <label class="field"><span>${esc(t('subStatusReason'))}</span><textarea name="reason" minlength="3" maxlength="500" required aria-describedby="subscriber-status-reason-hint"></textarea></label>
+          <p class="form-hint" id="subscriber-status-reason-hint">${esc(t('subStatusReasonHint'))}</p>
+          <footer class="subscriber-dialog-actions"><button class="btn" type="button" data-dialog-close>${esc(t('subCancel'))}</button><button class="btn" id="subscriber-status-submit" type="submit"></button></footer>
+        </form>
+      </dialog>
+
+      <dialog class="subscriber-dialog" id="subscriber-transfer-dialog" aria-labelledby="subscriber-transfer-title">
+        <form id="subscriber-transfer-form" class="subscriber-dialog-form">
+          <header class="subscriber-dialog-head"><div><p class="subscriber-detail-kicker">${esc(t('subWorkspaceOwner'))}</p><h2 id="subscriber-transfer-title">${esc(t('subTransferTitle'))}</h2></div><button class="icon-btn" type="button" data-dialog-close aria-label="${esc(t('subCancel'))}">×</button></header>
+          <p class="form-hint" id="subscriber-transfer-help">${esc(t('subTransferHelp'))}</p>
+          <fieldset class="subscriber-owner-options" aria-describedby="subscriber-transfer-help"><legend>${esc(t('subWorkspaceOwner'))}</legend><div id="subscriber-transfer-options"></div></fieldset>
+          <footer class="subscriber-dialog-actions"><button class="btn" type="button" data-dialog-close>${esc(t('subCancel'))}</button><button class="btn btn-primary" type="submit">${esc(t('subTransferConfirm'))}</button></footer>
+        </form>
+      </dialog>
+
+      <dialog class="subscriber-dialog subscriber-status-dialog" id="subscriber-workspace-status-dialog" aria-labelledby="subscriber-workspace-status-title">
+        <form id="subscriber-workspace-status-form" class="subscriber-dialog-form">
+          <header class="subscriber-dialog-head"><div><p class="subscriber-detail-kicker">${esc(t('subWorkspaceStatus'))}</p><h2 id="subscriber-workspace-status-title"></h2></div><button class="icon-btn" type="button" data-dialog-close aria-label="${esc(t('subCancel'))}">×</button></header>
+          <p class="subscriber-status-impact" id="subscriber-workspace-status-impact"></p>
+          <label class="field"><span>${esc(t('subStatusReason'))}</span><textarea name="reason" minlength="3" maxlength="500" required aria-describedby="subscriber-workspace-status-reason-hint"></textarea></label>
+          <p class="form-hint" id="subscriber-workspace-status-reason-hint">${esc(t('subWorkspaceStatusReasonHint'))}</p>
+          <footer class="subscriber-dialog-actions"><button class="btn" type="button" data-dialog-close>${esc(t('subCancel'))}</button><button class="btn" id="subscriber-workspace-status-submit" type="submit"></button></footer>
+        </form>
+      </dialog>
+    </div>`;
+
+  const editDialog = $('#subscriber-edit-dialog');
+  const statusDialog = $('#subscriber-status-dialog');
+  const transferDialog = $('#subscriber-transfer-dialog');
+  const workspaceStatusDialog = $('#subscriber-workspace-status-dialog');
+  const openDialog = (dialog) => dialog.showModal();
+  document.querySelectorAll('[data-dialog-close]').forEach((button) => button.addEventListener('click', () => button.closest('dialog')?.close()));
+  [editDialog, statusDialog].forEach((dialog) => dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  }));
+  [transferDialog, workspaceStatusDialog].forEach((dialog) => dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  }));
+
+  main.querySelectorAll('[data-workspace-action]').forEach((button) => button.addEventListener('click', () => {
+    const workspaceId = Number(button.dataset.workspaceId);
+    const workspace = memberships.find((item) => item.workspaceId === workspaceId);
+    if (!workspace) return;
+    if (button.dataset.workspaceAction === 'transfer') {
+      const targets = (workspace.eligibleOwners || []).filter((candidate) => candidate.id !== workspace.ownerUserId);
+      if (!targets.length) return;
+      transferDialog.dataset.workspaceId = String(workspaceId);
+      $('#subscriber-transfer-title').textContent = `${t('subTransferTitle')}: ${workspace.workspaceName}`;
+      $('#subscriber-transfer-options').innerHTML = targets.map((candidate, index) => `<label class="subscriber-owner-option"><input type="radio" name="ownerUserId" value="${candidate.id}" ${index === 0 ? 'checked' : ''} required /><span><strong>${esc(candidate.displayName)}</strong><span dir="ltr">@${esc(candidate.username)}</span></span></label>`).join('');
+      openDialog(transferDialog);
+      return;
+    }
+    const suspend = button.dataset.workspaceAction === 'suspend';
+    workspaceStatusDialog.dataset.workspaceId = String(workspaceId);
+    workspaceStatusDialog.dataset.nextStatus = suspend ? 'suspended' : 'active';
+    $('#subscriber-workspace-status-title').textContent = `${t(suspend ? 'subWorkspaceStatusTitleSuspend' : 'subWorkspaceStatusTitleActivate')}: ${workspace.workspaceName}`;
+    $('#subscriber-workspace-status-impact').textContent = t(suspend ? 'subWorkspaceSuspendImpact' : 'subWorkspaceResumeImpact');
+    $('#subscriber-workspace-status-submit').textContent = t(suspend ? 'subWorkspaceSuspend' : 'subWorkspaceResume');
+    $('#subscriber-workspace-status-submit').classList.toggle('btn-danger', suspend);
+    $('#subscriber-workspace-status-submit').classList.toggle('btn-primary', !suspend);
+    openDialog(workspaceStatusDialog);
+  }));
+
+  $('#subscriber-preview-button').addEventListener('click', () => {
+    $('#subscriber-preview').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    $('#subscriber-preview').focus({ preventScroll: true });
+  });
+  $('#subscriber-edit-button').addEventListener('click', () => openDialog(editDialog));
+  $('#subscriber-status-button').addEventListener('click', () => {
+    const active = !row.active;
+    $('#subscriber-status-title').textContent = t(active ? 'subStatusTitleActivate' : 'subStatusTitleSuspend');
+    $('#subscriber-status-impact').textContent = t(active ? 'subActivateImpact' : 'subSuspendImpact');
+    $('#subscriber-status-submit').textContent = t(active ? 'subStatusConfirmActivate' : 'subStatusConfirmSuspend');
+    $('#subscriber-status-submit').classList.toggle('btn-danger', !active);
+    $('#subscriber-status-submit').classList.toggle('btn-primary', active);
+    statusDialog.dataset.nextActive = String(active);
+    openDialog(statusDialog);
+  });
+
+  $('#subscriber-edit-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
+    try {
+      const body = Object.fromEntries(new FormData(form).entries());
+      await api(`/billing/subscribers/${id}`, { method: 'PATCH', body: JSON.stringify(body) });
+      toast(t('subEditSaved'));
+      await renderSubscriberDetail(main, id);
+    } catch (failure) {
+      toast(failure.message, 'error');
+      submit.disabled = false;
+    }
+  });
+
+  $('#subscriber-status-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
+    try {
+      const body = {
+        active: statusDialog.dataset.nextActive === 'true',
+        reason: String(new FormData(form).get('reason') || '').trim(),
+      };
+      await api(`/billing/subscribers/${id}/status`, { method: 'PATCH', body: JSON.stringify(body) });
+      toast(t('subStatusChanged'));
+      await renderSubscriberDetail(main, id);
+    } catch (failure) {
+      toast(failure.message, 'error');
+      submit.disabled = false;
+    }
+  });
+
+  $('#subscriber-transfer-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = form.querySelector('[type="submit"]');
+    const ownerUserId = Number(new FormData(form).get('ownerUserId'));
+    submit.disabled = true;
+    try {
+      await api(`/billing/workspaces/${transferDialog.dataset.workspaceId}/owner`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ownerUserId }),
+      });
+      transferDialog.close();
+      toast(t('subTransferChanged'));
+      if (ownerUserId !== id) {
+        window.location.hash = `#/subscribers/${ownerUserId}`;
+        return;
+      }
+      await renderSubscriberDetail(main, id);
+    } catch (failure) {
+      toast(failure.message, 'error');
+      submit.disabled = false;
+    }
+  });
+
+  $('#subscriber-workspace-status-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
+    try {
+      const body = {
+        status: workspaceStatusDialog.dataset.nextStatus,
+        reason: String(new FormData(form).get('reason') || '').trim(),
+      };
+      await api(`/workspaces/${workspaceStatusDialog.dataset.workspaceId}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify(body),
+      });
+      workspaceStatusDialog.close();
+      toast(t('subWorkspaceStatusChanged'));
+      await renderSubscriberDetail(main, id);
+    } catch (failure) {
+      toast(failure.message, 'error');
+      submit.disabled = false;
+    }
+  });
+
+  const targetRoot = $('[data-history="target"]');
+  const activityRoot = $('[data-history="activity"]');
+  async function loadTargetHistory(append = false) {
+    if (targetLoading) return;
+    targetLoading = true;
+    paintHistory(targetRoot, targetHistory, targetBefore, true, false);
+    try {
+      const params = new URLSearchParams({ scope: 'global', targetType: 'user', targetId: String(id), limit: '12' });
+      if (append && targetBefore) params.set('before', String(targetBefore));
+      const result = await api(`/audit?${params}`);
+      targetHistory.push(...(result.entries || []));
+      targetBefore = result.nextBefore;
+      paintHistory(targetRoot, targetHistory, targetBefore, false, false);
+    } catch {
+      paintHistory(targetRoot, targetHistory, targetBefore, false, true);
+    } finally {
+      targetLoading = false;
+    }
+  }
+  async function loadActivityHistory(append = false) {
+    if (activityLoading) return;
+    activityLoading = true;
+    paintHistory(activityRoot, activityHistory, activityBefore || readsBefore, true, false);
+    try {
+      const params = new URLSearchParams({ scope: 'global', limit: '12' });
+      if (append && activityBefore) params.set('before', String(activityBefore));
+      if (append && readsBefore) params.set('readsBefore', String(readsBefore));
+      const result = await api(`/audit/users/${id}?${params}`);
+      const activity = (result.entries || []).map((entry) => ({ ...entry, historyKind: 'activity' }));
+      const reads = (result.reads || []).map((entry) => ({ ...entry, historyKind: 'read' }));
+      const seen = new Set(activityHistory.map((entry) => `${entry.historyKind}:${entry.id}`));
+      for (const entry of [...activity, ...reads]) {
+        const key = `${entry.historyKind}:${entry.id}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        activityHistory.push(entry);
+      }
+      activityHistory.sort((a, b) => new Date(b.occurredAt || b.createdAt).getTime() - new Date(a.occurredAt || a.createdAt).getTime());
+      activityBefore = result.nextBefore;
+      readsBefore = result.nextReadBefore;
+      paintHistory(activityRoot, activityHistory, activityBefore || readsBefore, false, false);
+    } catch {
+      paintHistory(activityRoot, activityHistory, activityBefore || readsBefore, false, true);
+    } finally {
+      activityLoading = false;
+    }
+  }
+  targetRoot.addEventListener('click', (event) => {
+    if (event.target.closest('[data-history-more]')) loadTargetHistory(true);
+    if (event.target.closest('[data-history-retry]')) loadTargetHistory(targetHistory.length > 0);
+  });
+  activityRoot.addEventListener('click', (event) => {
+    if (event.target.closest('[data-history-more]')) loadActivityHistory(true);
+    if (event.target.closest('[data-history-retry]')) loadActivityHistory(activityHistory.length > 0);
+  });
+  Promise.allSettled([loadTargetHistory(), loadActivityHistory()]);
+}
+
+/* ---------------------------- billing ---------------------------- */
+
+async function renderBillingPage(main) {
+  main.innerHTML = `
+    <div class="dash">
+      <div class="dash-head">
+        <div class="dash-head-copy">
+          <h1 class="dash-title">${esc(t('billingTitle'))}</h1>
+          <p class="dash-lede">${esc(t('billingSub'))}</p>
+        </div>
+        <div class="dash-actions"><button class="btn btn-sm" id="billing-refresh" type="button">${esc(t('refresh'))}</button></div>
+      </div>
+      <div id="billing-kpis"></div>
+      <div id="billing-body"></div>
+    </div>`;
+
+  async function paint() {
+    const [analytics, invoices, payments] = await Promise.all([
+      api('/billing/analytics').catch(() => null),
+      api('/billing/invoices').catch(() => []),
+      api('/billing/payments').catch(() => []),
+    ]);
+    if (analytics) {
+      $('#billing-kpis').innerHTML = kpiGrid([
+        [t('kpiMrr'), `$${num(analytics.mrr)}`],
+        [t('kpiArr'), `$${num(analytics.arr)}`],
+        [t('kpiCanceled30'), num(analytics.canceled30)],
+        [t('kpiOverLimit'), num(analytics.overLimit)],
+      ]);
+    }
+    $('#billing-body').innerHTML = `
+      <section class="dash-card">
+        <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('invoicesTitle'))}</h2></div>
+        <div class="dash-scroll">${invoices.length ? `<table class="dash-table">
+          <thead><tr><th>#</th><th>${esc(t('invoiceAmount'))}</th><th>${esc(t('invoiceStatus'))}</th><th>${esc(t('invoiceDate'))}</th></tr></thead>
+          <tbody>${invoices.map((row) => `<tr>
+            <td>${row.id}</td><td>$${num(row.amount)}</td><td>${esc(row.status)}</td><td>${esc(fmtDate(row.createdAt))}</td>
+          </tr>`).join('')}</tbody></table>` : `<p class="muted small">${esc(t('noInvoices'))}</p>`}</div>
+      </section>
+      <section class="dash-card">
+        <div class="dash-card-head"><h2 class="dash-card-title">${esc(t('paymentsTitle'))}</h2></div>
+        <div class="dash-scroll">${payments.length ? `<table class="dash-table">
+          <thead><tr><th>#</th><th>${esc(t('invoiceAmount'))}</th><th>${esc(t('invoiceStatus'))}</th><th>${esc(t('invoiceDate'))}</th></tr></thead>
+          <tbody>${payments.map((row) => `<tr>
+            <td>${row.id}</td><td>$${num(row.amount)}</td><td>${esc(row.status)}</td><td>${esc(fmtDate(row.createdAt))}</td>
+          </tr>`).join('')}</tbody></table>` : `<p class="muted small">${esc(t('noPayments'))}</p>`}</div>
+      </section>
+      <p class="muted small">${esc(t('billingProvider'))}: manual � ${esc(t('billingProviderNote'))}</p>`;
+  }
+
+  $('#billing-refresh').addEventListener('click', paint);
+  await paint();
+}
+
+  /* ------------------------------- plans ------------------------------- */
+
+  const PLAN_LIMIT_FIELDS = [
+    ['maxWorkspaces', 'limitMaxWorkspaces'],
+    ['maxAssets', 'limitMaxAssets'],
+    ['maxFindings', 'limitMaxFindings'],
+    ['maxMembers', 'limitMaxMembers'],
+    ['maxScans', 'limitMaxScans'],
+    ['maxSmtpServers', 'limitMaxSmtpServers'],
+    ['maxEmailSends', 'limitMaxEmailSends'],
+  ];
+
+  function planLimitSummary(plan) {
+    const limits = plan.limits || {};
+    const keys = ['maxWorkspaces', 'maxAssets', 'maxMembers', 'maxScans'];
+    const allUnlimited = PLAN_LIMIT_FIELDS.every(([key]) => limits[key] == null);
+    if (allUnlimited) return t('planUnlimitedAll');
+    const bits = [];
+    if (limits.maxWorkspaces != null) bits.push(`${num(limits.maxWorkspaces)} ws`);
+    if (limits.maxAssets != null) bits.push(`${num(limits.maxAssets)} assets`);
+    if (limits.maxMembers != null) bits.push(`${num(limits.maxMembers)} members`);
+    if (limits.maxScans != null) bits.push(`${num(limits.maxScans)} scans/30d`);
+    return bits.join(' · ') || t('planUnlimitedAll');
+  }
+
+  function planPriceLabel(plan) {
+    if (plan.custom) return t('planCustom') || t('kpiCustomPlans');
+    return t('planMonthPrice', { n: num(plan.priceMonthly) });
+  }
+
+  function planStatusPill(active) {
+    if (active) {
+      return `<span class="plans-isc-status is-active"><span class="plans-isc-dot" aria-hidden="true"></span>${esc(t('planStatusActive'))}</span>`;
+    }
+    return `<span class="plans-isc-status is-disabled"><span class="plans-isc-dot" aria-hidden="true"></span>${esc(t('planStatusDisabled'))}</span>`;
+  }
+
+  function readPlanLimitsFrom(root) {
+    const limits = {};
+    root.querySelectorAll('[data-limit]').forEach((input) => {
+      limits[input.dataset.limit] = input.value.trim() === '' ? null : Number(input.value);
+    });
+    return limits;
+  }
+
+  function planLimitInputs(plan) {
+    return PLAN_LIMIT_FIELDS.map(([key, label]) => `
+      <label class="plans-isc-form-field">
+        <span>${esc(t(label))}</span>
+        <input type="number" min="0" step="1" inputmode="numeric" data-limit="${key}" value="${plan && plan.limits && plan.limits[key] != null ? plan.limits[key] : ''}" placeholder="${esc(t('planUnlimited'))}" />
+      </label>`).join('');
+  }
+
+  /** Stitch /plans (Redesigned): KPI strip + table + enable/disable. */
+  async function renderPlansPage(main) {
+    main.innerHTML = `
+      <div class="plans-isc">
+        <header class="plans-isc-head">
+          <div>
+            <div class="plans-isc-title-row">
+              <h1 class="plans-isc-title">${esc(t('plansTitle'))}</h1>
+              <span class="plans-isc-pill" id="plans-count-pill">—</span>
+            </div>
+            <p class="plans-isc-lede">${esc(t('plansSub'))}</p>
+          </div>
+          <div class="plans-isc-head-actions">
+            <button class="btn plans-isc-refresh" id="plans-refresh" type="button">${esc(t('refresh'))}</button>
+            <a class="btn btn-primary" href="#/plans/new">${esc(t('planNewTitle') || t('planCreate'))}</a>
+          </div>
+        </header>
+
+        <section class="plans-isc-kpis" aria-label="${esc(t('plansTitle'))}">
+          <article class="plans-isc-kpi">
+            <div>
+              <span class="plans-isc-kpi-label">${esc(t('planKpiTotal'))}</span>
+              <b id="kpi-plans-total">—</b>
+              <small>${esc(t('planKpiTotalSub'))}</small>
+            </div>
+            <span class="plans-isc-kpi-icon is-brand" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/><path d="M8 15v-3M12 15V8M16 15v-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>
+            </span>
+          </article>
+          <article class="plans-isc-kpi">
+            <div>
+              <span class="plans-isc-kpi-label">${esc(t('planKpiActive'))}</span>
+              <b class="is-ok" id="kpi-plans-active">—</b>
+              <small>${esc(t('planKpiActiveSub'))}</small>
+            </div>
+            <span class="plans-isc-kpi-icon is-ok" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+            </span>
+          </article>
+          <article class="plans-isc-kpi">
+            <div>
+              <span class="plans-isc-kpi-label">${esc(t('planKpiDisabled'))}</span>
+              <b class="is-warn" id="kpi-plans-disabled">—</b>
+              <small>${esc(t('planKpiDisabledSub'))}</small>
+            </div>
+            <span class="plans-isc-kpi-icon is-warn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>
+            </span>
+          </article>
+        </section>
+
+        <section class="plans-isc-panel" id="plans-body">
+          <div class="plans-isc-panel-head plans-isc-panel-head--row">
+            <h2>${esc(t('planAllTitle'))}</h2>
+            <span class="plans-isc-hint">${esc(t('planAllHint'))}</span>
+          </div>
+          <div class="dash-scroll">
+            <table class="dash-table plans-isc-table">
+              <thead><tr>
+                <th>${esc(t('planColPlan'))}</th>
+                <th>${esc(t('planColPrice'))}</th>
+                <th>${esc(t('planColLimits'))}</th>
+                <th>${esc(t('planColWorkspaces'))}</th>
+                <th>${esc(t('planColStatus'))}</th>
+                <th class="plans-isc-actions-col">${esc(t('planColActions'))}</th>
+              </tr></thead>
+              <tbody id="plans-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+
+    async function paint() {
+      let plans;
+      let subscriptions = [];
+      try {
+        [plans, subscriptions] = await Promise.all([
+          api('/billing/plans'),
+          api('/billing/subscriptions').catch(() => []),
+        ]);
+      } catch (failure) {
+        $('#plans-table-body').innerHTML = `<tr><td colspan="6"><div class="plans-isc-empty">${esc(failure.message)}</div></td></tr>`;
+        return;
+      }
+
+      const counts = new Map();
+      for (const row of subscriptions) {
+        counts.set(row.planCode, (counts.get(row.planCode) || 0) + 1);
+      }
+      const activeCount = plans.filter((plan) => plan.active !== false).length;
+      const disabledCount = plans.length - activeCount;
+      $('#plans-count-pill').textContent = t('planCountPill', { n: plans.length });
+      $('#kpi-plans-total').textContent = String(plans.length);
+      $('#kpi-plans-active').textContent = String(activeCount);
+      $('#kpi-plans-disabled').textContent = String(disabledCount);
+
+      $('#plans-table-body').innerHTML = plans.map((plan) => {
+        const active = plan.active !== false;
+        const ws = counts.get(plan.code) || 0;
+        return `<tr data-plan="${esc(plan.code)}" data-plan-active="${active ? 'true' : 'false'}">
+          <td>
+            <div class="plans-isc-name">${esc(plan.name)}</div>
+            <div class="plans-isc-code mono">${esc(plan.code)}</div>
+          </td>
+          <td>${esc(planPriceLabel(plan))}</td>
+          <td class="plans-isc-limits-cell">${esc(planLimitSummary(plan))}</td>
+          <td>${esc(t('planWsCount', { n: ws }))}</td>
+          <td>${planStatusPill(active)}</td>
+          <td class="plans-isc-actions-col">
+            <div class="plans-isc-row-actions">
+              <a class="plans-isc-link" href="#/plans/${encodeURIComponent(plan.code)}/edit">${esc(t('planEdit'))}</a>
+              <button class="plans-isc-toggle ${active ? 'is-danger' : 'is-primary'}" type="button" data-toggle-plan="${esc(plan.code)}" data-active="${active ? '1' : '0'}">${esc(active ? t('planDisable') : t('planActivate'))}</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      $('#plans-table-body').querySelectorAll('[data-toggle-plan]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const code = button.dataset.togglePlan;
+          const next = button.dataset.active !== '1';
+          button.disabled = true;
+          try {
+            await api(`/billing/plans/${encodeURIComponent(code)}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ active: next }),
+            });
+            toast(next ? t('planStatusActive') : t('planStatusDisabled'));
+            await paint();
+          } catch (failure) {
+            toast(failure.message);
+            button.disabled = false;
+          }
+        });
+      });
+    }
+
+    $('#plans-refresh').addEventListener('click', paint);
     await paint();
+  }
+
+  /** Stitch /plans/new (Redesigned). */
+  async function renderPlanCreatePage(main) {
+    setActiveNav(currentRoute(), { current: t('planNewTitle') || t('planCreateTitle') });
+    main.innerHTML = `
+      <div class="plans-isc plans-isc--form">
+        <header class="plans-isc-form-head">
+          <a class="plans-isc-back" href="#/plans">${esc(t('planBack'))}</a>
+          <h1 class="plans-isc-title">${esc(t('planCreateTitle'))}</h1>
+          <p class="plans-isc-lede">${esc(t('planCreateLede'))}</p>
+        </header>
+        <form id="plan-create-form" class="plans-isc-form" novalidate>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planDetailsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planDetailsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid">
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planCode'))}</span>
+                <input id="plan-code" class="mono" maxlength="31" placeholder="growth" autocomplete="off" required />
+                <small>${esc(t('planCodeHint'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planName'))}</span>
+                <input id="plan-name" maxlength="60" placeholder="Growth" autocomplete="off" required />
+                <small>${esc(t('planNameHint'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planPriceUsd') || t('planPrice'))}</span>
+                <span class="plans-isc-price-wrap"><span aria-hidden="true">$</span><input id="plan-price" type="number" min="0" step="1" value="0" /></span>
+              </label>
+              <div class="plans-isc-checks">
+                <label class="plans-isc-check"><input id="plan-custom" type="checkbox" /><span>${esc(t('planCustomPrice'))}</span></label>
+                <label class="plans-isc-check"><input id="plan-active" type="checkbox" checked /><span>${esc(t('planActiveOnCreate'))}</span></label>
+              </div>
+            </div>
+          </section>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planLimitsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planLimitsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid plans-isc-form-grid--limits">${planLimitInputs(null)}</div>
+          </section>
+          <p class="form-error plans-isc-form-error" id="plan-form-error" hidden></p>
+          <div class="plans-isc-form-actions">
+            <a class="btn" href="#/plans">${esc(t('planCancel'))}</a>
+            <button class="btn btn-primary" type="submit" id="plan-create-submit">${esc(t('planCreate'))}</button>
+          </div>
+        </form>
+      </div>`;
+
+    const custom = $('#plan-custom');
+    const price = $('#plan-price');
+    custom.addEventListener('change', () => {
+      price.disabled = custom.checked;
+      if (custom.checked) price.value = '0';
+    });
+
+    $('#plan-create-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const error = $('#plan-form-error');
+      const button = $('#plan-create-submit');
+      if (error) { error.hidden = true; error.textContent = ''; }
+      button.disabled = true;
+      try {
+        const code = $('#plan-code').value.trim();
+        await api('/billing/plans', {
+          method: 'POST',
+          body: JSON.stringify({
+            code,
+            name: $('#plan-name').value.trim(),
+            priceMonthly: custom.checked ? 0 : Number(price.value || 0),
+            custom: custom.checked,
+            active: $('#plan-active').checked,
+            limits: readPlanLimitsFrom($('#plan-create-form')),
+          }),
+        });
+        toast(t('planCreated'));
+        window.location.hash = `#/plans/${encodeURIComponent(code)}/edit`;
+      } catch (failure) {
+        if (error) {
+          error.hidden = false;
+          error.textContent = failure.message || t('planCreateErr');
+        } else {
+          toast(failure.message);
+        }
+        button.disabled = false;
+      }
+    });
+  }
+
+  /** Stitch /plans/edit (Redesigned). */
+  async function renderPlanEditPage(main, code) {
+    main.innerHTML = `<div class="plans-isc plans-isc--form"><div class="plans-isc-empty">…</div></div>`;
+    let plan;
+    try {
+      const plans = await api('/billing/plans');
+      plan = plans.find((row) => row.code === code);
+      if (!plan) throw new Error(t('planCreateErr') || 'Plan not found');
+    } catch (failure) {
+      setActiveNav(currentRoute(), { current: code });
+      main.innerHTML = `<div class="plans-isc"><div class="plans-isc-panel"><div class="plans-isc-empty">${esc(failure.message)}</div><p><a href="#/plans">${esc(t('planBack'))}</a></p></div></div>`;
+      return;
+    }
+    setActiveNav(currentRoute(), { current: plan.name || code });
+
+    const active = plan.active !== false;
+    main.innerHTML = `
+      <div class="plans-isc plans-isc--form">
+        <header class="plans-isc-form-head plans-isc-form-head--split">
+          <div>
+            <a class="plans-isc-back" href="#/plans">${esc(t('planBack'))}</a>
+            <div class="plans-isc-title-row">
+              <h1 class="plans-isc-title">${esc(t('planEditTitle', { name: plan.name }))}</h1>
+              <span id="plan-edit-status">${planStatusPill(active)}</span>
+            </div>
+            <p class="plans-isc-lede">${esc(t('planEditLede'))}</p>
+          </div>
+          <button class="btn plans-isc-toggle ${active ? 'is-danger' : 'is-primary'}" type="button" id="plan-toggle-active" data-active="${active ? '1' : '0'}">${esc(active ? t('planDisable') : t('planActivate'))}</button>
+        </header>
+        <form id="plan-edit-form" class="plans-isc-form" novalidate>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planDetailsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planDetailsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid">
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planCode'))}</span>
+                <input class="mono" value="${esc(plan.code)}" disabled />
+                <small>${esc(t('planCodeLocked'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planName'))}</span>
+                <input id="plan-name" maxlength="60" value="${esc(plan.name)}" required />
+                <small>${esc(t('planNameHint'))}</small>
+              </label>
+              <label class="plans-isc-form-field">
+                <span>${esc(t('planPriceUsd') || t('planPrice'))}</span>
+                <span class="plans-isc-price-wrap"><span aria-hidden="true">$</span><input id="plan-price" type="number" min="0" step="1" value="${plan.custom ? 0 : num(plan.priceMonthly)}" ${plan.custom ? 'disabled' : ''} /></span>
+              </label>
+              <div class="plans-isc-checks">
+                <label class="plans-isc-check"><input id="plan-custom" type="checkbox" ${plan.custom ? 'checked' : ''} /><span>${esc(t('planCustomPrice'))}</span></label>
+              </div>
+            </div>
+          </section>
+          <section class="plans-isc-panel">
+            <div class="plans-isc-panel-head">
+              <div>
+                <h2>${esc(t('planLimitsTitle'))}</h2>
+                <span class="plans-isc-hint">${esc(t('planLimitsSub'))}</span>
+              </div>
+            </div>
+            <div class="plans-isc-form-grid plans-isc-form-grid--limits">${planLimitInputs(plan)}</div>
+          </section>
+          <p class="form-error plans-isc-form-error" id="plan-form-error" hidden></p>
+          <div class="plans-isc-form-actions">
+            <a class="btn" href="#/plans">${esc(t('planCancel'))}</a>
+            <button class="btn btn-primary" type="submit" id="plan-edit-submit">${esc(t('planSaveChanges') || t('planSave'))}</button>
+          </div>
+        </form>
+      </div>`;
+
+    const custom = $('#plan-custom');
+    const price = $('#plan-price');
+    custom.addEventListener('change', () => {
+      price.disabled = custom.checked;
+      if (custom.checked) price.value = '0';
+    });
+
+    $('#plan-toggle-active').addEventListener('click', async () => {
+      const button = $('#plan-toggle-active');
+      const next = button.dataset.active !== '1';
+      button.disabled = true;
+      try {
+        const updated = await api(`/billing/plans/${encodeURIComponent(code)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ active: next }),
+        });
+        toast(next ? t('planStatusActive') : t('planStatusDisabled'));
+        await renderPlanEditPage(main, updated.code || code);
+      } catch (failure) {
+        toast(failure.message);
+        button.disabled = false;
+      }
+    });
+
+    $('#plan-edit-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const error = $('#plan-form-error');
+      const button = $('#plan-edit-submit');
+      if (error) { error.hidden = true; error.textContent = ''; }
+      button.disabled = true;
+      try {
+        await api(`/billing/plans/${encodeURIComponent(code)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            name: $('#plan-name').value.trim(),
+            priceMonthly: custom.checked ? 0 : Number(price.value || 0),
+            custom: custom.checked,
+            limits: readPlanLimitsFrom($('#plan-edit-form')),
+          }),
+        });
+        toast(t('planUpdated') || t('planSaved'));
+        await renderPlanEditPage(main, code);
+      } catch (failure) {
+        if (error) {
+          error.hidden = false;
+          error.textContent = failure.message;
+        } else {
+          toast(failure.message);
+        }
+        button.disabled = false;
+      }
+    });
   }
 
   /* ------------------------------ overview ------------------------------ */
@@ -2768,154 +5713,150 @@
   }
 
   async function renderOverview(main) {
-    const t0 = totals();
-    const rows = state.departments;
-    const count = rows.length;
-    const suspended = rows.filter((row) => row.status === 'suspended').length;
-    const active = count - suspended;
-    const affected = rows.filter((row) => Number(row.criticalOpen ?? 0) > 0).length;
-    const findingsTotal = rows.reduce((sum, row) => sum + Number(row.findings ?? 0), 0);
-    const openTotal = Math.max(Number(t0.open ?? 0), 0);
-    const criticalTotal = Math.max(Number(t0.critical ?? 0), 0);
-    const exposure = rows
-      .filter((row) => Number(row.criticalOpen ?? 0) > 0)
-      .sort((a, b) => Number(b.criticalOpen) - Number(a.criticalOpen))
-      .slice(0, 8);
-    const maxCritical = exposure.reduce((max, row) => Math.max(max, Number(row.criticalOpen)), 0) || 1;
-    const queue = rows
-      .slice()
-      .sort((a, b) => Number(b.criticalOpen ?? 0) - Number(a.criticalOpen ?? 0) || Number(b.openFindings ?? 0) - Number(a.openFindings ?? 0))
-      .slice(0, 8);
-    const activeShare = count ? (active / count) * 100 : 0;
-    const openShare = findingsTotal ? (openTotal / findingsTotal) * 100 : 0;
-    const critShare = openTotal ? (criticalTotal / openTotal) * 100 : 0;
-    const assetShare = count && t0.assets ? Math.min(100, Math.max(2, (t0.assets / Math.max(count, 1)) * 5)) : 0;
-
-    // SVG geometry, not style attributes: the console runs under a strict CSP.
-    const exposureList = exposure.map((row) => {
-      const critical = Math.max(Number(row.criticalOpen ?? 0), 0);
-      const width = (critical / maxCritical) * 100;
-      return `<li class="bar-item">
-        <div class="bar-meta"><a class="bar-name" href="#/departments/${row.id}">${esc(row.name)}</a><span class="bar-value">${num(critical)}</span></div>
-        <svg class="bar-svg" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <rect class="bar-track" x="0" y="0" width="100" height="8" />
-          <rect class="bar-fill" x="0" y="0" width="${width}" height="8" />
-        </svg>
-      </li>`;
-    }).join('');
-
-    const split = count
-      ? `<svg class="split-svg" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${esc(t('ovStatus'))}">
-          <rect class="split-active" x="0" y="0" width="${activeShare}" height="10" />
-          <rect class="split-held" x="${activeShare}" y="0" width="${100 - activeShare}" height="10" />
-        </svg>`
-      : '';
-
-    const queueRows = queue.map((row) => `<tr>
-      <td><a class="dash-name" href="#/departments/${row.id}">${esc(row.name)}</a><span class="dash-schema">${esc(row.schemaName || t('noSchema'))}${row.isDefault ? ` · ${esc(t('deptDefault'))}` : ''}</span></td>
-      <td>${statusPill(row)}</td>
-      <td class="num num-crit">${num(row.criticalOpen ?? 0)}</td>
-      <td class="num">${num(row.openFindings ?? 0)}</td>
-      <td class="num dash-hide-sm">${num(row.assetCount ?? 0)}</td>
-      <td class="num dash-hide-sm">${num(row.userCount ?? 0)}</td>
-      <td class="dash-hide-sm">${row.lastActivityAt ? esc(fmtDate(row.lastActivityAt)) : '—'}</td>
-      <td class="num"><a class="btn btn-sm" href="#/audit/${row.id}">${esc(t('deptAudit'))}</a></td>
-    </tr>`).join('');
-
+    const username = state.user?.username || '';
     main.innerHTML = `
-      <div class="dash">
-        <header class="dash-head">
+      <div class="dash ov-isc">
+        <p class="ov-crumb">${esc(t('navOverview'))}</p>
+        <header class="dash-head ov-head">
           <div class="dash-head-copy">
-            <h1 class="dash-title">${esc(t('welcome', { username: state.user?.username || '' }))}</h1>
-            <p class="dash-lede">${esc(t('ovLede', { critical: num(criticalTotal), departments: num(count) }))}</p>
+            <h1 class="dash-title">${esc(t('welcome', { username }))}</h1>
+            <p class="dash-lede">${esc(t('ovLedeSubscribers'))}</p>
           </div>
-          <div class="dash-actions">
-            <a class="btn btn-ghost" href="#/departments">${esc(t('allDepartments'))}</a>
-            <a class="btn btn-primary" href="#/departments/new">${esc(t('newDepartment'))}</a>
+          <div class="ov-seg" role="group" aria-label="${esc(t('navOverview'))}">
+            <a class="ov-seg-btn" href="#/workspaces">${esc(t('navWorkspaces'))}</a>
+            <a class="ov-seg-btn is-active" href="#/subscribers">${esc(t('navSubscribers'))}</a>
           </div>
         </header>
 
-        ${attackField()}
+        <div id="ov-kpis"></div>
 
-        <section class="lead-band" aria-label="${esc(t('ovInventory'))}">
-          <article class="lead-metric">
-            <span class="lead-kicker">${esc(t('statCritical'))}</span>
-            <span class="lead-value">${num(criticalTotal)}</span>
-            <span class="lead-note">${esc(t('ovAffected', { n: num(affected) }))}</span>
-            <span class="lead-meter" aria-hidden="true">
-              <svg viewBox="0 0 100 6" preserveAspectRatio="none" focusable="false"><rect class="lead-track" x="0" y="0" width="100" height="6" /><rect class="lead-fill" x="0" y="0" width="${critShare}" height="6" /></svg>
-            </span>
-          </article>
-          <dl class="lead-stats">
-            <div>
-              <dt>${esc(t('statDepartments'))}</dt>
-              <dd>${num(count)}</dd>
-              <span>${esc(t('ovActiveCount', { n: num(active) }))}</span>
-            </div>
-            <div>
-              <dt>${esc(t('statAssets'))}</dt>
-              <dd>${num(t0.assets)}</dd>
-              <span>${esc(t('ovAssetsNote'))}</span>
-            </div>
-            <div>
-              <dt>${esc(t('kpiOpen'))}</dt>
-              <dd>${num(openTotal)}</dd>
-              <span>${esc(t('ovOpenOfTotal', { open: num(openTotal), total: num(findingsTotal) }))}</span>
-            </div>
-          </dl>
-        </section>
-
-        <div class="dash-grid">
-          <section class="dash-card" aria-labelledby="ov-exposure-title">
+        <div class="dash-grid ov-mid">
+          <section class="dash-card">
             <header class="dash-card-head">
-              <h2 class="dash-card-title" id="ov-exposure-title">${esc(t('ovExposure'))}</h2>
-              <p class="dash-card-sub">${esc(t('ovExposureSub'))}</p>
+              <div>
+                <h2 class="dash-card-title">${esc(t('ovStatus'))}</h2>
+                <p class="dash-card-sub">${esc(t('ovStatusSub') || 'Share of subscribers by subscription state.')}</p>
+              </div>
             </header>
-            <div class="dash-card-body">
-              ${exposure.length ? `<ol class="bar-list">${exposureList}</ol>` : `<div class="empty"><p>${esc(t('ovNoExposure'))}</p></div>`}
-            </div>
+            <div class="dash-card-body" id="ov-status"></div>
           </section>
-
-          <section class="dash-card" aria-labelledby="ov-status-title">
-            <header class="dash-card-head">
-              <h2 class="dash-card-title" id="ov-status-title">${esc(t('ovStatus'))}</h2>
+          <section class="dash-card">
+            <header class="dash-card-head ov-card-head">
+              <div>
+                <h2 class="dash-card-title">${esc(t('ovSubscribers'))}</h2>
+                <p class="dash-card-sub">${esc(t('ovSubscribersSub'))}</p>
+              </div>
+              <a class="ov-view-all" href="#/subscribers">${esc(t('ovViewAll') || 'View all')}</a>
             </header>
-            <div class="dash-card-body">
-              ${split}
-              <p class="dash-card-sub">
-                <span class="legend-dot is-active" aria-hidden="true"></span>${esc(t('statusActive'))} ${num(active)}
-                <span class="legend-dot is-held" aria-hidden="true"></span>${esc(t('statusSuspended'))} ${num(suspended)}
-              </p>
-              <dl class="stat-list">
-                <div><dt>${esc(t('kpiMembers'))}</dt><dd>${num(t0.members)}</dd></div>
-                <div><dt>${esc(t('ovAccountsCount'))}</dt><dd id="ov-accounts">—</dd></div>
-              </dl>
-            </div>
+            <div class="dash-card-body dash-card-body--flush" id="ov-subscribers"></div>
           </section>
         </div>
 
-        <section class="dash-card" aria-labelledby="ov-attention-title">
+        <section class="dash-card">
           <header class="dash-card-head">
-            <h2 class="dash-card-title" id="ov-attention-title">${esc(t('attentionTitle'))}</h2>
-            <p class="dash-card-sub">${esc(t('attentionSub'))}</p>
+            <h2 class="dash-card-title">${esc(t('ovWorkspaces'))}</h2>
           </header>
-          ${queue.length ? `<div class="dash-scroll"><table class="dash-table">
-            <thead><tr>
-              <th scope="col">${esc(t('colDepartment'))}</th>
-              <th scope="col">${esc(t('masterStatus'))}</th>
-              <th scope="col" class="num">${esc(t('colCritical'))}</th>
-              <th scope="col" class="num">${esc(t('colOpen'))}</th>
-              <th scope="col" class="num dash-hide-sm">${esc(t('colAssets'))}</th>
-              <th scope="col" class="num dash-hide-sm">${esc(t('kpiMembers'))}</th>
-              <th scope="col" class="dash-hide-sm">${esc(t('ovStatusLast'))}</th>
-              <th scope="col" class="num"><span class="visually-hidden">${esc(t('colActions'))}</span></th>
-            </tr></thead>
-            <tbody>${queueRows}</tbody>
-          </table></div>` : `<div class="empty"><p>${esc(t('noCritical'))}</p></div>`}
+          <div class="dash-card-body" id="ov-workspaces"></div>
         </section>
       </div>`;
 
-    void loadOverviewAccounts();
+    let analytics = null;
+    let subscribers = [];
+    let workspaces = [];
+    try {
+      const result = await Promise.all([
+        api('/billing/analytics'),
+        api('/billing/subscribers'),
+        api('/billing/workspaces'),
+      ]);
+      analytics = result[0];
+      subscribers = Array.isArray(result[1]) ? result[1] : [];
+      workspaces = Array.isArray(result[2]) ? result[2] : [];
+    } catch (failure) {
+      $('#ov-kpis').innerHTML = `<p class="muted small">${esc(failure.message)}</p>`;
+      return;
+    }
+
+    /* Stitch overview icons: group / workspaces / payments / hourglass / warning / error */
+    const ic = {
+      users: '<svg viewBox="0 0 24 24" fill="none"><path d="M16 11a3.5 3.5 0 1 0-3.5-3.5A3.5 3.5 0 0 0 16 11Zm-8 0a3.5 3.5 0 1 0-3.5-3.5A3.5 3.5 0 0 0 8 11Zm0 2c-2.8 0-5.2 1.4-5.2 3.6V19h10.4v-2.4C13.2 14.4 10.8 13 8 13Zm8 0c-.4 0-.8 0-1.2.1 1.4.8 2.4 2 2.4 3.5V19H21v-2.4c0-2.2-2.4-3.6-5-3.6Z" fill="currentColor"/></svg>',
+      folder: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 7.5 9.5 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9.5a2 2 0 0 0-2-2H12Zm0 1.5h8v9.5H4V7h4.8L12 9Z" fill="currentColor"/></svg>',
+      cash: '<svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4V6h16v12ZM8 12a4 4 0 1 1 4 4 4 4 0 0 1-4-4Zm1.5 0A2.5 2.5 0 1 0 12 9.5 2.5 2.5 0 0 0 9.5 12Z" fill="currentColor"/></svg>',
+      hour: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 2v2h1v2.2l4.2 4.7L7 15.6V18H6v2h12v-2h-1v-2.4l-4.2-4.7L17 6.2V4h1V2H6Zm3.1 4h5.8L12 9.9 9.1 6ZM12 13.1l2.9 3.3H9.1L12 13.1Z" fill="currentColor"/></svg>',
+      warn: '<svg viewBox="0 0 24 24" fill="none"><path d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z" fill="currentColor"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z" fill="currentColor"/></svg>',
+    };
+
+    $('#ov-kpis').innerHTML = kpiGrid([
+      [t('kpiSubscribers'), num(analytics.subscribers), 'brand', ic.users],
+      [t('kpiWorkspaces'), num(analytics.workspaces), 'brand', ic.folder],
+      [t('kpiMrr'), `$${num(analytics.mrr)}`, 'ok', ic.cash],
+      [t('kpiTrialing'), num(analytics.trialing), 'brand', ic.hour],
+      [t('kpiPastDue'), num(analytics.pastDue), 'warn', ic.warn],
+      [t('kpiOverLimit'), num(analytics.overLimit), 'danger', ic.alert],
+    ]);
+
+    const total = Math.max(1, analytics.active + analytics.trialing + analytics.pastDue + analytics.canceled30);
+    const step = (value) => Math.round((value / total) * 100 / 5) * 5;
+    const status = [
+      ['ok', 'statusActive', analytics.active],
+      ['brand', 'statusTrialing', analytics.trialing],
+      ['warn', 'statusPastDue', analytics.pastDue],
+      ['muted', 'statusCanceled', analytics.canceled30],
+    ];
+    const covered = analytics.active + analytics.trialing + analytics.pastDue;
+    const pct = Math.round((covered / Math.max(1, analytics.subscribers || covered)) * 1000) / 10;
+
+    $('#ov-status').innerHTML = `
+      <div class="split-bar" role="img" aria-label="${esc(t('ovStatus'))}">
+        ${status.map(([tone, key, value]) => `<span class="seg is-${tone} w-${step(value)}"></span>`).join('')}
+      </div>
+      <div class="row row--tight">
+        ${status.map(([tone, key, value]) => `<span class="pill ${tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : tone === 'muted' ? 'muted' : ''}">${esc(t(key))} ${num(value)}</span>`).join('')}
+      </div>
+      <div class="ov-status-foot">
+        <span class="muted small">${esc(t('ovStatusTotal', { n: num(covered) }))}</span>
+        <b class="ov-pct">${esc(String(pct))}%</b>
+      </div>`;
+
+    const recent = subscribers.slice(0, 6);
+    $('#ov-subscribers').innerHTML = recent.length ? `<div class="dash-scroll"><table class="dash-table">
+      <thead><tr>
+        <th>${esc(t('signupUser'))}</th>
+        <th>${esc(t('signupPlan'))}</th>
+        <th>${esc(t('subStatus'))}</th>
+        <th>${esc(t('wsMonthly'))}</th>
+      </tr></thead>
+      <tbody>${recent.map((row) => `<tr>
+        <td><b>${esc(row.displayName || row.username)}</b><br /><span class="muted small">@${esc(row.username)} · ${num(row.workspaces)} ${esc(t('kpiWorkspaces'))}</span></td>
+        <td>${esc(row.planName || '—')}</td>
+        <td>${row.status ? subscriptionPill(row.status) : '<span class="muted">—</span>'}</td>
+        <td>$${num(row.monthly)}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : `<p class="muted small">${esc(t('ovEmpty') || 'No subscribers yet.')}</p>`;
+
+    const top = workspaces
+      .slice()
+      .sort((a, b) => b.overLimit - a.overLimit || b.assets - a.assets)
+      .slice(0, 6);
+    $('#ov-workspaces').innerHTML = top.length ? `<div class="dash-scroll"><table class="dash-table">
+      <thead><tr>
+        <th>${esc(t('signupWorkspace'))}</th>
+        <th>${esc(t('wsOwner'))}</th>
+        <th>${esc(t('signupPlan'))}</th>
+        <th>${esc(t('subStatus'))}</th>
+        <th>${esc(t('wsAssets'))}</th>
+        <th></th>
+      </tr></thead>
+      <tbody>${top.map((row) => `<tr>
+        <td><b>${esc(row.name)}</b>${row.overLimit ? ` <span class="pill warn">${esc(t('planOverLimit', { n: row.overLimit }))}</span>` : ''}</td>
+        <td>${row.owner ? esc(row.owner.displayName || row.owner.username || '—') : '<span class="muted">—</span>'}</td>
+        <td>${esc(row.planName)}</td>
+        <td>${subscriptionPill(row.subscriptionStatus)}</td>
+        <td>${num(row.assets)}</td>
+        <td><a class="btn btn-sm" href="#/workspaces/${row.id}">${esc(t('wsManage'))}</a></td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : `<p class="muted small">${esc(t('ovEmpty') || 'No workspaces yet.')}</p>`;
   }
 
   async function loadOverviewAccounts() {
@@ -2925,7 +5866,7 @@
       const accounts = await api('/console/accounts');
       mount.textContent = num(Array.isArray(accounts) ? accounts.length : 0);
     } catch {
-      mount.textContent = '—';
+      mount.textContent = '�';
     }
   }
 
@@ -2950,49 +5891,71 @@
   }
 
   const deptState = { q: '', status: '', sort: 'critical' };
-  const assetPage = { q: '', filter: 'all', mode: 'register', sort: 'critical' };
+  const assetPage = { q: '', filter: 'all', mode: 'register', sort: 'critical', page: 1 };
+  let memberQuery = '';
+  const grantPage = { q: '', filter: 'all' };
 
   function renderDepartmentsPage(main) {
     const t0 = totals();
     const count = state.departments.length;
     const suspended = state.departments.filter((row) => row.status === 'suspended').length;
     const affected = state.departments.filter((row) => Number(row.criticalOpen ?? 0) > 0).length;
+    const ic = {
+      check: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 16.7 19 6.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>',
+      assets: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14M14 10h4a2 2 0 0 1 2 2v8M4 20h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg>',
+      warn: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg>',
+      plus: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>',
+    };
 
     main.innerHTML = `
-      <div class="dept-book">
-        <aside class="dept-book-rail" aria-label="${esc(t('titleDepartments'))}">
-          <h1>${esc(t('deptHeroTitle'))}</h1>
-          <p class="dept-book-lede">${esc(t('deptLede', { total: num(count), affected: num(affected) }))}</p>
-          <dl class="dept-book-stats">
+      <div class="dept-isc">
+        <header class="dept-isc-head">
+          <div>
+            <h1 class="dash-title">${esc(t('deptHeroTitle'))}</h1>
+            <p class="dash-lede">${esc(t('deptLede', { total: num(count), affected: num(affected) }))}</p>
+          </div>
+          <a class="btn btn-primary dept-isc-new" href="#/departments/new">${ic.plus}<span>${esc(t('newDepartment'))}</span></a>
+        </header>
+
+        <section class="dept-isc-kpis" aria-label="${esc(t('titleDepartments'))}">
+          <article class="dept-isc-kpi">
             <div>
-              <dt>${esc(t('statusActive'))}</dt>
-              <dd><b dir="ltr">${num(t0.active)}</b><small>${esc(t('ovSuspendedCount', { n: num(suspended) }))}</small></dd>
+              <span class="dept-isc-kpi-label">${esc(t('statusActive'))}</span>
+              <b dir="ltr">${num(t0.active)}</b>
+              <small>${esc(t('ovSuspendedCount', { n: num(suspended) }))}</small>
             </div>
+            <span class="dept-isc-kpi-icon is-ok" aria-hidden="true">${ic.check}</span>
+          </article>
+          <article class="dept-isc-kpi">
             <div>
-              <dt>${esc(t('statAssets'))}</dt>
-              <dd><b dir="ltr">${num(t0.assets)}</b><small>${esc(t('ovAssetsNote'))}</small></dd>
+              <span class="dept-isc-kpi-label">${esc(t('statAssets'))}</span>
+              <b dir="ltr">${num(t0.assets)}</b>
+              <small>${esc(t('ovAssetsNote'))}</small>
             </div>
-            <div class="${t0.critical ? 'is-alert' : ''}">
-              <dt>${esc(t('statCritical'))}</dt>
-              <dd><b dir="ltr">${num(t0.critical)}</b><small>${esc(t('ovAffected', { n: num(affected) }))}</small></dd>
-            </div>
-          </dl>
-          <a class="btn btn-primary" href="#/departments/new">${esc(t('newDepartment'))}</a>
-        </aside>
-        <section class="dept-book-panel" aria-labelledby="registry-title">
-          <header class="dept-book-head">
+            <span class="dept-isc-kpi-icon is-brand" aria-hidden="true">${ic.assets}</span>
+          </article>
+          <article class="dept-isc-kpi">
             <div>
+              <span class="dept-isc-kpi-label">${esc(t('colCritical'))}</span>
+              <b class="is-crit" dir="ltr">${num(t0.critical)}</b>
+              <small>${esc(t('ovAffected', { n: num(affected) }))}</small>
+            </div>
+            <span class="dept-isc-kpi-icon is-danger" aria-hidden="true">${ic.warn}</span>
+          </article>
+        </section>
+
+        <section class="dash-card dept-isc-panel" aria-labelledby="registry-title">
+          <header class="dept-isc-panel-head">
+            <div class="dept-isc-panel-title">
               <h2 id="registry-title">${esc(t('deptListTitle'))}</h2>
-              <p class="dept-book-count" id="registry-count"></p>
+              <span class="dept-isc-count" id="registry-count"></span>
             </div>
-          </header>
-          <div class="dept-book-toolbar">
-            <label class="reg-search dept-book-search">
-              <span class="visually-hidden">${esc(t('deptSearch'))}</span>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              <input id="dept-search" type="search" value="${esc(deptState.q)}" placeholder="${esc(t('deptSearch'))}" autocomplete="off" />
-            </label>
-            <div class="dept-book-filters">
+            <div class="dept-isc-toolbar">
+              <label class="reg-search dept-isc-search">
+                <span class="visually-hidden">${esc(t('deptSearch'))}</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input id="dept-search" type="search" value="${esc(deptState.q)}" placeholder="${esc(t('deptSearch'))}" autocomplete="off" />
+              </label>
               ${deptMenu('status', t('masterStatus'), [
                 { value: '', label: t('deptAllStatuses') },
                 { value: 'active', label: t('statusActive') },
@@ -3005,8 +5968,8 @@
                 { value: 'recent', label: t('deptSortRecent') },
               ])}
             </div>
-          </div>
-          <div id="registry-list" class="dept-book-list"></div>
+          </header>
+          <div class="dash-scroll" id="registry-list"></div>
         </section>
       </div>`;
 
@@ -3065,23 +6028,53 @@
       mount.innerHTML = `<div class="aud-roster-empty"><p>${esc(t('deptNoMatch'))}</p></div>`;
       return;
     }
-    mount.innerHTML = rows.map((row, index) => `
-      <a class="dept-book-row" href="#/departments/${row.id}" style="--aud-i:${index}">
-        <span class="dept-book-mark${row.status === 'active' ? '' : ' is-warn'}" aria-hidden="true">${logoMarkup(row, 40)}</span>
-        <span class="dept-book-copy">
-          <b>${esc(row.name)}</b>
-          <small class="mono" dir="ltr">${esc(row.schemaName || '—')}</small>
-        </span>
-        <span class="dept-stats">
-          <span class="dept-stat"><b>${num(row.assetCount ?? 0)}</b><small>${esc(t('deptAssets'))}</small></span>
-          <span class="dept-stat is-crit"><b>${num(row.criticalOpen ?? 0)}</b><small>${esc(t('colCritical'))}</small></span>
-          <span class="dept-stat"><b>${num(row.openFindings ?? 0)}</b><small>${esc(t('colOpen'))}</small></span>
-        </span>
-        <span class="dept-book-state">
-          ${statusPill(row)}
-          ${row.isDefault ? `<span class="dept-tag">${esc(t('deptDefault'))}</span>` : ''}
-        </span>
-      </a>`).join('');
+    mount.innerHTML = `<table class="dash-table dept-isc-table">
+      <thead><tr>
+        <th>${esc(t('deptHeroTitle'))}</th>
+        <th class="num">${esc(t('deptAssets'))}</th>
+        <th class="num">${esc(t('colCritical'))}</th>
+        <th class="num">${esc(t('colOpen'))}</th>
+        <th class="num">${esc(t('statusTitle') || 'Status')}</th>
+      </tr></thead>
+      <tbody>${rows.map((row) => {
+        const crit = Number(row.criticalOpen ?? 0);
+        const href = `#/departments/${row.id}`;
+        return `<tr class="dept-isc-row" data-href="${esc(href)}" tabindex="0">
+          <td>
+            <div class="dept-isc-name">
+              <span class="dept-isc-mark${row.status === 'active' ? '' : ' is-warn'}" aria-hidden="true">${logoMarkup(row, 36)}</span>
+              <span class="dept-isc-copy">
+                <a href="${esc(href)}"><b>${esc(row.name)}</b></a>
+                <small class="mono" dir="ltr">${esc(row.schemaName || '—')}</small>
+              </span>
+            </div>
+          </td>
+          <td class="num mono">${num(row.assetCount ?? 0)}</td>
+          <td class="num">${crit > 0 ? `<span class="crit-badge">${num(crit)}</span>` : `<span class="mono muted">${num(0)}</span>`}</td>
+          <td class="num mono muted">${num(row.openFindings ?? 0)}</td>
+          <td class="num">
+            <span class="dept-isc-state">
+              ${row.isDefault ? `<span class="dept-tag">${esc(t('deptDefault'))}</span>` : ''}
+              ${statusPill(row)}
+            </span>
+          </td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+
+    mount.querySelectorAll('.dept-isc-row').forEach((row) => {
+      const go = () => { window.location.hash = row.dataset.href; };
+      row.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
+        go();
+      });
+      row.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          go();
+        }
+      });
+    });
   }
 
   function logoMarkup(row, size = 48) {
@@ -3136,43 +6129,74 @@
   async function renderDepartmentDetail(main, id, section, subSection = '', subId = '') {
     const row = state.departments.find((item) => item.id === id);
     if (!row) {
+      setActiveNav(currentRoute(), { department: t('deptNotFound') });
       main.innerHTML = `<div class="card empty"><p>${esc(t('deptNotFound'))}</p><a class="btn btn-sm" href="#/departments">${esc(t('backToDepartments'))}</a></div>`;
       return;
     }
     const active = DEPT_SECTIONS.includes(section) ? section : 'overview';
+    setActiveNav(currentRoute(), { department: row.name });
+    const billing = await api(`/billing/workspaces/${row.id}`).catch(() => null);
+    const planName = billing?.planName || '';
+    const statusClass = row.status === 'active' ? 'is-ok' : row.status === 'archived' ? 'is-muted' : 'is-warn';
+    const statusLabel = row.status === 'active' ? t('statusActive') : row.status === 'archived' ? t('statusArchived') : t('statusSuspended');
+    const suspendLabel = row.status === 'active' ? t('deptSuspend') : t('deptActivate');
+    const suspendAction = row.status === 'active' ? 'suspend' : 'activate';
+    const chevron = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const backIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>';
+
     main.innerHTML = `
-      <nav class="crumb-line" aria-label="${esc(t('titleDepartments'))}">
-        <a href="#/departments">${esc(t('navDepartments'))}</a>
-        <span aria-hidden="true">/</span>
-        <span>${esc(row.name)}</span>
-      </nav>
+      <div class="dd-isc">
+        <nav class="dd-isc-crumb" aria-label="${esc(t('titleDepartments'))}">
+          <span>${esc(t('brandTag'))}</span>
+          ${chevron}
+          <a href="#/workspaces">${esc(t('navWorkspaces'))}</a>
+          ${chevron}
+          <span>${esc(t('ddDeptLabel', { id: row.id }))}</span>
+        </nav>
 
-      <header class="dept-hero">
-        <span class="dept-logo" aria-hidden="true">${logoMarkup(row, 56)}</span>
-        <div class="dept-hero-copy">
-          <h1 class="dept-title">${esc(row.name)}</h1>
-          <div class="dept-meta">
-            <span class="schema mono">${esc(row.schemaName || t('noSchema'))}</span>
-            ${statusPill(row)}
-            ${row.isDefault ? `<span class="pill muted">${esc(t('deptDefault'))}</span>` : ''}
-            <span class="dept-meta-text">${esc(t('deptLastActivity'))}: ${fmtDate(row.lastActivityAt)}</span>
+        <a class="dd-isc-back" href="#/workspaces">${backIcon}<span>${esc(t('wsBack'))}</span></a>
+
+        <header class="dd-isc-hero">
+          <div class="dd-isc-hero-main">
+            <span class="dd-isc-logo" aria-hidden="true">${logoMarkup(row, 56)}</span>
+            <div class="dd-isc-hero-copy">
+              <div class="dd-isc-title-row">
+                <h1 class="dd-isc-title">${esc(row.name)}</h1>
+                <span class="dd-isc-pill ${statusClass}" id="dept-status-badge"><i aria-hidden="true"></i>${esc(statusLabel)}</span>
+                ${planName ? `<span class="dd-isc-pill is-plan">${esc(planName)}</span>` : ''}
+                ${row.isDefault ? `<span class="dd-isc-pill is-muted">${esc(t('deptDefault'))}</span>` : ''}
+              </div>
+              <p class="dd-isc-sub">
+                <span class="mono" dir="ltr">${esc(row.schemaName || t('noSchema'))}</span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('ddDeptLabel', { id: row.id }))}</span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('rvCreated'))} ${fmtDate(row.createdAt)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('deptLastActivity'))} ${fmtDate(row.lastActivityAt)}</span>
+              </p>
+            </div>
           </div>
-        </div>
-        <div class="dept-actions">
-          <button class="btn btn-sm" id="dept-refresh" type="button">${esc(t('refresh'))}</button>
-          <a class="btn btn-sm btn-primary" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
-        </div>
-      </header>
+          <div class="dd-isc-actions">
+            <button class="btn btn-sm${row.status === 'active' ? ' btn-danger' : ''}" data-detail-action="${suspendAction}" type="button" ${row.isDefault && row.status === 'active' ? 'disabled' : ''}>${esc(suspendLabel)}</button>
+            <button class="btn btn-sm" id="dept-refresh" type="button">${esc(t('refresh'))}</button>
+            <a class="btn btn-sm btn-primary" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
+          </div>
+        </header>
 
-      <nav class="section-nav" aria-label="${esc(t('deptSections'))}">
-        ${DEPT_SECTIONS.map((key) => `<a href="#/departments/${row.id}${key === 'overview' ? '' : `/${key}`}" ${key === active ? 'aria-current="page"' : ''}>
-          ${SECTION_ICONS[key]}<span>${esc(t(SECTION_LABELS[key]))}</span>
-        </a>`).join('')}
-      </nav>
+        <nav class="dd-isc-nav" aria-label="${esc(t('deptSections'))}">
+          ${DEPT_SECTIONS.map((key) => `<a class="dd-isc-tab" href="#/departments/${row.id}${key === 'overview' ? '' : `/${key}`}" ${key === active ? 'aria-current="page"' : ''}>
+            ${SECTION_ICONS[key]}<span>${esc(t(SECTION_LABELS[key]))}</span>
+          </a>`).join('')}
+        </nav>
 
-      <div class="dept-content" id="dept-content"></div>`;
+        <div class="dd-isc-body" id="dept-content"></div>
+      </div>`;
 
     $('#dept-refresh')?.addEventListener('click', () => void reloadDepartments());
+    main.querySelectorAll('[data-detail-action]').forEach((button) => {
+      button.addEventListener('click', () => departmentAction(button.dataset.detailAction, row.id, button));
+    });
     const content = $('#dept-content');
     if (active === 'assets' && /^\d+$/.test(subSection)) {
       return renderAssetAudit(content, row, Number(subSection), `#/departments/${row.id}/assets`);
@@ -3188,12 +6212,20 @@
       if (subSection === 'email' && subId) {
         return renderEmailForm(content, row, subId === 'new' ? null : Number(subId));
       }
+      if (subSection === 'webhook' && subId) {
+        return renderWebhookForm(content, row, subId === 'new' ? null : Number(subId));
+      }
       return renderDeptExtensions(content, row);
     }
     if (active === 'settings') return renderDeptSettings(content, row);
-    if (active === 'activity') return renderDeptActivity(content, row);
+    if (active === 'activity') {
+      if (subSection === 'incident' || /^\d+$/.test(subSection)) {
+        return renderDeptActivityIncident(content, row, subSection);
+      }
+      return renderDeptActivity(content, row);
+    }
     if (active === 'reports') return renderDeptReports(content, row);
-    return renderDeptOverview(content, row);
+    return renderDeptOverview(content, row, billing);
   }
 
   function deptActivityBuckets(entries, start) {
@@ -3218,141 +6250,187 @@
     return days;
   }
 
-  async function renderDeptOverview(content, row) {
-    const total = Math.max(Number(row.findings ?? 0), 0);
-    const open = Math.max(Number(row.openFindings ?? 0), 0);
+  async function renderDeptOverview(content, row, billingHint = null) {
+    const billing = billingHint || await api(`/billing/workspaces/${row.id}`).catch(() => null);
+    const plans = await api('/billing/plans').catch(() => []);
+    const usage = billing?.usage || {};
+    const limits = billing?.limits || {};
+    const members = Array.isArray(billing?.membersList) ? billing.membersList : [];
+
+    const assets = Number(usage.assets ?? row.assetCount ?? 0);
+    const open = Math.max(Number(row.openFindings ?? usage.findings ?? 0), 0);
+    const total = Math.max(Number(row.findings ?? open), open);
     const critical = Math.max(Number(row.criticalOpen ?? 0), 0);
     const closed = Math.max(total - open, 0);
     const otherOpen = Math.max(open - critical, 0);
-    const share = open ? Math.round((critical / open) * 100) : 0;
+    const memberCount = Number(usage.members ?? row.userCount ?? members.length);
+    const scans = Number(usage.scans ?? 0);
 
-    const start = new Date();
-    start.setUTCHours(0, 0, 0, 0);
-    start.setUTCDate(start.getUTCDate() - 13);
-    const from = start.toISOString();
+    const roleCounts = new Map();
+    for (const member of members) {
+      const role = String(member.role || 'member').toLowerCase();
+      roleCounts.set(role, (roleCounts.get(role) || 0) + 1);
+    }
+    const roleNote = [...roleCounts.entries()]
+      .map(([role, count]) => `${num(count)} ${role}`)
+      .join(' · ') || t('wsNoMembers');
 
-    const [audit, users] = await Promise.all([
-      api(`/audit?workspaceId=${row.id}&from=${encodeURIComponent(from)}&limit=500`).catch(() => ({ entries: [] })),
-      api('/users').catch(() => []),
-    ]);
-    const entries = Array.isArray(audit?.entries) ? audit.entries : [];
-    const days = deptActivityBuckets(entries, start);
-    const eventCount = days.reduce((sum, day) => sum + day.count, 0);
-    const max = Math.max(1, ...days.map((day) => day.count));
-    const members = (Array.isArray(users) ? users : [])
-      .map((user) => {
-        const membership = (user.memberships || []).find((item) => item.workspaceId === row.id);
-        return membership ? { user, membership } : null;
-      })
-      .filter(Boolean);
-    const recent = entries.slice(0, 6);
-    const criticalWidth = total ? Math.max(critical ? 2 : 0, Math.round((critical / total) * 100)) : 0;
-    const otherWidth = total ? Math.max(otherOpen ? 1 : 0, Math.round((otherOpen / total) * 100)) : 0;
-    const closedWidth = Math.max(100 - criticalWidth - otherWidth, 0);
-    const provision = String(row.provisionStatus || '—');
+    const quotaNote = (limit) => (limit == null ? t('ddQuotaUnlimited') : t('ddQuotaOf', { n: num(limit) }));
+    const quotaValue = (used, limit) => `${num(used)} / ${limit == null ? t('planUnlimited') : num(limit)}`;
+
+    const riskRows = [
+      { key: 'critical', label: t('statCritical'), count: critical, tone: 'is-crit' },
+      { key: 'other', label: t('ovOtherOpen'), count: otherOpen, tone: 'is-open' },
+      { key: 'closed', label: t('deptClosed'), count: closed, tone: 'is-closed' },
+    ].filter((item) => item.count > 0 || item.key === 'critical');
+    const riskBase = open || total || 1;
 
     content.innerHTML = `
-      <section class="dept-risk" aria-label="${esc(t('statCritical'))}">
-        <div class="dept-risk-copy">
-          <span class="dept-kicker">${esc(t('statCritical'))}</span>
-          <strong class="dept-risk-figure">${num(critical)}</strong>
-          <span class="dept-risk-share">${esc(t('deptRiskShare', { share: num(share), open: num(open) }))}</span>
-        </div>
-        <div class="dept-risk-chart">
-          <svg class="dept-risk-bar" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${esc(t('deptRiskBarAria'))}">
-            <rect x="0" y="0" width="100" height="10" class="risk-rest" />
-            ${criticalWidth ? `<rect x="0" y="0" width="${criticalWidth}" height="10" class="risk-crit" />` : ''}
-            ${otherWidth ? `<rect x="${criticalWidth}" y="0" width="${otherWidth}" height="10" class="risk-open" />` : ''}
-            ${closedWidth ? `<rect x="${criticalWidth + otherWidth}" y="0" width="${closedWidth}" height="10" class="risk-closed" />` : ''}
-          </svg>
-          <div class="dept-risk-legend">
-            <span><b>${num(critical)}</b> ${esc(t('statCritical'))}</span>
-            <span><b>${num(otherOpen)}</b> ${esc(t('ovOtherOpen'))}</span>
-            <span><b>${num(closed)}</b> ${esc(t('deptClosed'))}</span>
-          </div>
-        </div>
-        <dl class="dept-risk-facts">
-          <div><dt>${esc(t('deptAssets'))}</dt><dd>${num(row.assetCount)}</dd></div>
-          <div><dt>${esc(t('deptMembers'))}</dt><dd>${num(row.userCount)}</dd></div>
-          <div><dt>${esc(t('kpiOpen'))}</dt><dd>${num(open)}</dd></div>
-        </dl>
+      <section class="dd-isc-kpis" aria-label="${esc(t('deptOverviewTitle'))}">
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('kpiAssets'))}</span>
+          <b class="dd-isc-kpi-value" dir="ltr">${num(assets)}</b>
+          <small>${esc(quotaNote(limits.maxAssets ?? null))}</small>
+        </article>
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('ddOpenFindings'))}</span>
+          <b class="dd-isc-kpi-value is-crit" dir="ltr">${num(open)}</b>
+          <small>${esc(t('ddFindingsHint', { critical: num(critical), closed: num(closed) }))}</small>
+        </article>
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('kpiMembers'))}</span>
+          <b class="dd-isc-kpi-value" dir="ltr">${num(memberCount)}</b>
+          <small>${esc(roleNote)}</small>
+        </article>
+        <article class="dd-isc-kpi">
+          <span class="dd-isc-kpi-label">${esc(t('kpiScans'))}</span>
+          <b class="dd-isc-kpi-value" dir="ltr">${num(scans)}</b>
+          <small>${esc(quotaNote(limits.maxScans ?? null))}</small>
+        </article>
       </section>
 
-      <div class="dept-grid">
-        <section class="ov-panel" aria-labelledby="dept-chart-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-chart-title">${esc(t('deptChartTitle'))}</h2>
-            <span class="reg-count">${esc(t('deptChartMeta', { n: num(eventCount) }))}</span>
-          </div>
-          <div class="dept-chart" dir="ltr">
-            ${eventCount ? `<svg viewBox="0 0 224 72" role="img" aria-label="${esc(t('deptChartAria'))}">
-              <line x1="0" y1="68" x2="224" y2="68" class="chart-axis-line" />
-              ${days.map((day, index) => {
-                const height = day.count ? Math.max(3, Math.round((day.count / max) * 58)) : 2;
-                return `<rect x="${index * 16 + 3}" y="${68 - height}" width="10" height="${height}" rx="2" class="chart-bar"><title>${esc(day.key)} · ${num(day.count)}</title></rect>`;
+      <div class="dd-isc-grid">
+        <div class="dd-isc-col dd-isc-col-main">
+          <section class="dd-isc-panel" aria-labelledby="dd-findings-title">
+            <div class="dd-isc-panel-head">
+              <div>
+                <h2 class="dd-isc-panel-title" id="dd-findings-title">${esc(t('ddFindingsTitle'))}</h2>
+                <p class="dd-isc-panel-sub">${esc(t('ddFindingsSub', { open: num(open), assets: num(assets) }))}</p>
+              </div>
+              <a class="dd-isc-link" href="#/departments/${row.id}/assets">${esc(t('ddViewAssets'))}</a>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-risk">
+              ${riskRows.map((item) => {
+                const pct = Math.round((item.count / riskBase) * 100);
+                const step = item.count ? Math.max(5, Math.round(pct / 5) * 5) : 0;
+                return `<div class="dd-isc-risk-row">
+                  <div class="dd-isc-risk-meta">
+                    <span class="dd-isc-risk-label ${item.tone}">${esc(item.label)}</span>
+                    <span class="dd-isc-risk-count" dir="ltr">${num(item.count)} <span class="muted">(${num(pct)}%)</span></span>
+                  </div>
+                  <div class="dd-isc-risk-track" aria-hidden="true"><span class="dd-isc-risk-fill ${item.tone} w-${step}"></span></div>
+                </div>`;
               }).join('')}
-            </svg>
-            <div class="dept-chart-axis"><span>${days[0].display}</span><span>${days[4].display}</span><span>${days[8].display}</span><span>${days[13].display}</span></div>`
-            : `<p class="ov-empty">${esc(t('deptChartEmpty'))}</p>`}
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="ov-panel" aria-labelledby="dept-members-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-members-title">${esc(t('deptMembers'))}</h2>
-            <a class="ov-panel-link" href="#/departments/${row.id}/members">${esc(t('deptAllMembers'))}</a>
-          </div>
-          ${members.length ? `<ul class="dept-members">${members.slice(0, 5).map(({ user, membership }) => `<li>
-            <span class="dept-member-avatar" aria-hidden="true">${esc((user.displayName || user.username || '?').slice(0, 1).toUpperCase())}</span>
-            <span class="dept-member-copy"><b>${esc(user.displayName || user.username)}</b><span dir="ltr">@${esc(user.username)}</span></span>
-            <span class="dept-member-role">${esc(membership.role || '')}</span>
-            <span class="pill ${membership.isActive === false ? 'muted' : 'ok'}">${esc(membership.isActive === false ? t('statusSuspended') : t('statusActive'))}</span>
-          </li>`).join('')}</ul>` : `<p class="ov-empty">${esc(t('deptNoMembers'))}</p>`}
-        </section>
+          <section class="dd-isc-panel" aria-labelledby="dd-members-title">
+            <div class="dd-isc-panel-head">
+              <div class="dd-isc-panel-title-row">
+                <h2 class="dd-isc-panel-title" id="dd-members-title">${esc(t('deptMembers'))}</h2>
+                <span class="dd-isc-count">${num(memberCount)}</span>
+              </div>
+              <a class="dd-isc-link" href="#/departments/${row.id}/members">${esc(t('ddManageMembers'))}</a>
+            </div>
+            ${members.length ? `<div class="dd-isc-table-wrap"><table class="dd-isc-table">
+              <thead><tr>
+                <th>${esc(t('signupUser'))}</th>
+                <th>${esc(t('wsRole'))}</th>
+                <th class="num">${esc(t('statusTitle'))}</th>
+              </tr></thead>
+              <tbody>${members.map((member) => {
+                const active = member.active !== false;
+                return `<tr>
+                  <td>
+                    <b>${esc(member.displayName || member.username || '—')}</b>
+                    <small class="muted" dir="ltr">@${esc(member.username || '')}</small>
+                  </td>
+                  <td>${esc(member.role || '—')}</td>
+                  <td class="num"><span class="dd-isc-pill ${active ? 'is-ok' : 'is-warn'}"><i aria-hidden="true"></i>${esc(active ? t('statusActive') : t('statusSuspended'))}</span></td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table></div>` : `<p class="dd-isc-empty">${esc(t('deptNoMembers'))}</p>`}
+          </section>
+        </div>
 
-        <section class="ov-panel" aria-labelledby="dept-recent-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-recent-title">${esc(t('recentActivity'))}</h2>
-            <a class="ov-panel-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
-          </div>
-          ${recent.length ? `<ul class="ov-activity">${recent.map((entry) => {
-            const severity = String(entry.severity || 'info');
-            const when = entry.occurredAt || entry.createdAt;
-            return `<li>
-              <span class="ov-act-dot is-${esc(severity)}" aria-hidden="true"></span>
-              <span class="ov-act-main">
-                <span class="ov-act-summary">${esc(entry.summary || entry.action)}</span>
-                <span class="ov-act-meta"><b>${esc(entry.actorUsername || t('ovUnknownActor'))}</b><span>${esc(ovSeverityLabel(severity))}</span></span>
-              </span>
-              <time class="ov-act-time" datetime="${esc(when || '')}">${esc(ovTime(when))}</time>
-            </li>`;
-          }).join('')}</ul>` : `<p class="ov-empty">${esc(t('noActivity'))}</p>`}
-        </section>
+        <div class="dd-isc-col dd-isc-col-side">
+          <section class="dd-isc-panel" aria-labelledby="dd-plan-title">
+            <div class="dd-isc-panel-head">
+              <h2 class="dd-isc-panel-title" id="dd-plan-title">${esc(t('wsPlanBilling'))}</h2>
+              <span class="dd-isc-plan-badge">${esc(billing?.planName || t('planCurrent'))}${billing ? ` · $${num(billing.monthly ?? 0)}/mo` : ''}</span>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-plan">
+              <div class="dd-isc-fact"><span>${esc(t('subPeriodEnd'))}</span><b dir="ltr">${billing?.periodEnd ? fmtDate(billing.periodEnd) : '—'}</b></div>
+              <div class="dd-isc-fact"><span>${esc(t('subTrialEnds'))}</span><b dir="ltr">${billing?.trialEndsAt ? fmtDate(billing.trialEndsAt) : '—'}</b></div>
+              <div class="dd-isc-plan-chooser">
+                <span class="dd-isc-chooser-label" id="dd-plan-label">${esc(t('ddChangePlan'))}</span>
+                <div class="dd-isc-chips" role="radiogroup" aria-labelledby="dd-plan-label">
+                  ${(Array.isArray(plans) ? plans : []).map((plan) => `
+                    <label class="chip">
+                      <input type="radio" name="dd-plan" value="${esc(plan.code)}" ${plan.code === billing?.planCode ? 'checked' : ''} />
+                      <span>${esc(plan.name)} ($${num(plan.priceMonthly ?? 0)}/mo)</span>
+                    </label>`).join('') || `<p class="dd-isc-empty">${esc(t('wsNoSubscription'))}</p>`}
+                </div>
+                <button class="btn btn-sm btn-primary" id="dd-apply-plan" type="button" ${billing ? '' : 'disabled'}>${esc(t('apply'))}</button>
+              </div>
+            </div>
+          </section>
 
-        <section class="ov-panel" aria-labelledby="dept-ops-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="dept-ops-title">${esc(t('deptOperations'))}</h2>
-          </div>
-          <div class="card-pad">
-            <dl class="kv">
-              <div><dt>${esc(t('rvId'))}</dt><dd class="mono">#${row.id}</dd></div>
-              <div><dt>${esc(t('rvSchema'))}</dt><dd class="mono">${esc(row.schemaName || '—')}</dd></div>
-              <div><dt>${esc(t('rvProvision'))}</dt><dd><span class="pill ${provision === 'ready' ? 'ok' : provision === 'error' ? 'warn' : 'muted'}">${esc(provision)}</span></dd></div>
-              <div><dt>${esc(t('rvCreated'))}</dt><dd>${fmtDate(row.createdAt)}</dd></div>
-              <div><dt>${esc(t('deptLastActivity'))}</dt><dd>${fmtDate(row.lastActivityAt)}</dd></div>
+          <section class="dd-isc-panel" aria-labelledby="dd-usage-title">
+            <div class="dd-isc-panel-head">
+              <h2 class="dd-isc-panel-title" id="dd-usage-title">${esc(t('ddUsageQuotas'))}</h2>
+            </div>
+            <dl class="dd-isc-quotas">
+              ${USAGE_METRICS.map(([metric, labelKey, limitKey]) => `
+                <div>
+                  <dt>${esc(t(labelKey))}</dt>
+                  <dd dir="ltr">${esc(quotaValue(Number(usage[metric] ?? 0), limits[limitKey] ?? null))}</dd>
+                </div>`).join('')}
             </dl>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>`;
+
+    $('#dd-apply-plan')?.addEventListener('click', async () => {
+      const selected = content.querySelector('input[name="dd-plan"]:checked');
+      if (!selected || !billing) return;
+      if (selected.value === billing.planCode) {
+        toast(t('planAssigned'));
+        return;
+      }
+      const button = $('#dd-apply-plan');
+      button.disabled = true;
+      try {
+        await api('/billing/subscriptions', {
+          method: 'POST',
+          body: JSON.stringify({ workspaceId: row.id, planCode: selected.value }),
+        });
+        toast(t('planAssigned'));
+        await renderRoute();
+      } catch (failure) {
+        toast(failure.message, 'error');
+        button.disabled = false;
+      }
+    });
   }
 
   async function renderDeptAssets(content, row) {
-    content.innerHTML = `<section class="card card-pad"><p class="muted">${esc(t('ovLoading'))}</p></section>`;
+    content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section>`;
     let data;
     try {
       data = await api(`/workspaces/${row.id}/structure`);
     } catch (failure) {
-      content.innerHTML = `<section class="card card-pad"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
 
@@ -3361,6 +6439,14 @@
       tasks: '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m8.5 12 2.2 2.2 4.3-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       assets: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4c2.5 2.4 3.8 5.1 3.8 8S14.5 17.6 12 20c-2.5-2.4-3.8-5.1-3.8-8S9.5 6.4 12 4Z" stroke="currentColor" stroke-width="1.2"/></svg>',
     };
+    const ICON_GLOBE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.5"/></svg>';
+    const ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v4M12 15.5h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
+    const ICON_FOLDER = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="1.6"/></svg>';
+    const ICON_DASH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.6"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+
     const chips = (parts) => parts.map(([icon, value, label]) =>
       `<span class="count-chip" title="${esc(label)}"><span class="count-chip-icon" aria-hidden="true">${icon}</span><b>${num(value)}</b></span>`).join('');
     const countText = (services, tasks, assets) => `<span class="tree-counts" aria-label="${esc(t('kvServices'))} ${services}, ${esc(t('kvTasks'))} ${tasks}, ${esc(t('deptAssets'))} ${assets}">${chips([
@@ -3368,16 +6454,24 @@
       [COUNT_ICONS.tasks, tasks, t('kvTasks')],
       [COUNT_ICONS.assets, assets, t('deptAssets')],
     ])}</span>`;
-    const SEVERITIES = [
-      ['critical', 'sevCritical'],
-      ['high', 'sevHigh'],
-      ['medium', 'sevMedium'],
-      ['low', 'sevInfo'],
-    ];
-    const severityChips = (severity = {}) => `<span class="sev-group">${SEVERITIES.map(([key, labelKey]) =>
-      `<span class="sev sev-${key}" title="${esc(t(labelKey))}"><span class="sev-dot" aria-hidden="true"></span>${num(severity[key] ?? 0)}</span>`).join('')}</span>`;
     const openCount = (severity = {}) => Number(severity.critical || 0) + Number(severity.high || 0) + Number(severity.medium || 0) + Number(severity.low || 0);
     const locationOf = (asset) => [asset.container, asset.service, asset.task].filter(Boolean).join(' · ') || t('unassigned');
+    const isUnassigned = (asset) => !asset.container && !asset.service && !asset.task;
+
+    const severityBadges = (severity = {}) => {
+      const parts = [
+        ['critical', 'C', Number(severity.critical || 0)],
+        ['high', 'H', Number(severity.high || 0)],
+        ['medium', 'M', Number(severity.medium || 0)],
+        ['low', 'L', Number(severity.low || 0)],
+      ].filter(([, , count]) => count > 0);
+      if (!parts.length) {
+        return `<span class="dd-isc-sev-empty">${ICON_OK}<span>${esc(t('ddNoOpenFindings'))}</span></span>`;
+      }
+      const labels = { critical: 'sevCritical', high: 'sevHigh', medium: 'sevMedium', low: 'sevInfo' };
+      return `<div class="dd-isc-sev">${parts.map(([tone, letter, count]) =>
+        `<span class="dd-isc-sev-chip is-${tone}" title="${esc(t(labels[tone]))}">${num(count)} ${letter}</span>`).join('')}</div>`;
+    };
 
     const collectAssets = (payload) => {
       const rows = [];
@@ -3413,6 +6507,7 @@
     };
 
     const all = collectAssets(data);
+    const PAGE_SIZE = 10;
     const matches = (asset) => {
       const query = assetPage.q.trim().toLowerCase();
       if (query) {
@@ -3421,7 +6516,7 @@
       }
       if (assetPage.filter === 'critical') return Number(asset.severity.critical) > 0;
       if (assetPage.filter === 'open') return openCount(asset.severity) > 0;
-      if (assetPage.filter === 'unassigned') return !asset.container && !asset.service && !asset.task;
+      if (assetPage.filter === 'unassigned') return isUnassigned(asset);
       return true;
     };
     const sorted = (list) => {
@@ -3442,7 +6537,7 @@
             <span class="asset-name">${esc(asset.name)}</span>
             ${asset.host ? `<span class="asset-host mono">${esc(asset.host)}</span>` : ''}
           </span>
-          ${severityChips(asset.severity)}
+          ${severityBadges(asset.severity)}
         </li>`).join('')}</ul>`
       : `<p class="tree-empty">${esc(t('noAssetsInNode'))}</p>`);
 
@@ -3452,7 +6547,6 @@
         const summary = `<span class="tree-name">${esc(task.name)}</span>
           <span class="tree-counts">
             ${chips([[COUNT_ICONS.assets, task.assets ?? taskAssets.length, t('deptAssets')]])}
-            ${severityChips(task.severity)}
           </span>`;
         if (!taskAssets.length) return `<li class="tree-leaf">${summary}</li>`;
         return `<li>
@@ -3474,7 +6568,6 @@
               [COUNT_ICONS.tasks, service.taskCount ?? (service.tasks || []).length, t('kvTasks')],
               [COUNT_ICONS.assets, service.assets ?? 0, t('deptAssets')],
             ])}
-            ${severityChips(service.severity)}
           </span>
         </summary>
         <div class="tree-children">
@@ -3491,7 +6584,6 @@
           <span class="tree-name">${esc(container.name)}</span>
           <span class="tree-counts">
             ${countText(container.serviceCount ?? (container.services || []).length, container.taskCount ?? 0, container.assets ?? 0)}
-            ${severityChips(container.severity)}
           </span>
         </summary>
         <div class="tree-children">
@@ -3517,79 +6609,130 @@
         </ul>`
       : `<p class="muted small">${esc(t('noStructure'))}</p>`;
 
-    const filterChip = (value, label) => `<label class="chip"><input type="radio" name="asset-filter" value="${value}" ${assetPage.filter === value ? 'checked' : ''}><span>${esc(label)}</span></label>`;
+    const filterBtn = (value, label, count) => {
+      const active = assetPage.filter === value;
+      return `<button type="button" class="dd-isc-filter${active ? ' is-on' : ''}" data-asset-filter="${value}" aria-pressed="${active}">${esc(label)} (${num(count)})</button>`;
+    };
 
     const shell = () => {
+      const criticalCount = all.filter((asset) => Number(asset.severity.critical) > 0).length;
+      const openAssets = all.filter((asset) => openCount(asset.severity) > 0).length;
+      const unassignedCount = all.filter(isUnassigned).length;
+      const assignedCount = all.length - unassignedCount;
+      const totalOpen = all.reduce((sum, asset) => sum + openCount(asset.severity), 0);
       const shown = sorted(all.filter(matches));
+      const pageCount = Math.max(1, Math.ceil(shown.length / PAGE_SIZE) || 1);
+      if (assetPage.page > pageCount) assetPage.page = pageCount;
+      if (assetPage.page < 1) assetPage.page = 1;
+      const start = (assetPage.page - 1) * PAGE_SIZE;
+      const pageRows = shown.slice(start, start + PAGE_SIZE);
+      const from = shown.length ? start + 1 : 0;
+      const to = Math.min(start + PAGE_SIZE, shown.length);
+
       const registerBody = !all.length
-        ? `<p class="empty ast-empty">${esc(t('noAssetsYet'))}</p>`
+        ? `<p class="dd-isc-empty">${esc(t('noAssetsYet'))}</p>`
         : !shown.length
-          ? `<p class="empty ast-empty">${esc(t('assetNone'))}</p>`
-          : `<div class="ast-board">
-              <div class="ast-headrow" aria-hidden="true">
-                <span>${esc(t('colName'))}</span>
-                <span>${esc(t('colHost'))}</span>
-                <span>${esc(t('colLocation'))}</span>
-                <span>${esc(t('colOpen'))}</span>
+          ? `<p class="dd-isc-empty">${esc(t('assetNone'))}</p>`
+          : `<div class="dd-isc-table-wrap"><table class="dd-isc-table dd-isc-assets-table">
+              <thead><tr>
+                <th>${esc(t('colName'))}</th>
+                <th>${esc(t('colLocation'))}</th>
+                <th>${esc(t('colOpen'))}</th>
+                <th class="num">${esc(t('colActions'))}</th>
+              </tr></thead>
+              <tbody>${pageRows.map((asset) => {
+                const critical = Number(asset.severity.critical) > 0;
+                const open = openCount(asset.severity) > 0;
+                const unassigned = isUnassigned(asset);
+                const tone = critical ? 'is-crit' : open ? 'is-open' : 'is-quiet';
+                return `<tr class="${tone}" data-critical="${critical}" data-unassigned="${unassigned}">
+                  <td>
+                    <div class="dd-isc-asset-cell">
+                      <span class="dd-isc-asset-icon ${tone}" aria-hidden="true">${ICON_GLOBE}</span>
+                      <span class="dd-isc-asset-copy">
+                        <b>${esc(asset.name)}</b>
+                        <small class="mono" dir="ltr">${asset.host ? esc(asset.host) : '—'}</small>
+                      </span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="dd-isc-loc">${unassigned ? ICON_DASH : ICON_FOLDER}<span>${esc(locationOf(asset))}</span></span>
+                  </td>
+                  <td>${severityBadges(asset.severity)}</td>
+                  <td class="num"><a class="dd-isc-link" href="#/departments/${row.id}/assets/${asset.id}">${esc(t('ddView'))}</a></td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table></div>
+            <div class="dd-isc-pager">
+              <span>${esc(t('ddShowingAssets', { from: num(from), to: num(to), total: num(shown.length) }))}</span>
+              <div class="dd-isc-pager-nav">
+                <button type="button" class="dd-isc-page-btn" id="asset-prev" ${assetPage.page <= 1 ? 'disabled' : ''}>${esc(t('ddPrev'))}</button>
+                <span class="dd-isc-page-ind" dir="ltr">${num(assetPage.page)} / ${num(pageCount)}</span>
+                <button type="button" class="dd-isc-page-btn" id="asset-next" ${assetPage.page >= pageCount ? 'disabled' : ''}>${esc(t('ddNext'))}</button>
               </div>
-              <ul class="ast-list">
-                ${shown.map((asset) => `<li class="ast-item${Number(asset.severity.critical) > 0 ? ' is-critical' : ''}">
-                  <div class="ast-id">
-                    <a class="ast-name" href="#/departments/${row.id}/assets/${asset.id}">${esc(asset.name)}</a>
-                    <span class="ast-host-mobile mono">${asset.host ? esc(asset.host) : '—'}</span>
-                  </div>
-                  <span class="ast-host mono">${asset.host ? esc(asset.host) : '—'}</span>
-                  <span class="ast-path">${esc(locationOf(asset))}</span>
-                  ${severityChips(asset.severity)}
-                </li>`).join('')}
-              </ul>
             </div>`;
 
       return `
-        <div class="ast">
-          <header class="ast-hero">
-            <div class="ast-hero-copy">
-              <h2 class="section-title">${esc(t('secAssets'))}</h2>
-              <p class="sub">${esc(t('assetsSub'))}</p>
-            </div>
-            <p class="ast-lead">
-              <span class="ast-lead-n">${num(all.length)}</span>
-              <span class="ast-lead-label">${esc(t('deptAssets'))}</span>
-              <span class="ast-lead-meta">${esc(t('kvContainers'))} ${num(data.counts.containers)} · ${esc(t('kvServices'))} ${num(data.counts.services)} · ${esc(t('kvTasks'))} ${num(data.counts.tasks)}</span>
-            </p>
-          </header>
+        <div class="dd-isc-section dd-isc-assets">
+          <section class="dd-isc-kpis is-three" aria-label="${esc(t('secAssets'))}">
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddAssetTotal'))}</span>
+                <b class="dd-isc-kpi-value" dir="ltr">${num(all.length)}</b>
+                <small>${esc(t('ddAssetAssignedNote', { assigned: num(assignedCount), unassigned: num(unassignedCount) }))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_GLOBE}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddCriticalExposure'))}</span>
+                <b class="dd-isc-kpi-value is-crit" dir="ltr">${num(criticalCount)}</b>
+                <small>${esc(t('ddCriticalAssetsHint'))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-danger" aria-hidden="true">${ICON_WARN}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddOpenFindings'))}</span>
+                <b class="dd-isc-kpi-value" dir="ltr">${num(totalOpen)}</b>
+                <small>${esc(t('ddOpenFindingsAssets', { n: num(openAssets) }))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-warn" aria-hidden="true">${ICON_SHIELD}</span>
+            </article>
+          </section>
+
           ${data.provisioned ? '' : `<p class="note">${esc(t('notProvisioned'))}</p>`}
-          <div class="ast-toolbar">
-            <label class="field ast-search">
-              <span class="visually-hidden">${esc(t('assetSearch'))}</span>
-              <input class="input" id="asset-q" type="search" maxlength="120" placeholder="${esc(t('assetSearch'))}" value="${esc(assetPage.q)}" />
-            </label>
-            <div class="ast-tools">
-              <fieldset class="chips" id="asset-filter">
-                <legend class="visually-hidden">${esc(t('secAssets'))}</legend>
-                ${filterChip('all', t('assetFilterAll'))}
-                ${filterChip('critical', t('assetFilterCritical'))}
-                ${filterChip('open', t('assetFilterOpen'))}
-                ${filterChip('unassigned', t('assetFilterUnassigned'))}
-              </fieldset>
-              <div class="ast-toggles">
-                <button class="btn btn-sm" type="button" id="asset-sort-name" aria-pressed="${assetPage.sort === 'name'}">${esc(t('assetSortName'))}</button>
-                <button class="btn btn-sm" type="button" id="asset-sort-critical" aria-pressed="${assetPage.sort === 'critical'}">${esc(t('assetSortCritical'))}</button>
-                <button class="btn btn-sm" type="button" id="asset-mode-register" aria-pressed="${assetPage.mode === 'register'}">${esc(t('assetViewRegister'))}</button>
-                <button class="btn btn-sm" type="button" id="asset-mode-tree" aria-pressed="${assetPage.mode === 'tree'}">${esc(t('assetViewTree'))}</button>
+
+          <section class="dd-isc-panel dd-isc-list-card">
+            <div class="dd-isc-toolbar">
+              <label class="dd-isc-search">
+                <span class="visually-hidden">${esc(t('assetSearch'))}</span>
+                <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+                <input id="asset-q" type="search" maxlength="120" placeholder="${esc(t('ddAssetSearchPh'))}" value="${esc(assetPage.q)}" />
+              </label>
+              <div class="dd-isc-toolbar-end">
+                <div class="dd-isc-filters" role="group" aria-label="${esc(t('secAssets'))}">
+                  ${filterBtn('all', t('assetFilterAll'), all.length)}
+                  ${filterBtn('critical', t('assetFilterCritical'), criticalCount)}
+                  ${filterBtn('open', t('assetFilterOpen'), openAssets)}
+                  ${filterBtn('unassigned', t('assetFilterUnassigned'), unassignedCount)}
+                </div>
+                <div class="dd-isc-toggles">
+                  <button class="btn btn-sm" type="button" id="asset-sort-name" aria-pressed="${assetPage.sort === 'name'}">${esc(t('assetSortName'))}</button>
+                  <button class="btn btn-sm" type="button" id="asset-sort-critical" aria-pressed="${assetPage.sort === 'critical'}">${esc(t('assetSortCritical'))}</button>
+                  <button class="btn btn-sm" type="button" id="asset-mode-register" aria-pressed="${assetPage.mode === 'register'}">${esc(t('assetViewRegister'))}</button>
+                  <button class="btn btn-sm" type="button" id="asset-mode-tree" aria-pressed="${assetPage.mode === 'tree'}">${esc(t('assetViewTree'))}</button>
+                </div>
               </div>
             </div>
-          </div>
-          <p class="ast-countline">${esc(t('assetsShowing', { shown: num(shown.length), total: num(all.length) }))}</p>
-          <section class="ov-panel ast-panel">
-            ${assetPage.mode === 'tree' ? `<div class="ov-panel-head">
-              <h2 class="ov-panel-title">${esc(t('assetViewTree'))}</h2>
+            ${assetPage.mode === 'tree' ? `<div class="dd-isc-panel-head">
+              <h2 class="dd-isc-panel-title">${esc(t('assetViewTree'))}</h2>
               <div class="topbar-actions">
                 <button class="btn btn-ghost btn-sm" id="tree-expand" type="button">${esc(t('expandAll'))}</button>
                 <button class="btn btn-ghost btn-sm" id="tree-collapse" type="button">${esc(t('collapseAll'))}</button>
               </div>
             </div>
-            <div class="card-pad ast-tree">${treeMarkup}</div>` : registerBody}
+            <div class="dd-isc-panel-body dd-isc-tree">${treeMarkup}</div>` : registerBody}
           </section>
         </div>`;
     };
@@ -3598,6 +6741,7 @@
       const search = content.querySelector('#asset-q');
       search?.addEventListener('input', () => {
         assetPage.q = search.value;
+        assetPage.page = 1;
         paint();
         const next = content.querySelector('#asset-q');
         if (next) {
@@ -3606,20 +6750,21 @@
           next.setSelectionRange(end, end);
         }
       });
-      content.querySelectorAll('input[name="asset-filter"]').forEach((input) => {
-        input.addEventListener('change', () => {
-          if (input.checked) {
-            assetPage.filter = input.value;
-            paint();
-          }
+      content.querySelectorAll('[data-asset-filter]').forEach((button) => {
+        button.addEventListener('click', () => {
+          assetPage.filter = button.dataset.assetFilter;
+          assetPage.page = 1;
+          paint();
         });
       });
-      content.querySelector('#asset-sort-name')?.addEventListener('click', () => { assetPage.sort = 'name'; paint(); });
-      content.querySelector('#asset-sort-critical')?.addEventListener('click', () => { assetPage.sort = 'critical'; paint(); });
+      content.querySelector('#asset-sort-name')?.addEventListener('click', () => { assetPage.sort = 'name'; assetPage.page = 1; paint(); });
+      content.querySelector('#asset-sort-critical')?.addEventListener('click', () => { assetPage.sort = 'critical'; assetPage.page = 1; paint(); });
       content.querySelector('#asset-mode-register')?.addEventListener('click', () => { assetPage.mode = 'register'; paint(); });
       content.querySelector('#asset-mode-tree')?.addEventListener('click', () => { assetPage.mode = 'tree'; paint(); });
       content.querySelector('#tree-expand')?.addEventListener('click', () => content.querySelectorAll('details').forEach((node) => { node.open = true; }));
       content.querySelector('#tree-collapse')?.addEventListener('click', () => content.querySelectorAll('details').forEach((node) => { node.open = false; }));
+      content.querySelector('#asset-prev')?.addEventListener('click', () => { assetPage.page -= 1; paint(); });
+      content.querySelector('#asset-next')?.addEventListener('click', () => { assetPage.page += 1; paint(); });
     };
 
     function paint() {
@@ -3669,7 +6814,24 @@
   }
 
   async function renderDeptMembers(content, row) {
-    const all = await api('/users/directory').catch(() => []);
+    content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section>`;
+    let all;
+    try {
+      all = await api('/users/directory');
+    } catch (failure) {
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
+      return;
+    }
+    const ICON_USERS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M16 6.5a3 3 0 0 1 0 5.8M17 14.6c2 .5 3.2 2 3.6 4.4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5M14 9.5v5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_ADD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M18 6v6M15 9h6" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_GEAR = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.5"/></svg>';
+    const ICON_ROLE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 19c1.2-3.2 3.6-4.8 7-4.8s5.8 1.6 7 4.8" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.7"/></svg>';
+
     const rows = (Array.isArray(all) ? all : [])
       .map((user) => {
         const membership = (user.memberships || []).find((m) => m.workspaceId === row.id);
@@ -3682,7 +6844,13 @@
       suspended: rows.filter((entry) => entry.status === 'suspended').length,
       expired: rows.filter((entry) => entry.status === 'expired').length,
     };
-    const visible = memberFilter === 'all' ? rows : rows.filter((entry) => entry.status === memberFilter);
+    const query = memberQuery.trim().toLowerCase();
+    const visible = rows.filter((entry) => {
+      if (memberFilter !== 'all' && entry.status !== memberFilter) return false;
+      if (!query) return true;
+      const hay = [entry.user.displayName, entry.user.username, entry.membership.role, t(`role_${entry.membership.role}`)].join(' ').toLowerCase();
+      return hay.includes(query);
+    });
     const filterOptions = [
       ['all', t('memberAll'), counts.total],
       ['active', t('statusActive'), counts.active],
@@ -3691,87 +6859,130 @@
     ];
 
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secMembers'))}</h2><p class="sub">${esc(t('membersSub'))}</p></div>
-        <div class="topbar-actions">
-          <span class="count-pill">${esc(t('countMembers', { n: num(counts.total) }))}</span>
-          <button class="btn btn-primary" id="member-add" type="button">${esc(t('memberAdd'))}</button>
+      <div class="dd-isc-section dd-isc-members">
+        <div class="dd-isc-section-actions">
+          <button class="btn btn-primary" id="member-add" type="button">${ICON_ADD}<span>${esc(t('memberAdd'))}</span></button>
         </div>
-      </header>
 
-      <section class="ov-stats is-four" aria-label="${esc(t('secMembers'))}">
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('deptMembers'))}</span>
-          <span class="ov-stat-value">${num(counts.total)}</span>
-          <span class="ov-stat-note">${esc(t('ovActiveCount', { n: num(counts.active) }))} · ${esc(t('ovInactiveCount', { n: num(counts.suspended + counts.expired) }))}</span>
-          ${cardWatermark('members')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('statusActive'))}</span>
-          <span class="ov-stat-value">${num(counts.active)}</span>
-          ${cardWatermark('ok')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('memberSuspended'))}</span>
-          <span class="ov-stat-value">${num(counts.suspended)}</span>
-          ${cardWatermark('paused')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('memberExpired'))}</span>
-          <span class="ov-stat-value">${num(counts.expired)}</span>
-          ${cardWatermark('departments')}
-        </article>
-      </section>
+        <section class="dd-isc-kpis is-four" aria-label="${esc(t('secMembers'))}">
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('deptMembers'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.total)}</b>
+              <small>${esc(t('ovActiveCount', { n: num(counts.active) }))} · ${esc(t('ovInactiveCount', { n: num(counts.suspended + counts.expired) }))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_USERS}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('statusActive'))}</span>
+              <b class="dd-isc-kpi-value is-ok" dir="ltr">${num(counts.active)}</b>
+              <small>${esc(t('statusActive'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_OK}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('memberSuspended'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.suspended)}</b>
+              <small>${esc(t('memberSuspended'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_PAUSE}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('memberExpired'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.expired)}</b>
+              <small>${esc(t('memberExpired'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_CLOCK}</span>
+          </article>
+        </section>
 
-      <section class="ov-panel" id="member-form-card" hidden>
-        <div class="ov-panel-head"><h2 class="ov-panel-title">${esc(t('memberAdd'))}</h2></div>
-        <div class="card-pad">
-          <div class="form-grid">
-            <label class="field"><span>${esc(t('wizUsername'))}</span><input id="member-username" maxlength="32" /></label>
-            <label class="field"><span>${esc(t('wizPassword'))}</span><input id="member-password" type="password" maxlength="128" /></label>
-            <label class="field"><span>${esc(t('rvManager'))}</span>
-              <div class="chips" id="member-role">
-                ${['analyst', 'viewer', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="member-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
-              </div>
+        <section class="dd-isc-panel" id="member-form-card" hidden>
+          <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('memberAdd'))}</h2></div>
+          <div class="dd-isc-panel-body">
+            <div class="form-grid">
+              <label class="field"><span>${esc(t('wizUsername'))}</span><input id="member-username" maxlength="32" /></label>
+              <label class="field"><span>${esc(t('wizPassword'))}</span><input id="member-password" type="password" maxlength="128" /></label>
+              <label class="field"><span>${esc(t('rvManager'))}</span>
+                <div class="chips dd-isc-chips" id="member-role" role="radiogroup">
+                  ${['analyst', 'viewer', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="member-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
+                </div>
+              </label>
+            </div>
+            <p class="form-error" id="member-error" hidden></p>
+            <div class="dept-hero-actions">
+              <button class="btn btn-primary" id="member-save" type="button">${esc(t('memberCreate'))}</button>
+              <button class="btn btn-ghost" id="member-cancel" type="button">${esc(t('cancel'))}</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="dd-isc-panel dd-isc-list-card" aria-labelledby="member-list-title">
+          <div class="dd-isc-toolbar">
+            <label class="dd-isc-search">
+              <span class="visually-hidden">${esc(t('ddMemberSearchPh'))}</span>
+              <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+              <input id="member-q" type="search" maxlength="120" placeholder="${esc(t('ddMemberSearchPh'))}" value="${esc(memberQuery)}" />
             </label>
+            <div class="dd-isc-filters" role="group" aria-label="${esc(t('memberFilterLabel'))}">
+              ${filterOptions.map(([key, label, count]) => `<button type="button" class="dd-isc-filter${memberFilter === key ? ' is-on' : ''}" data-member-filter="${key}" aria-pressed="${String(memberFilter === key)}">${esc(label)} (${num(count)})</button>`).join('')}
+            </div>
           </div>
-          <p class="form-error" id="member-error" hidden></p>
-          <div class="dept-hero-actions">
-            <button class="btn btn-primary" id="member-save" type="button">${esc(t('memberCreate'))}</button>
-            <button class="btn btn-ghost" id="member-cancel" type="button">${esc(t('cancel'))}</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="ov-panel" aria-labelledby="member-list-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="member-list-title">${esc(t('secMembers'))}</h2>
-          <span class="reg-count">${esc(t('deptShowing', { shown: num(visible.length), total: num(counts.total) }))}</span>
-        </div>
-        <div class="member-filter" role="group" aria-label="${esc(t('memberFilterLabel'))}">
-          ${filterOptions.map(([key, label, count]) => `<button type="button" data-member-filter="${key}" aria-pressed="${String(memberFilter === key)}">${esc(label)} <b>${num(count)}</b></button>`).join('')}
-        </div>
-        ${visible.length ? `<ul class="dept-members member-list">${visible.map(({ user, membership, status }) => {
-          const initial = (user.displayName || user.username || '?').slice(0, 1).toUpperCase();
-          return `<li>
-            <span class="dept-member-avatar" aria-hidden="true">${esc(initial)}</span>
-            <span class="dept-member-copy">
-              <b><a class="dept-member-link" href="#/departments/${row.id}/members/${user.id}">${esc(user.displayName || user.username)}</a></b>
-              <span dir="ltr">@${esc(user.username)}</span>
-              ${user.isActive === false ? `<span class="member-account-off">${esc(t('memberAccountOff'))}</span>` : ''}
-            </span>
-            <span class="dept-member-role">${esc(t(`role_${membership.role}`))}</span>
-            <span class="pill ${status === 'active' ? 'ok' : status === 'expired' ? 'muted' : 'warn'}">${esc(status === 'active' ? t('statusActive') : status === 'expired' ? t('memberExpired') : t('memberSuspended'))}</span>
-            <span class="row-actions">
-              <a class="btn btn-sm btn-ghost" href="#/departments/${row.id}/members/${user.id}">${esc(t('userManage'))}</a>
-              ${status !== 'expired' && user.isActive !== false ? `<button class="btn btn-sm" data-member-toggle="${user.id}" data-member-active="${status === 'active'}" type="button">${esc(status === 'active' ? t('memberSuspend') : t('memberActivate'))}</button>` : ''}
-            </span>
-          </li>`;
-        }).join('')}</ul>` : `<p class="ov-empty">${esc(counts.total ? t('memberNoMatch') : t('noMembers'))}</p>`}
-      </section>`;
+          ${visible.length ? `<div class="dd-isc-table-wrap"><table class="dd-isc-table dd-isc-members-table">
+            <thead><tr>
+              <th id="member-list-title">${esc(t('secMembers'))}</th>
+              <th>${esc(t('memberRole'))}</th>
+              <th>${esc(t('memberStatus'))}</th>
+              <th class="num">${esc(t('colActions'))}</th>
+            </tr></thead>
+            <tbody>${visible.map(({ user, membership, status }) => {
+              const initial = (user.displayName || user.username || '?').slice(0, 1).toUpperCase();
+              const manager = membership.role === 'manager';
+              const statusClass = status === 'active' ? 'is-ok' : status === 'expired' ? 'is-muted' : 'is-warn';
+              const statusLabel = status === 'active' ? t('statusActive') : status === 'expired' ? t('memberExpired') : t('memberSuspended');
+              return `<tr data-status="${esc(status)}">
+                <td>
+                  <div class="dd-isc-member-cell">
+                    <span class="dd-isc-avatar" aria-hidden="true">${esc(initial)}</span>
+                    <span class="dd-isc-member-copy">
+                      <b><a class="dd-isc-link" href="#/departments/${row.id}/members/${user.id}">${esc(user.displayName || user.username)}</a></b>
+                      <small class="mono" dir="ltr">@${esc(user.username)}</small>
+                      ${user.isActive === false ? `<span class="dd-isc-note">${esc(t('memberAccountOff'))}</span>` : ''}
+                    </span>
+                  </div>
+                </td>
+                <td><span class="dd-isc-role${manager ? ' is-manager' : ''}">${manager ? ICON_SHIELD : ICON_ROLE}<span>${esc(t(`role_${membership.role}`))}</span></span></td>
+                <td><span class="dd-isc-pill ${statusClass}"><i aria-hidden="true"></i>${esc(statusLabel)}</span></td>
+                <td class="num">
+                  <div class="dd-isc-row-actions">
+                    <a class="dd-isc-action" href="#/departments/${row.id}/members/${user.id}">${ICON_GEAR}<span>${esc(t('userManage'))}</span></a>
+                    ${status !== 'expired' ? `<button class="dd-isc-action is-danger" data-member-toggle="${user.id}" data-member-active="${status === 'active'}" type="button">${ICON_PAUSE}<span>${esc(status === 'active' ? t('memberSuspend') : t('memberActivate'))}</span></button>` : ''}
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>
+          <div class="dd-isc-pager">
+            <span>${esc(t('ddShowingMembers', { shown: num(visible.length), total: num(counts.total) }))}</span>
+            <span class="muted mono" dir="ltr">${esc(row.schemaName || `ws_${row.id}`)}</span>
+          </div>` : `<p class="dd-isc-empty">${esc(counts.total ? t('memberNoMatch') : t('noMembers'))}</p>`}
+        </section>
+      </div>`;
 
     content.querySelector('#member-add')?.addEventListener('click', () => { $('#member-form-card').hidden = false; $('#member-username').focus(); });
     content.querySelector('#member-cancel')?.addEventListener('click', () => { $('#member-form-card').hidden = true; });
+    content.querySelector('#member-q')?.addEventListener('input', (event) => {
+      memberQuery = event.target.value;
+      void renderDeptMembers(content, row);
+      const next = content.querySelector('#member-q');
+      if (next) {
+        next.focus();
+        const end = next.value.length;
+        next.setSelectionRange(end, end);
+      }
+    });
     content.querySelector('#member-save')?.addEventListener('click', async () => {
       const username = $('#member-username').value.trim();
       const password = $('#member-password').value;
@@ -3805,11 +7016,15 @@
     content.querySelectorAll('[data-member-toggle]').forEach((button) => {
       button.addEventListener('click', async () => {
         const active = button.dataset.memberActive === 'true';
+        const reason = active
+          ? await collectSuspensionReason(t('accountSuspendReasonTitle'), t('usersMembershipReasonHint'))
+          : undefined;
+        if (active && reason === null) return;
         button.disabled = true;
         try {
           await api(`/users/${button.dataset.memberToggle}/memberships/${row.id}`, {
             method: 'PATCH',
-            body: JSON.stringify({ isActive: !active }),
+            body: JSON.stringify({ isActive: !active, ...(reason ? { reason } : {}) }),
           });
           toast(!active ? t('memberActivated') : t('memberSuspendedToast'));
           state.loaded = false;
@@ -3823,23 +7038,23 @@
     });
   }
 
-  const MEMBER_SECTIONS = ['overview', 'activity', 'settings', 'reports'];
-
   async function renderMemberDetail(main, workspaceId, userId, section) {
     const department = state.departments.find((item) => item.id === workspaceId);
     const all = await api('/users/directory').catch(() => []);
     const user = (Array.isArray(all) ? all : []).find((item) => item.id === userId);
     const membership = (user?.memberships || []).find((item) => item.workspaceId === workspaceId);
     if (!department || !user || !membership) {
+      setActiveNav(currentRoute(), { department: department?.name, member: t('memberNotFound') });
       main.innerHTML = `<div class="card empty"><p>${esc(t('memberNotFound'))}</p><a class="btn btn-ghost btn-sm" href="#/departments/${workspaceId}/members">${esc(t('secMembers'))}</a></div>`;
       return;
     }
     const active = MEMBER_SECTIONS.includes(section) ? section : 'overview';
     const tabs = { overview: 'secOverview', activity: 'secActivity', settings: 'secSettings', reports: 'secReports' };
     const initial = (user.username || '?').slice(0, 1).toUpperCase();
+    setActiveNav(currentRoute(), { department: department.name, member: user.displayName || user.username });
 
     main.innerHTML = `
-      <p class="crumb-line"><a href="#/departments/${workspaceId}/members">← ${esc(t('secMembers'))}</a></p>
+      <p class="crumb-line"><a href="#/departments/${workspaceId}/members">� � ${esc(t('secMembers'))}</a></p>
       <section class="card card-pad">
         <div class="member-head">
           <span class="avatar">${esc(initial)}</span>
@@ -3931,14 +7146,14 @@
         </div>
         <p class="aud-inspect-ip">
           <span>${esc(t('audIp'))}</span>
-          <b class="mono" dir="ltr">${esc(ip || '—')}</b>
+          <b class="mono" dir="ltr">${esc(ip || '�')}</b>
         </p>
       </header>
       <dl class="kv aud-kv aud-inspect-kv">
         ${auditKv(t('colEntry'), `<span class="mono" dir="ltr">${esc(entry.action)}</span>`)}
         ${route ? auditKv(t('audMethod'), `<span class="mono" dir="ltr">${esc(route)}</span>`) : ''}
         ${entry.endpoint ? auditKv(t('audEndpoint'), `<span class="mono" dir="ltr">${esc(entry.endpoint)}</span>`) : ''}
-        ${auditKv(t('audIp'), `<span class="mono" dir="ltr">${esc(ip || '—')}</span>`)}
+        ${auditKv(t('audIp'), `<span class="mono" dir="ltr">${esc(ip || '�')}</span>`)}
         ${status ? auditKv(t('audStatus'), `<span class="mono" dir="ltr">${esc(status)}</span>`) : ''}
         ${entry.referer ? auditKv(t('audReferer'), `<span class="mono" dir="ltr">${esc(entry.referer)}</span>`) : ''}
         ${entry.origin ? auditKv(t('audOrigin'), `<span class="mono" dir="ltr">${esc(entry.origin)}</span>`) : ''}
@@ -4255,7 +7470,7 @@
     return `<ul class="aud-changes">${changes.map((change) => {
       const field = change.field ?? change.path ?? 'field';
       if (change.redacted) return `<li><span class="mono" dir="ltr">${esc(field)}</span></li>`;
-      return `<li><span class="mono" dir="ltr">${esc(field)}</span>: ${esc(change.before ?? '—')} → ${esc(change.after ?? '—')}</li>`;
+      return `<li><span class="mono" dir="ltr">${esc(field)}</span>: ${esc(change.before ?? '�')} �  ${esc(change.after ?? '�')}</li>`;
     }).join('')}</ul>`;
   }
 
@@ -4506,7 +7721,8 @@
         <h2 class="card-title">${esc(t('statusTitle'))}</h2>
         <p class="muted small">${esc(t('memberStatusSub'))}</p>
         <div class="dept-hero-actions">
-          <button class="btn btn-ghost" id="member-toggle" type="button">${esc(user.isActive ? t('memberSuspend') : t('memberActivate'))}</button>
+          <span class="pill ${membership.isActive ? 'ok' : 'warn'}">${esc(membership.isActive ? t('statusActive') : t('statusSuspended'))}</span>
+          <button class="btn btn-ghost" id="member-toggle" type="button">${esc(membership.isActive ? t('memberSuspend') : t('memberActivate'))}</button>
           <label class="check-label"><input type="checkbox" id="member-mfa-required" ${user.mfaRequired ? 'checked' : ''} /> ${esc(t('memberMfaRequired'))}</label>
         </div>
       </section>`;
@@ -4529,7 +7745,21 @@
       try { await save({ password }, t('savedToast')); } catch (failure) { toast(failure.message, 'error'); }
     });
     $('#member-toggle').addEventListener('click', async () => {
-      try { await save({ isActive: !user.isActive }, user.isActive ? t('memberSuspendedToast') : t('memberActivated')); } catch (failure) { toast(failure.message, 'error'); }
+      const active = membership.isActive;
+      const reason = active
+        ? await collectSuspensionReason(t('accountSuspendReasonTitle'), t('usersMembershipReasonHint'))
+        : undefined;
+      if (active && reason === null) return;
+      try {
+        await api(`/users/${user.id}/memberships/${workspaceId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ isActive: !active, ...(reason ? { reason } : {}) }),
+        });
+        toast(active ? t('memberSuspendedToast') : t('memberActivated'));
+        state.loaded = false;
+        await loadDepartments(true);
+        await renderRoute();
+      } catch (failure) { toast(failure.message, 'error'); }
     });
     $('#member-mfa-required').addEventListener('change', async (event) => {
       try { await save({ mfaRequired: event.target.checked }, t('savedToast')); } catch (failure) { toast(failure.message, 'error'); }
@@ -4595,118 +7825,193 @@
   }
 
   async function renderDeptGrants(content, row) {
+    content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section>`;
     let grants;
     try {
       grants = await api(`/workspaces/${row.id}/grants`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const pending = pendingGrant;
     pendingGrant = null;
-    const statuses = grants.map((grant) => grantStatus(grant));
-    const activeGrants = statuses.filter((status) => status.key === 'grantActive' || status.key === 'grantUsed').length;
-    const expiredGrants = statuses.filter((status) => status.key === 'grantExpired').length;
-    const revokedGrants = statuses.filter((status) => status.key === 'grantRevoked').length;
+    const ICON_KEY = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="15" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 12.5 7.5-7.5M15.5 7.5l2 2M18 5l2 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_X = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m15 9-6 6M9 9l6 6" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+
+    const enriched = grants.map((grant) => {
+      const status = grantStatus(grant);
+      let filterKey = 'active';
+      if (status.key === 'grantExpired') filterKey = 'expired';
+      else if (status.key === 'grantRevoked') filterKey = 'revoked';
+      return { grant, status, filterKey };
+    });
+    const counts = {
+      total: enriched.length,
+      active: enriched.filter((entry) => entry.filterKey === 'active').length,
+      expired: enriched.filter((entry) => entry.filterKey === 'expired').length,
+      revoked: enriched.filter((entry) => entry.filterKey === 'revoked').length,
+    };
+    const query = grantPage.q.trim().toLowerCase();
+    const visible = enriched.filter((entry) => {
+      if (grantPage.filter !== 'all' && entry.filterKey !== grantPage.filter) return false;
+      if (!query) return true;
+      const permissions = Array.isArray(entry.grant.permissions) ? entry.grant.permissions.join(' ') : '';
+      const hay = [entry.grant.role, t(`role_${entry.grant.role}`), entry.grant.slug, entry.grant.code, permissions, t(entry.status.key)].join(' ').toLowerCase();
+      return hay.includes(query);
+    });
 
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secGrants'))}</h2><p class="sub">${esc(t('grantsSub'))}</p></div>
-        <div class="topbar-actions">
-          <button class="btn btn-primary" id="grant-new" type="button">${esc(t('newGrant'))}</button>
+      <div class="dd-isc-section dd-isc-grants">
+        <div class="dd-isc-section-actions">
+          <button class="btn btn-primary" id="grant-new" type="button">${ICON_KEY}<span>${esc(t('newGrant'))}</span></button>
         </div>
-      </header>
 
-      <section class="ov-stats" aria-label="${esc(t('secGrants'))}">
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('grantActive'))}</span>
-          <span class="ov-stat-value">${num(activeGrants)}</span>
-          ${cardWatermark('ok')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('grantExpired'))}</span>
-          <span class="ov-stat-value">${num(expiredGrants)}</span>
-          ${cardWatermark('paused')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('grantRevoked'))}</span>
-          <span class="ov-stat-value">${num(revokedGrants)}</span>
-          ${cardWatermark('members')}
-        </article>
-      </section>
-
-      ${pending ? `<div class="callout" role="status">
-        <b>${esc(t('grantCodeTitle'))}</b>
-        <p class="hint">${esc(t('grantCodeOnce'))}</p>
-        <code class="secret-value">${esc(pending.slug)} · ${esc(pending.code)}</code>
-      </div>` : ''}
-
-      <div class="chan-form" id="grant-form" hidden>
-        <div class="field">
-          <span>${esc(t('grantRole'))}</span>
-          <div class="chips" id="grant-role">
-            ${['viewer', 'analyst', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="grant-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
-          </div>
-        </div>
-        <div class="field ext-field-block">
-          <span>${esc(t('grantDuration'))}</span>
-          <div class="chips" id="grant-days">
-            ${[1, 7, 30, 90].map((days) => `<label class="chip"><input type="radio" name="grant-days" value="${days}" ${days === 7 ? 'checked' : ''} /><span>${days}d</span></label>`).join('')}
-          </div>
-        </div>
-        <div class="field ext-field-block">
-          <span>${esc(t('grantPermissions'))}</span>
-          <div class="chips" id="grant-permissions">
-            ${GRANT_PERMISSIONS.map((permission) => `<label class="chip"><input type="checkbox" value="${permission}" /><span>${esc(permission)}</span></label>`).join('')}
-          </div>
-          <small class="hint">${esc(t('grantPermissionsHint'))}</small>
-        </div>
-        <p class="form-error" id="grant-error" hidden></p>
-        <div class="dept-hero-actions section-actions">
-          <button class="btn btn-primary" id="grant-create" type="button">${esc(t('newGrant'))}</button>
-          <button class="btn btn-ghost" id="grant-cancel" type="button">${esc(t('cancel'))}</button>
-        </div>
-      </div>
-
-      <section class="ov-panel" aria-labelledby="grant-list-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="grant-list-title">${esc(t('secGrants'))}</h2>
-          <span class="reg-count">${num(grants.length)}</span>
-        </div>
-        ${grants.length ? `<ul class="grant-list">${grants.map((grant) => {
-          const status = grantStatus(grant);
-          const permissions = Array.isArray(grant.permissions) ? grant.permissions : [];
-          const shown = permissions.slice(0, 4);
-          return `<li class="grant-row">
-            <div class="grant-main">
-              <div class="grant-head">
-                <b>${esc(t(`role_${grant.role}`))}</b>
-                <span class="pill ${status.tone}">${esc(t(status.key))}</span>
-              </div>
-              <div class="grant-chips">
-                ${permissions.length
-                  ? shown.map((permission) => `<span class="perm-chip">${esc(permission)}</span>`).join('') + (permissions.length > shown.length ? `<span class="perm-chip is-more">+${num(permissions.length - shown.length)}</span>` : '')
-                  : `<span class="muted small">${esc(t('grantRolePreset'))}</span>`}
-              </div>
-              <small class="grant-meta">${esc(t('grantExpires', { date: fmtDate(grant.expiresAt) }))}${grant.usedAt ? ` · ${esc(t('grantUsedAt', { date: fmtDate(grant.usedAt) }))}` : ''}</small>
+        <section class="dd-isc-kpis is-three" aria-label="${esc(t('secGrants'))}">
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('grantActive'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.active)}</b>
+              <small>${esc(t('grantActive'))}</small>
             </div>
-            <div class="grant-actions">
-              ${!grant.revokedAt ? `<button class="btn btn-sm btn-danger" data-grant-revoke="${grant.id}" data-used="${grant.usedAt ? '1' : ''}" type="button">${esc(t('grantRevoke'))}</button>` : ''}
+            <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_OK}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('grantExpired'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.expired)}</b>
+              <small>${esc(t('grantExpired'))}</small>
             </div>
-          </li>`;
-        }).join('')}</ul>` : `<p class="ov-empty">${esc(t('grantNoGrants'))}</p>`}
-      </section>`;
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_CLOCK}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('grantRevoked'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.revoked)}</b>
+              <small>${esc(t('grantRevoked'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_X}</span>
+          </article>
+        </section>
 
-    $('#grant-new').addEventListener('click', () => {
+        ${pending ? `<div class="dd-isc-callout" role="status">
+          <b>${esc(t('grantCodeTitle'))}</b>
+          <p class="hint">${esc(t('grantCodeOnce'))}</p>
+          <code class="secret-value">${esc(pending.slug)} · ${esc(pending.code)}</code>
+        </div>` : ''}
+
+        <div class="dd-isc-panel" id="grant-form" hidden>
+          <div class="dd-isc-panel-body">
+            <div class="field">
+              <span>${esc(t('grantRole'))}</span>
+              <div class="chips dd-isc-chips" id="grant-role" role="radiogroup">
+                ${['viewer', 'analyst', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="grant-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
+              </div>
+            </div>
+            <div class="field ext-field-block">
+              <span>${esc(t('grantDuration'))}</span>
+              <div class="chips dd-isc-chips" id="grant-days" role="radiogroup">
+                ${[1, 7, 30, 90].map((days) => `<label class="chip"><input type="radio" name="grant-days" value="${days}" ${days === 7 ? 'checked' : ''} /><span>${days}d</span></label>`).join('')}
+              </div>
+            </div>
+            <div class="field ext-field-block">
+              <span>${esc(t('grantPermissions'))}</span>
+              <div class="chips dd-isc-chips" id="grant-permissions">
+                ${GRANT_PERMISSIONS.map((permission) => `<label class="chip"><input type="checkbox" value="${permission}" /><span>${esc(permission)}</span></label>`).join('')}
+              </div>
+              <small class="hint">${esc(t('grantPermissionsHint'))}</small>
+            </div>
+            <p class="form-error" id="grant-error" hidden></p>
+            <div class="dept-hero-actions section-actions">
+              <button class="btn btn-primary" id="grant-create" type="button">${esc(t('newGrant'))}</button>
+              <button class="btn btn-ghost" id="grant-cancel" type="button">${esc(t('cancel'))}</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="dd-isc-panel dd-isc-list-card" aria-labelledby="grant-list-title">
+          <div class="dd-isc-toolbar">
+            <label class="dd-isc-search">
+              <span class="visually-hidden">${esc(t('ddGrantSearchPh'))}</span>
+              <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+              <input id="grant-q" type="search" maxlength="120" placeholder="${esc(t('ddGrantSearchPh'))}" value="${esc(grantPage.q)}" />
+            </label>
+            <div class="dd-isc-filters" role="group" aria-label="${esc(t('secGrants'))}">
+              ${[['all', t('memberAll'), counts.total], ['active', t('grantActive'), counts.active], ['expired', t('grantExpired'), counts.expired], ['revoked', t('grantRevoked'), counts.revoked]].map(([key, label, count]) =>
+                `<button type="button" class="dd-isc-filter${grantPage.filter === key ? ' is-on' : ''}" data-grant-filter="${key}" aria-pressed="${String(grantPage.filter === key)}">${esc(label)} (${num(count)})</button>`).join('')}
+            </div>
+          </div>
+          ${visible.length ? `<div class="dd-isc-table-wrap"><table class="dd-isc-table dd-isc-grants-table">
+            <thead><tr>
+              <th id="grant-list-title">${esc(t('secGrants'))}</th>
+              <th>${esc(t('grantPermissions'))}</th>
+              <th>${esc(t('memberStatus'))}</th>
+              <th class="num">${esc(t('colActions'))}</th>
+            </tr></thead>
+            <tbody>${visible.map(({ grant, status }) => {
+              const permissions = Array.isArray(grant.permissions) ? grant.permissions : [];
+              const shown = permissions.slice(0, 4);
+              const tone = status.tone === 'ok' ? 'is-ok' : status.tone === 'warn' ? 'is-warn' : 'is-muted';
+              return `<tr>
+                <td>
+                  <div class="dd-isc-grant-main">
+                    <b>${esc(t(`role_${grant.role}`))}</b>
+                    <small>${esc(t('grantExpires', { date: fmtDate(grant.expiresAt) }))}${grant.usedAt ? ` · ${esc(t('grantUsedAt', { date: fmtDate(grant.usedAt) }))}` : ''}</small>
+                  </div>
+                </td>
+                <td>
+                  <div class="dd-isc-perm">
+                    ${permissions.length
+                      ? shown.map((permission) => `<span class="dd-isc-perm-chip">${esc(permission)}</span>`).join('') + (permissions.length > shown.length ? `<span class="dd-isc-perm-chip is-more">+${num(permissions.length - shown.length)}</span>` : '')
+                      : `<span class="muted small">${esc(t('grantRolePreset'))}</span>`}
+                  </div>
+                </td>
+                <td><span class="dd-isc-pill ${tone}"><i aria-hidden="true"></i>${esc(t(status.key))}</span></td>
+                <td class="num">
+                  ${!grant.revokedAt ? `<button class="btn btn-sm btn-danger" data-grant-revoke="${grant.id}" data-used="${grant.usedAt ? '1' : ''}" type="button">${esc(t('grantRevoke'))}</button>` : '—'}
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>` : `<div class="dd-isc-empty-state">
+            <span class="dd-isc-empty-icon" aria-hidden="true">${ICON_KEY}</span>
+            <h2 class="dd-isc-empty-title">${esc(counts.total ? t('memberNoMatch') : t('ddGrantEmptyTitle'))}</h2>
+            <p>${esc(counts.total ? t('memberNoMatch') : t('ddGrantEmptyHint'))}</p>
+            ${counts.total ? '' : `<button class="btn btn-primary" id="grant-empty-new" type="button">${ICON_PLUS}<span>${esc(t('newGrant'))}</span></button>`}
+          </div>`}
+        </section>
+      </div>`;
+
+    const openForm = () => {
       $('#grant-form').hidden = false;
       $('#grant-new').hidden = true;
-    });
-    $('#grant-cancel').addEventListener('click', () => {
+    };
+    $('#grant-new')?.addEventListener('click', openForm);
+    $('#grant-empty-new')?.addEventListener('click', openForm);
+    $('#grant-cancel')?.addEventListener('click', () => {
       $('#grant-form').hidden = true;
       $('#grant-new').hidden = false;
     });
+    content.querySelector('#grant-q')?.addEventListener('input', (event) => {
+      grantPage.q = event.target.value;
+      void renderDeptGrants(content, row);
+      const next = content.querySelector('#grant-q');
+      if (next) {
+        next.focus();
+        const end = next.value.length;
+        next.setSelectionRange(end, end);
+      }
+    });
+    content.querySelectorAll('[data-grant-filter]').forEach((button) => {
+      button.addEventListener('click', () => {
+        grantPage.filter = button.dataset.grantFilter;
+        void renderDeptGrants(content, row);
+      });
+    });
 
-    $('#grant-create').addEventListener('click', async () => {
+    $('#grant-create')?.addEventListener('click', async () => {
       const role = document.querySelector('input[name="grant-role"]:checked')?.value ?? 'viewer';
       const days = Number(document.querySelector('input[name="grant-days"]:checked')?.value ?? 7);
       const permissions = Array.from(content.querySelectorAll('#grant-permissions input:checked')).map((box) => box.value);
@@ -4754,13 +8059,35 @@
   let extensionTab = 'ai';
   const EMAIL_TEMPLATE_VARS = ['title', 'summary', 'badge', 'facts', 'descriptionBlock', 'cpesBlock', 'event', 'deliveryId', 'attempt', 'sentAt', 'payload'];
 
-  function extSwitch(id, label, checked, disabled = false) {
-    return `<label class="switch">
-      <input type="checkbox" id="${id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
-      <span class="track" aria-hidden="true"></span>
-      <span class="text"><strong>${esc(label)}</strong></span>
-      <span class="state">${checked ? 'On' : 'Off'}</span>
+  const EXT_ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+  const EXT_ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>';
+  const EXT_ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_TG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11.5l6.5 2.3L18 7l-6.2 8.2 5.4 3.8L21 4Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_AI = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const EXT_ICON_PULSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_SLIDERS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><circle cx="8" cy="7" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><circle cx="10" cy="17" r="1.5" fill="currentColor"/></svg>';
+
+  function extSwitch(id, label, checked, disabled = false, hint = '') {
+    return `<label class="ext-isc-switch${disabled ? ' is-disabled' : ''}">
+      <span class="ext-isc-switch-copy">
+        <strong>${esc(label)}</strong>
+        ${hint ? `<small>${esc(hint)}</small>` : ''}
+      </span>
+      <span class="ext-isc-switch-control">
+        <span class="state">${checked ? 'On' : 'Off'}</span>
+        <input type="checkbox" id="${id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
+      </span>
     </label>`;
+  }
+
+  function extEmptyState(icon, title, body) {
+    return `<div class="dd-isc-empty-state ext-isc-empty">
+      <span class="dd-isc-empty-icon" aria-hidden="true">${icon}</span>
+      <h3 class="dd-isc-empty-title">${esc(title)}</h3>
+      <p>${esc(body)}</p>
+    </div>`;
   }
 
   function extAiPanel(data) {
@@ -4768,53 +8095,39 @@
     const sourceLabel = ai.source === 'department'
       ? t('extSourceDepartment')
       : ai.source === 'platform' ? t('extSourcePlatform') : t('extSourceNone');
-    return `<section class="panel" aria-labelledby="ext-ai-title">
-      <div class="panel-head">
+    const pillClass = ai.source === 'none' ? 'is-warn' : 'is-ok';
+    return `<section class="dd-isc-panel ext-isc-panel" aria-labelledby="ext-ai-title" data-ext-panel="ai">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title" id="ext-ai-title">${esc(t('extAiTitle'))}</h2>
-          <p class="sub">${esc(t('extAiIntro'))}</p>
+          <h2 class="dd-isc-panel-title" id="ext-ai-title">${esc(t('extAiTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extAiIntro'))}</p>
         </div>
-        <span class="pill ${ai.source === 'none' ? 'warn' : 'ok'}">${esc(sourceLabel)}</span>
+        <span class="dd-isc-pill ${pillClass}"><i aria-hidden="true"></i>${esc(sourceLabel)}</span>
       </div>
-
-      ${extSwitch('ext-ai-enabled', t('extUseDeptKey'), ai.enabled)}
-      <p class="hint">${esc(t('extUseDeptKeyHint'))}</p>
-
-      <div class="panel-grid ext-grid">
-        <label class="field">
-          <span>${esc(t('extModel'))}</span>
-          <input id="ext-ai-model" maxlength="120" value="${esc(ai.model)}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extBaseUrl'))}</span>
-          <input id="ext-ai-base" maxlength="300" value="${esc(ai.baseUrl)}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extApiKey'))}</span>
-          <input id="ext-ai-key" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(ai.hasKey ? t('extApiKeyStored') : t('extApiKeyEmpty'))}" />
-          <small class="hint">${esc(t('extApiKeyHint'))}</small>
-        </label>
-        <label class="field">
-          <span>${esc(t('extDailyLimit'))}</span>
-          <input id="ext-ai-limit" type="number" min="0" max="1000000" value="${ai.dailyRequestLimit ?? ''}" />
-          <small class="hint">${esc(t('extDailyLimitHint'))}</small>
-        </label>
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${extSwitch('ext-ai-enabled', t('extUseDeptKey'), ai.enabled, false, t('extUseDeptKeyHint'))}
+        <div class="ext-isc-grid">
+          <label class="field"><span>${esc(t('extModel'))}</span><input id="ext-ai-model" maxlength="120" value="${esc(ai.model)}" /></label>
+          <label class="field"><span>${esc(t('extBaseUrl'))}</span><input id="ext-ai-base" maxlength="300" value="${esc(ai.baseUrl)}" /></label>
+          <label class="field"><span>${esc(t('extApiKey'))}</span><input id="ext-ai-key" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(ai.hasKey ? t('extApiKeyStored') : t('extApiKeyEmpty'))}" /><small class="hint">${esc(t('extApiKeyHint'))}</small></label>
+          <label class="field"><span>${esc(t('extDailyLimit'))}</span><input id="ext-ai-limit" type="number" min="0" max="1000000" value="${ai.dailyRequestLimit ?? ''}" /><small class="hint">${esc(t('extDailyLimitHint'))}</small></label>
+        </div>
+        <div class="ext-isc-feature-row ext-switches">
+          ${extSwitch('ext-ai-report', t('extFeatureReport'), ai.allowReport, !ai.enabled)}
+          ${extSwitch('ext-ai-verify', t('extFeatureVerify'), ai.allowVerify, !ai.enabled)}
+          ${extSwitch('ext-ai-poc', t('extFeaturePoc'), ai.allowPoc, !ai.enabled)}
+        </div>
+        <p class="hint">
+          ${esc(t('extUsedToday', { n: num(ai.requestsToday) }))}
+          ${ai.updatedBy ? ` · ${esc(ai.updatedBy)} · ${fmtDate(ai.updatedAt)}` : ''}
+        </p>
       </div>
-
-      <div class="ext-switches">
-        ${extSwitch('ext-ai-report', t('extFeatureReport'), ai.allowReport, !ai.enabled)}
-        ${extSwitch('ext-ai-verify', t('extFeatureVerify'), ai.allowVerify, !ai.enabled)}
-        ${extSwitch('ext-ai-poc', t('extFeaturePoc'), ai.allowPoc, !ai.enabled)}
-      </div>
-
-      <p class="hint">
-        ${esc(t('extUsedToday', { n: num(ai.requestsToday) }))}
-        ${ai.updatedBy ? ` · ${esc(ai.updatedBy)} · ${fmtDate(ai.updatedAt)}` : ''}
-      </p>
-
-      <div class="dept-hero-actions section-actions">
-        <button class="btn btn-primary" id="ext-ai-save" type="button">${esc(t('extSave'))}</button>
-        ${ai.hasKey || ai.updatedAt ? `<button class="btn btn-ghost" id="ext-ai-reset" type="button">${esc(t('extReset'))}</button>` : ''}
+      <div class="dd-isc-panel-foot">
+        <span class="muted small">${esc(t('extUsedToday', { n: num(ai.requestsToday) }))}</span>
+        <div class="dd-isc-row-actions">
+          ${ai.hasKey || ai.updatedAt ? `<button class="btn btn-ghost" id="ext-ai-reset" type="button">${esc(t('extReset'))}</button>` : ''}
+          <button class="btn btn-primary" id="ext-ai-save" type="button">${esc(t('extSave'))}</button>
+        </div>
       </div>
     </section>`;
   }
@@ -4824,75 +8137,50 @@
     const sourceLabel = smtp.source === 'department'
       ? t('extSmtpSourceDepartment')
       : smtp.source === 'platform' ? t('extSmtpSourcePlatform') : t('extSmtpSourceNone');
-    // Message templates are edited in Settings / message-template — not here.
-    // Integration tests use the built-in Xeander email template.
-    return `<section class="panel" aria-labelledby="ext-smtp-title">
-      <div class="panel-head">
+    const pillClass = smtp.source === 'none' ? 'is-warn' : 'is-ok';
+    return `<section class="dd-isc-panel ext-isc-panel" aria-labelledby="ext-smtp-title" data-ext-panel="smtp">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title" id="ext-smtp-title">${esc(t('extSmtpFallbackTitle'))}</h2>
-          <p class="sub">${esc(t('extSmtpFallbackIntro'))}</p>
+          <h2 class="dd-isc-panel-title" id="ext-smtp-title">${esc(t('extSmtpFallbackTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extSmtpFallbackIntro'))}</p>
         </div>
-        <span class="pill ${smtp.source === 'none' ? 'warn' : 'ok'}">${esc(sourceLabel)}</span>
+        <span class="dd-isc-pill ${pillClass}"><i aria-hidden="true"></i>${esc(sourceLabel)}</span>
       </div>
-
-      ${extSwitch('ext-smtp-enabled', t('extUseSmtp'), smtp.enabled)}
-      <p class="hint">${esc(t('extUseSmtpHint'))}</p>
-
-      <div class="panel-grid ext-grid">
-        <label class="field">
-          <span>${esc(t('extSmtpHost'))}</span>
-          <input id="ext-smtp-host" maxlength="255" value="${esc(smtp.host ?? '')}" placeholder="smtp.example.com" autocomplete="off" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpPort'))}</span>
-          <input id="ext-smtp-port" type="number" min="1" max="65535" value="${smtp.port}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpUser'))}</span>
-          <input id="ext-smtp-user" autocomplete="off" maxlength="320" value="${esc(smtp.username ?? '')}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpPass'))}</span>
-          <input id="ext-smtp-pass" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(smtp.hasPassword ? t('extSmtpPassStored') : t('extSmtpPassEmpty'))}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpFrom'))}</span>
-          <input id="ext-smtp-from" type="email" maxlength="320" value="${esc(smtp.fromAddress ?? '')}" placeholder="alerts@example.com" autocomplete="off" />
-        </label>
-        <div class="field">
-          <span>${esc(t('extSmtpSecure'))}</span>
-          ${extSwitch('ext-smtp-secure', t('extSmtpSecureLabel'), smtp.secure)}
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${extSwitch('ext-smtp-enabled', t('extUseSmtp'), smtp.enabled, false, t('extUseSmtpHint'))}
+        <div class="ext-isc-grid">
+          <label class="field"><span>${esc(t('extSmtpHost'))}</span><input id="ext-smtp-host" maxlength="255" value="${esc(smtp.host ?? '')}" placeholder="smtp.example.com" autocomplete="off" /></label>
+          <label class="field"><span>${esc(t('extSmtpPort'))}</span><input id="ext-smtp-port" type="number" min="1" max="65535" value="${smtp.port}" /></label>
+          <label class="field"><span>${esc(t('extSmtpUser'))}</span><input id="ext-smtp-user" autocomplete="off" maxlength="320" value="${esc(smtp.username ?? '')}" /></label>
+          <label class="field"><span>${esc(t('extSmtpPass'))}</span><input id="ext-smtp-pass" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(smtp.hasPassword ? t('extSmtpPassStored') : t('extSmtpPassEmpty'))}" /></label>
+          <label class="field"><span>${esc(t('extSmtpFrom'))}</span><input id="ext-smtp-from" type="email" maxlength="320" value="${esc(smtp.fromAddress ?? '')}" placeholder="alerts@example.com" autocomplete="off" /></label>
+          <div class="field">${extSwitch('ext-smtp-secure', t('extSmtpSecureLabel'), smtp.secure)}</div>
+          <label class="field"><span>${esc(t('extTmplSendTo'))}</span><input id="ext-smtp-to" type="email" maxlength="320" placeholder="you@example.com" autocomplete="off" /></label>
+          <div class="field">
+            <span>${esc(t('extXeanderEmailTest'))}</span>
+            <button class="btn btn-ghost" id="ext-smtp-send" type="button">${esc(t('extTmplSend'))}</button>
+            <small class="hint">${esc(t('extXeanderEmailTestHint'))}</small>
+          </div>
         </div>
+        ${smtp.updatedBy ? `<p class="hint">${esc(smtp.updatedBy)} · ${fmtDate(smtp.updatedAt)}</p>` : ''}
       </div>
-
-      ${smtp.updatedBy ? `<p class="hint">${esc(smtp.updatedBy)} · ${fmtDate(smtp.updatedAt)}</p>` : ''}
-
-      <div class="panel-grid" style="margin-block-start:1rem">
-        <label class="field">
-          <span>${esc(t('extTmplSendTo'))}</span>
-          <input id="ext-smtp-to" type="email" maxlength="320" placeholder="you@example.com" autocomplete="off" />
-        </label>
-        <div class="field">
-          <span>${esc(t('extXeanderEmailTest'))}</span>
-          <button class="btn btn-ghost" id="ext-smtp-send" type="button">${esc(t('extTmplSend'))}</button>
+      <div class="dd-isc-panel-foot">
+        <span class="muted small">${esc(t('extXeanderEmailTestHint'))}</span>
+        <div class="dd-isc-row-actions">
+          <button class="btn btn-ghost" id="ext-smtp-test" type="button">${esc(t('extSmtpTest'))}</button>
+          ${smtp.updatedAt ? `<button class="btn btn-ghost" id="ext-smtp-reset" type="button">${esc(t('extSmtpReset'))}</button>` : ''}
+          <button class="btn btn-primary" id="ext-smtp-save" type="button">${esc(t('extSmtpSave'))}</button>
         </div>
-      </div>
-      <p class="hint">${esc(t('extXeanderEmailTestHint'))}</p>
-
-      <div class="dept-hero-actions section-actions">
-        <button class="btn btn-primary" id="ext-smtp-save" type="button">${esc(t('extSmtpSave'))}</button>
-        <button class="btn btn-ghost" id="ext-smtp-test" type="button">${esc(t('extSmtpTest'))}</button>
-        ${smtp.updatedAt ? `<button class="btn btn-ghost" id="ext-smtp-reset" type="button">${esc(t('extSmtpReset'))}</button>` : ''}
       </div>
     </section>`;
   }
 
   function extTransportNote(kind, data) {
     if (kind === 'email' && !data.transports.email.configured) {
-      return `<p class="callout">${esc(t('extSmtpMissing'))}</p>`;
+      return `<p class="ext-isc-callout">${esc(t('extSmtpMissing'))}</p>`;
     }
     if (kind === 'telegram' && !data.transports.telegram.configured) {
-      return `<p class="callout">${esc(t('extTelegramMissing'))}</p>`;
+      return `<p class="ext-isc-callout">${esc(t('extTelegramMissing'))}</p>`;
     }
     return '';
   }
@@ -4902,17 +8190,17 @@
       ? channel.url
       : kind === 'email' ? (channel.recipients || []).join(', ') : (channel.chatIds || []).join(', ');
     const events = `${channel.events && channel.events.length ? channel.events.join(', ') : t('extEventsAll')}${channel.severities && channel.severities.length ? ` · ${channel.severities.join(', ')}` : ''}`;
-    return `<li class="chan">
-      <div class="chan-main">
+    return `<li class="ext-isc-chan">
+      <div class="ext-isc-chan-main">
         <b>${esc(channel.name)}</b>
-        <span class="chan-target mono">${esc(target)}</span>
-        <small class="chan-events">${esc(events)}</small>
+        <span class="ext-isc-chan-target mono">${esc(target)}</span>
+        <small class="ext-isc-chan-events">${esc(events)}</small>
       </div>
-      <div class="chan-actions">
-        ${channel.active ? `<span class="pill ok">${esc(t('statusActive'))}</span>` : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}
-        <button class="btn btn-sm" type="button" data-ext-action="test" data-ext="${kind}" data-id="${channel.id}">${esc(t('extTest'))}</button>
-        <button class="btn btn-sm" type="button" data-ext-action="${channel.active ? 'disable' : 'enable'}" data-ext="${kind}" data-id="${channel.id}">${esc(channel.active ? t('extDisable') : t('extEnable'))}</button>
-        <button class="btn btn-sm btn-danger" type="button" data-ext-action="delete" data-ext="${kind}" data-id="${channel.id}">${esc(t('extDelete'))}</button>
+      <div class="ext-isc-chan-actions">
+        ${channel.active ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`}
+        <button class="dd-isc-action" type="button" data-ext-action="test" data-ext="${kind}" data-id="${channel.id}">${esc(t('extTest'))}</button>
+        <button class="dd-isc-action" type="button" data-ext-action="${channel.active ? 'disable' : 'enable'}" data-ext="${kind}" data-id="${channel.id}">${esc(channel.active ? t('extDisable') : t('extEnable'))}</button>
+        <button class="dd-isc-action is-danger" type="button" data-ext-action="delete" data-ext="${kind}" data-id="${channel.id}">${esc(t('extDelete'))}</button>
       </div>
     </li>`;
   }
@@ -4929,37 +8217,99 @@
       target = `<label class="field"><span>${esc(t('extChatIds'))}</span><input id="ext-telegram-chatids" maxlength="1000" /><small class="hint">${esc(t('extChatIdsHint'))}</small></label>
         <label class="field"><span>${esc(t('extBotToken'))}</span><input id="ext-telegram-token" type="password" autocomplete="new-password" maxlength="512" /><small class="hint">${esc(t('extBotTokenHint'))}</small></label>`;
     }
-    return `<div class="chan-form" id="ext-form-${kind}" hidden>
-      <div class="panel-grid">
-        ${nameField}
-        ${target}
-      </div>
+    return `<div class="ext-isc-form" id="ext-form-${kind}" hidden>
+      <div class="ext-isc-grid">${nameField}${target}</div>
       ${eventField}
       ${kind === 'webhook' ? `<div class="field ext-field-block"><span>${esc(t('extSeverityFilter'))}</span>${extSeverityChips('ext-webhook-severities', [])}<small class="hint">${esc(t('extSeverityHint'))}</small></div>` : ''}
-      <div class="dept-hero-actions section-actions">
+      <div class="dd-isc-row-actions">
         <button class="btn btn-primary btn-sm" type="button" data-ext-create="${kind}">${esc(t('extAdd'))}</button>
         <button class="btn btn-ghost btn-sm" type="button" data-ext-cancel="${kind}">${esc(t('extCancel'))}</button>
       </div>
     </div>`;
   }
 
+  function extEventCategoryLabel(category) {
+    const keys = {
+      vulnerability: 'extEventCategoryVulnerability',
+      asset: 'extEventCategoryAsset',
+      finding: 'extEventCategoryFinding',
+      sync: 'extEventCategorySync',
+      auth: 'extEventCategoryAuth',
+      user: 'extEventCategoryUser',
+      corpus: 'extEventCategoryCorpus',
+      integration: 'extEventCategoryIntegration',
+    };
+    const key = keys[category];
+    return key ? t(key) : (t('extEventCategoryOther') || category || 'other');
+  }
+
+  function extEventCategoryOf(event) {
+    if (event && event.category) return String(event.category);
+    const name = String(event?.name || '');
+    const dot = name.indexOf('.');
+    return dot > 0 ? name.slice(0, dot) : 'other';
+  }
+
+  /** Flat chips — still used by email/telegram create forms. */
   function extEventChips(id, events, selected) {
-    return `<div class="chips" id="${id}">
+    return `<div class="chips dd-isc-chips" id="${id}">
       ${events.map((event) => `<label class="chip"><input type="checkbox" value="${esc(event.name)}" ${selected.includes(event.name) ? 'checked' : ''} /><span>${esc(event.name)}</span></label>`).join('')}
     </div>`;
+  }
+
+  /**
+   * Grouped event cards (name + description) matching the department console
+   * webhook create page — not bare name chips.
+   */
+  function extEventGroups(id, events, selected) {
+    const selectedSet = new Set(selected || []);
+    const categories = [];
+    const byCategory = new Map();
+    for (const event of events) {
+      const category = extEventCategoryOf(event);
+      if (!byCategory.has(category)) {
+        byCategory.set(category, []);
+        categories.push(category);
+      }
+      byCategory.get(category).push(event);
+    }
+    const groups = categories.map((category) => {
+      const items = byCategory.get(category) || [];
+      const picked = items.filter((event) => selectedSet.has(event.name)).length;
+      return `<section class="ext-event-group" data-category="${esc(category)}">
+        <header class="ext-event-group-head">
+          <h3>${esc(extEventCategoryLabel(category))}</h3>
+          <span class="ext-event-group-count"><span data-group-count>${picked}</span>/${items.length}</span>
+        </header>
+        <div class="ext-event-cards">
+          ${items.map((event) => {
+            const desc = event.description ? String(event.description) : '';
+            return `<label class="ext-event-card" title="${esc(desc)}">
+              <input type="checkbox" value="${esc(event.name)}" ${selectedSet.has(event.name) ? 'checked' : ''} />
+              <span class="ext-event-card-mark" aria-hidden="true"></span>
+              <span class="ext-event-card-text">
+                <code dir="ltr">${esc(event.name)}</code>
+                ${desc ? `<small>${esc(desc)}</small>` : ''}
+              </span>
+            </label>`;
+          }).join('')}
+        </div>
+      </section>`;
+    }).join('');
+    return `<div class="ext-event-groups" id="${id}">${groups}</div>`;
   }
 
   const SUBSCRIPTION_SEVERITIES = ['critical', 'high', 'medium', 'low'];
 
   function extSeverityChips(id, selected) {
     const labels = { critical: 'sevCritical', high: 'sevHigh', medium: 'sevMedium', low: 'sevLow' };
-    return `<div class="chips" id="${id}">
+    return `<div class="chips dd-isc-chips" id="${id}">
       ${SUBSCRIPTION_SEVERITIES.map((level) => `<label class="chip"><input type="checkbox" value="${level}" ${selected.includes(level) ? 'checked' : ''} /><span>${esc(t(labels[level]))}</span></label>`).join('')}
     </div>`;
   }
 
   function extBotChips(id, bots, selected) {
-    return `<div class="chips" id="${id}">
+    return `<div class="chips dd-isc-chips" id="${id}">
       ${bots.map((bot) => `<label class="chip"><input type="radio" name="${id}" value="${bot.id}" ${selected === bot.id ? 'checked' : ''} /><span>${esc(bot.name)}${bot.username ? ` · ${esc(bot.username)}` : ''}</span></label>`).join('')}
     </div>`;
   }
@@ -4967,38 +8317,39 @@
   function extTelegramBotsPanel(data) {
     const bots = data.telegramBots || [];
     return `
-      <section class="panel" data-ext-panel="telegram">
-        <div class="panel-head">
+      <section class="dd-isc-panel ext-isc-panel" data-ext-panel="telegram">
+        <div class="dd-isc-panel-head">
           <div>
-            <h2 class="panel-title">${esc(t('extBotsLead'))}</h2>
-            <p class="sub">${esc(t('extBotsLeadHint'))} · ${esc(bots.length === 1 ? t('extOneBot') : t('extBotCount', { n: num(bots.length) }))}</p>
+            <h2 class="dd-isc-panel-title">${esc(t('extBotsLead'))}</h2>
+            <p class="dd-isc-panel-sub">${esc(t('extBotsLeadHint'))}</p>
+          </div>
+          <span class="dd-isc-panel-meta">${esc(bots.length === 1 ? t('extOneBot') : t('extBotCount', { n: num(bots.length) }))}</span>
+        </div>
+        <div class="dd-isc-panel-body ext-isc-stack">
+          <p class="hint">${esc(t('extXeanderTelegramTest'))}</p>
+          ${bots.length ? `<ul class="ext-isc-chan-list">${bots.map((bot) => `<li class="ext-isc-chan">
+            <div class="ext-isc-chan-main">
+              <b>${esc(bot.name)}</b>
+              <span class="ext-isc-chan-target mono">${esc(bot.username || t('extNoUsername'))}</span>
+              <small class="ext-isc-chan-events">${bot.verifiedAt ? `${esc(t('extVerified'))} · ${fmtDate(bot.verifiedAt)}` : esc(t('extNotVerified'))}</small>
+            </div>
+            <div class="ext-isc-chan-actions">
+              ${bot.verifiedAt ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('extVerifiedShort'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('extNotVerified'))}</span>`}
+              <button class="dd-isc-action" type="button" data-tg-bot="verify" data-id="${bot.id}">${esc(t('extVerify'))}</button>
+              <button class="dd-isc-action is-danger" type="button" data-tg-bot="delete" data-id="${bot.id}">${esc(t('extDelete'))}</button>
+            </div>
+          </li>`).join('')}</ul>` : `<p class="dd-isc-empty">${esc(t('extNoBots'))}</p>`}
+          <div class="ext-isc-form is-open" id="ext-form-bot">
+            <h3 class="ext-isc-form-title">${esc(t('extAddBotLead'))}</h3>
+            <div class="ext-isc-grid">
+              <label class="field"><span>${esc(t('extBotName'))}</span><input id="ext-bot-name" maxlength="200" autocomplete="off" /></label>
+              <label class="field"><span>${esc(t('extBotToken'))}</span><input id="ext-bot-token" type="password" autocomplete="new-password" maxlength="512" placeholder="123456789:AA..." /></label>
+            </div>
+            <p class="hint">${esc(t('extBotTokenHint'))}</p>
           </div>
         </div>
-        <p class="hint">${esc(t('extXeanderTelegramTest'))}</p>
-
-        ${bots.length ? `<ul class="chan-list">${bots.map((bot) => `<li class="chan">
-          <div class="chan-main">
-            <b>${esc(bot.name)}</b>
-            <span class="chan-target mono">${esc(bot.username || t('extNoUsername'))}</span>
-            <small class="chan-events">${bot.verifiedAt ? `${esc(t('extVerified'))} · ${fmtDate(bot.verifiedAt)}` : esc(t('extNotVerified'))}</small>
-          </div>
-          <div class="chan-actions">
-            ${bot.verifiedAt ? `<span class="pill ok">${esc(t('extVerifiedShort'))}</span>` : `<span class="pill warn">${esc(t('extNotVerified'))}</span>`}
-            <button class="btn btn-sm" type="button" data-tg-bot="verify" data-id="${bot.id}">${esc(t('extVerify'))}</button>
-            <button class="btn btn-sm btn-danger" type="button" data-tg-bot="delete" data-id="${bot.id}">${esc(t('extDelete'))}</button>
-          </div>
-        </li>`).join('')}</ul>` : `<p class="hint">${esc(t('extNoBots'))}</p>`}
-
-        <div class="chan-form is-open" id="ext-form-bot">
-          <h3 class="panel-title" style="font-size:1rem;margin:0 0 0.75rem">${esc(t('extAddBotLead'))}</h3>
-          <div class="panel-grid">
-            <label class="field"><span>${esc(t('extBotName'))}</span><input id="ext-bot-name" maxlength="200" autocomplete="off" /></label>
-            <label class="field"><span>${esc(t('extBotToken'))}</span><input id="ext-bot-token" type="password" autocomplete="new-password" maxlength="512" placeholder="123456789:AA…" /></label>
-          </div>
-          <p class="hint">${esc(t('extBotTokenHint'))}</p>
-          <div class="dept-hero-actions section-actions">
-            <button class="btn btn-primary btn-sm" type="button" id="ext-bot-create">${esc(t('extAddBot'))}</button>
-          </div>
+        <div class="dd-isc-panel-foot is-end">
+          <button class="btn btn-primary btn-sm" type="button" id="ext-bot-create">${esc(t('extAddBot'))}</button>
         </div>
       </section>`;
   }
@@ -5009,36 +8360,36 @@
     const botOf = (id) => bots.find((bot) => bot.id === id);
     const base = `#/departments/${row.id}/extensions/telegram`;
     return `
-      <section class="panel" data-ext-panel="telegram-subs">
-        <div class="panel-head">
+      <section class="dd-isc-panel ext-isc-panel" data-ext-panel="telegram-subs">
+        <div class="dd-isc-panel-head">
           <div>
-            <h2 class="panel-title">${esc(t('extTgSubscriptions'))}</h2>
-            <p class="sub">${esc(subscriptions.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(subscriptions.length) }))}</p>
+            <h2 class="dd-isc-panel-title">${esc(t('extTgSubscriptions'))}</h2>
+            <p class="dd-isc-panel-sub">${esc(subscriptions.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(subscriptions.length) }))}</p>
           </div>
           ${bots.length
-            ? `<a class="btn btn-sm" href="${base}/new">${esc(t('extAdd'))}</a>`
-            : `<button class="btn btn-sm" type="button" disabled>${esc(t('extAdd'))}</button>`}
+            ? `<a class="btn btn-primary btn-sm" href="${base}/new">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></a>`
+            : `<button class="btn btn-primary btn-sm" type="button" disabled>${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></button>`}
         </div>
-
-        ${bots.length ? '' : `<p class="callout">${esc(t('extNoBotsHint'))}</p>`}
-
-        ${subscriptions.length ? `<ul class="chan-list">${subscriptions.map((sub) => {
-          const bot = botOf(sub.botId);
-          return `<li class="chan">
-            <div class="chan-main">
-              <b>${esc(sub.name)}</b>
-              <span class="chan-target mono">${esc((sub.chatIds || []).map((id) => (sub.chatTitles && sub.chatTitles[id] ? `${sub.chatTitles[id]} (${id})` : id)).join(' · '))}</span>
-              <small class="chan-events">${esc(bot ? `${t('extTgBot')}: ${bot.name}` : t('extNoBot'))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
-            </div>
-            <div class="chan-actions">
-              ${sub.active ? `<span class="pill ok">${esc(t('statusActive'))}</span>` : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}
-              <a class="btn btn-sm" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
-              <button class="btn btn-sm" type="button" data-ext-action="test" data-ext="telegram" data-id="${sub.id}">${esc(t('extTest'))}</button>
-              <button class="btn btn-sm" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="telegram" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
-              <button class="btn btn-sm btn-danger" type="button" data-ext-action="delete" data-ext="telegram" data-id="${sub.id}">${esc(t('extDelete'))}</button>
-            </div>
-          </li>`;
-        }).join('')}</ul>` : `<p class="hint">${esc(t('extNoSubscriptions'))}</p>`}
+        <div class="dd-isc-panel-body">
+          ${bots.length ? '' : `<p class="ext-isc-callout">${esc(t('extNoBotsHint'))}</p>`}
+          ${subscriptions.length ? `<ul class="ext-isc-chan-list">${subscriptions.map((sub) => {
+            const bot = botOf(sub.botId);
+            return `<li class="ext-isc-chan">
+              <div class="ext-isc-chan-main">
+                <b>${esc(sub.name)}</b>
+                <span class="ext-isc-chan-target mono">${esc((sub.chatIds || []).map((id) => (sub.chatTitles && sub.chatTitles[id] ? `${sub.chatTitles[id]} (${id})` : id)).join(' · '))}</span>
+                <small class="ext-isc-chan-events">${esc(bot ? `${t('extTgBot')}: ${bot.name}` : t('extNoBot'))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
+              </div>
+              <div class="ext-isc-chan-actions">
+                ${sub.active ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`}
+                <a class="dd-isc-action" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
+                <button class="dd-isc-action" type="button" data-ext-action="test" data-ext="telegram" data-id="${sub.id}">${esc(t('extTest'))}</button>
+                <button class="dd-isc-action" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="telegram" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
+                <button class="dd-isc-action is-danger" type="button" data-ext-action="delete" data-ext="telegram" data-id="${sub.id}">${esc(t('extDelete'))}</button>
+              </div>
+            </li>`;
+          }).join('')}</ul>` : extEmptyState(EXT_ICON_TG, t('extNoSubscriptions'), t('extNoBotsHint'))}
+        </div>
       </section>`;
   }
 
@@ -5050,21 +8401,33 @@
       allowAi: true,
       source: 'default',
     };
-    return `<section class="panel" data-ext-panel="policy">
-      <div class="panel-head">
+    const rows = [
+      { id: 'ext-policy-webhook', label: t('extAllowWebhook'), checked: policy.allowWebhook, icon: EXT_ICON_LINK },
+      { id: 'ext-policy-email', label: t('extAllowEmail'), checked: policy.allowEmail, icon: EXT_ICON_MAIL },
+      { id: 'ext-policy-telegram', label: t('extAllowTelegram'), checked: policy.allowTelegram, icon: EXT_ICON_TG },
+      { id: 'ext-policy-ai', label: t('extAllowAi'), checked: policy.allowAi, icon: EXT_ICON_AI },
+    ];
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="policy">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extPolicyTitle'))}</h2>
-          <p class="sub">${esc(t('extPolicyIntro'))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extPolicyTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extPolicyIntro'))}</p>
         </div>
-        <span class="pill muted">${esc(policy.source === 'stored' ? t('extPolicySourceStored') : t('extPolicySourceDefault'))}</span>
+        <span class="dd-isc-pill is-muted"><i aria-hidden="true"></i>${esc(policy.source === 'stored' ? t('extPolicySourceStored') : t('extPolicySourceDefault'))}</span>
       </div>
-      <div class="ext-switches" style="display:grid;gap:0.75rem;max-width:28rem">
-        <label class="switch"><input id="ext-policy-webhook" type="checkbox" ${policy.allowWebhook ? 'checked' : ''} /><span class="state">${policy.allowWebhook ? 'On' : 'Off'}</span><span>${esc(t('extAllowWebhook'))}</span></label>
-        <label class="switch"><input id="ext-policy-email" type="checkbox" ${policy.allowEmail ? 'checked' : ''} /><span class="state">${policy.allowEmail ? 'On' : 'Off'}</span><span>${esc(t('extAllowEmail'))}</span></label>
-        <label class="switch"><input id="ext-policy-telegram" type="checkbox" ${policy.allowTelegram ? 'checked' : ''} /><span class="state">${policy.allowTelegram ? 'On' : 'Off'}</span><span>${esc(t('extAllowTelegram'))}</span></label>
-        <label class="switch"><input id="ext-policy-ai" type="checkbox" ${policy.allowAi ? 'checked' : ''} /><span class="state">${policy.allowAi ? 'On' : 'Off'}</span><span>${esc(t('extAllowAi'))}</span></label>
+      <div class="ext-isc-policy-list">
+        ${rows.map((row) => `<label class="ext-isc-policy-row switch" for="${row.id}">
+          <span class="ext-isc-policy-lead">
+            <span class="ext-isc-policy-icon" aria-hidden="true">${row.icon}</span>
+            <span class="ext-isc-policy-label">${esc(row.label)}</span>
+          </span>
+          <span class="ext-isc-switch-control">
+            <span class="state">${row.checked ? 'On' : 'Off'}</span>
+            <input id="${row.id}" type="checkbox" ${row.checked ? 'checked' : ''} />
+          </span>
+        </label>`).join('')}
       </div>
-      <div class="dept-hero-actions section-actions" style="margin-block-start:1rem">
+      <div class="dd-isc-panel-foot is-end">
         <button class="btn btn-primary" type="button" id="ext-policy-save">${esc(t('extPolicySave'))}</button>
       </div>
     </section>`;
@@ -5072,65 +8435,101 @@
 
   function extHealthPanel(data) {
     const health = data.health || {};
-    const row = (label, value) => `<div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>${esc(label)}</dt><dd><b dir="ltr">${esc(String(value))}</b></dd></div>`;
-    return `<section class="panel" data-ext-panel="health">
-      <div class="panel-head">
+    const policy = data.policy || {};
+    const enabledCount = [policy.allowWebhook !== false, policy.allowEmail !== false, policy.allowTelegram !== false, policy.allowAi !== false].filter(Boolean).length;
+    const cards = [
+      {
+        label: t('extPolicyTitle'),
+        value: policy.source === 'stored' ? t('extPolicySourceStored') : t('extPolicySourceDefault'),
+        detail: `${num(enabledCount)} / 4`,
+        tone: enabledCount === 4 ? 'is-ok' : 'is-warn',
+        status: enabledCount === 4 ? t('statusActive') : t('extNotVerified'),
+      },
+      {
+        label: t('extHealthEmailTransport'),
+        value: health.emailTransportConfigured ? t('configured') : t('notConfigured'),
+        detail: `${esc(t('extHealthEmail'))}: ${num(health.emailActive ?? 0)} · ${esc(t('extHealthServers'))}: ${num(health.emailServers ?? 0)}`,
+        tone: health.emailTransportConfigured ? 'is-ok' : 'is-warn',
+        status: health.emailTransportConfigured ? t('configured') : t('notConfigured'),
+      },
+      {
+        label: t('extHealthTelegramTransport'),
+        value: health.telegramTransportConfigured ? t('configured') : t('notConfigured'),
+        detail: `${esc(t('extHealthTelegram'))}: ${num(health.telegramActive ?? 0)} · ${esc(t('extHealthBots'))}: ${num(health.telegramBots ?? 0)}`,
+        tone: health.telegramTransportConfigured ? 'is-ok' : 'is-warn',
+        status: health.telegramTransportConfigured ? t('configured') : t('notConfigured'),
+      },
+      {
+        label: t('extHealthAi'),
+        value: health.aiEnabled ? (health.aiHasKey ? t('configured') : t('extSourceNone')) : t('extSourcePlatform'),
+        detail: `${esc(t('extHealthWebhook'))}: ${num(health.webhookActive ?? 0)}`,
+        tone: health.aiEnabled && health.aiHasKey ? 'is-ok' : 'is-muted',
+        status: health.aiEnabled ? (health.aiHasKey ? t('configured') : t('extSourceNone')) : t('extSourcePlatform'),
+      },
+    ];
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="health">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extHealthTitle'))}</h2>
-          <p class="sub">${esc(t('extHealthIntro'))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extHealthTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extHealthIntro'))}</p>
         </div>
       </div>
-      <dl style="margin:0;display:grid;gap:0;max-width:32rem">
-        ${row(t('extHealthWebhook'), num(health.webhookActive ?? 0))}
-        ${row(t('extHealthEmail'), num(health.emailActive ?? 0))}
-        ${row(t('extHealthTelegram'), num(health.telegramActive ?? 0))}
-        ${row(t('extHealthBots'), num(health.telegramBots ?? 0))}
-        ${row(t('extHealthServers'), num(health.emailServers ?? 0))}
-        ${row(t('extHealthEmailTransport'), health.emailTransportConfigured ? t('configured') : t('notConfigured'))}
-        ${row(t('extHealthTelegramTransport'), health.telegramTransportConfigured ? t('configured') : t('notConfigured'))}
-        ${row(t('extHealthAi'), health.aiEnabled ? (health.aiHasKey ? t('configured') : t('extSourceNone')) : t('extSourcePlatform'))}
-      </dl>
-      <p class="note">${esc(t('extensionsNote'))}</p>
+      <div class="dd-isc-panel-body">
+        <div class="ext-isc-health-grid">
+          ${cards.map((card) => `<article class="ext-isc-health-card">
+            <div>
+              <div class="ext-isc-health-label">${esc(card.label)}</div>
+              <div class="ext-isc-health-value">${esc(card.value)}</div>
+              <p class="ext-isc-health-detail">${card.detail}</p>
+            </div>
+            <span class="dd-isc-pill ${card.tone}"><i aria-hidden="true"></i>${esc(card.status)}</span>
+          </article>`).join('')}
+        </div>
+      </div>
+      <div class="dd-isc-panel-foot">
+        <p class="note">${esc(t('extensionsNote'))}</p>
+      </div>
     </section>`;
   }
 
   function extServersPanel(data) {
     const servers = data.emailServers || [];
-    return `<section class="panel" data-ext-panel="smtp-servers">
-      <div class="panel-head">
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="smtp-servers">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extServersLead'))}</h2>
-          <p class="sub">${esc(t('extServersLeadHint'))} · ${esc(servers.length === 1 ? t('extOneServer') : t('extServerCount', { n: num(servers.length) }))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extServersLead'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extServersLeadHint'))}</p>
+        </div>
+        <span class="dd-isc-panel-meta">${esc(servers.length === 1 ? t('extOneServer') : t('extServerCount', { n: num(servers.length) }))}</span>
+      </div>
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${servers.length ? `<ul class="ext-isc-chan-list">${servers.map((server) => `<li class="ext-isc-chan">
+          <div class="ext-isc-chan-main">
+            <b>${esc(server.name)}</b>
+            <span class="ext-isc-chan-target mono">${esc(server.host)}:${server.port}</span>
+            <small class="ext-isc-chan-events">${esc(server.fromAddress)}${server.verifiedAt ? ` · ${esc(t('extVerified'))} ${fmtDate(server.verifiedAt)}` : ''}</small>
+          </div>
+          <div class="ext-isc-chan-actions">
+            ${server.verifiedAt ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('extVerifiedShort'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('extNotVerified'))}</span>`}
+            <button class="dd-isc-action" type="button" data-server-action="test" data-id="${server.id}">${esc(t('extServerTest'))}</button>
+            <button class="dd-isc-action is-danger" type="button" data-server-action="delete" data-id="${server.id}">${esc(t('extDelete'))}</button>
+          </div>
+        </li>`).join('')}</ul>` : `<p class="dd-isc-empty">${esc(t('extNoServers'))}</p>`}
+        <div class="ext-isc-form is-open" id="ext-form-smtp-server">
+          <h3 class="ext-isc-form-title">${esc(t('extAddServerLead'))}</h3>
+          <div class="ext-isc-grid">
+            <label class="field"><span>${esc(t('extServerName'))}</span><input id="ext-server-name" maxlength="120" autocomplete="off" /></label>
+            <label class="field"><span>${esc(t('extServerHost'))}</span><input id="ext-server-host" maxlength="255" placeholder="smtp.example.com" autocomplete="off" /></label>
+            <label class="field"><span>${esc(t('extServerPort'))}</span><input id="ext-server-port" type="number" min="1" max="65535" value="587" /></label>
+            <label class="field"><span>${esc(t('extServerFrom'))}</span><input id="ext-server-from" type="email" maxlength="320" placeholder="alerts@example.com" autocomplete="off" /></label>
+            <label class="field"><span>${esc(t('extServerUser'))}</span><input id="ext-server-user" autocomplete="off" maxlength="320" /></label>
+            <label class="field"><span>${esc(t('extServerPass'))}</span><input id="ext-server-pass" type="password" autocomplete="new-password" maxlength="512" /></label>
+          </div>
+          <label class="check-label"><input type="checkbox" id="ext-server-secure" /> ${esc(t('extServerTls'))}</label>
         </div>
       </div>
-
-      ${servers.length ? `<ul class="chan-list">${servers.map((server) => `<li class="chan">
-        <div class="chan-main">
-          <b>${esc(server.name)}</b>
-          <span class="chan-target mono">${esc(server.host)}:${server.port}</span>
-          <small class="chan-events">${esc(server.fromAddress)}${server.verifiedAt ? ` · ${esc(t('extVerified'))} ${fmtDate(server.verifiedAt)}` : ''}</small>
-        </div>
-        <div class="chan-actions">
-          ${server.verifiedAt ? `<span class="pill ok">${esc(t('extVerifiedShort'))}</span>` : `<span class="pill warn">${esc(t('extNotVerified'))}</span>`}
-          <button class="btn btn-sm" type="button" data-server-action="test" data-id="${server.id}">${esc(t('extServerTest'))}</button>
-          <button class="btn btn-sm btn-danger" type="button" data-server-action="delete" data-id="${server.id}">${esc(t('extDelete'))}</button>
-        </div>
-      </li>`).join('')}</ul>` : `<p class="hint">${esc(t('extNoServers'))}</p>`}
-
-      <div class="chan-form is-open" id="ext-form-smtp-server">
-        <h3 class="panel-title" style="font-size:1rem;margin:0 0 0.75rem">${esc(t('extAddServerLead'))}</h3>
-        <div class="panel-grid">
-          <label class="field"><span>${esc(t('extServerName'))}</span><input id="ext-server-name" maxlength="120" autocomplete="off" /></label>
-          <label class="field"><span>${esc(t('extServerHost'))}</span><input id="ext-server-host" maxlength="255" placeholder="smtp.example.com" autocomplete="off" /></label>
-          <label class="field"><span>${esc(t('extServerPort'))}</span><input id="ext-server-port" type="number" min="1" max="65535" value="587" /></label>
-          <label class="field"><span>${esc(t('extServerFrom'))}</span><input id="ext-server-from" type="email" maxlength="320" placeholder="alerts@example.com" autocomplete="off" /></label>
-          <label class="field"><span>${esc(t('extServerUser'))}</span><input id="ext-server-user" autocomplete="off" maxlength="320" /></label>
-          <label class="field"><span>${esc(t('extServerPass'))}</span><input id="ext-server-pass" type="password" autocomplete="new-password" maxlength="512" /></label>
-        </div>
-        <label class="check-label"><input type="checkbox" id="ext-server-secure" /> ${esc(t('extServerTls'))}</label>
-        <div class="dept-hero-actions section-actions">
-          <button class="btn btn-primary btn-sm" type="button" id="ext-server-create">${esc(t('extAddServer'))}</button>
-        </div>
+      <div class="dd-isc-panel-foot is-end">
+        <button class="btn btn-primary btn-sm" type="button" id="ext-server-create">${esc(t('extAddServer'))}</button>
       </div>
     </section>`;
   }
@@ -5140,33 +8539,224 @@
     const servers = data.emailServers || [];
     const base = `#/departments/${row.id}/extensions/email`;
     const serverName = (id) => (servers.find((server) => server.id === id)?.name) || t('extEmailDefaultRelay');
-    return `<section class="panel" data-ext-panel="email-subs">
-      <div class="panel-head">
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="email-subs">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extEmailSubs'))}</h2>
-          <p class="sub">${esc(list.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(list.length) }))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extEmailSubs'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(list.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(list.length) }))}</p>
         </div>
-        <a class="btn btn-sm" href="${base}/new">${esc(t('extAdd'))}</a>
+        <a class="btn btn-primary btn-sm" href="${base}/new">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></a>
       </div>
-
-      ${data.transports.email.configured ? '' : `<p class="callout">${esc(t('extSmtpMissing'))}</p>`}
-
-      ${list.length ? `<ul class="chan-list">${list.map((sub) => `<li class="chan">
-        <div class="chan-main">
-          <b>${esc(sub.name)}</b>
-          <span class="chan-target mono">${esc((sub.recipients || []).join(' · '))}</span>
-          <small class="chan-events">${esc(serverName(sub.serverId))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
-        </div>
-        <div class="chan-actions">
-          ${sub.active ? `<span class="pill ok">${esc(t('statusActive'))}</span>` : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}
-          <a class="btn btn-sm" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
-          <button class="btn btn-sm" type="button" data-ext-action="test" data-ext="email" data-id="${sub.id}">${esc(t('extTest'))}</button>
-          <button class="btn btn-sm" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="email" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
-          <button class="btn btn-sm btn-danger" type="button" data-ext-action="delete" data-ext="email" data-id="${sub.id}">${esc(t('extDelete'))}</button>
-        </div>
-      </li>`).join('')}</ul>` : `<p class="hint">${esc(t('extNoSubscriptions'))}</p>`}
+      <div class="dd-isc-panel-body">
+        ${data.transports.email.configured ? '' : `<p class="ext-isc-callout">${esc(t('extSmtpMissing'))}</p>`}
+        ${list.length ? `<ul class="ext-isc-chan-list">${list.map((sub) => `<li class="ext-isc-chan">
+          <div class="ext-isc-chan-main">
+            <b>${esc(sub.name)}</b>
+            <span class="ext-isc-chan-target mono">${esc((sub.recipients || []).join(' · '))}</span>
+            <small class="ext-isc-chan-events">${esc(serverName(sub.serverId))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
+          </div>
+          <div class="ext-isc-chan-actions">
+            ${sub.active ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`}
+            <a class="dd-isc-action" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
+            <button class="dd-isc-action" type="button" data-ext-action="test" data-ext="email" data-id="${sub.id}">${esc(t('extTest'))}</button>
+            <button class="dd-isc-action" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="email" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
+            <button class="dd-isc-action is-danger" type="button" data-ext-action="delete" data-ext="email" data-id="${sub.id}">${esc(t('extDelete'))}</button>
+          </div>
+        </li>`).join('')}</ul>` : extEmptyState(EXT_ICON_MAIL, t('extNoSubscriptions'), t('extSmtpMissing'))}
+      </div>
     </section>`;
   }
+
+
+  async function renderWebhookForm(content, row, subId) {
+    const back = `#/departments/${row.id}/extensions`;
+    let data;
+    try {
+      data = await api(`/workspaces/${row.id}/extensions`);
+    } catch (failure) {
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
+      return;
+    }
+    const catalog = Array.isArray(data.events) ? data.events : [];
+    const sub = subId === null ? null : (data.channels.webhook || []).find((item) => item.id === subId);
+    if (subId !== null && !sub) {
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+          <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extWebhookBack'))}</span></a>
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></div></section>
+        </div>`;
+      return;
+    }
+    extensionTab = 'webhook';
+    const eventTotal = catalog.length;
+
+    content.innerHTML = `
+      <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+        <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extWebhookBack'))}</span></a>
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(sub ? t('extEditWebhook') : t('extNewWebhook'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extWebhookIntro'))}</p>
+          </div>
+        </header>
+
+        <div class="ext-isc-form-layout">
+          <div class="ext-isc-form-sections">
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">1</span>${esc(t('extSecIdentity'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extName'))}</span>
+                  <input id="wh-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" placeholder="e.g. SIEM Security Collector" autocomplete="off" />
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">2</span>${esc(t('extSecEndpoint'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                <label class="field">
+                  <span>${esc(t('extUrl'))}</span>
+                  <input id="wh-url" class="mono" type="url" maxlength="2048" value="${sub ? esc(sub.url) : ''}" placeholder="https://siem.example/v1/webhooks/ingest" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span>${esc(t('extSecretTitle'))}</span>
+                  <input id="wh-secret" class="mono" type="text" value="" placeholder="${esc(t('extSecretPlaceholder'))}" readonly disabled />
+                  <small class="hint">${esc(sub ? t('extSecretHint') : `${t('extSecretAuto')} ${t('extSecretHint')}`)}</small>
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">3</span>${esc(t('extSecEvents'))}</h2>
+                <span class="dd-isc-pill is-muted" id="wh-events-pill">${esc(t('extEventsAll'))}</span>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                <div class="dd-isc-row-actions">
+                  <button class="btn btn-ghost btn-sm" type="button" id="wh-events-all">${esc(t('extSelectAllEvents'))}</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="wh-events-clear">${esc(t('extClearEvents'))}</button>
+                </div>
+                ${catalog.length
+                  ? extEventGroups('wh-events', catalog, sub ? (sub.events || []) : [])
+                  : `<p class="muted">${esc(t('extEventsUnavailable') || 'Event catalog unavailable.')}</p>`}
+                <small class="hint">${esc(t('extEventsChipsHint'))}</small>
+                <div class="field ext-field-block">
+                  <span>${esc(t('extSeverityFilter'))}</span>
+                  ${extSeverityChips('wh-severities', sub ? (sub.severities || []) : [])}
+                  <small class="hint">${esc(t('extSeverityHint'))}</small>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="ext-isc-summary dd-isc-panel">
+            <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('extSummary'))}</h2></div>
+            <div class="dd-isc-panel-body">
+              <div class="ext-isc-summary-row"><span>${esc(t('extEndpointSummary'))}</span><b id="wh-sum-endpoint">—</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extSigningSummary'))}</span><b>${esc(t('extSigningAlgo'))}</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extEvents'))}</span><b id="wh-sum-events">${esc(t('extEventsAll'))}</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extRetries'))}</span><b>${esc(t('extRetriesValue'))}</b></div>
+              <p class="form-error" id="wh-error" role="alert" hidden></p>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <div class="ext-isc-summary-actions">
+                <button class="btn btn-primary" id="wh-save" type="button">${esc(sub ? t('save') : t('extAdd'))}</button>
+                <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>`;
+
+    const error = $('#wh-error');
+    const fail = (message) => {
+      error.hidden = false;
+      error.textContent = message;
+    };
+
+    function updateSummary() {
+      const url = ($('#wh-url')?.value || '').trim();
+      let endpointLabel = '—';
+      if (url) {
+        try { endpointLabel = new URL(url).host || url; }
+        catch { endpointLabel = url.slice(0, 28) || '—'; }
+      }
+      const selected = content.querySelectorAll('#wh-events input:checked').length;
+      const set = (selector, value) => {
+        const node = $(selector);
+        if (node) node.textContent = value;
+      };
+      set('#wh-sum-endpoint', endpointLabel);
+      set('#wh-sum-events', selected ? String(selected) : t('extEventsAll'));
+      set('#wh-events-pill', selected
+        ? `${selected} / ${eventTotal}`
+        : `${t('extEventsAll')}${eventTotal ? ` (${eventTotal})` : ''}`);
+      content.querySelectorAll('#wh-events .ext-event-group').forEach((group) => {
+        const count = group.querySelectorAll('input:checked').length;
+        const node = group.querySelector('[data-group-count]');
+        if (node) node.textContent = String(count);
+        group.dataset.state = count ? 'has-selection' : '';
+      });
+    }
+    updateSummary();
+
+    content.querySelectorAll('#wh-events input').forEach((input) => {
+      input.addEventListener('change', updateSummary);
+    });
+    $('#wh-url')?.addEventListener('input', updateSummary);
+    $('#wh-events-all')?.addEventListener('click', () => {
+      content.querySelectorAll('#wh-events input').forEach((box) => { box.checked = true; });
+      updateSummary();
+    });
+    $('#wh-events-clear')?.addEventListener('click', () => {
+      content.querySelectorAll('#wh-events input').forEach((box) => { box.checked = false; });
+      updateSummary();
+    });
+
+    $('#wh-save').addEventListener('click', async () => {
+      const name = $('#wh-name').value.trim();
+      const url = $('#wh-url').value.trim();
+      const events = Array.from(content.querySelectorAll('#wh-events input:checked')).map((box) => box.value);
+      const severities = Array.from(content.querySelectorAll('#wh-severities input:checked')).map((box) => box.value);
+      error.hidden = true;
+      if (!name || !url) {
+        fail(t('extWebhookRequired'));
+        return;
+      }
+      const button = $('#wh-save');
+      button.disabled = true;
+      try {
+        const result = await api(`/workspaces/${row.id}/extensions/webhooks${sub ? `/${sub.id}` : ''}`, {
+          method: sub ? 'PATCH' : 'POST',
+          body: JSON.stringify({ name, url, events, severities }),
+        });
+        if (!sub && result?.secret) {
+          extensionSecret = { secret: result.secret };
+        }
+        extensionTab = 'webhook';
+        toast(t('savedToast'));
+        window.location.hash = back;
+      } catch (failure) {
+        fail(failure.message);
+        button.disabled = false;
+      }
+    });
+
+    content.querySelectorAll('#wh-name, #wh-url').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          $('#wh-save').click();
+        }
+      });
+    });
+  }
+
 
   async function renderEmailForm(content, row, subId) {
     const back = `#/departments/${row.id}/extensions`;
@@ -5174,86 +8764,104 @@
     try {
       data = await api(`/workspaces/${row.id}/extensions`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const servers = data.emailServers || [];
     const sub = subId === null ? null : (data.channels.email || []).find((item) => item.id === subId);
     if (subId !== null && !sub) {
       content.innerHTML = `
-        <a class="back" href="${back}"><span aria-hidden="true">←</span> ${esc(t('extEmailBack'))}</a>
-        <section class="panel"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></section>`;
+        <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+          <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extEmailBack'))}</span></a>
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></div></section>
+        </div>`;
       return;
     }
     extensionTab = 'email';
 
     content.innerHTML = `
-      <a class="back" href="${back}"><span aria-hidden="true">←</span> ${esc(t('extEmailBack'))}</a>
-      <header class="tg-form-head">
-        <p class="eyebrow">${esc(t('extEmailSubs'))}</p>
-        <h2 class="section-title">${esc(sub ? t('extEditEmailSub') : t('extNewEmailSub'))}</h2>
-      </header>
-
-      <div class="form-layout">
-        <div class="form-sections">
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">01</span>${esc(t('extSecIdentity'))}</h2>
-            </div>
-            <label class="field">
-              <span>${esc(t('extName'))}</span>
-              <input id="email-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
-            </label>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">02</span>${esc(t('extSecRelay'))}</h2>
-            </div>
-            <div class="chips" id="email-server">
-              <label class="chip"><input type="radio" name="email-server" value="" ${!sub || !sub.serverId ? 'checked' : ''} /><span>${esc(t('extEmailDefaultRelay'))}</span></label>
-              ${servers.map((server) => `<label class="chip"><input type="radio" name="email-server" value="${server.id}" ${sub && sub.serverId === server.id ? 'checked' : ''} /><span>${esc(server.name)} · ${esc(server.host)}</span></label>`).join('')}
-            </div>
-            <p class="hint">${esc(t('extEmailDefaultHint'))}</p>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">03</span>${esc(t('extSecRecipients'))}</h2>
-              <span class="pill" id="email-recipients-pill">${num(sub ? (sub.recipients || []).length : 0)}</span>
-            </div>
-            <label class="field">
-              <span>${esc(t('extRecipients'))}</span>
-              <textarea id="email-recipients" rows="3" maxlength="2000">${sub ? esc((sub.recipients || []).join('\n')) : ''}</textarea>
-              <small class="hint">${esc(t('extRecipientsHint'))}</small>
-            </label>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">04</span>${esc(t('extSecEvents'))}</h2>
-            </div>
-            ${extEventChips('email-events', data.events, sub ? (sub.events || []) : [])}
-            <small class="hint">${esc(t('extEventsChipsHint'))}</small>
-            <div class="field ext-field-block">
-              <span>${esc(t('extSeverityFilter'))}</span>
-              ${extSeverityChips('email-severities', sub ? (sub.severities || []) : [])}
-              <small class="hint">${esc(t('extSeverityHint'))}</small>
-            </div>
-          </section>
-        </div>
-
-        <aside class="side">
-          <p class="aside-title">${esc(t('extSummary'))}</p>
-          <div class="summary-row"><span>${esc(t('extSecRelay'))}</span><b id="email-sum-server">—</b></div>
-          <div class="summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="email-sum-recipients">0</b></div>
-          <div class="summary-row"><span>${esc(t('extEvents'))}</span><b id="email-sum-events">${esc(t('extEventsAll'))}</b></div>
-          <p class="form-error" id="email-error" role="alert" hidden></p>
-          <div class="side-actions">
-            <button class="btn btn-primary" id="email-save" type="button">${esc(sub ? t('save') : t('extAdd'))}</button>
-            <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
+      <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+        <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extEmailBack'))}</span></a>
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(sub ? t('extEditEmailSub') : t('extNewEmailSub'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extEmailSubs'))}</p>
           </div>
-        </aside>
+        </header>
+
+        <div class="ext-isc-form-layout">
+          <div class="ext-isc-form-sections">
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">1</span>${esc(t('extSecIdentity'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extName'))}</span>
+                  <input id="email-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">2</span>${esc(t('extSecRelay'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <div class="chips dd-isc-chips" id="email-server">
+                  <label class="chip"><input type="radio" name="email-server" value="" ${!sub || !sub.serverId ? 'checked' : ''} /><span>${esc(t('extEmailDefaultRelay'))}</span></label>
+                  ${servers.map((server) => `<label class="chip"><input type="radio" name="email-server" value="${server.id}" ${sub && sub.serverId === server.id ? 'checked' : ''} /><span>${esc(server.name)} · ${esc(server.host)}</span></label>`).join('')}
+                </div>
+                <p class="hint">${esc(t('extEmailDefaultHint'))}</p>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">3</span>${esc(t('extSecRecipients'))}</h2>
+                <span class="dd-isc-pill is-muted" id="email-recipients-pill">${num(sub ? (sub.recipients || []).length : 0)}</span>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extRecipients'))}</span>
+                  <textarea id="email-recipients" rows="3" maxlength="2000">${sub ? esc((sub.recipients || []).join('\n')) : ''}</textarea>
+                  <small class="hint">${esc(t('extRecipientsHint'))}</small>
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">4</span>${esc(t('extSecEvents'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                ${extEventChips('email-events', data.events, sub ? (sub.events || []) : [])}
+                <small class="hint">${esc(t('extEventsChipsHint'))}</small>
+                <div class="field ext-field-block">
+                  <span>${esc(t('extSeverityFilter'))}</span>
+                  ${extSeverityChips('email-severities', sub ? (sub.severities || []) : [])}
+                  <small class="hint">${esc(t('extSeverityHint'))}</small>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="ext-isc-summary dd-isc-panel">
+            <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('extSummary'))}</h2></div>
+            <div class="dd-isc-panel-body">
+              <div class="ext-isc-summary-row"><span>${esc(t('extSecRelay'))}</span><b id="email-sum-server">—</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="email-sum-recipients">0</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extEvents'))}</span><b id="email-sum-events">${esc(t('extEventsAll'))}</b></div>
+              <p class="form-error" id="email-error" role="alert" hidden></p>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <div class="ext-isc-summary-actions">
+                <button class="btn btn-primary" id="email-save" type="button">${esc(sub ? t('save') : t('extAdd'))}</button>
+                <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>`;
 
     const error = $('#email-error');
@@ -5327,27 +8935,40 @@
     });
   }
 
-  function extChannelPanel(kind, data, secret) {
+  function extChannelPanel(kind, data, secret, row) {
     const labels = { webhook: t('extWebhook'), email: t('extEmail'), telegram: t('extTelegram') };
+    const icons = { webhook: EXT_ICON_LINK, email: EXT_ICON_MAIL, telegram: EXT_ICON_TG };
     const list = data.channels[kind] || [];
     const count = list.length === 1 ? t('extChannelOne') : t('extChannelCount', { n: num(list.length) });
-    return `<section class="panel" data-ext-panel="${kind}">
-      <div class="panel-head">
+    const webhookBase = row ? `#/departments/${row.id}/extensions/webhook` : '';
+    const addControl = kind === 'webhook' && webhookBase
+      ? `<a class="btn btn-primary btn-sm" href="${webhookBase}/new">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></a>`
+      : `<button class="btn btn-primary btn-sm" type="button" data-ext-add="${kind}">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></button>`;
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="${kind}">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(labels[kind])}</h2>
-          <p class="sub">${esc(count)}</p>
+          <h2 class="dd-isc-panel-title">${esc(labels[kind])}</h2>
+          <p class="dd-isc-panel-sub">${esc(count)} · ${esc(t('extensionsNote'))}</p>
         </div>
-        <button class="btn btn-sm" type="button" data-ext-add="${kind}">${esc(t('extAdd'))}</button>
+        ${addControl}
       </div>
-      ${extTransportNote(kind, data)}
-      ${kind === 'webhook' && secret ? `<div class="callout" role="status">
-        <b>${esc(t('extSecretTitle'))}</b>
-        <p class="hint">${esc(t('extSecretOnce'))}</p>
-        <code class="secret-value">${esc(secret.secret)}</code>
-      </div>` : ''}
-      ${list.length ? `<ul class="chan-list">${list.map((channel) => extChannelRow(kind, channel)).join('')}</ul>` : `<p class="hint">${esc(t('extNoChannels'))}</p>`}
-      ${extChannelForm(kind)}
-      <p class="note">${esc(t('extensionsNote'))}</p>
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${extTransportNote(kind, data)}
+        ${kind === 'webhook' && secret ? `<div class="ext-isc-callout" role="status">
+          <b>${esc(t('extSecretTitle'))}</b>
+          <p class="hint">${esc(t('extSecretOnce'))}</p>
+          <code class="secret-value">${esc(secret.secret)}</code>
+        </div>` : ''}
+        ${list.length ? `<ul class="ext-isc-chan-list">${list.map((channel) => {
+          const rowHtml = extChannelRow(kind, channel);
+          if (kind !== 'webhook' || !webhookBase) return rowHtml;
+          return rowHtml.replace(
+            '<div class="ext-isc-chan-actions">',
+            `<div class="ext-isc-chan-actions"><a class="dd-isc-action" href="${webhookBase}/${channel.id}">${esc(t('extEdit'))}</a>`,
+          );
+        }).join('')}</ul>` : extEmptyState(icons[kind], t('extNoChannels'), t('extensionsNote'))}
+        ${kind === 'webhook' ? '' : extChannelForm(kind)}
+      </div>
     </section>`;
   }
 
@@ -5365,11 +8986,20 @@
     try {
       data = await api(`/workspaces/${row.id}/extensions`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const pendingSecret = extensionSecret;
     extensionSecret = null;
+    const tabIcons = {
+      policy: EXT_ICON_SHIELD,
+      transports: EXT_ICON_SLIDERS,
+      webhook: EXT_ICON_LINK,
+      email: EXT_ICON_MAIL,
+      telegram: EXT_ICON_TG,
+      ai: EXT_ICON_AI,
+      health: EXT_ICON_PULSE,
+    };
     const tabs = [
       { key: 'policy', label: 'extTabPolicy' },
       { key: 'transports', label: 'extTabTransports' },
@@ -5385,36 +9015,45 @@
     extensionTab = activeTab;
 
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secExtensions'))}</h2><p class="sub">${esc(t('extensionsSub'))}</p></div>
-      </header>
+      <div class="dd-isc-section dd-isc-extensions">
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(t('secExtensions'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extensionsSub'))}</p>
+          </div>
+        </header>
 
-      <div class="tabbar" role="tablist" aria-label="${esc(t('secExtensions'))}">
-        ${tabs.map((tab) => `<button class="tab" type="button" role="tab" id="ext-tab-${tab.key}" aria-controls="ext-panel-${tab.key}" aria-selected="${tab.key === activeTab}" tabindex="${tab.key === activeTab ? 0 : -1}">${esc(t(tab.label))}${tab.count ? `<span class="tab-count">${num(tab.count)}</span>` : ''}</button>`).join('')}
-      </div>
+        <div class="ext-isc-tabs" role="tablist" aria-label="${esc(t('secExtensions'))}">
+          ${tabs.map((tab) => `<button class="ext-isc-tab${tab.key === activeTab ? ' is-on' : ''}" type="button" role="tab" id="ext-tab-${tab.key}" aria-controls="ext-panel-${tab.key}" aria-selected="${tab.key === activeTab}" tabindex="${tab.key === activeTab ? 0 : -1}">${tabIcons[tab.key] || ''}<span>${esc(t(tab.label))}</span>${tab.count ? `<span class="ext-isc-tab-count">${num(tab.count)}</span>` : ''}</button>`).join('')}
+        </div>
 
-      <div class="tabpanel" role="tabpanel" id="ext-panel-policy" aria-labelledby="ext-tab-policy" tabindex="0" ${activeTab === 'policy' ? '' : 'hidden'}>
-        ${extPolicyPanel(data)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-transports" aria-labelledby="ext-tab-transports" tabindex="0" ${activeTab === 'transports' ? '' : 'hidden'}>
-        ${extServersPanel(data)}
-        ${extSmtpPanel(data)}
-        ${extTelegramBotsPanel(data)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-webhook" aria-labelledby="ext-tab-webhook" tabindex="0" ${activeTab === 'webhook' ? '' : 'hidden'}>
-        ${extChannelPanel('webhook', data, pendingSecret)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-email" aria-labelledby="ext-tab-email" tabindex="0" ${activeTab === 'email' ? '' : 'hidden'}>
-        ${extEmailPanel(data, row)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-telegram" aria-labelledby="ext-tab-telegram" tabindex="0" ${activeTab === 'telegram' ? '' : 'hidden'}>
-        ${extTelegramPanel(data, row)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-ai" aria-labelledby="ext-tab-ai" tabindex="0" ${activeTab === 'ai' ? '' : 'hidden'}>
-        ${extAiPanel(data)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-health" aria-labelledby="ext-tab-health" tabindex="0" ${activeTab === 'health' ? '' : 'hidden'}>
-        ${extHealthPanel(data)}
+        <div class="ext-isc-panels">
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-policy" aria-labelledby="ext-tab-policy" tabindex="0" ${activeTab === 'policy' ? '' : 'hidden'}>
+            ${extPolicyPanel(data)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-transports" aria-labelledby="ext-tab-transports" tabindex="0" ${activeTab === 'transports' ? '' : 'hidden'}>
+            <div class="ext-isc-stack">
+              ${extServersPanel(data)}
+              ${extSmtpPanel(data)}
+              ${extTelegramBotsPanel(data)}
+            </div>
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-webhook" aria-labelledby="ext-tab-webhook" tabindex="0" ${activeTab === 'webhook' ? '' : 'hidden'}>
+            ${extChannelPanel('webhook', data, pendingSecret, row)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-email" aria-labelledby="ext-tab-email" tabindex="0" ${activeTab === 'email' ? '' : 'hidden'}>
+            ${extEmailPanel(data, row)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-telegram" aria-labelledby="ext-tab-telegram" tabindex="0" ${activeTab === 'telegram' ? '' : 'hidden'}>
+            ${extTelegramPanel(data, row)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-ai" aria-labelledby="ext-tab-ai" tabindex="0" ${activeTab === 'ai' ? '' : 'hidden'}>
+            ${extAiPanel(data)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-health" aria-labelledby="ext-tab-health" tabindex="0" ${activeTab === 'health' ? '' : 'hidden'}>
+            ${extHealthPanel(data)}
+          </div>
+        </div>
       </div>`;
 
     const selectTab = (key, focus = false) => {
@@ -5423,6 +9062,7 @@
         const isActive = tab.id === `ext-tab-${key}`;
         tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
         tab.tabIndex = isActive ? 0 : -1;
+        tab.classList.toggle('is-on', isActive);
         if (isActive && focus) tab.focus();
       });
       content.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
@@ -5434,7 +9074,7 @@
       tab.addEventListener('click', () => selectTab(tab.id.replace('ext-tab-', '')));
     });
 
-    content.querySelector('.tabbar')?.addEventListener('keydown', (event) => {
+    content.querySelector('.ext-isc-tabs')?.addEventListener('keydown', (event) => {
       if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
       const order = Array.from(content.querySelectorAll('[role="tab"]'));
@@ -5453,13 +9093,14 @@
       await renderDeptExtensions(content, row);
     };
 
-    content.querySelectorAll('.switch input').forEach((input) => {
+    content.querySelectorAll('.switch input, .ext-isc-switch input').forEach((input) => {
       input.addEventListener('change', () => {
-        const state = input.parentElement.querySelector('.state');
+        const state = input.closest('label')?.querySelector('.state');
         if (state) state.textContent = input.checked ? 'On' : 'Off';
         if (input.id === 'ext-ai-enabled') {
           content.querySelectorAll('#ext-panel-ai .ext-switches input').forEach((feature) => {
             feature.disabled = !input.checked;
+            feature.closest('label')?.classList.toggle('is-disabled', !input.checked);
           });
         }
       });
@@ -5774,15 +9415,17 @@
     try {
       data = await api(`/workspaces/${row.id}/extensions`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const bots = data.telegramBots || [];
     const sub = subId === null ? null : (data.channels.telegram || []).find((item) => item.id === subId);
     if (subId !== null && !sub) {
       content.innerHTML = `
-        <a class="back" href="${back}"><span aria-hidden="true">←</span> ${esc(t('extTgBack'))}</a>
-        <section class="panel"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></section>`;
+        <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+          <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extTgBack'))}</span></a>
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></div></section>
+        </div>`;
       return;
     }
     // Returning through the back link lands on the Telegram tab, not on whichever
@@ -5790,88 +9433,101 @@
     extensionTab = 'telegram';
 
     content.innerHTML = `
-      <a class="back" href="${back}"><span aria-hidden="true">←</span> ${esc(t('extTgBack'))}</a>
-      <header class="tg-form-head">
-        <p class="eyebrow">${esc(t('extTgSubscriptions'))}</p>
-        <h2 class="section-title">${esc(sub ? t('extEditSubscription') : t('extNewSubscription'))}</h2>
-      </header>
+      <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+        <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extTgBack'))}</span></a>
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(sub ? t('extEditSubscription') : t('extNewSubscription'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extTgSubscriptions'))}</p>
+          </div>
+        </header>
 
-      <div class="form-layout">
-        <div class="form-sections">
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">01</span>${esc(t('extSecIdentity'))}</h2>
-            </div>
-            <label class="field">
-              <span>${esc(t('extName'))}</span>
-              <input id="tg-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
-            </label>
-          </section>
+        <div class="ext-isc-form-layout">
+          <div class="ext-isc-form-sections">
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">1</span>${esc(t('extSecIdentity'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extName'))}</span>
+                  <input id="tg-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
+                </label>
+              </div>
+            </section>
 
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">02</span>${esc(t('extSecBot'))}</h2>
-            </div>
-            ${bots.length ? extBotChips('tg-bot', bots, sub ? sub.botId : (bots[0]?.id ?? null)) : `<p class="callout">${esc(t('extNoBotsHint'))}</p>`}
-          </section>
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">2</span>${esc(t('extSecBot'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                ${bots.length ? extBotChips('tg-bot', bots, sub ? sub.botId : (bots[0]?.id ?? null)) : `<p class="ext-isc-callout">${esc(t('extNoBotsHint'))}</p>`}
+              </div>
+            </section>
 
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">03</span>${esc(t('extSecRecipients'))}</h2>
-              <span class="pill" id="tg-recipients-pill">${num(sub ? (sub.chatIds || []).length : 0)}</span>
-            </div>
-
-            <div class="field">
-              <span>${esc(t('extTgKnown'))}</span>
-              <div id="tg-picker" class="chat-picker"><p class="hint">${esc(t('extTgKnownLoading'))}</p></div>
-              <small class="hint" id="tg-selected"></small>
-              <small class="hint">${esc(t('extTgKnownHint'))}</small>
-            </div>
-
-            <div class="ext-divider"></div>
-
-            <div class="panel-grid">
-              <label class="field">
-                <span>${esc(t('extTgChats'))}</span>
-                <textarea id="tg-chats" rows="3" maxlength="1000">${sub ? esc((sub.chatIds || []).join('\n')) : ''}</textarea>
-                <small class="hint">${esc(t('extChatIdsHint'))}</small>
-              </label>
-              <div class="field">
-                <span>${esc(t('extTgNames'))}</span>
-                <div class="lookup-row">
-                  <button class="btn btn-ghost btn-sm" id="tg-lookup-btn" type="button">${esc(t('extTgLookup'))}</button>
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">3</span>${esc(t('extSecRecipients'))}</h2>
+                <span class="dd-isc-pill is-muted" id="tg-recipients-pill">${num(sub ? (sub.chatIds || []).length : 0)}</span>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                <div class="field">
+                  <span>${esc(t('extTgKnown'))}</span>
+                  <div id="tg-picker" class="chat-picker"><p class="hint">${esc(t('extTgKnownLoading'))}</p></div>
+                  <small class="hint" id="tg-selected"></small>
+                  <small class="hint">${esc(t('extTgKnownHint'))}</small>
                 </div>
-                <small class="hint">${esc(t('extTgLookupHint'))}</small>
-                <div id="tg-lookup"></div>
+                <div class="ext-divider"></div>
+                <div class="ext-isc-grid">
+                  <label class="field">
+                    <span>${esc(t('extTgChats'))}</span>
+                    <textarea id="tg-chats" rows="3" maxlength="1000">${sub ? esc((sub.chatIds || []).join('\n')) : ''}</textarea>
+                    <small class="hint">${esc(t('extChatIdsHint'))}</small>
+                  </label>
+                  <div class="field">
+                    <span>${esc(t('extTgNames'))}</span>
+                    <div class="lookup-row">
+                      <button class="btn btn-ghost btn-sm" id="tg-lookup-btn" type="button">${esc(t('extTgLookup'))}</button>
+                    </div>
+                    <small class="hint">${esc(t('extTgLookupHint'))}</small>
+                    <div id="tg-lookup"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">4</span>${esc(t('extSecEvents'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                ${extEventChips('tg-events', data.events, sub ? (sub.events || []) : [])}
+                <small class="hint">${esc(t('extEventsChipsHint'))}</small>
+                <div class="field ext-field-block">
+                  <span>${esc(t('extSeverityFilter'))}</span>
+                  ${extSeverityChips('tg-severities', sub ? (sub.severities || []) : [])}
+                  <small class="hint">${esc(t('extSeverityHint'))}</small>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="ext-isc-summary dd-isc-panel">
+            <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('extSummary'))}</h2></div>
+            <div class="dd-isc-panel-body">
+              <div class="ext-isc-summary-row"><span>${esc(t('extTgBot'))}</span><b id="tg-sum-bot">—</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="tg-sum-chats">0</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extEvents'))}</span><b id="tg-sum-events">${esc(t('extEventsAll'))}</b></div>
+              <p class="form-error" id="tg-error" role="alert" hidden></p>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <div class="ext-isc-summary-actions">
+                <button class="btn btn-primary" id="tg-save" type="button" ${bots.length ? '' : 'disabled'}>${esc(sub ? t('save') : t('extAdd'))}</button>
+                <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
               </div>
             </div>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">04</span>${esc(t('extSecEvents'))}</h2>
-            </div>
-            ${extEventChips('tg-events', data.events, sub ? (sub.events || []) : [])}
-            <small class="hint">${esc(t('extEventsChipsHint'))}</small>
-            <div class="field ext-field-block">
-              <span>${esc(t('extSeverityFilter'))}</span>
-              ${extSeverityChips('tg-severities', sub ? (sub.severities || []) : [])}
-              <small class="hint">${esc(t('extSeverityHint'))}</small>
-            </div>
-          </section>
+          </aside>
         </div>
-
-        <aside class="side">
-          <p class="aside-title">${esc(t('extSummary'))}</p>
-          <div class="summary-row"><span>${esc(t('extTgBot'))}</span><b id="tg-sum-bot">—</b></div>
-          <div class="summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="tg-sum-chats">0</b></div>
-          <div class="summary-row"><span>${esc(t('extEvents'))}</span><b id="tg-sum-events">${esc(t('extEventsAll'))}</b></div>
-          <p class="form-error" id="tg-error" role="alert" hidden></p>
-          <div class="side-actions">
-            <button class="btn btn-primary" id="tg-save" type="button" ${bots.length ? '' : 'disabled'}>${esc(sub ? t('save') : t('extAdd'))}</button>
-            <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
-          </div>
-        </aside>
       </div>`;
 
     const error = $('#tg-error');
@@ -5959,7 +9615,7 @@
           if (chat.photo) photos[chat.id] = chat.photo;
         });
         if (result.unavailable) {
-          picker.innerHTML = `<p class="callout">${esc(t('extTgKnownUnavailable'))}</p>`;
+          picker.innerHTML = `<p class="ext-isc-callout">${esc(t('extTgKnownUnavailable'))}</p>`;
           return;
         }
         if (!chats.length) {
@@ -5974,7 +9630,7 @@
         syncCards();
         renderLookup();
       } catch (failure) {
-        picker.innerHTML = `<p class="callout">${esc(failure.message)}</p>`;
+        picker.innerHTML = `<p class="ext-isc-callout">${esc(failure.message)}</p>`;
       }
     };
 
@@ -6104,43 +9760,78 @@
   }
 
   async function renderDeptSettings(content, row) {
+    const ICON_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const workspaceKey = row.schemaName || `ws_${row.id}`;
+    const suspendActive = row.status === 'active';
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secSettings'))}</h2><p class="sub">${esc(t('settingsSubDept'))}</p></div>
-      </header>
-
-      <section class="ov-panel" aria-labelledby="dept-identity-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="dept-identity-title">${esc(t('renameTitle'))}</h2>
-        </div>
-        <div class="card-pad">
-          <div class="settings-identity">
-            <span class="dept-logo" aria-hidden="true">${logoMarkup(row, 56)}</span>
-            <label class="field"><span>${esc(t('rvName'))}</span><input id="dept-name" maxlength="120" value="${esc(row.name)}" /></label>
+      <div class="dd-isc-section dd-isc-settings">
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(t('secSettings'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('settingsSubDept'))}</p>
           </div>
-          <div class="dept-hero-actions section-actions">
-            <button class="btn btn-primary" id="dept-rename" type="button">${esc(t('save'))}</button>
-            <button class="btn btn-ghost" data-detail-action="logo" type="button">${esc(t('deptLogo'))}</button>
-            ${row.logoDataUrl ? `<button class="btn btn-ghost" id="dept-logo-clear" type="button">${esc(t('deptLogoRemove'))}</button>` : ''}
+        </header>
+
+        <div class="dd-isc-settings-stack">
+          <section class="dd-isc-panel" aria-label="${esc(t('ddSetNameLogo'))}">
+            <div class="dd-isc-panel-head">
+              <h3 class="dd-isc-panel-title">${esc(t('ddSetNameLogo'))}</h3>
+              <span class="dd-isc-panel-meta mono" dir="ltr">${esc(t('ddSetIdLabel', { id: workspaceKey }))}</span>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-settings-identity">
+              <div class="dd-isc-logo-row">
+                <span class="dd-isc-logo is-lg" aria-hidden="true">${logoMarkup(row, 64)}</span>
+                <div class="dd-isc-logo-actions">
+                  <div class="dd-isc-logo-label">${esc(t('deptLogo'))}</div>
+                  <div class="dd-isc-row-actions">
+                    <button class="dd-isc-action" data-detail-action="logo" type="button">${ICON_UPLOAD}<span>${esc(t('ddSetUploadLogo'))}</span></button>
+                    ${row.logoDataUrl ? `<button class="dd-isc-action" id="dept-logo-clear" type="button">${esc(t('deptLogoRemove'))}</button>` : ''}
+                  </div>
+                  <p class="muted small">${esc(t('ddSetLogoHint'))}</p>
+                </div>
+              </div>
+              <div class="dd-isc-settings-fields">
+                <label class="field dd-isc-field-grow"><span>${esc(t('rvName'))}</span><input id="dept-name" maxlength="120" value="${esc(row.name)}" /></label>
+                <label class="field"><span>${esc(t('ddSetWorkspaceKey'))}</span><input class="mono" id="dept-slug" readonly value="${esc(workspaceKey)}" /></label>
+              </div>
+            </div>
+            <div class="dd-isc-panel-foot is-end">
+              <button class="btn btn-primary" id="dept-rename" type="button">${esc(t('ddSetSave'))}</button>
+            </div>
             <input type="file" accept="image/png,image/jpeg,image/webp" id="detail-logo-input" hidden />
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section class="ov-panel" aria-labelledby="dept-lifecycle-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="dept-lifecycle-title">${esc(t('statusTitle'))}</h2>
-          ${statusPill(row)}
+          <section class="dd-isc-panel" aria-label="${esc(t('statusTitle'))}">
+            <div class="dd-isc-panel-head">
+              <h3 class="dd-isc-panel-title">${esc(t('statusTitle'))}</h3>
+              ${statusPill(row)}
+            </div>
+            <div class="dd-isc-panel-body dd-isc-settings-row">
+              <div>
+                <div class="dd-isc-settings-lead">${esc(suspendActive ? t('ddSetSuspendTitle') : t('ddSetActivateTitle'))}</div>
+                <p class="muted small">${esc(t('statusSub'))}</p>
+                ${row.isDefault ? `<p class="dd-isc-empty">${esc(t('defaultDeptNote'))}</p>` : ''}
+              </div>
+              <button class="btn${suspendActive ? '' : ' btn-primary'}" data-detail-action="${suspendActive ? 'suspend' : 'activate'}" type="button" ${row.isDefault && suspendActive ? 'disabled' : ''}>${esc(suspendActive ? t('deptSuspend') : t('deptActivate'))}</button>
+            </div>
+          </section>
+
+          <section class="dd-isc-panel is-danger" aria-label="${esc(t('ddSetDanger'))}">
+            <div class="dd-isc-panel-head is-danger">
+              <h3 class="dd-isc-panel-title">${esc(t('ddSetDanger'))}</h3>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-settings-row">
+              <div>
+                <div class="dd-isc-settings-lead">${esc(t('ddSetDeleteTitle'))}</div>
+                <p class="muted small">${esc(t('ddSetDeleteHint', { assets: num(row.assetCount), findings: num(row.findings) }))}</p>
+                ${row.isDefault ? `<p class="dd-isc-empty">${esc(t('defaultDeptNote'))}</p>` : ''}
+              </div>
+              <button class="btn btn-danger" data-detail-action="delete" type="button" ${row.isDefault ? 'disabled' : ''}>${ICON_TRASH}<span>${esc(t('deptDelete'))}</span></button>
+            </div>
+          </section>
         </div>
-        <div class="card-pad">
-          <p class="muted small">${esc(t('statusSub'))}</p>
-          ${row.isDefault ? `<p class="ov-empty">${esc(t('defaultDeptNote'))}</p>` : ''}
-          <div class="dept-hero-actions section-actions">
-            <button class="btn" data-detail-action="${row.status === 'active' ? 'suspend' : 'activate'}" type="button" ${row.isDefault && row.status === 'active' ? 'disabled' : ''}>${esc(row.status === 'active' ? t('deptSuspend') : t('deptActivate'))}</button>
-            <button class="btn btn-danger" data-detail-action="delete" type="button" ${row.isDefault ? 'disabled' : ''}>${esc(t('deptDelete'))}</button>
-          </div>
-        </div>
-      </section>`;
+      </div>`;
 
     $('#dept-rename').addEventListener('click', async () => {
       const name = $('#dept-name').value.trim();
@@ -6169,133 +9860,628 @@
     });
   }
 
+  function deptAuditOutcomeTone(outcome) {
+    if (outcome === 'success') return 'ok';
+    if (outcome === 'denied') return 'warn';
+    return 'fail';
+  }
+
+  function deptAuditOutcomeLabel(outcome) {
+    if (outcome === 'success') return t('outcomeSuccess');
+    if (outcome === 'denied') return t('outcomeDenied');
+    return t('outcomeFailure');
+  }
+
+  function deptAuditIsFailure(entry) {
+    return entry && entry.outcome && entry.outcome !== 'success';
+  }
+
+  function deptAuditShortHash(value) {
+    const text = String(value || '');
+    if (!text) return '—';
+    if (text.length <= 28) return text;
+    return `${text.slice(0, 18)}…${text.slice(-6)}`;
+  }
+
   async function renderDeptActivity(content, row) {
-    content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secActivity'))}</h2><p class="sub">${esc(t('auditSub'))}</p></div>
-        <div class="topbar-actions">
-          <button class="btn btn-ghost" id="dept-audit-verify" type="button">${esc(t('verifyChain'))}</button>
-          <button class="btn btn-ghost" id="dept-audit-json" type="button">${esc(t('exportJson'))}</button>
-          <button class="btn btn-primary" id="dept-audit-csv" type="button">${esc(t('exportCsv'))}</button>
-        </div>
-      </header>
+    const ICON_ACT = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const PAGE_SIZE = 10;
+    const ui = { from: '', to: '', q: '', filter: 'all', page: 1, entries: [], chain: null, loading: false, error: '' };
 
-      <section class="ov-panel" aria-labelledby="dept-audit-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="dept-audit-title">${esc(t('secActivity'))}</h2>
-          <span class="reg-count" id="dept-audit-count"></span>
-        </div>
-        <div class="reg-toolbar">
-          <label class="field reg-date"><span>${esc(t('colFrom'))}</span><input id="dept-audit-from" type="date" /></label>
-          <label class="field reg-date"><span>${esc(t('colTo'))}</span><input id="dept-audit-to" type="date" /></label>
-          <button class="btn btn-sm" id="dept-audit-refresh" type="button">${esc(t('apply'))}</button>
-          <a class="ov-panel-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
-        </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>${esc(t('colTime'))}</th><th>${esc(t('colActor'))}</th><th>${esc(t('colEntry'))}</th><th>${esc(t('colOutcome'))}</th><th>${esc(t('colReason'))}</th></tr></thead>
-          <tbody id="dept-audit-body"><tr><td colspan="5" class="muted">…</td></tr></tbody>
-        </table></div>
-        <p class="ov-empty" id="dept-audit-note"></p>
-      </section>`;
-
-    const state2 = { from: '', to: '' };
     const query = (extra = {}) => {
       const params = new URLSearchParams({ limit: '50', workspaceId: String(row.id), ...extra });
-      if (state2.from) params.set('from', new Date(`${state2.from}T00:00:00`).toISOString());
-      if (state2.to) params.set('to', new Date(`${state2.to}T23:59:59`).toISOString());
+      if (ui.from) params.set('from', new Date(`${ui.from}T00:00:00`).toISOString());
+      if (ui.to) params.set('to', new Date(`${ui.to}T23:59:59`).toISOString());
       return params.toString();
     };
 
-    const paint = async () => {
-      const body = $('#dept-audit-body');
-      body.innerHTML = `<tr><td colspan="5" class="muted">…</td></tr>`;
+    const filtered = () => {
+      const q = ui.q.trim().toLowerCase();
+      return ui.entries.filter((entry) => {
+        if (ui.filter === 'ok' && entry.outcome !== 'success') return false;
+        if (ui.filter === 'fail' && !deptAuditIsFailure(entry)) return false;
+        if (!q) return true;
+        const hay = [
+          entry.actorUsername,
+          entry.action,
+          entry.summary,
+          entry.reason,
+          entry.targetType,
+          entry.targetId,
+          entry.outcome,
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    };
+
+    const paint = () => {
+      const list = filtered();
+      const okCount = ui.entries.filter((entry) => entry.outcome === 'success').length;
+      const failCount = ui.entries.filter(deptAuditIsFailure).length;
+      const rate = ui.entries.length ? Math.round((okCount / ui.entries.length) * 100) : 0;
+      const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE) || 1);
+      if (ui.page > pageCount) ui.page = pageCount;
+      if (ui.page < 1) ui.page = 1;
+      const start = (ui.page - 1) * PAGE_SIZE;
+      const pageRows = list.slice(start, start + PAGE_SIZE);
+      const from = list.length ? start + 1 : 0;
+      const to = Math.min(start + PAGE_SIZE, list.length);
+      let chainLabel = t('ddActChainUnchecked');
+      let chainTone = '';
+      let chainHint = t('verifyChain');
+      if (ui.chain) {
+        if (ui.chain.ok) {
+          chainLabel = t('ddActChainVerified');
+          chainTone = 'is-ok';
+          chainHint = t('chainOk', { n: num(ui.chain.checked) });
+        } else {
+          chainLabel = t('ddActChainBroken');
+          chainTone = 'is-crit';
+          chainHint = t('chainBroken', { id: ui.chain.brokenAt, reason: ui.chain.reason || '' });
+        }
+      }
+      const rangeLabel = [ui.from, ui.to].filter(Boolean).join(' – ') || t('deptAll');
+
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-activity">
+          <header class="dd-isc-section-head">
+            <div>
+              <h2 class="dd-isc-section-title">${esc(t('secActivity'))}</h2>
+              <p class="dd-isc-section-sub">${esc(t('ddActMonitorSub'))}</p>
+            </div>
+            <div class="dd-isc-section-actions">
+              <button class="btn btn-sm" id="dept-audit-verify" type="button">${ICON_SHIELD}<span>${esc(t('verifyChain'))}</span></button>
+              <button class="btn btn-sm" id="dept-audit-json" type="button">${ICON_DL}<span>${esc(t('exportJson'))}</span></button>
+              <button class="btn btn-sm btn-primary" id="dept-audit-csv" type="button">${ICON_DL}<span>${esc(t('exportCsv'))}</span></button>
+            </div>
+          </header>
+
+          <section class="dd-isc-kpis is-four" aria-label="${esc(t('secActivity'))}">
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActTotal'))}</span>
+                <b class="dd-isc-kpi-value" dir="ltr">${ui.loading ? '…' : num(ui.entries.length)}</b>
+                <small>${esc(rangeLabel)}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_ACT}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActSucceeded'))}</span>
+                <b class="dd-isc-kpi-value is-ok" dir="ltr">${ui.loading ? '…' : num(okCount)}</b>
+                <small>${esc(t('ddActRate', { n: num(rate) }))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_OK}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActFailed'))}</span>
+                <b class="dd-isc-kpi-value is-crit" dir="ltr">${ui.loading ? '…' : num(failCount)}</b>
+                <small>${esc(failCount ? t('ddActInvestigate') : t('outcomeSuccess'))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-danger" aria-hidden="true">${ICON_WARN}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActChain'))}</span>
+                <b class="dd-isc-kpi-value ${chainTone}">${esc(chainLabel)}</b>
+                <small>${esc(chainHint)}</small>
+              </div>
+              <span class="dd-isc-kpi-icon ${ui.chain?.ok ? 'is-ok' : ''}" aria-hidden="true">${ICON_SHIELD}</span>
+            </article>
+          </section>
+
+          <section class="dd-isc-panel" aria-labelledby="dept-audit-title">
+            <div class="dd-isc-toolbar">
+              <div class="dd-isc-toolbar-start">
+                <label class="dd-isc-search">
+                  <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+                  <input id="dept-audit-q" type="search" placeholder="${esc(t('ddActSearchPh'))}" value="${esc(ui.q)}" autocomplete="off" />
+                </label>
+                <label class="field reg-date"><span>${esc(t('colFrom'))}</span><input id="dept-audit-from" type="date" value="${esc(ui.from)}" /></label>
+                <label class="field reg-date"><span>${esc(t('colTo'))}</span><input id="dept-audit-to" type="date" value="${esc(ui.to)}" /></label>
+                <button class="btn btn-sm" id="dept-audit-refresh" type="button">${esc(t('apply'))}</button>
+              </div>
+              <div class="dd-isc-toolbar-end">
+                <div class="dd-isc-filters" role="group" aria-label="${esc(t('secActivity'))}">
+                  <button type="button" class="dd-isc-filter${ui.filter === 'all' ? ' is-on' : ''}" data-act-filter="all" aria-pressed="${ui.filter === 'all'}">${esc(t('ddActFilterAll'))} (${num(ui.entries.length)})</button>
+                  <button type="button" class="dd-isc-filter${ui.filter === 'ok' ? ' is-on' : ''}" data-act-filter="ok" aria-pressed="${ui.filter === 'ok'}">${esc(t('ddActFilterOk'))} (${num(okCount)})</button>
+                  <button type="button" class="dd-isc-filter${ui.filter === 'fail' ? ' is-on' : ''}" data-act-filter="fail" aria-pressed="${ui.filter === 'fail'}">${esc(t('ddActFilterFail'))} (${num(failCount)})</button>
+                </div>
+                <a class="dd-isc-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
+              </div>
+            </div>
+            <div class="dd-isc-table-wrap">
+              <table class="dd-isc-table dd-isc-activity-table">
+                <thead>
+                  <tr>
+                    <th>${esc(t('colTime'))}</th>
+                    <th>${esc(t('colActor'))}</th>
+                    <th>${esc(t('colEntry'))}</th>
+                    <th>${esc(t('colOutcome'))}</th>
+                    <th>${esc(t('colReason'))}</th>
+                    <th class="num">${esc(t('ddActHandling'))}</th>
+                  </tr>
+                </thead>
+                <tbody id="dept-audit-body">
+                  ${ui.loading
+                    ? `<tr><td colspan="6" class="muted">${esc(t('ovLoading'))}</td></tr>`
+                    : ui.error
+                      ? `<tr><td colspan="6" class="muted">${esc(ui.error)}</td></tr>`
+                      : pageRows.length
+                        ? pageRows.map((entry) => {
+                          const fail = deptAuditIsFailure(entry);
+                          const href = `#/departments/${row.id}/activity/${entry.id}`;
+                          const target = entry.targetType
+                            ? `${entry.targetType}${entry.targetId ? `#${entry.targetId}` : ''}`
+                            : '';
+                          return `<tr class="${fail ? 'is-fail' : ''}">
+                            <td class="mono muted" dir="ltr">${esc(fmtDate(entry.occurredAt || entry.createdAt))}</td>
+                            <td><b>${esc(entry.actorUsername || '—')}</b></td>
+                            <td>
+                              <span class="mono ${fail ? 'is-fail-text' : ''}">${esc(entry.action)}</span>
+                              ${target ? `<span class="muted"> ${esc(target)}</span>` : ''}
+                              ${entry.summary ? `<div class="entry-summary">${esc(entry.summary)}</div>` : ''}
+                            </td>
+                            <td><span class="dd-isc-pill ${deptAuditOutcomeTone(entry.outcome) === 'ok' ? 'is-ok' : deptAuditOutcomeTone(entry.outcome) === 'warn' ? 'is-warn' : 'is-fail'}"><i aria-hidden="true"></i>${esc(deptAuditOutcomeLabel(entry.outcome))}</span></td>
+                            <td class="muted">${esc(entry.reason || '—')}</td>
+                            <td class="num"><a class="dd-isc-link ${fail ? 'is-fail-link' : ''}" href="${esc(href)}">${esc(fail ? t('ddActInvestigate') : t('ddActInspect'))}</a></td>
+                          </tr>`;
+                        }).join('')
+                        : `<tr><td colspan="6" class="muted">${esc(t('noEntries'))}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+            <div class="dd-isc-pager">
+              <span>${esc(t('ddActShowing', { from: num(from), to: num(to), total: num(list.length) }))}</span>
+              <div class="dd-isc-pager-nav">
+                <button type="button" class="dd-isc-page-btn" id="dept-audit-prev" ${ui.page <= 1 ? 'disabled' : ''}>${esc(t('ddPrev'))}</button>
+                <span class="dd-isc-page-ind" dir="ltr">${num(ui.page)} / ${num(pageCount)}</span>
+                <button type="button" class="dd-isc-page-btn" id="dept-audit-next" ${ui.page >= pageCount ? 'disabled' : ''}>${esc(t('ddNext'))}</button>
+              </div>
+            </div>
+            <p class="dd-isc-note-line" id="dept-audit-note"></p>
+          </section>
+        </div>`;
+
+      const bind = () => {
+        const search = content.querySelector('#dept-audit-q');
+        search?.addEventListener('input', () => {
+          ui.q = search.value;
+          ui.page = 1;
+          paint();
+          const next = content.querySelector('#dept-audit-q');
+          if (next) {
+            next.focus();
+            const end = next.value.length;
+            next.setSelectionRange(end, end);
+          }
+        });
+        $('#dept-audit-from')?.addEventListener('change', (event) => { ui.from = event.target.value; });
+        $('#dept-audit-to')?.addEventListener('change', (event) => { ui.to = event.target.value; });
+        $('#dept-audit-refresh')?.addEventListener('click', () => { ui.page = 1; void load(); });
+        content.querySelectorAll('[data-act-filter]').forEach((button) => {
+          button.addEventListener('click', () => {
+            ui.filter = button.dataset.actFilter;
+            ui.page = 1;
+            paint();
+          });
+        });
+        $('#dept-audit-prev')?.addEventListener('click', () => { ui.page -= 1; paint(); });
+        $('#dept-audit-next')?.addEventListener('click', () => { ui.page += 1; paint(); });
+        $('#dept-audit-verify')?.addEventListener('click', async () => {
+          try {
+            const result = await api(`/audit/verify?${query()}`);
+            ui.chain = result;
+            paint();
+            const note = $('#dept-audit-note');
+            if (note) {
+              note.textContent = result.ok
+                ? t('chainOk', { n: num(result.checked) })
+                : t('chainBroken', { id: result.brokenAt, reason: result.reason || '' });
+            }
+          } catch (failure) {
+            const note = $('#dept-audit-note');
+            if (note) note.textContent = failure.message;
+          }
+        });
+        const download = async (format) => {
+          const response = await fetch(`/api/audit/evidence?${query(format ? { format } : {})}`, {
+            headers: { Authorization: `Bearer ${state.token}` },
+          });
+          if (!response.ok) { toast(t('exportFailed', { status: response.status }), 'error'); return; }
+          const blob = await response.blob();
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = `cvem-evidence-${row.id}.${format || 'json'}`;
+          link.click();
+          URL.revokeObjectURL(link.href);
+        };
+        $('#dept-audit-json')?.addEventListener('click', () => void download(''));
+        $('#dept-audit-csv')?.addEventListener('click', () => void download('csv'));
+      };
+      bind();
+    };
+
+    const load = async () => {
+      ui.loading = true;
+      ui.error = '';
+      paint();
       try {
         const result = await api(`/audit?${query()}`);
-        const entries = result.entries || [];
-        const count = $('#dept-audit-count');
-        if (count) count.textContent = t('deptChartMeta', { n: num(entries.length) });
-        body.innerHTML = entries.length
-          ? entries.map((entry) => `<tr>
-            <td class="mono muted">${esc(fmtDate(entry.occurredAt || entry.createdAt))}</td>
-            <td>${esc(entry.actorUsername || '—')}</td>
-            <td><span class="mono">${esc(entry.action)}</span>${entry.summary ? `<span class="entry-summary">${esc(entry.summary)}</span>` : ''}${entry.targetType ? ` <span class="muted">${esc(entry.targetType)}${entry.targetId ? '#' + esc(entry.targetId) : ''}</span>` : ''}</td>
-            <td><span class="pill ${entry.outcome === 'success' ? 'ok' : 'warn'}">${esc(entry.outcome === 'success' ? t('outcomeSuccess') : entry.outcome === 'denied' ? t('outcomeDenied') : t('outcomeFailure'))}</span></td>
-            <td class="muted">${esc(entry.reason || '—')}</td>
-          </tr>`).join('')
-          : `<tr><td colspan="5" class="muted">${esc(t('noEntries'))}</td></tr>`;
+        ui.entries = result.entries || [];
       } catch (failure) {
-        body.innerHTML = `<tr><td colspan="5" class="muted">${esc(failure.message)}</td></tr>`;
+        ui.entries = [];
+        ui.error = failure.message;
+      } finally {
+        ui.loading = false;
+        paint();
       }
     };
 
-    ['from', 'to'].forEach((key) => {
-      content.querySelector(`#dept-audit-${key}`)?.addEventListener('change', (event) => {
-        state2[key] = event.target.value;
-        void paint();
-      });
-    });
-    content.querySelector('#dept-audit-refresh')?.addEventListener('click', () => void paint());
-    await paint();
+    await load();
+  }
 
-    $('#dept-audit-verify').addEventListener('click', async () => {
-      try {
-        const result = await api(`/audit/verify?${query()}`);
-        $('#dept-audit-note').textContent = result.ok
-          ? t('chainOk', { n: num(result.checked) })
-          : t('chainBroken', { id: result.brokenAt, reason: result.reason || '' });
-      } catch (failure) { $('#dept-audit-note').textContent = failure.message; }
-    });
-    const download = async (format) => {
-      const response = await fetch(`/api/audit/evidence?${query(format ? { format } : {})}`, {
-        headers: { Authorization: `Bearer ${state.token}` },
-      });
-      if (!response.ok) { toast(t('exportFailed', { status: response.status }), 'error'); return; }
-      const blob = await response.blob();
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `cvem-evidence-${row.id}.${format || 'json'}`;
-      link.click();
-      URL.revokeObjectURL(link.href);
+  async function renderDeptActivityIncident(content, row, selector) {
+    const back = `<a class="dd-isc-back" href="#/departments/${row.id}/activity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span>${esc(t('ddActBack'))}</span></a>`;
+    content.innerHTML = `<div class="dd-isc-section dd-isc-incident">${back}<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section></div>`;
+    let entries = [];
+    try {
+      const result = await api(`/audit?${new URLSearchParams({ limit: '50', workspaceId: String(row.id) })}`);
+      entries = result.entries || [];
+    } catch (failure) {
+      content.innerHTML = `<div class="dd-isc-section dd-isc-incident">${back}<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section></div>`;
+      return;
+    }
+
+    const failures = entries.filter(deptAuditIsFailure);
+    let entry = null;
+    if (/^\d+$/.test(selector)) {
+      const id = Number(selector);
+      entry = entries.find((item) => Number(item.id) === id) || null;
+      if (!entry) {
+        try {
+          const rich = await api(`/audit/events/${id}?workspaceId=${row.id}`);
+          entry = asAuditLogItem(rich, 'domain');
+        } catch {
+          entry = null;
+        }
+      }
+    } else {
+      entry = failures[0] || null;
+    }
+
+    if (!entry) {
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-incident">
+          ${back}
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ddActNoIncident'))}</p></div></section>
+        </div>`;
+      return;
+    }
+
+    let rich = entry;
+    try {
+      const event = await api(`/audit/events/${entry.id}?workspaceId=${row.id}`);
+      rich = { ...entry, ...asAuditLogItem(event, 'domain'), prevHash: entry.prevHash, hash: entry.hash || event.hash };
+    } catch {
+      rich = entry;
+    }
+
+    const related = failures.length ? failures : entries.filter((item) => item.action === entry.action).slice(0, 8);
+    const storageKey = `cvem-incident-handling:${row.id}:${entry.id}`;
+    let handling = { status: 'investigating', handler: '', notes: '' };
+    try {
+      handling = { ...handling, ...JSON.parse(sessionStorage.getItem(storageKey) || '{}') };
+    } catch { /* ignore */ }
+
+    let handlers = [];
+    try {
+      const directory = await api('/users/directory');
+      handlers = (Array.isArray(directory) ? directory : [])
+        .map((user) => {
+          const membership = (user.memberships || []).find((m) => m.workspaceId === row.id);
+          return membership ? { id: user.id, username: user.username, displayName: user.displayName || user.username, role: membership.role } : null;
+        })
+        .filter(Boolean);
+    } catch { handlers = []; }
+    if (!handling.handler && handlers[0]) handling.handler = String(handlers[0].id);
+
+    const title = [rich.action, rich.targetType].filter(Boolean).join(' · ') || rich.action || t('secActivity');
+    const when = fmtDate(rich.occurredAt || rich.createdAt);
+    const endpoint = [rich.httpMethod, rich.requestPath || rich.endpoint].filter(Boolean).join(' ')
+      || (rich.targetType ? `${rich.targetType}${rich.targetId ? `#${rich.targetId}` : ''}` : '—');
+    const latency = [
+      rich.durationMs != null ? `${num(rich.durationMs)} ms` : null,
+      rich.httpStatus != null ? `HTTP ${rich.httpStatus}` : null,
+      rich.outcome && rich.outcome !== 'success' ? deptAuditOutcomeLabel(rich.outcome) : null,
+    ].filter(Boolean).join(' · ') || '—';
+    const payloadObject = {
+      eventId: rich.id,
+      workspaceId: row.id,
+      actor: rich.actorUsername || null,
+      action: rich.action,
+      target: rich.targetType,
+      targetId: rich.targetId,
+      outcome: rich.outcome,
+      reason: rich.reason,
+      summary: rich.summary,
+      requestId: rich.requestId,
+      httpStatus: rich.httpStatus ?? null,
+      durationMs: rich.durationMs ?? null,
+      requestPayload: rich.requestPayload ?? null,
+      responsePayload: rich.responsePayload ?? null,
+      metadata: rich.metadata ?? null,
     };
-    $('#dept-audit-json').addEventListener('click', () => void download(''));
-    $('#dept-audit-csv').addEventListener('click', () => void download('csv'));
+    const payloadText = JSON.stringify(payloadObject, null, 2);
+    const initial = String(rich.actorUsername || '?').trim().slice(0, 1).toUpperCase();
+    const statusOptions = [
+      ['investigating', t('ddActStatusInvestigating')],
+      ['resolved', t('ddActStatusResolved')],
+      ['escalated', t('ddActStatusEscalated')],
+      ['false', t('ddActStatusFalse')],
+    ];
+
+    const paint = () => {
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-incident">
+          ${back}
+          <header class="dd-isc-incident-hero">
+            <div>
+              <div class="dd-isc-title-row">
+                <h2 class="dd-isc-incident-title mono">${esc(title)}</h2>
+                <span class="dd-isc-pill ${deptAuditOutcomeTone(rich.outcome) === 'ok' ? 'is-ok' : 'is-fail'}"><i aria-hidden="true"></i>${esc(deptAuditOutcomeLabel(rich.outcome))}</span>
+                ${rich.reason ? `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(rich.reason)}</span>` : ''}
+              </div>
+              <p class="dd-isc-sub">
+                <span>${esc(t('colEntry'))} <b class="mono" dir="ltr">#${esc(String(rich.id))}</b></span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('colActor'))} <b>${esc(rich.actorUsername || '—')}</b></span>
+                <span aria-hidden="true">·</span>
+                <span dir="ltr">${esc(when)}</span>
+              </p>
+            </div>
+          </header>
+
+          <div class="dd-isc-incident-grid">
+            <div class="dd-isc-col dd-isc-col-main">
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-diag">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-diag">${esc(t('ddActDiagnostics'))}</h3>
+                  <span class="dd-isc-panel-meta mono" dir="ltr">${esc(row.schemaName || `ws_${row.id}`)} · ${esc(row.name)}</span>
+                </div>
+                <div class="dd-isc-panel-body">
+                  <div class="dd-isc-facts-3">
+                    <div>
+                      <span class="dd-isc-kpi-label">${esc(t('ddActActor'))}</span>
+                      <div class="dd-isc-actor-line">
+                        <span class="dd-isc-avatar" aria-hidden="true">${esc(initial)}</span>
+                        <b>${esc(rich.actorUsername || '—')}</b>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="dd-isc-kpi-label">${esc(t('ddActEndpoint'))}</span>
+                      <div class="mono">${esc(endpoint)}</div>
+                    </div>
+                    <div>
+                      <span class="dd-isc-kpi-label">${esc(t('ddActLatency'))}</span>
+                      <div class="mono ${deptAuditIsFailure(rich) ? 'is-fail-text' : ''}">${esc(latency)}</div>
+                    </div>
+                  </div>
+                  <div class="dd-isc-payload">
+                    <div class="dd-isc-kpi-label">${esc(t('ddActPayload'))}</div>
+                    <pre class="dd-isc-pre" dir="ltr">${esc(payloadText)}</pre>
+                  </div>
+                </div>
+              </section>
+
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-chain">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-chain">${esc(t('ddActChainPanel'))}</h3>
+                  <span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('ddActChainIntact'))}</span>
+                </div>
+                <div class="dd-isc-panel-body dd-isc-hash-grid">
+                  <div class="dd-isc-hash-card">
+                    <span class="dd-isc-kpi-label">${esc(t('ddActPrevHash'))}</span>
+                    <div class="mono" dir="ltr" title="${esc(rich.prevHash || '')}">${esc(deptAuditShortHash(rich.prevHash))}</div>
+                  </div>
+                  <div class="dd-isc-hash-card">
+                    <span class="dd-isc-kpi-label">${esc(t('ddActCurrHash'))}</span>
+                    <div class="mono" dir="ltr" title="${esc(rich.hash || '')}">${esc(deptAuditShortHash(rich.hash))}</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="dd-isc-col dd-isc-col-side">
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-handle">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-handle">${esc(t('ddActHandlingTitle'))}</h3>
+                </div>
+                <div class="dd-isc-panel-body dd-isc-handling">
+                  <div>
+                    <span class="dd-isc-chooser-label" id="dd-inc-status-label">${esc(t('ddActResolution'))}</span>
+                    <div class="dd-isc-chips" role="radiogroup" aria-labelledby="dd-inc-status-label">
+                      ${statusOptions.map(([value, label]) => `
+                        <label class="chip">
+                          <input type="radio" name="inc-status" value="${esc(value)}" ${handling.status === value ? 'checked' : ''} />
+                          <span>${esc(label)}</span>
+                        </label>`).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <span class="dd-isc-chooser-label" id="dd-inc-handler-label">${esc(t('ddActHandler'))}</span>
+                    <div class="dd-isc-chips" role="radiogroup" aria-labelledby="dd-inc-handler-label">
+                      ${(handlers.length ? handlers : [{ id: '', username: rich.actorUsername || '—', displayName: rich.actorUsername || '—', role: '' }]).map((user) => `
+                        <label class="chip">
+                          <input type="radio" name="inc-handler" value="${esc(String(user.id))}" ${String(handling.handler) === String(user.id) ? 'checked' : ''} />
+                          <span>${esc(user.displayName || user.username)}${user.role ? ` (${esc(t(`role_${user.role}`))})` : ''}</span>
+                        </label>`).join('')}
+                    </div>
+                  </div>
+                  <label class="field">
+                    <span>${esc(t('ddActNotes'))}</span>
+                    <textarea id="inc-notes" rows="3" placeholder="${esc(t('ddActNotesPh'))}">${esc(handling.notes || '')}</textarea>
+                  </label>
+                  <button class="btn btn-primary" id="inc-save" type="button">${esc(t('ddActSaveHandling'))}</button>
+                  <p class="muted small">${esc(t('ddActHandlingLocal'))}</p>
+                </div>
+              </section>
+
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-related">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-related">${esc(t('ddActRelated'))}</h3>
+                  <span class="dd-isc-count">${esc(t('ddActRelatedCount', { n: num(related.length) }))}</span>
+                </div>
+                <div class="dd-isc-related">
+                  ${related.length
+                    ? related.map((item) => {
+                      const current = Number(item.id) === Number(rich.id);
+                      return `<a class="dd-isc-related-row${current ? ' is-current' : ''}" href="#/departments/${row.id}/activity/${item.id}">
+                        <span>
+                          <b class="mono" dir="ltr">${esc(fmtDate(item.occurredAt || item.createdAt))}</b>
+                          <small>${esc(item.action)}${item.reason ? ` · ${esc(item.reason)}` : ''}</small>
+                        </span>
+                        <span class="${current ? 'is-brand-text' : 'is-fail-text'}">${esc(current ? t('ddActViewing') : deptAuditOutcomeLabel(item.outcome))}</span>
+                      </a>`;
+                    }).join('')
+                    : `<p class="dd-isc-empty">${esc(t('noEntries'))}</p>`}
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>`;
+
+      $('#inc-save')?.addEventListener('click', () => {
+        const status = content.querySelector('input[name="inc-status"]:checked')?.value || 'investigating';
+        const handler = content.querySelector('input[name="inc-handler"]:checked')?.value || '';
+        const notes = $('#inc-notes')?.value || '';
+        handling = { status, handler, notes };
+        sessionStorage.setItem(storageKey, JSON.stringify(handling));
+        toast(t('savedToast'));
+      });
+    };
+
+    paint();
   }
 
   async function renderDeptReports(content, row) {
-    content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secReports'))}</h2><p class="sub">${esc(t('reportsSub'))}</p></div>
-      </header>
+    const ICON_CHART = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-3M12 15V8M16 15v-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    let eventCount = null;
+    let latestHash = '';
+    try {
+      const result = await api(`/audit?${new URLSearchParams({ limit: '50', workspaceId: String(row.id) })}`);
+      const entries = result.entries || [];
+      eventCount = entries.length;
+      latestHash = entries[0]?.hash || '';
+    } catch {
+      eventCount = null;
+    }
 
-      <div class="report-grid">
-        <section class="ov-panel" aria-labelledby="report-summary-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="report-summary-title">${esc(t('reportSummary'))}</h2>
+    content.innerHTML = `
+      <div class="dd-isc-section dd-isc-reports">
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(t('secReports'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('reportsSub'))}</p>
           </div>
-          <div class="card-pad">
-            <p class="muted small">${esc(t('reportSummarySub'))}</p>
-            <dl class="report-facts">
-              <div><dt>${esc(t('deptAssets'))}</dt><dd>${num(row.assetCount)}</dd></div>
-              <div><dt>${esc(t('deptFindings'))}</dt><dd>${num(row.findings)}</dd></div>
-              <div><dt>${esc(t('statCritical'))}</dt><dd class="is-crit">${num(row.criticalOpen)}</dd></div>
-            </dl>
-            <div class="dept-hero-actions section-actions">
-              <button class="btn btn-primary" id="report-csv" type="button">${esc(t('downloadCsv'))}</button>
+        </header>
+
+        <section class="dd-isc-report-grid" aria-label="${esc(t('secReports'))}">
+          <article class="dd-isc-panel dd-isc-report-card">
+            <div class="dd-isc-panel-head">
+              <div class="dd-isc-report-title">
+                <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_CHART}</span>
+                <h3 class="dd-isc-panel-title">${esc(t('reportSummary'))}</h3>
+              </div>
+              <span class="dd-isc-panel-meta">${esc(t('ddRepCsvSnap'))}</span>
             </div>
-          </div>
+            <div class="dd-isc-panel-body">
+              <p class="muted small">${esc(t('reportSummarySub'))}</p>
+              <div class="dd-isc-facts-3">
+                <div class="dd-isc-fact-tile">
+                  <span class="dd-isc-kpi-label">${esc(t('deptAssets'))}</span>
+                  <b class="dd-isc-kpi-value" dir="ltr">${num(row.assetCount)}</b>
+                </div>
+                <div class="dd-isc-fact-tile">
+                  <span class="dd-isc-kpi-label">${esc(t('deptFindings'))}</span>
+                  <b class="dd-isc-kpi-value" dir="ltr">${num(row.findings)}</b>
+                </div>
+                <div class="dd-isc-fact-tile is-crit">
+                  <span class="dd-isc-kpi-label">${esc(t('statCritical'))}</span>
+                  <b class="dd-isc-kpi-value is-crit" dir="ltr">${num(row.criticalOpen)}</b>
+                </div>
+              </div>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <span class="muted small">${esc(t('ddRepUpdated', { date: fmtDate(row.lastActivityAt) }))}</span>
+              <button class="btn btn-primary" id="report-csv" type="button">${ICON_DL}<span>${esc(t('downloadCsv'))}</span></button>
+            </div>
+          </article>
+
+          <article class="dd-isc-panel dd-isc-report-card">
+            <div class="dd-isc-panel-head">
+              <div class="dd-isc-report-title">
+                <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_SHIELD}</span>
+                <h3 class="dd-isc-panel-title">${esc(t('reportEvidence'))}</h3>
+              </div>
+              <span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('ddRepSha'))}</span>
+            </div>
+            <div class="dd-isc-panel-body">
+              <p class="muted small">${esc(t('reportEvidenceSub'))}</p>
+              <div class="dd-isc-evidence-box">
+                <div class="dd-isc-fact"><span>${esc(t('ddRepChainScope'))}</span><b dir="ltr">${eventCount == null ? '—' : esc(t('ddRepEventsGaps', { n: num(eventCount) }))}</b></div>
+                <div class="dd-isc-fact"><span>${esc(t('ddRepLatestDigest'))}</span><b class="mono" dir="ltr">${esc(deptAuditShortHash(latestHash))}</b></div>
+              </div>
+              <div class="dd-isc-row-actions">
+                <button class="btn" id="report-evidence" type="button">${ICON_DL}<span>${esc(t('exportJson'))}</span></button>
+                <button class="btn btn-ghost" id="report-evidence-csv" type="button">${ICON_DL}<span>${esc(t('exportCsv'))}</span></button>
+              </div>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <span class="muted small">${esc(t('openAudit'))}</span>
+              <a class="dd-isc-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
+            </div>
+          </article>
         </section>
 
-        <section class="ov-panel" aria-labelledby="report-evidence-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="report-evidence-title">${esc(t('reportEvidence'))}</h2>
+        <section class="dd-isc-panel" aria-labelledby="dd-rep-recent">
+          <div class="dd-isc-panel-head">
+            <h3 class="dd-isc-panel-title" id="dd-rep-recent">${esc(t('ddRepRecent'))}</h3>
+            <span class="dd-isc-panel-meta mono" dir="ltr">${esc(row.schemaName || `ws_${row.id}`)}</span>
           </div>
-          <div class="card-pad">
-            <p class="muted small">${esc(t('reportEvidenceSub'))}</p>
-            <div class="dept-hero-actions section-actions">
-              <button class="btn" id="report-evidence" type="button">${esc(t('exportJson'))}</button>
-              <button class="btn btn-ghost" id="report-evidence-csv" type="button">${esc(t('exportCsv'))}</button>
+          <div class="dd-isc-panel-body">
+            <div class="dd-isc-empty-state">
+              <p class="dd-isc-empty-title">${esc(t('ddRepRecent'))}</p>
+              <p>${esc(t('ddRepRecentEmpty'))}</p>
             </div>
-            <p class="section-actions"><a class="ov-panel-link" href="#/audit/${row.id}">${esc(t('openAudit'))} →</a></p>
           </div>
         </section>
       </div>`;
@@ -6430,7 +10616,7 @@
           </ol>
           <div class="dept-found-live" aria-live="polite">
             <span>${esc(t('newFoundNameLive'))}</span>
-            <b data-found-name>—</b>
+            <b data-found-name>�</b>
           </div>
         </aside>
         <section class="dept-found-panel">
@@ -6495,7 +10681,7 @@
     const syncLiveName = () => {
       if (!liveName) return;
       const value = nameInput.value.trim();
-      liveName.textContent = value || '—';
+      liveName.textContent = value || '�';
     };
     nameInput.addEventListener('input', syncLiveName);
     syncLiveName();
@@ -6568,7 +10754,7 @@
         }
       }
       state.loaded = false;
-      toast(warnings.length ? warnings.join(' — ') : t('createdToast', { name }), warnings.length ? 'error' : '');
+      toast(warnings.length ? warnings.join(' � ') : t('createdToast', { name }), warnings.length ? 'error' : '');
       window.location.hash = '#/departments';
     } catch (failure) {
       toast(failure.message, 'error');
@@ -6668,8 +10854,11 @@
     const itemId = /^\d+$/.test(route.parts[3] || '') ? Number(route.parts[3]) : 0;
     const row = deptId ? state.departments.find((item) => item.id === deptId) : null;
     if (deptId) state.auditWorkspaceId = deptId;
+    if (row) setActiveNav(route, { current: row.name });
+    else if (!deptId) setActiveNav(route);
 
     if (deptId && !row) {
+      setActiveNav(route, { current: t('audDeptMissing') });
       main.innerHTML = `${auditHubHead(t('titleAudit'), t('audDeptMissing'))}
         <a class="btn btn-sm" href="#/audit">${esc(t('audBackHub'))}</a>`;
       return;
@@ -6915,7 +11104,7 @@
             <span class="aud-index-mark" aria-hidden="true">${esc(initial)}</span>
             <span class="aud-index-main">
               <b>${esc(name)}</b>
-              <small class="mono" dir="ltr">${esc(asset.host || '—')}</small>
+              <small class="mono" dir="ltr">${esc(asset.host || '�')}</small>
             </span>
             <span class="aud-index-meta">
               <span>${esc(place)}</span>
@@ -6981,7 +11170,7 @@
       body.innerHTML = `<tr><td colspan="5" class="muted">${esc(t('chooseDepartment'))}</td></tr>`;
       return;
     }
-    body.innerHTML = '<tr><td colspan="5" class="muted">…</td></tr>';
+    body.innerHTML = '<tr><td colspan="5" class="muted">⬦</td></tr>';
     try {
       const result = await api(`/audit?${auditQuery()}`);
       const entries = result.entries || [];
@@ -6992,10 +11181,10 @@
       const outcome = (value) => value === 'success' ? t('outcomeSuccess') : value === 'denied' ? t('outcomeDenied') : t('outcomeFailure');
       body.innerHTML = entries.map((entry) => `<tr>
         <td class="mono muted">${esc(fmtDate(entry.createdAt))}</td>
-        <td>${esc(entry.actorUsername || '—')}</td>
+        <td>${esc(entry.actorUsername || '�')}</td>
         <td><span class="mono">${esc(entry.action)}</span>${entry.targetType ? ` <span class="muted">${esc(entry.targetType)}${entry.targetId ? '#' + esc(entry.targetId) : ''}</span>` : ''}</td>
         <td><span class="pill ${entry.outcome === 'success' ? 'ok' : 'warn'}">${esc(outcome(entry.outcome))}</span></td>
-        <td class="muted">${esc(entry.reason || '—')}</td>
+        <td class="muted">${esc(entry.reason || '�')}</td>
       </tr>`).join('');
     } catch (failure) {
       body.innerHTML = `<tr><td colspan="5" class="muted">${esc(failure.message)}</td></tr>`;
@@ -7126,16 +11315,18 @@
     applyLanguage();
     applyTheme();
     applySidebarMode(sidebarCollapsed);
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-      if (saved?.token && saved?.user?.role === 'admin') {
-        state.token = saved.token;
-        state.user = saved.user;
-        showApp();
-        return;
-      }
-    } catch { /* ignore */ }
-    showLogin();
+    void loadPlatformIdentity().finally(() => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        if (saved?.token && saved?.user?.role === 'admin') {
+          state.token = saved.token;
+          state.user = saved.user;
+          showApp();
+          return;
+        }
+      } catch { /* ignore */ }
+      showLogin();
+    });
   }
 
   wire();

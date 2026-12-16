@@ -1,0 +1,80 @@
+{
+  "deptId": "11",
+  "telegramSubs": [],
+  "emailSubs": [],
+  "results": [
+    {
+      "key": "policy",
+      "title": "/departments/11/extensions#policy",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\policy.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\policy.html",
+      "activeTab": "Policy"
+    },
+    {
+      "key": "transports",
+      "title": "/departments/11/extensions#transports",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\transports.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\transports.html",
+      "activeTab": "Transports"
+    },
+    {
+      "key": "webhook",
+      "title": "/departments/11/extensions#webhook",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\webhook.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\webhook.html",
+      "activeTab": "Webhooks"
+    },
+    {
+      "key": "email",
+      "title": "/departments/11/extensions#email",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\email.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\email.html",
+      "activeTab": "Email"
+    },
+    {
+      "key": "telegram",
+      "title": "/departments/11/extensions#telegram",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\telegram.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\telegram.html",
+      "activeTab": "Telegram"
+    },
+    {
+      "key": "ai",
+      "title": "/departments/11/extensions#ai",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\ai.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\ai.html",
+      "activeTab": "AI"
+    },
+    {
+      "key": "health",
+      "title": "/departments/11/extensions#health",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\health.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\health.html",
+      "activeTab": "Health"
+    },
+    {
+      "key": "telegram-new",
+      "title": "/departments/11/extensions/telegram/new",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions/telegram/new",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\telegram-new.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\telegram-new.html",
+      "activeTab": null
+    },
+    {
+      "key": "email-new",
+      "title": "/departments/11/extensions/email/new",
+      "finalUrl": "http://127.0.0.1:4300/#/departments/11/extensions/email/new",
+      "pngPath": ".stitch\\admin-redesign\\departments-11-extensions\\email-new.png",
+      "htmlPath": ".stitch\\admin-redesign\\departments-11-extensions\\email-new.html",
+      "activeTab": null
+    }
+  ],
+  "errors": []
+}

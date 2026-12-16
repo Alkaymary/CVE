@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+﻿import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { WorkspaceEntity } from '../../core/entities/workspace.entity';
@@ -9,6 +9,13 @@ import { TelegramService, type TelegramSubscriptionInput } from '../delivery/tel
 import { TelegramBotService } from '../delivery/telegram-bot.service';
 import { EmailServerService, type EmailServerInput } from '../delivery/email-server.service';
 import { listWebhookEvents } from '../delivery/webhook-events';
+import {
+  TELEGRAM_EVENT_SAMPLES,
+  TELEGRAM_EVENT_TEMPLATES,
+  renderTelegramPreview,
+  telegramTemplateEvents,
+  telegramTemplatePlaceholders,
+} from '../delivery/telegram-event-templates';
 import {
   WorkspaceAiSettingsService,
   type AiSettingsPatch,
@@ -73,6 +80,31 @@ export class ExtensionsService {
     private readonly audit: AuditService,
   ) {}
 
+  /**
+   * The shipped Telegram message shapes, each rendered against its own sample
+   * payload. Plain text on purpose: the send path is what applies MarkdownV2, and
+   * the operator is reading for content, not for escape characters.
+   */
+  telegramTemplates(): Array<{ event: string; template: string; variables: string[]; preview: string; used: string[] }> {
+    return telegramTemplateEvents().map((event) => {
+      const spec = TELEGRAM_EVENT_TEMPLATES[event];
+      const sample = TELEGRAM_EVENT_SAMPLES[event] ?? {};
+      return {
+        event,
+        template: spec.template,
+        variables: spec.variables,
+        used: telegramTemplatePlaceholders(spec.template),
+        preview: renderTelegramPreview(spec.template, sample),
+      };
+    });
+  }
+
+  /** Queues every shipped Telegram template as a review message for one subscription. */
+  async telegramTemplateSamples(workspaceId: number, channelId: number) {
+    await this.requireWorkspace(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'telegram');
+    return this.telegram.testSamples(channelId, workspaceId);
+  }
   async snapshot(workspaceId: number) {
     const workspace = await this.requireWorkspace(workspaceId);
     const [ai, smtp, policy, webhook, email, telegram, telegramBots, emailServers, emailTransport, telegramTransport] = await Promise.all([
@@ -122,6 +154,7 @@ export class ExtensionsService {
         .filter((event) => event.subscribable)
         .map((event) => ({
           name: event.name,
+          category: event.category,
           description: event.description,
         })),
     };
@@ -229,6 +262,7 @@ export class ExtensionsService {
 
   async updateWebhook(workspaceId: number, channelId: number, body: WebhookBody, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'webhook');
     const updated = await this.webhooks.update(channelId, body, workspaceId);
     await this.log(workspaceId, actor, 'extension.webhook.update', 'webhook', channelId, {
       name: updated.name,
@@ -240,13 +274,18 @@ export class ExtensionsService {
 
   async setWebhookActive(workspaceId: number, channelId: number, active: boolean, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
-    if (active) await this.policy.assertAllowed(workspaceId, 'webhook');
+    // Blocked means blocked in both directions: the console owns the channel, so the
+    // department may not turn it on or off.
+    await this.policy.assertAllowed(workspaceId, 'webhook');
     const updated = await this.webhooks.setActive(channelId, active, workspaceId);
     await this.log(workspaceId, actor, `extension.webhook.${active ? 'enable' : 'disable'}`, 'webhook', channelId);
     return updated;
   }
 
   async testWebhook(workspaceId: number, channelId: number, actor: ExtensionActor) {
+    // A blocked channel must not even queue a test: the worker would retire it and the
+    // operator would see a success toast for a message that never left.
+    await this.policy.assertAllowed(workspaceId, 'webhook');
     const result = await this.webhooks.test(channelId, workspaceId);
     await this.log(workspaceId, actor, 'extension.webhook.test', 'webhook', channelId);
     return result;
@@ -254,6 +293,7 @@ export class ExtensionsService {
 
   async rotateWebhookSecret(workspaceId: number, channelId: number, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'webhook');
     const result = await this.webhooks.rotateSecret(channelId, workspaceId);
     await this.log(workspaceId, actor, 'extension.webhook.rotate-secret', 'webhook', channelId);
     return result;
@@ -261,6 +301,7 @@ export class ExtensionsService {
 
   async removeWebhook(workspaceId: number, channelId: number, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'webhook');
     const removed = await this.webhooks.remove(channelId, workspaceId);
     await this.log(workspaceId, actor, 'extension.webhook.delete', 'webhook', channelId);
     return removed;
@@ -287,6 +328,7 @@ export class ExtensionsService {
 
   async updateEmail(workspaceId: number, channelId: number, body: EmailSubscriptionInput, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'email');
     const updated = await this.email.update(channelId, body, workspaceId);
     await this.log(workspaceId, actor, 'extension.email.update', 'email', channelId, {
       name: updated.name,
@@ -298,13 +340,14 @@ export class ExtensionsService {
 
   async setEmailActive(workspaceId: number, channelId: number, active: boolean, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
-    if (active) await this.policy.assertAllowed(workspaceId, 'email');
+    await this.policy.assertAllowed(workspaceId, 'email');
     const updated = await this.email.setActive(channelId, active, workspaceId);
     await this.log(workspaceId, actor, `extension.email.${active ? 'enable' : 'disable'}`, 'email', channelId);
     return updated;
   }
 
   async testEmail(workspaceId: number, channelId: number, actor: ExtensionActor) {
+    await this.policy.assertAllowed(workspaceId, 'email');
     const result = await this.email.test(channelId, workspaceId);
     await this.log(workspaceId, actor, 'extension.email.test', 'email', channelId);
     return result;
@@ -312,6 +355,7 @@ export class ExtensionsService {
 
   async removeEmail(workspaceId: number, channelId: number, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'email');
     const removed = await this.email.remove(channelId, workspaceId);
     await this.log(workspaceId, actor, 'extension.email.delete', 'email', channelId);
     return removed;
@@ -406,6 +450,7 @@ export class ExtensionsService {
 
   async removeTelegramBot(workspaceId: number, botId: number, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'telegram');
     const removed = await this.telegramBots.remove(botId, workspaceId);
     await this.log(workspaceId, actor, 'extension.telegram-bot.delete', 'telegram-bot', botId);
     return removed;
@@ -458,13 +503,14 @@ export class ExtensionsService {
 
   async setTelegramActive(workspaceId: number, channelId: number, active: boolean, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
-    if (active) await this.policy.assertAllowed(workspaceId, 'telegram');
+    await this.policy.assertAllowed(workspaceId, 'telegram');
     const updated = await this.telegram.setActive(channelId, active, workspaceId);
     await this.log(workspaceId, actor, `extension.telegram.${active ? 'enable' : 'disable'}`, 'telegram', channelId);
     return updated;
   }
 
   async testTelegram(workspaceId: number, channelId: number, actor: ExtensionActor) {
+    await this.policy.assertAllowed(workspaceId, 'telegram');
     const result = await this.telegram.test(channelId, undefined, workspaceId);
     await this.log(workspaceId, actor, 'extension.telegram.test', 'telegram', channelId);
     return result;
@@ -472,6 +518,7 @@ export class ExtensionsService {
 
   async removeTelegram(workspaceId: number, channelId: number, actor: ExtensionActor) {
     await this.assertWritable(workspaceId);
+    await this.policy.assertAllowed(workspaceId, 'telegram');
     const removed = await this.telegram.remove(channelId, workspaceId);
     await this.log(workspaceId, actor, 'extension.telegram.delete', 'telegram', channelId);
     return removed;

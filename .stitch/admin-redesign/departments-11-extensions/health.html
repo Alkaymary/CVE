@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light" style="color-scheme: light;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International smart card ISC UAT</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2308090a'/%3E%3Cpath d='M12 4 18 6.6v4.8c0 3.5-2.4 5.9-6 7-3.6-1.1-6-3.5-6-7V6.6L12 4Z' fill='none' stroke='%237170ff' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=IBM+Plex+Mono:wght@450;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=126-subscriber-detail">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- Login -->
+<section class="auth" id="login-view" hidden="">
+  <aside class="auth-side" aria-hidden="true">
+    <div class="auth-scene">
+      <div class="soc-radar" style="translate: none; rotate: none; scale: none; transform-origin: 50% 50%; transform: translate3d(-205.344px, -205.344px, 0px) rotate(106.269deg);"></div>
+      <div class="shield-glow"></div>
+      <div class="server">
+        <svg class="server-svg" viewBox="0 0 120 200" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rack-body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2c3d59"></stop>
+              <stop offset="1" stop-color="#0b1322"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="4" width="108" height="192" rx="10" fill="url(#rack-body)" stroke="rgba(150,190,255,.3)"></rect>
+          <rect x="10" y="8" width="100" height="184" rx="7" fill="none" stroke="rgba(255,255,255,.05)"></rect>
+          <g stroke="rgba(120,160,220,.18)" fill="none">
+            <rect x="16" y="16" width="88" height="26" rx="4"></rect>
+            <rect x="16" y="48" width="88" height="26" rx="4"></rect>
+            <rect x="16" y="80" width="88" height="26" rx="4"></rect>
+            <rect x="16" y="112" width="88" height="26" rx="4"></rect>
+            <rect x="16" y="144" width="88" height="26" rx="4"></rect>
+          </g>
+          <g class="server-leds">
+            <circle class="led" cx="26" cy="29" r="2.6" style="opacity: 0.55;"></circle>
+            <circle class="led led-a" cx="37" cy="29" r="2.6" style="opacity: 0.15;"></circle>
+            <circle class="led" cx="26" cy="61" r="2.6" style="opacity: 0.55;"></circle>
+            <circle class="led led-g" cx="37" cy="61" r="2.6" style="opacity: 0.55;"></circle>
+            <circle class="led" cx="26" cy="93" r="2.6" style="opacity: 0.55;"></circle>
+            <circle class="led led-a" cx="37" cy="93" r="2.6" style="opacity: 1;"></circle>
+            <circle class="led" cx="26" cy="125" r="2.6" style="opacity: 0.55;"></circle>
+            <circle class="led led-g" cx="37" cy="125" r="2.6" style="opacity: 0.5503;"></circle>
+            <circle class="led" cx="26" cy="157" r="2.6" style="opacity: 0.5711;"></circle>
+            <circle class="led led-a" cx="37" cy="157" r="2.6" style="opacity: 1;"></circle>
+          </g>
+        </svg>
+      </div>
+      <svg class="scene-attacks" viewBox="0 0 720 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="atk-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="2.2" result="b"></feGaussianBlur>
+            <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+          </filter>
+        </defs>
+        <circle class="defense-ring" cx="500" cy="470" r="150" data-svg-origin="500 470" transform="matrix(0.85985,0.51054,-0.51054,0.85985,310.0288,-189.3995)" style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle>
+        <circle class="defense-ring defense-ring--inner" cx="500" cy="470" r="168" data-svg-origin="500 470" transform="matrix(0.69818,-0.71592,0.71592,0.69818,-185.5724,499.8154)" style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle>
+        <g class="scene-attack atk-1"><path class="track" d="M 24 195.2 Q 207.9 271.3 365.8 392.5"></path><path class="track-rev" d="M 365.8 392.5 Q 207.9 271.3 24 195.2"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,228.54936,298.63056)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="365.8" cy="392.5" r="3" style="opacity: 0;"></circle><circle class="hit" cx="365.8" cy="392.5" r="2" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-2"><path class="track" d="M 242.5 24 Q 355 166.9 422.5 335.8"></path><path class="track-rev" d="M 422.5 335.8 Q 355 166.9 242.5 24"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,298.50506,100.87851)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="422.5" cy="335.8" r="3" style="opacity: 0;"></circle><circle class="hit" cx="422.5" cy="335.8" r="2" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-3"><path class="track" d="M 500 24 Q 526 169.5 500 315"></path><path class="track-rev" d="M 500 315 Q 526 169.5 500 24"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,500.05032,24.28192)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="500" cy="315" r="3" style="opacity: 0;"></circle><circle class="hit" cx="500" cy="315" r="2" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-4"><path class="track" d="M 696 130.5 Q 659.3 246.1 577.5 335.8"></path><path class="track-rev" d="M 577.5 335.8 Q 659.3 246.1 696 130.5"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,695.80529,131.11216)" style="opacity: 0.6597; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="577.5" cy="335.8" r="13" style="opacity: 0.0051;"></circle><circle class="hit" cx="577.5" cy="335.8" r="7" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-5"><path class="track" d="M 696 356.8 Q 678.1 397.2 634.2 392.5"></path><path class="track-rev" d="M 634.2 392.5 Q 678.1 397.2 696 356.8"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,685.58033,373.99508)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="634.2" cy="392.5" r="3" style="opacity: 0;"></circle><circle class="hit" cx="634.2" cy="392.5" r="2" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-6"><path class="track" d="M 696 470 Q 675.5 496 655 470"></path><path class="track-rev" d="M 655 470 Q 675.5 496 696 470"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,663.28495,478.38442)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="655" cy="470" r="3" style="opacity: 0;"></circle><circle class="hit" cx="655" cy="470" r="2" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-7"><path class="track" d="M 696 583.2 Q 652.1 587.8 634.2 547.5"></path><path class="track-rev" d="M 634.2 547.5 Q 652.1 587.8 696 583.2"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,634.20001,547.5)" style="opacity: 0.9375; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="634.2" cy="547.5" r="13" style="opacity: 0.4133;"></circle><circle class="hit" cx="634.2" cy="547.5" r="7" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-8"><path class="track" d="M 696 809.5 Q 614.2 719.9 577.5 604.2"></path><path class="track-rev" d="M 577.5 604.2 Q 614.2 719.9 696 809.5"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,690.50155,803.39033)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="577.5" cy="604.2" r="13" style="opacity: 0.1276;"></circle><circle class="hit" cx="577.5" cy="604.2" r="7" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-9"><path class="track" d="M 500 876 Q 474 750.5 500 625"></path><path class="track-rev" d="M 500 625 Q 474 750.5 500 876"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,487.02727,744.75259)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="500" cy="625" r="10.717764" style="opacity: 0.7718;"></circle><circle class="hit" cx="500" cy="625" r="7" style="opacity: 0.6457;"></circle></g>
+        <g class="scene-attack atk-10"><path class="track" d="M 265.6 876 Q 321.5 727.1 422.5 604.2"></path><path class="track-rev" d="M 422.5 604.2 Q 321.5 727.1 265.6 876"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,333.42563,732.47469)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="422.5" cy="604.2" r="3" style="opacity: 0;"></circle><circle class="hit" cx="422.5" cy="604.2" r="2" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-11"><path class="track" d="M 24 744.8 Q 181.9 623.6 365.8 547.5"></path><path class="track-rev" d="M 365.8 547.5 Q 181.9 623.6 24 744.8"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,31.69105,738.93498)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="365.8" cy="547.5" r="3" style="opacity: 0;"></circle><circle class="hit" cx="365.8" cy="547.5" r="2" style="opacity: 0;"></circle></g>
+        <g class="scene-attack atk-12"><path class="track" d="M 24 470 Q 184.5 444 345 470"></path><path class="track-rev" d="M 345 470 Q 184.5 444 24 470"></path><circle class="projectile" r="3" data-svg-origin="0 0" transform="matrix(1,0,0,1,337.79362,468.85882)" style="opacity: 1; translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle><circle class="burst" cx="345" cy="470" r="3" style="opacity: 0;"></circle><circle class="hit" cx="345" cy="470" r="2" style="opacity: 0;"></circle></g>
+      </svg>
+      <div class="scene-nodes">
+        <span class="scene-node n-us"><b>US</b></span>
+        <span class="scene-node n-ca"><b>CA</b></span>
+        <span class="scene-node n-gb"><b>GB</b></span>
+        <span class="scene-node n-ru is-end"><b>RU</b></span>
+        <span class="scene-node n-cn is-end"><b>CN</b></span>
+        <span class="scene-node n-jp is-end"><b>JP</b></span>
+        <span class="scene-node n-au is-end"><b>AU</b></span>
+        <span class="scene-node n-in is-end"><b>IN</b></span>
+        <span class="scene-node n-sg"><b>SG</b></span>
+        <span class="scene-node n-za"><b>ZA</b></span>
+        <span class="scene-node n-br"><b>BR</b></span>
+        <span class="scene-node n-fr"><b>FR</b></span>
+      </div>
+      <div class="scene-shade"></div>
+    </div>
+    <div class="auth-side-top">
+      <span class="mark auth-side-mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAQAElEQVR4AeydV6gdVRfHZ9lLEh/ErlhREUFRRMWGoGKLFdSAwYYFxIIFYwuIBX0QouKDigV8sGABu7ERNfhgeVDsWMAWNdhir9/9nfP996wzd/Y5M2fOuffc3B2ystasvves7JnZs/ecFf5Lf6Z1D6yQpT/TugdSAUzr059lqQBSAUzzHpjmzU8jQCqAad4D07z5aQSYpgWgZqcCUE9MU5wKYJqeeDU7FYB6YpriVADT9MSr2bULYOHChdmll146cPjyyy+VUwd+6623Qqxrr722Q+bz8IIY3+s89NBDwS+0ZEuXLg1876dISx9clOmY3JEXgbZKZ5CYc1OM1eu4dgEsWrQou+aaawYOS5YsKc313XffDbFuuummDh2fhxfE+F7n8ccfD36hJfvuu+8C3/sp0tIHF2U6JnfkRaCt0hkk5twUY/U6rl0AvRwm+dTqgUYFsM4662QHH3xw31ClqzbYYIPgf4899sieeOKJAN6+Ct/rfPbZZ9480GuuuWaI161t3ldMj9yD4y5EzL4Kn3PQxfU4UZHRqAB22WWXjOGzXygmU3a81157hRgLFizIDjnkkABevwrf6zzzzDPePNAbbbRRiNetXd5XTI/cg+MuRMy+Cp9z0MV1T1GjAujpPSmMfA8MrAD++++/7KeffuoJVXrk999/D35+++23KiZRnVmzZmVlsPLKK0dtYgLfvpjOsmXLQu5//fVXTC3K9zFiNH0ddVBTMLACoOFrrbVW1guq5HfRRRcFPyeeeGIVk6jOjz/+mJXB3LlzozYxgW9bTGfbbbcNuT/88MMxtSjfx4jR9HXUQU3BwAqgZtykPiI9kApgRE7EZKWx3BQA18UyMLPMrA0ffPBBaT/fcccdQcesrWvWxqUGY0wfa+xwyv5dbgpgyp6BCUo8FiYVQKxnpgl/5Avg/vvvD8Mzkx5+6PV07Hx5ndmzZwdfzCp6WYw2a18KzCzzOmY53yynedGjXI499tgQ75xzzhF7pPDIF8BI9dZymEwqgOXwpNZp0sAKgNk2P0TG6DrJFXUZXs3y4dbLzcr5XsfTp5xyShieoSXjScEs9+XbIR2w58foY445BtVaEPPl+fR1LaddlAdWAF1iJNEI90AqgBE+ORORWqMC4J24WT5cmtWjqzSQYVTD3xdffFHFpEPHLM/p0UcfDXfyJ598codelQOz3JfXN8v5XKa8rAptltub1aM5B91i9JI1KoBezpN89HsgFcDon6OhZli7AM4888zs9ddfHzjwGrWspazc2XnnnTPgwAMPLFNp8XxOLUbJP0ceeWTLD7523HHH0Ib58+cH7U033TTw8YmugGOBeGDxwH6JFquY4QEXXnhhiEFb4Q0aODchSEWidgFsuOGG2U477TRwWGONNUpT/v7777M33nijBbFl1hj6nDgug3feeaflB3+s/ZMNJ136q666akfb0BVIHywemGOBX2iy+eabB18bb7yxQmS0VfqDxJybEKQiUbsAKvpNalOkB2oXwGOPPZYxrw3ccsstoZks44LXL3z++efB19FHH53dcMMNPaFKrOC0QNxzzz2hHd7PVVdd1aHp8/B6MT6rj+TgzjvvDDEefPBBsTPa6n3Vpenr4KwhUbsAXnnllezGG29swSOPPBLC//nnny2eZHXxN998E3ztvffe2dlnn90TqsQITgvEs88+W5rv3Xff3aHp8/DxYvxffvkl2D/11FMhxosvvhj4tNX7qkvT18FZQ6J2ATSMl8wnqAeqhqldANtvv33G5AxQdd07ugKfmHjg1157LePVL/Dhhx96tSiNXS+IGjsBN2vyc9BBBzlJFnIirw6BO5AtmJEFXYAbP3jAjBkzgi+ebJx56E/0qoC/0XzppZeC3243yT6ep2sXwJw5c7L77ruvBfPmzfO+orT0wV6JYwH3E7w/B5588kmvFqVl2w1HjZ1g3333bbUHP2w+caKMfASe72nsBBdffHGw2XXXXYPf9dZbL/CL/Sbbqnj11VcP4XnUVH733ntv4FclahdAVcdJb2r0QKMC+OOPPzLmvgF2vNZtMnYCv4mCDRHiMw9Q16/X59lYsNJKK3lRKf3333+HNpGDbMHeAJnA8/mfji7A3bp0/vnnnwxeGXh76VfFzGfI58yZM72rSnSjAnjuuecy9tIB22yzTaWAXgk7gb9+XX755cHvGWec4U1q07xAEmyxxRY97T/++OMQm9xkC/bGyASez8QQugB7+6Tz6aefZvDKwNtLvypm44x8Fi8t3m+MblQAMaeJP3V6IBXA1DlXQ8m0dgHwSROz9jvrm2++Obxf1zt74SrZShfMnHiZDY9TZu14DItex6zNN+vEMZ1+1gOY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" alt="" width="22" height="22"></span>
+      <span class="auth-side-brand">
+        <b>International smart card ISC</b>
+        <small data-i18n="brandTag">UAT</small>
+      </span>
+    </div>
+    <div class="auth-side-body">
+      <div class="auth-side-copy">
+        <span class="auth-kicker" data-i18n="loginKicker">HA</span>
+        <p class="auth-claim" data-i18n="loginClaim">One console for every department.</p>
+        <p class="auth-note" data-i18n="loginNote">Create departments, govern their people and read the audit trail without leaving this console.</p>
+      </div>
+      <ul class="auth-points">
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span data-i18n="navDepartments">Departments</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span data-i18n="navUsers">Users</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span data-i18n="navAudit">Audit trail</span></li>
+      </ul>
+    </div>
+    <p class="auth-side-foot" data-i18n="loginAsideFoot">Xeander Platformmmkk</p>
+  </aside>
+  <div class="auth-panel">
+    <div class="auth-card">
+    <header class="auth-card-head">
+      <span class="auth-mark" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAQAElEQVR4AeydV6gdVRfHZ9lLEh/ErlhREUFRRMWGoGKLFdSAwYYFxIIFYwuIBX0QouKDigV8sGABu7ERNfhgeVDsWMAWNdhir9/9nfP996wzd/Y5M2fOuffc3B2ystasvves7JnZs/ecFf5Lf6Z1D6yQpT/TugdSAUzr059lqQBSAUzzHpjmzU8jQCqAad4D07z5aQSYpgWgZqcCUE9MU5wKYJqeeDU7FYB6YpriVADT9MSr2bULYOHChdmll146cPjyyy+VUwd+6623Qqxrr722Q+bz8IIY3+s89NBDwS+0ZEuXLg1876dISx9clOmY3JEXgbZKZ5CYc1OM1eu4dgEsWrQou+aaawYOS5YsKc313XffDbFuuummDh2fhxfE+F7n8ccfD36hJfvuu+8C3/sp0tIHF2U6JnfkRaCt0hkk5twUY/U6rl0AvRwm+dTqgUYFsM4662QHH3xw31ClqzbYYIPgf4899sieeOKJAN6+Ct/rfPbZZ9480GuuuWaI161t3ldMj9yD4y5EzL4Kn3PQxfU4UZHRqAB22WWXjOGzXygmU3a81157hRgLFizIDjnkkABevwrf6zzzzDPePNAbbbRRiNetXd5XTI/cg+MuRMy+Cp9z0MV1T1GjAujpPSmMfA8MrAD++++/7KeffuoJVXrk999/D35+++23KiZRnVmzZmVlsPLKK0dtYgLfvpjOsmXLQu5//fVXTC3K9zFiNH0ddVBTMLACoOFrrbVW1guq5HfRRRcFPyeeeGIVk6jOjz/+mJXB3LlzozYxgW9bTGfbbbcNuT/88MMxtSjfx4jR9HXUQU3BwAqgZtykPiI9kApgRE7EZKWx3BQA18UyMLPMrA0ffPBBaT/fcccdQcesrWvWxqUGY0wfa+xwyv5dbgpgyp6BCUo8FiYVQKxnpgl/5Avg/vvvD8Mzkx5+6PV07Hx5ndmzZwdfzCp6WYw2a18KzCzzOmY53yynedGjXI499tgQ75xzzhF7pPDIF8BI9dZymEwqgOXwpNZp0sAKgNk2P0TG6DrJFXUZXs3y4dbLzcr5XsfTp5xyShieoSXjScEs9+XbIR2w58foY445BtVaEPPl+fR1LaddlAdWAF1iJNEI90AqgBE+ORORWqMC4J24WT5cmtWjqzSQYVTD3xdffFHFpEPHLM/p0UcfDXfyJ598codelQOz3JfXN8v5XKa8rAptltub1aM5B91i9JI1KoBezpN89HsgFcDon6OhZli7AM4888zs9ddfHzjwGrWspazc2XnnnTPgwAMPLFNp8XxOLUbJP0ceeWTLD7523HHH0Ib58+cH7U033TTw8YmugGOBeGDxwH6JFquY4QEXXnhhiEFb4Q0aODchSEWidgFsuOGG2U477TRwWGONNUpT/v7777M33nijBbFl1hj6nDgug3feeaflB3+s/ZMNJ136q666akfb0BVIHywemGOBX2iy+eabB18bb7yxQmS0VfqDxJybEKQiUbsAKvpNalOkB2oXwGOPPZYxrw3ccsstoZks44LXL3z++efB19FHH53dcMMNPaFKrOC0QNxzzz2hHd7PVVdd1aHp8/B6MT6rj+TgzjvvDDEefPBBsTPa6n3Vpenr4KwhUbsAXnnllezGG29swSOPPBLC//nnny2eZHXxN998E3ztvffe2dlnn90TqsQITgvEs88+W5rv3Xff3aHp8/DxYvxffvkl2D/11FMhxosvvhj4tNX7qkvT18FZQ6J2ATSMl8wnqAeqhqldANtvv33G5AxQdd07ugKfmHjg1157LePVL/Dhhx96tSiNXS+IGjsBN2vyc9BBBzlJFnIirw6BO5AtmJEFXYAbP3jAjBkzgi+ebJx56E/0qoC/0XzppZeC3243yT6ep2sXwJw5c7L77ruvBfPmzfO+orT0wV6JYwH3E7w/B5588kmvFqVl2w1HjZ1g3333bbUHP2w+caKMfASe72nsBBdffHGw2XXXXYPf9dZbL/CL/Sbbqnj11VcP4XnUVH733ntv4FclahdAVcdJb2r0QKMC+OOPPzLmvgF2vNZtMnYCv4mCDRHiMw9Q16/X59lYsNJKK3lRKf3333+HNpGDbMHeAJnA8/mfji7A3bp0/vnnnwxeGXh76VfFzGfI58yZM72rSnSjAnjuuecy9tIB22yzTaWAXgk7gb9+XX755cHvGWec4U1q07xAEmyxxRY97T/++OMQm9xkC/bGyASez8QQugB7+6Tz6aefZvDKwNtLvypm44x8Fi8t3m+MblQAMaeJP3V6IBXA1DlXQ8m0dgHwSROz9jvrm2++Obxf1zt74SrZShfMnHiZDY9TZu14DItex6zNN+vEMZ1+1gOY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" alt="" width="22" height="22"></span>
+      <div class="auth-card-title">
+        <h1 data-i18n="loginTitle">Sign in</h1>
+        <p class="auth-sub" data-i18n="loginSub">Departments and audit, for platform administrators only.</p>
+      </div>
+    </header>
+
+    <form id="login-form" novalidate="">
+      <div class="auth-fields">
+        <label class="field auth-field">
+          <span data-i18n="username">Username</span>
+          <input id="username" name="username" autocomplete="username" maxlength="32" required="" style="">
+        </label>
+        <label class="field auth-field">
+          <span data-i18n="password">Password</span>
+          <span class="auth-password">
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required="" style="">
+            <button class="auth-reveal" id="password-reveal" type="button" aria-pressed="false" aria-label="Show password" data-i18n-aria="newShowPassword" title="Show password">
+              <svg class="eye" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.6"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"></circle></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l16 16M9.9 5.9A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 4M6.2 8.1A17 17 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.5 4.2-1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            </button>
+          </span>
+        </label>
+      </div>
+      <div class="field auth-mfa" id="mfa-step" hidden="">
+        <span data-i18n="mfaCode">Authenticator code</span>
+        <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000" style="">
+      </div>
+      <p class="form-error" id="login-error" role="alert" hidden=""></p>
+      <p class="form-hint" id="login-hint" hidden=""></p>
+      <button class="btn btn-primary btn-block auth-submit" id="login-submit" type="submit" data-i18n="signIn">Sign in</button>
+    </form>
+    <p class="auth-foot" data-i18n="loginFoot">The session ends when this tab closes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- App -->
+<div class="app" id="app-view">
+  <aside class="sidebar" id="sidebar" aria-label="Navigation" data-i18n-aria="navigation">
+    <div class="sidebar-head">
+      <span class="mark" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAQAElEQVR4AeydV6gdVRfHZ9lLEh/ErlhREUFRRMWGoGKLFdSAwYYFxIIFYwuIBX0QouKDigV8sGABu7ERNfhgeVDsWMAWNdhir9/9nfP996wzd/Y5M2fOuffc3B2ystasvves7JnZs/ecFf5Lf6Z1D6yQpT/TugdSAUzr059lqQBSAUzzHpjmzU8jQCqAad4D07z5aQSYpgWgZqcCUE9MU5wKYJqeeDU7FYB6YpriVADT9MSr2bULYOHChdmll146cPjyyy+VUwd+6623Qqxrr722Q+bz8IIY3+s89NBDwS+0ZEuXLg1876dISx9clOmY3JEXgbZKZ5CYc1OM1eu4dgEsWrQou+aaawYOS5YsKc313XffDbFuuummDh2fhxfE+F7n8ccfD36hJfvuu+8C3/sp0tIHF2U6JnfkRaCt0hkk5twUY/U6rl0AvRwm+dTqgUYFsM4662QHH3xw31ClqzbYYIPgf4899sieeOKJAN6+Ct/rfPbZZ9480GuuuWaI161t3ldMj9yD4y5EzL4Kn3PQxfU4UZHRqAB22WWXjOGzXygmU3a81157hRgLFizIDjnkkABevwrf6zzzzDPePNAbbbRRiNetXd5XTI/cg+MuRMy+Cp9z0MV1T1GjAujpPSmMfA8MrAD++++/7KeffuoJVXrk999/D35+++23KiZRnVmzZmVlsPLKK0dtYgLfvpjOsmXLQu5//fVXTC3K9zFiNH0ddVBTMLACoOFrrbVW1guq5HfRRRcFPyeeeGIVk6jOjz/+mJXB3LlzozYxgW9bTGfbbbcNuT/88MMxtSjfx4jR9HXUQU3BwAqgZtykPiI9kApgRE7EZKWx3BQA18UyMLPMrA0ffPBBaT/fcccdQcesrWvWxqUGY0wfa+xwyv5dbgpgyp6BCUo8FiYVQKxnpgl/5Avg/vvvD8Mzkx5+6PV07Hx5ndmzZwdfzCp6WYw2a18KzCzzOmY53yynedGjXI499tgQ75xzzhF7pPDIF8BI9dZymEwqgOXwpNZp0sAKgNk2P0TG6DrJFXUZXs3y4dbLzcr5XsfTp5xyShieoSXjScEs9+XbIR2w58foY445BtVaEPPl+fR1LaddlAdWAF1iJNEI90AqgBE+ORORWqMC4J24WT5cmtWjqzSQYVTD3xdffFHFpEPHLM/p0UcfDXfyJ598codelQOz3JfXN8v5XKa8rAptltub1aM5B91i9JI1KoBezpN89HsgFcDon6OhZli7AM4888zs9ddfHzjwGrWspazc2XnnnTPgwAMPLFNp8XxOLUbJP0ceeWTLD7523HHH0Ib58+cH7U033TTw8YmugGOBeGDxwH6JFquY4QEXXnhhiEFb4Q0aODchSEWidgFsuOGG2U477TRwWGONNUpT/v7777M33nijBbFl1hj6nDgug3feeaflB3+s/ZMNJ136q666akfb0BVIHywemGOBX2iy+eabB18bb7yxQmS0VfqDxJybEKQiUbsAKvpNalOkB2oXwGOPPZYxrw3ccsstoZks44LXL3z++efB19FHH53dcMMNPaFKrOC0QNxzzz2hHd7PVVdd1aHp8/B6MT6rj+TgzjvvDDEefPBBsTPa6n3Vpenr4KwhUbsAXnnllezGG29swSOPPBLC//nnny2eZHXxN998E3ztvffe2dlnn90TqsQITgvEs88+W5rv3Xff3aHp8/DxYvxffvkl2D/11FMhxosvvhj4tNX7qkvT18FZQ6J2ATSMl8wnqAeqhqldANtvv33G5AxQdd07ugKfmHjg1157LePVL/Dhhx96tSiNXS+IGjsBN2vyc9BBBzlJFnIirw6BO5AtmJEFXYAbP3jAjBkzgi+ebJx56E/0qoC/0XzppZeC3243yT6ep2sXwJw5c7L77ruvBfPmzfO+orT0wV6JYwH3E7w/B5588kmvFqVl2w1HjZ1g3333bbUHP2w+caKMfASe72nsBBdffHGw2XXXXYPf9dZbL/CL/Sbbqnj11VcP4XnUVH733ntv4FclahdAVcdJb2r0QKMC+OOPPzLmvgF2vNZtMnYCv4mCDRHiMw9Q16/X59lYsNJKK3lRKf3333+HNpGDbMHeAJnA8/mfji7A3bp0/vnnnwxeGXh76VfFzGfI58yZM72rSnSjAnjuuecy9tIB22yzTaWAXgk7gb9+XX755cHvGWec4U1q07xAEmyxxRY97T/++OMQm9xkC/bGyASez8QQugB7+6Tz6aefZvDKwNtLvypm44x8Fi8t3m+MblQAMaeJP3V6IBXA1DlXQ8m0dgHwSROz9jvrm2++Obxf1zt74SrZShfMnHiZDY9TZu14DItex6zNN+vEMZ1+1gOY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" alt="" width="22" height="22"></span>
+      <span class="sidebar-brand">
+        <span class="brand-text">International smart card ISC</span>
+        <span class="brand-tag" data-i18n="brandTag">UAT</span>
+      </span>
+      <button class="side-collapse" id="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true" data-i18n-aria="navCollapse" aria-label="Collapse sidebar" title="Collapse sidebar">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+    <nav class="side-nav">
+      <a class="side-link" href="#/overview" data-nav="overview" data-tip="navOverview" title="Overview" aria-label="Overview">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+        <span data-i18n="navOverview">Overview</span>
+      </a>
+      <a class="side-link is-active" href="#/departments" data-nav="departments" data-tip="navDepartments" title="Departments" aria-label="Departments" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14M14 10h4a2 2 0 0 1 2 2v8M4 20h16M7 8h4M7 12h4M7 16h4M17 14h1M17 17h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-i18n="navDepartments">Departments</span>
+      </a>
+      <a class="side-link" href="#/users" data-nav="users" data-tip="navUsers" title="Users" aria-label="Users">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"></circle><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M16 6.5a3 3 0 0 1 0 5.8M17 14.6c2 .5 3.2 2 3.6 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <span data-i18n="navUsers">Users</span>
+      </a>
+      <a class="side-link" href="#/signups" data-nav="signups" data-tip="navSignups" title="Signups" aria-label="Signups">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"></circle><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M17 6v6M14 9h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <span data-i18n="navSignups">Signups</span>
+      </a>
+      <a class="side-link" href="#/workspaces" data-nav="workspaces" data-tip="navWorkspaces" title="Workspaces" aria-label="Workspaces">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="1.5"></path></svg>
+        <span data-i18n="navWorkspaces">Workspaces</span>
+      </a>
+      <a class="side-link" href="#/subscriptions" data-nav="subscriptions" data-tip="navSubscriptions" title="Subscriptions" aria-label="Subscriptions">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" stroke-width="1.5"></rect><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.5"></path></svg>
+        <span data-i18n="navSubscriptions">Subscriptions</span>
+      </a>
+      <a class="side-link" href="#/subscribers" data-nav="subscribers" data-tip="navSubscribers" title="Subscribers" aria-label="Subscribers">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M16 6.5a3 3 0 0 1 0 6M17.5 14.2c2 .6 3.5 2.4 3.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <span data-i18n="navSubscribers">Subscribers</span>
+      </a>
+      <a class="side-link" href="#/billing" data-nav="billing" data-tip="navBilling" title="Billing" aria-label="Billing">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5z" stroke="currentColor" stroke-width="1.5"></path><path d="M16 12h5v3h-5a1.5 1.5 0 0 1 0-3z" stroke="currentColor" stroke-width="1.5"></path></svg>
+        <span data-i18n="navBilling">Billing</span>
+      </a>
+      <a class="side-link" href="#/plans" data-nav="plans" data-tip="navPlans" title="Plans" aria-label="Plans">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M8 15v-3M12 15V8M16 15v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <span data-i18n="navPlans">Plans</span>
+      </a>
+      <a class="side-link" href="#/accounts" data-nav="accounts" data-tip="navAccounts" title="Console accounts" aria-label="Console accounts">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"></rect><path d="M8 9h8M8 13h5M8 17h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <span data-i18n="navAccounts">Console accounts</span>
+      </a>
+      <a class="side-link" href="#/identity" data-nav="identity" data-tip="navIdentity" title="Site identity" aria-label="Site identity">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 6v6.2c0 4.6-3.2 7.8-8 9.3-4.8-1.5-8-4.7-8-9.3V6l8-3.5Z" stroke="currentColor" stroke-width="1.5"></path><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"></circle></svg>
+        <span data-i18n="navIdentity">Site identity</span>
+      </a>
+      <a class="side-link" href="#/departments/new" data-nav="create" data-tip="navNew" title="New department" aria-label="New department">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        <span data-i18n="navNew">New department</span>
+      </a>
+      <a class="side-link" href="#/audit" data-nav="audit" data-tip="navAudit" title="Audit trail" aria-label="Audit trail">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.5"></path><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-i18n="navAudit">Audit trail</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="app-body">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" type="button" aria-label="Menu" data-i18n-aria="menu" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      </button>
+      <div class="brand topbar-brand">
+        <span class="mark" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAQAElEQVR4AeydV6gdVRfHZ9lLEh/ErlhREUFRRMWGoGKLFdSAwYYFxIIFYwuIBX0QouKDigV8sGABu7ERNfhgeVDsWMAWNdhir9/9nfP996wzd/Y5M2fOuffc3B2ystasvves7JnZs/ecFf5Lf6Z1D6yQpT/TugdSAUzr059lqQBSAUzzHpjmzU8jQCqAad4D07z5aQSYpgWgZqcCUE9MU5wKYJqeeDU7FYB6YpriVADT9MSr2bULYOHChdmll146cPjyyy+VUwd+6623Qqxrr722Q+bz8IIY3+s89NBDwS+0ZEuXLg1876dISx9clOmY3JEXgbZKZ5CYc1OM1eu4dgEsWrQou+aaawYOS5YsKc313XffDbFuuummDh2fhxfE+F7n8ccfD36hJfvuu+8C3/sp0tIHF2U6JnfkRaCt0hkk5twUY/U6rl0AvRwm+dTqgUYFsM4662QHH3xw31ClqzbYYIPgf4899sieeOKJAN6+Ct/rfPbZZ9480GuuuWaI161t3ldMj9yD4y5EzL4Kn3PQxfU4UZHRqAB22WWXjOGzXygmU3a81157hRgLFizIDjnkkABevwrf6zzzzDPePNAbbbRRiNetXd5XTI/cg+MuRMy+Cp9z0MV1T1GjAujpPSmMfA8MrAD++++/7KeffuoJVXrk999/D35+++23KiZRnVmzZmVlsPLKK0dtYgLfvpjOsmXLQu5//fVXTC3K9zFiNH0ddVBTMLACoOFrrbVW1guq5HfRRRcFPyeeeGIVk6jOjz/+mJXB3LlzozYxgW9bTGfbbbcNuT/88MMxtSjfx4jR9HXUQU3BwAqgZtykPiI9kApgRE7EZKWx3BQA18UyMLPMrA0ffPBBaT/fcccdQcesrWvWxqUGY0wfa+xwyv5dbgpgyp6BCUo8FiYVQKxnpgl/5Avg/vvvD8Mzkx5+6PV07Hx5ndmzZwdfzCp6WYw2a18KzCzzOmY53yynedGjXI499tgQ75xzzhF7pPDIF8BI9dZymEwqgOXwpNZp0sAKgNk2P0TG6DrJFXUZXs3y4dbLzcr5XsfTp5xyShieoSXjScEs9+XbIR2w58foY445BtVaEPPl+fR1LaddlAdWAF1iJNEI90AqgBE+ORORWqMC4J24WT5cmtWjqzSQYVTD3xdffFHFpEPHLM/p0UcfDXfyJ598codelQOz3JfXN8v5XKa8rAptltub1aM5B91i9JI1KoBezpN89HsgFcDon6OhZli7AM4888zs9ddfHzjwGrWspazc2XnnnTPgwAMPLFNp8XxOLUbJP0ceeWTLD7523HHH0Ib58+cH7U033TTw8YmugGOBeGDxwH6JFquY4QEXXnhhiEFb4Q0aODchSEWidgFsuOGG2U477TRwWGONNUpT/v7777M33nijBbFl1hj6nDgug3feeaflB3+s/ZMNJ136q666akfb0BVIHywemGOBX2iy+eabB18bb7yxQmS0VfqDxJybEKQiUbsAKvpNalOkB2oXwGOPPZYxrw3ccsstoZks44LXL3z++efB19FHH53dcMMNPaFKrOC0QNxzzz2hHd7PVVdd1aHp8/B6MT6rj+TgzjvvDDEefPBBsTPa6n3Vpenr4KwhUbsAXnnllezGG29swSOPPBLC//nnny2eZHXxN998E3ztvffe2dlnn90TqsQITgvEs88+W5rv3Xff3aHp8/DxYvxffvkl2D/11FMhxosvvhj4tNX7qkvT18FZQ6J2ATSMl8wnqAeqhqldANtvv33G5AxQdd07ugKfmHjg1157LePVL/Dhhx96tSiNXS+IGjsBN2vyc9BBBzlJFnIirw6BO5AtmJEFXYAbP3jAjBkzgi+ebJx56E/0qoC/0XzppZeC3243yT6ep2sXwJw5c7L77ruvBfPmzfO+orT0wV6JYwH3E7w/B5588kmvFqVl2w1HjZ1g3333bbUHP2w+caKMfASe72nsBBdffHGw2XXXXYPf9dZbL/CL/Sbbqnj11VcP4XnUVH733ntv4FclahdAVcdJb2r0QKMC+OOPPzLmvgF2vNZtMnYCv4mCDRHiMw9Q16/X59lYsNJKK3lRKf3333+HNpGDbMHeAJnA8/mfji7A3bp0/vnnnwxeGXh76VfFzGfI58yZM72rSnSjAnjuuecy9tIB22yzTaWAXgk7gb9+XX755cHvGWec4U1q07xAEmyxxRY97T/++OMQm9xkC/bGyASez8QQugB7+6Tz6aefZvDKwNtLvypm44x8Fi8t3m+MblQAMaeJP3V6IBXA1DlXQ8m0dgHwSROz9jvrm2++Obxf1zt74SrZShfMnHiZDY9TZu14DItex6zNN+vEMZ1+1gOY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" alt="" width="22" height="22"></span>
+        <span class="brand-text">International smart card ISC</span>
+        <span class="brand-tag" data-i18n="brandTag">UAT</span>
+      </div>
+      <div class="crumbs" id="crumbs">Departments</div>
+      <div class="acct" id="account-menu">
+        <button class="acct-trigger" id="account-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-panel" data-i18n-aria="accountMenu" aria-label="Account menu">
+          <span class="avatar" id="avatar">C</span>
+          <span class="acct-meta">
+            <b id="who-name">console</b>
+            <small data-i18n="rolePlatform">Platform administrator</small>
+          </span>
+          <svg class="acct-caret" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <div class="acct-panel" id="account-panel" role="menu" hidden="">
+          <button class="acct-item" id="theme-toggle" type="button" role="menuitem" data-theme-toggle="" aria-pressed="true" aria-label="Night mode" title="Night mode">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M5.8 5.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            <span data-theme-label="">Night mode</span>
+          </button>
+          <button class="acct-item" id="lang-toggle" type="button" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M4.5 12h15M12 3.75c2.2 2.4 3.3 5.1 3.3 8.25S14.2 17.85 12 20.25M12 3.75C9.8 6.15 8.7 8.85 8.7 12s1.1 5.85 3.3 8.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            <span data-lang-label="">ا�عرب�`ة</span>
+          </button>
+          <button class="acct-item is-danger" id="logout" type="button" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H10M14 8l4 4-4 4M9.5 12H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span data-i18n="signOut">Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="main">
+      <nav class="crumb-line" aria-label="Departments">
+        <a href="#/departments">Departments</a>
+        <span aria-hidden="true">/</span>
+        <span>UAT - 1</span>
+      </nav>
+
+      <header class="dept-hero">
+        <span class="dept-logo" aria-hidden="true"><span class="dept-logo-mono" aria-hidden="true">U</span></span>
+        <div class="dept-hero-copy">
+          <h1 class="dept-title">UAT - 1</h1>
+          <div class="dept-meta">
+            <span class="schema mono">ws_11</span>
+            <span class="pill warn">Suspended</span>
+            
+            <span class="dept-meta-text">Last activity: 16/12/2026, 11:43</span>
+          </div>
+        </div>
+        <div class="dept-actions">
+          <button class="btn btn-sm" id="dept-refresh" type="button">Refresh</button>
+          <a class="btn btn-sm btn-primary" href="#/audit/11">Open audit trail</a>
+        </div>
+      </header>
+
+      <nav class="section-nav" aria-label="Department sections">
+        <a href="#/departments/11">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg><span>Overview</span>
+        </a><a href="#/departments/11/assets">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span>Assets</span>
+        </a><a href="#/departments/11/members">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"></circle><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M16 6.5a3 3 0 0 1 0 5.8M17 14.6c2 .5 3.2 2 3.6 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span>Members</span>
+        </a><a href="#/departments/11/grants">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="14.5" r="4.5" stroke="currentColor" stroke-width="1.6"></circle><path d="M11.7 11.3 20 3M16 7l2.5 2.5M18.5 4.5 21 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Access grants</span>
+        </a><a href="#/departments/11/extensions" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 4h6v3a2 2 0 1 0 4 0V4h2v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H5v-6h3a2 2 0 1 0 0-4H5V4h4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg><span>Extensions</span>
+        </a><a href="#/departments/11/settings">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z" stroke="currentColor" stroke-width="1.3"></path></svg><span>Settings</span>
+        </a><a href="#/departments/11/activity">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3 8 4-16 3 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Recent activity</span>
+        </a><a href="#/departments/11/reports">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M14 3v5h5M10 13h6M10 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="dept-content" id="dept-content">
+      <header class="page-head">
+        <div><h2 class="section-title">Extensions</h2><p class="sub">Control-plane bounds for this department: policy, transports, channels and AI.</p></div>
+      </header>
+
+      <div class="tabbar" role="tablist" aria-label="Extensions">
+        <button class="tab" type="button" role="tab" id="ext-tab-policy" aria-controls="ext-panel-policy" aria-selected="false" tabindex="-1">Policy</button><button class="tab" type="button" role="tab" id="ext-tab-transports" aria-controls="ext-panel-transports" aria-selected="false" tabindex="-1">Transports</button><button class="tab" type="button" role="tab" id="ext-tab-webhook" aria-controls="ext-panel-webhook" aria-selected="false" tabindex="-1">Webhooks</button><button class="tab" type="button" role="tab" id="ext-tab-email" aria-controls="ext-panel-email" aria-selected="false" tabindex="-1">Email</button><button class="tab" type="button" role="tab" id="ext-tab-telegram" aria-controls="ext-panel-telegram" aria-selected="false" tabindex="-1">Telegram</button><button class="tab" type="button" role="tab" id="ext-tab-ai" aria-controls="ext-panel-ai" aria-selected="false" tabindex="-1">AI</button><button class="tab" type="button" role="tab" id="ext-tab-health" aria-controls="ext-panel-health" aria-selected="true" tabindex="0">Health</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="ext-panel-policy" aria-labelledby="ext-tab-policy" tabindex="0" hidden="">
+        <section class="panel" data-ext-panel="policy">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Capability policy</h2>
+          <p class="sub">Disable a capability without deleting existing channels or secrets. Disabled types refuse create/enable and skip enqueue.</p>
+        </div>
+        <span class="pill muted">Using open defaults (no stored row)</span>
+      </div>
+      <div class="ext-switches" style="display:grid;gap:0.75rem;max-width:28rem">
+        <label class="switch"><input id="ext-policy-webhook" type="checkbox" checked="" style=""><span class="state">On</span><span>Allow webhooks</span></label>
+        <label class="switch"><input id="ext-policy-email" type="checkbox" checked="" style=""><span class="state">On</span><span>Allow email channels</span></label>
+        <label class="switch"><input id="ext-policy-telegram" type="checkbox" checked="" style=""><span class="state">On</span><span>Allow Telegram</span></label>
+        <label class="switch"><input id="ext-policy-ai" type="checkbox" checked="" style=""><span class="state">On</span><span>Allow AI override</span></label>
+      </div>
+      <div class="dept-hero-actions section-actions" style="margin-block-start:1rem">
+        <button class="btn btn-primary" type="button" id="ext-policy-save">Save policy</button>
+      </div>
+    </section>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ext-panel-transports" aria-labelledby="ext-tab-transports" tabindex="0" hidden="">
+        <section class="panel" data-ext-panel="smtp-servers">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Named SMTP servers</h2>
+          <p class="sub">Add one or more relays. Subscriptions pick a server when created. · 0 servers</p>
+        </div>
+      </div>
+
+      <p class="hint">No extra servers yet.</p>
+
+      <div class="chan-form is-open" id="ext-form-smtp-server">
+        <h3 class="panel-title" style="font-size:1rem;margin:0 0 0.75rem">Add SMTP server</h3>
+        <div class="panel-grid">
+          <label class="field"><span>Name</span><input id="ext-server-name" maxlength="120" autocomplete="off" style=""></label>
+          <label class="field"><span>Host</span><input id="ext-server-host" maxlength="255" placeholder="smtp.example.com" autocomplete="off" style=""></label>
+          <label class="field"><span>Port</span><input id="ext-server-port" type="number" min="1" max="65535" value="587" style=""></label>
+          <label class="field"><span>From address</span><input id="ext-server-from" type="email" maxlength="320" placeholder="alerts@example.com" autocomplete="off" style=""></label>
+          <label class="field"><span>Username</span><input id="ext-server-user" autocomplete="off" maxlength="320" style=""></label>
+          <label class="field"><span>Password</span><input id="ext-server-pass" type="password" autocomplete="new-password" maxlength="512" style=""></label>
+        </div>
+        <label class="check-label"><input type="checkbox" id="ext-server-secure" style=""> Implicit TLS (port 465)</label>
+        <div class="dept-hero-actions section-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="ext-server-create">Add server</button>
+        </div>
+      </div>
+    </section>
+        <section class="panel" aria-labelledby="ext-smtp-title">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="ext-smtp-title">Fallback SMTP relay</h2>
+          <p class="sub">Used when an email channel has no named server. Add as many named servers as you need below.</p>
+        </div>
+        <span class="pill warn">Not configured</span>
+      </div>
+
+      <label class="switch">
+      <input type="checkbox" id="ext-smtp-enabled" style="">
+      <span class="track" aria-hidden="true"></span>
+      <span class="text"><strong>Use department SMTP relay</strong></span>
+      <span class="state">Off</span>
+    </label>
+      <p class="hint">Off: inherit the platform relay. A stored password is never shown again.</p>
+
+      <div class="panel-grid ext-grid">
+        <label class="field">
+          <span>Host</span>
+          <input id="ext-smtp-host" maxlength="255" value="" placeholder="smtp.example.com" autocomplete="off" style="">
+        </label>
+        <label class="field">
+          <span>Port</span>
+          <input id="ext-smtp-port" type="number" min="1" max="65535" value="587" style="">
+        </label>
+        <label class="field">
+          <span>Username</span>
+          <input id="ext-smtp-user" autocomplete="off" maxlength="320" value="" style="">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="ext-smtp-pass" type="password" autocomplete="new-password" maxlength="512" placeholder="No password stored yet." style="">
+        </label>
+        <label class="field">
+          <span>From address</span>
+          <input id="ext-smtp-from" type="email" maxlength="320" value="" placeholder="alerts@example.com" autocomplete="off" style="">
+        </label>
+        <div class="field">
+          <span>TLS</span>
+          <label class="switch">
+      <input type="checkbox" id="ext-smtp-secure" style="">
+      <span class="track" aria-hidden="true"></span>
+      <span class="text"><strong>Implicit TLS (port 465)</strong></span>
+      <span class="state">Off</span>
+    </label>
+        </div>
+      </div>
+
+      
+
+      <div class="panel-grid" style="margin-block-start:1rem">
+        <label class="field">
+          <span>Send test to</span>
+          <input id="ext-smtp-to" type="email" maxlength="320" placeholder="you@example.com" autocomplete="off" style="">
+        </label>
+        <div class="field">
+          <span>Xeander email test</span>
+          <button class="btn btn-ghost" id="ext-smtp-send" type="button">Send test email</button>
+        </div>
+      </div>
+      <p class="hint">Sends the built-in �SXeander Template Integration Test for Emails⬝ message. Custom HTML templates are not used here.</p>
+
+      <div class="dept-hero-actions section-actions">
+        <button class="btn btn-primary" id="ext-smtp-save" type="button">Save relay</button>
+        <button class="btn btn-ghost" id="ext-smtp-test" type="button">Save &amp; test relay</button>
+        
+      </div>
+    </section>
+        
+      <section class="panel" data-ext-panel="telegram">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Telegram bots</h2>
+            <p class="sub">Add one or more bots. Subscriptions pick a verified bot. · 0 bots</p>
+          </div>
+        </div>
+        <p class="hint">Xeander Telegram test uses Markdown �SXeander Test integrations⬝.</p>
+
+        <p class="hint">No bots yet. Add a bot token first.</p>
+
+        <div class="chan-form is-open" id="ext-form-bot">
+          <h3 class="panel-title" style="font-size:1rem;margin:0 0 0.75rem">Add Telegram bot</h3>
+          <div class="panel-grid">
+            <label class="field"><span>Bot name</span><input id="ext-bot-name" maxlength="200" autocomplete="off" style=""></label>
+            <label class="field"><span>Bot token</span><input id="ext-bot-token" type="password" autocomplete="new-password" maxlength="512" placeholder="123456789:AA⬦" style=""></label>
+          </div>
+          <p class="hint">Verified against Telegram on save, stored encrypted, and never shown again.</p>
+          <div class="dept-hero-actions section-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="ext-bot-create">Add bot</button>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ext-panel-webhook" aria-labelledby="ext-tab-webhook" tabindex="0" hidden="">
+        <section class="panel" data-ext-panel="webhook">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Webhooks</h2>
+          <p class="sub">0 channels</p>
+        </div>
+        <button class="btn btn-sm" type="button" data-ext-add="webhook">Add</button>
+      </div>
+      
+      
+      <p class="hint">No channels yet.</p>
+      <div class="chan-form" id="ext-form-webhook" hidden="">
+      <div class="panel-grid">
+        <label class="field"><span>Name</span><input id="ext-webhook-name" maxlength="200" style=""></label>
+        <label class="field"><span>HTTPS endpoint</span><input id="ext-webhook-url" type="url" maxlength="2048" placeholder="https://" style=""></label>
+      </div>
+      <label class="field"><span>Events</span><input id="ext-webhook-events" placeholder="" style=""><small class="hint">Comma separated. Empty means every event.</small></label>
+      <div class="field ext-field-block"><span>Severity (advisories)</span><div class="chips" id="ext-webhook-severities">
+      <label class="chip"><input type="checkbox" value="critical" style=""><span>Critical</span></label><label class="chip"><input type="checkbox" value="high" style=""><span>High</span></label><label class="chip"><input type="checkbox" value="medium" style=""><span>Medium</span></label><label class="chip"><input type="checkbox" value="low" style=""><span>Low</span></label>
+    </div><small class="hint">Applies to vulnerability events only. No selection means every severity.</small></div>
+      <div class="dept-hero-actions section-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-ext-create="webhook">Add</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-ext-cancel="webhook">Cancel</button>
+      </div>
+    </div>
+      <p class="note">Every channel below belongs to this department and receives only its events. Platform-wide channels still receive everything.</p>
+    </section>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ext-panel-email" aria-labelledby="ext-tab-email" tabindex="0" hidden="">
+        <section class="panel" data-ext-panel="email-subs">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Email subscriptions</h2>
+          <p class="sub">0 subscriptions</p>
+        </div>
+        <a class="btn btn-sm" href="#/departments/11/extensions/email/new">Add</a>
+      </div>
+
+      <p class="callout">No SMTP relay is configured for this department or the platform, so email channels cannot deliver.</p>
+
+      <p class="hint">No subscriptions yet.</p>
+    </section>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ext-panel-telegram" aria-labelledby="ext-tab-telegram" tabindex="0" hidden="">
+        
+      <section class="panel" data-ext-panel="telegram-subs">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Subscriptions</h2>
+            <p class="sub">0 subscriptions</p>
+          </div>
+          <button class="btn btn-sm" type="button" disabled="">Add</button>
+        </div>
+
+        <p class="callout">Add a bot first; every subscription sends through one bot.</p>
+
+        <p class="hint">No subscriptions yet.</p>
+      </section>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ext-panel-ai" aria-labelledby="ext-tab-ai" tabindex="0" hidden="">
+        <section class="panel" aria-labelledby="ext-ai-title">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="ext-ai-title">AI configuration</h2>
+          <p class="sub">When the switch is on, analysis uses this key, model and limits. When it is off, the platform key applies.</p>
+        </div>
+        <span class="pill ok">Platform key</span>
+      </div>
+
+      <label class="switch">
+      <input type="checkbox" id="ext-ai-enabled" style="">
+      <span class="track" aria-hidden="true"></span>
+      <span class="text"><strong>Use department AI configuration</strong></span>
+      <span class="state">Off</span>
+    </label>
+      <p class="hint">Off: inherit the platform key, model and limits; the feature switches below are ignored.</p>
+
+      <div class="panel-grid ext-grid">
+        <label class="field">
+          <span>Model</span>
+          <input id="ext-ai-model" maxlength="120" value="deepseek-chat" style="">
+        </label>
+        <label class="field">
+          <span>Base URL</span>
+          <input id="ext-ai-base" maxlength="300" value="https://api.deepseek.com" style="">
+        </label>
+        <label class="field">
+          <span>API key</span>
+          <input id="ext-ai-key" type="password" autocomplete="new-password" maxlength="512" placeholder="No key stored yet." style="">
+          <small class="hint">Stored encrypted and never shown again.</small>
+        </label>
+        <label class="field">
+          <span>Daily request limit</span>
+          <input id="ext-ai-limit" type="number" min="0" max="1000000" value="" style="">
+          <small class="hint">Empty means unlimited. Requests are counted per department.</small>
+        </label>
+      </div>
+
+      <div class="ext-switches">
+        <label class="switch">
+      <input type="checkbox" id="ext-ai-report" checked="" disabled="" style="">
+      <span class="track" aria-hidden="true"></span>
+      <span class="text"><strong>DOCX reports</strong></span>
+      <span class="state">On</span>
+    </label>
+        <label class="switch">
+      <input type="checkbox" id="ext-ai-verify" checked="" disabled="" style="">
+      <span class="track" aria-hidden="true"></span>
+      <span class="text"><strong>Verification plans</strong></span>
+      <span class="state">On</span>
+    </label>
+        <label class="switch">
+      <input type="checkbox" id="ext-ai-poc" checked="" disabled="" style="">
+      <span class="track" aria-hidden="true"></span>
+      <span class="text"><strong>Python PoC scripts</strong></span>
+      <span class="state">On</span>
+    </label>
+      </div>
+
+      <p class="hint">
+        Today: 0 requests
+        
+      </p>
+
+      <div class="dept-hero-actions section-actions">
+        <button class="btn btn-primary" id="ext-ai-save" type="button">Save AI settings</button>
+        
+      </div>
+    </section>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ext-panel-health" aria-labelledby="ext-tab-health" tabindex="0">
+        <section class="panel" data-ext-panel="health">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Extension health</h2>
+          <p class="sub">Active channels and transport readiness for this department. Secrets are never shown.</p>
+        </div>
+      </div>
+      <dl style="margin:0;display:grid;gap:0;max-width:32rem">
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>Active webhooks</dt><dd><b dir="ltr">0</b></dd></div>
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>Active email channels</dt><dd><b dir="ltr">0</b></dd></div>
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>Active Telegram channels</dt><dd><b dir="ltr">0</b></dd></div>
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>Telegram bots</dt><dd><b dir="ltr">0</b></dd></div>
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>Named SMTP servers</dt><dd><b dir="ltr">0</b></dd></div>
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>Email transport</dt><dd><b dir="ltr">Not configured</b></dd></div>
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>Telegram transport</dt><dd><b dir="ltr">Configured</b></dd></div>
+        <div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>AI override</dt><dd><b dir="ltr">Platform key</b></dd></div>
+      </dl>
+      <p class="note">Every channel below belongs to this department and receives only its events. Platform-wide channels still receive everything.</p>
+    </section>
+      </div></div></main>
+  </div>
+  <div class="scrim" id="scrim" hidden=""></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden=""></div>
+
+
+
+
+
+
+
+</body></html>
