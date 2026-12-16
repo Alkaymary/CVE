@@ -3588,3 +3588,12 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - **Settings:** Name & Logo, Status, Danger Zone panels; rename/logo/suspend/activate/delete APIs preserved.
 - **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-dept-activity-reports-settings.mjs`, `docs/agent-memory.md`.
 - **Verification:** `node --check site/app.js`; docker site rebuild; Playwright verify script on activity / activity/incident / reports / settings.
+
+### 2026-12-16 - Department detail Extensions ISC (Stitch)
+
+- **Request:** Apply all Stitch Extensions redesigns for department detail: policy, transports, webhook, email, telegram, AI, health tabs, plus telegram/new and email/new forms. Keep `dd-isc` shell and tab switching.
+- **Reference:** `.stitch/admin-redesign/departments-11-redesigned/ext-{policy,transports,webhook,email,telegram,ai,health,telegram-new,email-new}.html`.
+- **UI:** `dd-isc-extensions` + `ext-isc-*` pill tabs, panel heads/footers, policy switch rows, channel lists/empty states, health readiness cards, stepped form layout with sticky summary. No native `<select>`; no emoji.
+- **Behavior preserved:** policy save, SMTP/servers/bots CRUD+test, webhook create/secret once, email/telegram subscription create/edit/test/suspend/delete, AI config/reset, health snapshot, chat picker/lookup.
+- **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-dept-extensions-isc.mjs`, `docs/agent-memory.md`.
+- **Verification:** `node --check site/app.js`; `docker compose up -d --build --wait --wait-timeout 120 site` healthy; `node scripts/verify-dept-extensions-isc.mjs` ok on all 7 tabs + telegram/new + email/new (`.dd-isc-extensions` / `.ext-isc-*`, 0 native select, 0 console errors).

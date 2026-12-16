@@ -7844,13 +7844,35 @@ async function renderBillingPage(main) {
   let extensionTab = 'ai';
   const EMAIL_TEMPLATE_VARS = ['title', 'summary', 'badge', 'facts', 'descriptionBlock', 'cpesBlock', 'event', 'deliveryId', 'attempt', 'sentAt', 'payload'];
 
-  function extSwitch(id, label, checked, disabled = false) {
-    return `<label class="switch">
-      <input type="checkbox" id="${id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
-      <span class="track" aria-hidden="true"></span>
-      <span class="text"><strong>${esc(label)}</strong></span>
-      <span class="state">${checked ? 'On' : 'Off'}</span>
+  const EXT_ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+  const EXT_ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>';
+  const EXT_ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_TG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11.5l6.5 2.3L18 7l-6.2 8.2 5.4 3.8L21 4Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_AI = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const EXT_ICON_PULSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const EXT_ICON_SLIDERS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><circle cx="8" cy="7" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><circle cx="10" cy="17" r="1.5" fill="currentColor"/></svg>';
+
+  function extSwitch(id, label, checked, disabled = false, hint = '') {
+    return `<label class="ext-isc-switch${disabled ? ' is-disabled' : ''}">
+      <span class="ext-isc-switch-copy">
+        <strong>${esc(label)}</strong>
+        ${hint ? `<small>${esc(hint)}</small>` : ''}
+      </span>
+      <span class="ext-isc-switch-control">
+        <span class="state">${checked ? 'On' : 'Off'}</span>
+        <input type="checkbox" id="${id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
+      </span>
     </label>`;
+  }
+
+  function extEmptyState(icon, title, body) {
+    return `<div class="dd-isc-empty-state ext-isc-empty">
+      <span class="dd-isc-empty-icon" aria-hidden="true">${icon}</span>
+      <h3 class="dd-isc-empty-title">${esc(title)}</h3>
+      <p>${esc(body)}</p>
+    </div>`;
   }
 
   function extAiPanel(data) {
@@ -7858,53 +7880,39 @@ async function renderBillingPage(main) {
     const sourceLabel = ai.source === 'department'
       ? t('extSourceDepartment')
       : ai.source === 'platform' ? t('extSourcePlatform') : t('extSourceNone');
-    return `<section class="panel" aria-labelledby="ext-ai-title">
-      <div class="panel-head">
+    const pillClass = ai.source === 'none' ? 'is-warn' : 'is-ok';
+    return `<section class="dd-isc-panel ext-isc-panel" aria-labelledby="ext-ai-title" data-ext-panel="ai">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title" id="ext-ai-title">${esc(t('extAiTitle'))}</h2>
-          <p class="sub">${esc(t('extAiIntro'))}</p>
+          <h2 class="dd-isc-panel-title" id="ext-ai-title">${esc(t('extAiTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extAiIntro'))}</p>
         </div>
-        <span class="pill ${ai.source === 'none' ? 'warn' : 'ok'}">${esc(sourceLabel)}</span>
+        <span class="dd-isc-pill ${pillClass}"><i aria-hidden="true"></i>${esc(sourceLabel)}</span>
       </div>
-
-      ${extSwitch('ext-ai-enabled', t('extUseDeptKey'), ai.enabled)}
-      <p class="hint">${esc(t('extUseDeptKeyHint'))}</p>
-
-      <div class="panel-grid ext-grid">
-        <label class="field">
-          <span>${esc(t('extModel'))}</span>
-          <input id="ext-ai-model" maxlength="120" value="${esc(ai.model)}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extBaseUrl'))}</span>
-          <input id="ext-ai-base" maxlength="300" value="${esc(ai.baseUrl)}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extApiKey'))}</span>
-          <input id="ext-ai-key" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(ai.hasKey ? t('extApiKeyStored') : t('extApiKeyEmpty'))}" />
-          <small class="hint">${esc(t('extApiKeyHint'))}</small>
-        </label>
-        <label class="field">
-          <span>${esc(t('extDailyLimit'))}</span>
-          <input id="ext-ai-limit" type="number" min="0" max="1000000" value="${ai.dailyRequestLimit ?? ''}" />
-          <small class="hint">${esc(t('extDailyLimitHint'))}</small>
-        </label>
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${extSwitch('ext-ai-enabled', t('extUseDeptKey'), ai.enabled, false, t('extUseDeptKeyHint'))}
+        <div class="ext-isc-grid">
+          <label class="field"><span>${esc(t('extModel'))}</span><input id="ext-ai-model" maxlength="120" value="${esc(ai.model)}" /></label>
+          <label class="field"><span>${esc(t('extBaseUrl'))}</span><input id="ext-ai-base" maxlength="300" value="${esc(ai.baseUrl)}" /></label>
+          <label class="field"><span>${esc(t('extApiKey'))}</span><input id="ext-ai-key" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(ai.hasKey ? t('extApiKeyStored') : t('extApiKeyEmpty'))}" /><small class="hint">${esc(t('extApiKeyHint'))}</small></label>
+          <label class="field"><span>${esc(t('extDailyLimit'))}</span><input id="ext-ai-limit" type="number" min="0" max="1000000" value="${ai.dailyRequestLimit ?? ''}" /><small class="hint">${esc(t('extDailyLimitHint'))}</small></label>
+        </div>
+        <div class="ext-isc-feature-row ext-switches">
+          ${extSwitch('ext-ai-report', t('extFeatureReport'), ai.allowReport, !ai.enabled)}
+          ${extSwitch('ext-ai-verify', t('extFeatureVerify'), ai.allowVerify, !ai.enabled)}
+          ${extSwitch('ext-ai-poc', t('extFeaturePoc'), ai.allowPoc, !ai.enabled)}
+        </div>
+        <p class="hint">
+          ${esc(t('extUsedToday', { n: num(ai.requestsToday) }))}
+          ${ai.updatedBy ? ` · ${esc(ai.updatedBy)} · ${fmtDate(ai.updatedAt)}` : ''}
+        </p>
       </div>
-
-      <div class="ext-switches">
-        ${extSwitch('ext-ai-report', t('extFeatureReport'), ai.allowReport, !ai.enabled)}
-        ${extSwitch('ext-ai-verify', t('extFeatureVerify'), ai.allowVerify, !ai.enabled)}
-        ${extSwitch('ext-ai-poc', t('extFeaturePoc'), ai.allowPoc, !ai.enabled)}
-      </div>
-
-      <p class="hint">
-        ${esc(t('extUsedToday', { n: num(ai.requestsToday) }))}
-        ${ai.updatedBy ? ` · ${esc(ai.updatedBy)} · ${fmtDate(ai.updatedAt)}` : ''}
-      </p>
-
-      <div class="dept-hero-actions section-actions">
-        <button class="btn btn-primary" id="ext-ai-save" type="button">${esc(t('extSave'))}</button>
-        ${ai.hasKey || ai.updatedAt ? `<button class="btn btn-ghost" id="ext-ai-reset" type="button">${esc(t('extReset'))}</button>` : ''}
+      <div class="dd-isc-panel-foot">
+        <span class="muted small">${esc(t('extUsedToday', { n: num(ai.requestsToday) }))}</span>
+        <div class="dd-isc-row-actions">
+          ${ai.hasKey || ai.updatedAt ? `<button class="btn btn-ghost" id="ext-ai-reset" type="button">${esc(t('extReset'))}</button>` : ''}
+          <button class="btn btn-primary" id="ext-ai-save" type="button">${esc(t('extSave'))}</button>
+        </div>
       </div>
     </section>`;
   }
@@ -7914,75 +7922,50 @@ async function renderBillingPage(main) {
     const sourceLabel = smtp.source === 'department'
       ? t('extSmtpSourceDepartment')
       : smtp.source === 'platform' ? t('extSmtpSourcePlatform') : t('extSmtpSourceNone');
-    // Message templates are edited in Settings / message-template � not here.
-    // Integration tests use the built-in Xeander email template.
-    return `<section class="panel" aria-labelledby="ext-smtp-title">
-      <div class="panel-head">
+    const pillClass = smtp.source === 'none' ? 'is-warn' : 'is-ok';
+    return `<section class="dd-isc-panel ext-isc-panel" aria-labelledby="ext-smtp-title" data-ext-panel="smtp">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title" id="ext-smtp-title">${esc(t('extSmtpFallbackTitle'))}</h2>
-          <p class="sub">${esc(t('extSmtpFallbackIntro'))}</p>
+          <h2 class="dd-isc-panel-title" id="ext-smtp-title">${esc(t('extSmtpFallbackTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extSmtpFallbackIntro'))}</p>
         </div>
-        <span class="pill ${smtp.source === 'none' ? 'warn' : 'ok'}">${esc(sourceLabel)}</span>
+        <span class="dd-isc-pill ${pillClass}"><i aria-hidden="true"></i>${esc(sourceLabel)}</span>
       </div>
-
-      ${extSwitch('ext-smtp-enabled', t('extUseSmtp'), smtp.enabled)}
-      <p class="hint">${esc(t('extUseSmtpHint'))}</p>
-
-      <div class="panel-grid ext-grid">
-        <label class="field">
-          <span>${esc(t('extSmtpHost'))}</span>
-          <input id="ext-smtp-host" maxlength="255" value="${esc(smtp.host ?? '')}" placeholder="smtp.example.com" autocomplete="off" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpPort'))}</span>
-          <input id="ext-smtp-port" type="number" min="1" max="65535" value="${smtp.port}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpUser'))}</span>
-          <input id="ext-smtp-user" autocomplete="off" maxlength="320" value="${esc(smtp.username ?? '')}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpPass'))}</span>
-          <input id="ext-smtp-pass" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(smtp.hasPassword ? t('extSmtpPassStored') : t('extSmtpPassEmpty'))}" />
-        </label>
-        <label class="field">
-          <span>${esc(t('extSmtpFrom'))}</span>
-          <input id="ext-smtp-from" type="email" maxlength="320" value="${esc(smtp.fromAddress ?? '')}" placeholder="alerts@example.com" autocomplete="off" />
-        </label>
-        <div class="field">
-          <span>${esc(t('extSmtpSecure'))}</span>
-          ${extSwitch('ext-smtp-secure', t('extSmtpSecureLabel'), smtp.secure)}
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${extSwitch('ext-smtp-enabled', t('extUseSmtp'), smtp.enabled, false, t('extUseSmtpHint'))}
+        <div class="ext-isc-grid">
+          <label class="field"><span>${esc(t('extSmtpHost'))}</span><input id="ext-smtp-host" maxlength="255" value="${esc(smtp.host ?? '')}" placeholder="smtp.example.com" autocomplete="off" /></label>
+          <label class="field"><span>${esc(t('extSmtpPort'))}</span><input id="ext-smtp-port" type="number" min="1" max="65535" value="${smtp.port}" /></label>
+          <label class="field"><span>${esc(t('extSmtpUser'))}</span><input id="ext-smtp-user" autocomplete="off" maxlength="320" value="${esc(smtp.username ?? '')}" /></label>
+          <label class="field"><span>${esc(t('extSmtpPass'))}</span><input id="ext-smtp-pass" type="password" autocomplete="new-password" maxlength="512" placeholder="${esc(smtp.hasPassword ? t('extSmtpPassStored') : t('extSmtpPassEmpty'))}" /></label>
+          <label class="field"><span>${esc(t('extSmtpFrom'))}</span><input id="ext-smtp-from" type="email" maxlength="320" value="${esc(smtp.fromAddress ?? '')}" placeholder="alerts@example.com" autocomplete="off" /></label>
+          <div class="field">${extSwitch('ext-smtp-secure', t('extSmtpSecureLabel'), smtp.secure)}</div>
+          <label class="field"><span>${esc(t('extTmplSendTo'))}</span><input id="ext-smtp-to" type="email" maxlength="320" placeholder="you@example.com" autocomplete="off" /></label>
+          <div class="field">
+            <span>${esc(t('extXeanderEmailTest'))}</span>
+            <button class="btn btn-ghost" id="ext-smtp-send" type="button">${esc(t('extTmplSend'))}</button>
+            <small class="hint">${esc(t('extXeanderEmailTestHint'))}</small>
+          </div>
         </div>
+        ${smtp.updatedBy ? `<p class="hint">${esc(smtp.updatedBy)} · ${fmtDate(smtp.updatedAt)}</p>` : ''}
       </div>
-
-      ${smtp.updatedBy ? `<p class="hint">${esc(smtp.updatedBy)} · ${fmtDate(smtp.updatedAt)}</p>` : ''}
-
-      <div class="panel-grid" style="margin-block-start:1rem">
-        <label class="field">
-          <span>${esc(t('extTmplSendTo'))}</span>
-          <input id="ext-smtp-to" type="email" maxlength="320" placeholder="you@example.com" autocomplete="off" />
-        </label>
-        <div class="field">
-          <span>${esc(t('extXeanderEmailTest'))}</span>
-          <button class="btn btn-ghost" id="ext-smtp-send" type="button">${esc(t('extTmplSend'))}</button>
+      <div class="dd-isc-panel-foot">
+        <span class="muted small">${esc(t('extXeanderEmailTestHint'))}</span>
+        <div class="dd-isc-row-actions">
+          <button class="btn btn-ghost" id="ext-smtp-test" type="button">${esc(t('extSmtpTest'))}</button>
+          ${smtp.updatedAt ? `<button class="btn btn-ghost" id="ext-smtp-reset" type="button">${esc(t('extSmtpReset'))}</button>` : ''}
+          <button class="btn btn-primary" id="ext-smtp-save" type="button">${esc(t('extSmtpSave'))}</button>
         </div>
-      </div>
-      <p class="hint">${esc(t('extXeanderEmailTestHint'))}</p>
-
-      <div class="dept-hero-actions section-actions">
-        <button class="btn btn-primary" id="ext-smtp-save" type="button">${esc(t('extSmtpSave'))}</button>
-        <button class="btn btn-ghost" id="ext-smtp-test" type="button">${esc(t('extSmtpTest'))}</button>
-        ${smtp.updatedAt ? `<button class="btn btn-ghost" id="ext-smtp-reset" type="button">${esc(t('extSmtpReset'))}</button>` : ''}
       </div>
     </section>`;
   }
 
   function extTransportNote(kind, data) {
     if (kind === 'email' && !data.transports.email.configured) {
-      return `<p class="callout">${esc(t('extSmtpMissing'))}</p>`;
+      return `<p class="ext-isc-callout">${esc(t('extSmtpMissing'))}</p>`;
     }
     if (kind === 'telegram' && !data.transports.telegram.configured) {
-      return `<p class="callout">${esc(t('extTelegramMissing'))}</p>`;
+      return `<p class="ext-isc-callout">${esc(t('extTelegramMissing'))}</p>`;
     }
     return '';
   }
@@ -7992,17 +7975,17 @@ async function renderBillingPage(main) {
       ? channel.url
       : kind === 'email' ? (channel.recipients || []).join(', ') : (channel.chatIds || []).join(', ');
     const events = `${channel.events && channel.events.length ? channel.events.join(', ') : t('extEventsAll')}${channel.severities && channel.severities.length ? ` · ${channel.severities.join(', ')}` : ''}`;
-    return `<li class="chan">
-      <div class="chan-main">
+    return `<li class="ext-isc-chan">
+      <div class="ext-isc-chan-main">
         <b>${esc(channel.name)}</b>
-        <span class="chan-target mono">${esc(target)}</span>
-        <small class="chan-events">${esc(events)}</small>
+        <span class="ext-isc-chan-target mono">${esc(target)}</span>
+        <small class="ext-isc-chan-events">${esc(events)}</small>
       </div>
-      <div class="chan-actions">
-        ${channel.active ? `<span class="pill ok">${esc(t('statusActive'))}</span>` : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}
-        <button class="btn btn-sm" type="button" data-ext-action="test" data-ext="${kind}" data-id="${channel.id}">${esc(t('extTest'))}</button>
-        <button class="btn btn-sm" type="button" data-ext-action="${channel.active ? 'disable' : 'enable'}" data-ext="${kind}" data-id="${channel.id}">${esc(channel.active ? t('extDisable') : t('extEnable'))}</button>
-        <button class="btn btn-sm btn-danger" type="button" data-ext-action="delete" data-ext="${kind}" data-id="${channel.id}">${esc(t('extDelete'))}</button>
+      <div class="ext-isc-chan-actions">
+        ${channel.active ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`}
+        <button class="dd-isc-action" type="button" data-ext-action="test" data-ext="${kind}" data-id="${channel.id}">${esc(t('extTest'))}</button>
+        <button class="dd-isc-action" type="button" data-ext-action="${channel.active ? 'disable' : 'enable'}" data-ext="${kind}" data-id="${channel.id}">${esc(channel.active ? t('extDisable') : t('extEnable'))}</button>
+        <button class="dd-isc-action is-danger" type="button" data-ext-action="delete" data-ext="${kind}" data-id="${channel.id}">${esc(t('extDelete'))}</button>
       </div>
     </li>`;
   }
@@ -8019,14 +8002,11 @@ async function renderBillingPage(main) {
       target = `<label class="field"><span>${esc(t('extChatIds'))}</span><input id="ext-telegram-chatids" maxlength="1000" /><small class="hint">${esc(t('extChatIdsHint'))}</small></label>
         <label class="field"><span>${esc(t('extBotToken'))}</span><input id="ext-telegram-token" type="password" autocomplete="new-password" maxlength="512" /><small class="hint">${esc(t('extBotTokenHint'))}</small></label>`;
     }
-    return `<div class="chan-form" id="ext-form-${kind}" hidden>
-      <div class="panel-grid">
-        ${nameField}
-        ${target}
-      </div>
+    return `<div class="ext-isc-form" id="ext-form-${kind}" hidden>
+      <div class="ext-isc-grid">${nameField}${target}</div>
       ${eventField}
       ${kind === 'webhook' ? `<div class="field ext-field-block"><span>${esc(t('extSeverityFilter'))}</span>${extSeverityChips('ext-webhook-severities', [])}<small class="hint">${esc(t('extSeverityHint'))}</small></div>` : ''}
-      <div class="dept-hero-actions section-actions">
+      <div class="dd-isc-row-actions">
         <button class="btn btn-primary btn-sm" type="button" data-ext-create="${kind}">${esc(t('extAdd'))}</button>
         <button class="btn btn-ghost btn-sm" type="button" data-ext-cancel="${kind}">${esc(t('extCancel'))}</button>
       </div>
@@ -8034,7 +8014,7 @@ async function renderBillingPage(main) {
   }
 
   function extEventChips(id, events, selected) {
-    return `<div class="chips" id="${id}">
+    return `<div class="chips dd-isc-chips" id="${id}">
       ${events.map((event) => `<label class="chip"><input type="checkbox" value="${esc(event.name)}" ${selected.includes(event.name) ? 'checked' : ''} /><span>${esc(event.name)}</span></label>`).join('')}
     </div>`;
   }
@@ -8043,13 +8023,13 @@ async function renderBillingPage(main) {
 
   function extSeverityChips(id, selected) {
     const labels = { critical: 'sevCritical', high: 'sevHigh', medium: 'sevMedium', low: 'sevLow' };
-    return `<div class="chips" id="${id}">
+    return `<div class="chips dd-isc-chips" id="${id}">
       ${SUBSCRIPTION_SEVERITIES.map((level) => `<label class="chip"><input type="checkbox" value="${level}" ${selected.includes(level) ? 'checked' : ''} /><span>${esc(t(labels[level]))}</span></label>`).join('')}
     </div>`;
   }
 
   function extBotChips(id, bots, selected) {
-    return `<div class="chips" id="${id}">
+    return `<div class="chips dd-isc-chips" id="${id}">
       ${bots.map((bot) => `<label class="chip"><input type="radio" name="${id}" value="${bot.id}" ${selected === bot.id ? 'checked' : ''} /><span>${esc(bot.name)}${bot.username ? ` · ${esc(bot.username)}` : ''}</span></label>`).join('')}
     </div>`;
   }
@@ -8057,38 +8037,39 @@ async function renderBillingPage(main) {
   function extTelegramBotsPanel(data) {
     const bots = data.telegramBots || [];
     return `
-      <section class="panel" data-ext-panel="telegram">
-        <div class="panel-head">
+      <section class="dd-isc-panel ext-isc-panel" data-ext-panel="telegram">
+        <div class="dd-isc-panel-head">
           <div>
-            <h2 class="panel-title">${esc(t('extBotsLead'))}</h2>
-            <p class="sub">${esc(t('extBotsLeadHint'))} · ${esc(bots.length === 1 ? t('extOneBot') : t('extBotCount', { n: num(bots.length) }))}</p>
+            <h2 class="dd-isc-panel-title">${esc(t('extBotsLead'))}</h2>
+            <p class="dd-isc-panel-sub">${esc(t('extBotsLeadHint'))}</p>
+          </div>
+          <span class="dd-isc-panel-meta">${esc(bots.length === 1 ? t('extOneBot') : t('extBotCount', { n: num(bots.length) }))}</span>
+        </div>
+        <div class="dd-isc-panel-body ext-isc-stack">
+          <p class="hint">${esc(t('extXeanderTelegramTest'))}</p>
+          ${bots.length ? `<ul class="ext-isc-chan-list">${bots.map((bot) => `<li class="ext-isc-chan">
+            <div class="ext-isc-chan-main">
+              <b>${esc(bot.name)}</b>
+              <span class="ext-isc-chan-target mono">${esc(bot.username || t('extNoUsername'))}</span>
+              <small class="ext-isc-chan-events">${bot.verifiedAt ? `${esc(t('extVerified'))} · ${fmtDate(bot.verifiedAt)}` : esc(t('extNotVerified'))}</small>
+            </div>
+            <div class="ext-isc-chan-actions">
+              ${bot.verifiedAt ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('extVerifiedShort'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('extNotVerified'))}</span>`}
+              <button class="dd-isc-action" type="button" data-tg-bot="verify" data-id="${bot.id}">${esc(t('extVerify'))}</button>
+              <button class="dd-isc-action is-danger" type="button" data-tg-bot="delete" data-id="${bot.id}">${esc(t('extDelete'))}</button>
+            </div>
+          </li>`).join('')}</ul>` : `<p class="dd-isc-empty">${esc(t('extNoBots'))}</p>`}
+          <div class="ext-isc-form is-open" id="ext-form-bot">
+            <h3 class="ext-isc-form-title">${esc(t('extAddBotLead'))}</h3>
+            <div class="ext-isc-grid">
+              <label class="field"><span>${esc(t('extBotName'))}</span><input id="ext-bot-name" maxlength="200" autocomplete="off" /></label>
+              <label class="field"><span>${esc(t('extBotToken'))}</span><input id="ext-bot-token" type="password" autocomplete="new-password" maxlength="512" placeholder="123456789:AA..." /></label>
+            </div>
+            <p class="hint">${esc(t('extBotTokenHint'))}</p>
           </div>
         </div>
-        <p class="hint">${esc(t('extXeanderTelegramTest'))}</p>
-
-        ${bots.length ? `<ul class="chan-list">${bots.map((bot) => `<li class="chan">
-          <div class="chan-main">
-            <b>${esc(bot.name)}</b>
-            <span class="chan-target mono">${esc(bot.username || t('extNoUsername'))}</span>
-            <small class="chan-events">${bot.verifiedAt ? `${esc(t('extVerified'))} · ${fmtDate(bot.verifiedAt)}` : esc(t('extNotVerified'))}</small>
-          </div>
-          <div class="chan-actions">
-            ${bot.verifiedAt ? `<span class="pill ok">${esc(t('extVerifiedShort'))}</span>` : `<span class="pill warn">${esc(t('extNotVerified'))}</span>`}
-            <button class="btn btn-sm" type="button" data-tg-bot="verify" data-id="${bot.id}">${esc(t('extVerify'))}</button>
-            <button class="btn btn-sm btn-danger" type="button" data-tg-bot="delete" data-id="${bot.id}">${esc(t('extDelete'))}</button>
-          </div>
-        </li>`).join('')}</ul>` : `<p class="hint">${esc(t('extNoBots'))}</p>`}
-
-        <div class="chan-form is-open" id="ext-form-bot">
-          <h3 class="panel-title" style="font-size:1rem;margin:0 0 0.75rem">${esc(t('extAddBotLead'))}</h3>
-          <div class="panel-grid">
-            <label class="field"><span>${esc(t('extBotName'))}</span><input id="ext-bot-name" maxlength="200" autocomplete="off" /></label>
-            <label class="field"><span>${esc(t('extBotToken'))}</span><input id="ext-bot-token" type="password" autocomplete="new-password" maxlength="512" placeholder="123456789:AA⬦" /></label>
-          </div>
-          <p class="hint">${esc(t('extBotTokenHint'))}</p>
-          <div class="dept-hero-actions section-actions">
-            <button class="btn btn-primary btn-sm" type="button" id="ext-bot-create">${esc(t('extAddBot'))}</button>
-          </div>
+        <div class="dd-isc-panel-foot is-end">
+          <button class="btn btn-primary btn-sm" type="button" id="ext-bot-create">${esc(t('extAddBot'))}</button>
         </div>
       </section>`;
   }
@@ -8099,36 +8080,36 @@ async function renderBillingPage(main) {
     const botOf = (id) => bots.find((bot) => bot.id === id);
     const base = `#/departments/${row.id}/extensions/telegram`;
     return `
-      <section class="panel" data-ext-panel="telegram-subs">
-        <div class="panel-head">
+      <section class="dd-isc-panel ext-isc-panel" data-ext-panel="telegram-subs">
+        <div class="dd-isc-panel-head">
           <div>
-            <h2 class="panel-title">${esc(t('extTgSubscriptions'))}</h2>
-            <p class="sub">${esc(subscriptions.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(subscriptions.length) }))}</p>
+            <h2 class="dd-isc-panel-title">${esc(t('extTgSubscriptions'))}</h2>
+            <p class="dd-isc-panel-sub">${esc(subscriptions.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(subscriptions.length) }))}</p>
           </div>
           ${bots.length
-            ? `<a class="btn btn-sm" href="${base}/new">${esc(t('extAdd'))}</a>`
-            : `<button class="btn btn-sm" type="button" disabled>${esc(t('extAdd'))}</button>`}
+            ? `<a class="btn btn-primary btn-sm" href="${base}/new">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></a>`
+            : `<button class="btn btn-primary btn-sm" type="button" disabled>${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></button>`}
         </div>
-
-        ${bots.length ? '' : `<p class="callout">${esc(t('extNoBotsHint'))}</p>`}
-
-        ${subscriptions.length ? `<ul class="chan-list">${subscriptions.map((sub) => {
-          const bot = botOf(sub.botId);
-          return `<li class="chan">
-            <div class="chan-main">
-              <b>${esc(sub.name)}</b>
-              <span class="chan-target mono">${esc((sub.chatIds || []).map((id) => (sub.chatTitles && sub.chatTitles[id] ? `${sub.chatTitles[id]} (${id})` : id)).join(' · '))}</span>
-              <small class="chan-events">${esc(bot ? `${t('extTgBot')}: ${bot.name}` : t('extNoBot'))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
-            </div>
-            <div class="chan-actions">
-              ${sub.active ? `<span class="pill ok">${esc(t('statusActive'))}</span>` : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}
-              <a class="btn btn-sm" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
-              <button class="btn btn-sm" type="button" data-ext-action="test" data-ext="telegram" data-id="${sub.id}">${esc(t('extTest'))}</button>
-              <button class="btn btn-sm" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="telegram" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
-              <button class="btn btn-sm btn-danger" type="button" data-ext-action="delete" data-ext="telegram" data-id="${sub.id}">${esc(t('extDelete'))}</button>
-            </div>
-          </li>`;
-        }).join('')}</ul>` : `<p class="hint">${esc(t('extNoSubscriptions'))}</p>`}
+        <div class="dd-isc-panel-body">
+          ${bots.length ? '' : `<p class="ext-isc-callout">${esc(t('extNoBotsHint'))}</p>`}
+          ${subscriptions.length ? `<ul class="ext-isc-chan-list">${subscriptions.map((sub) => {
+            const bot = botOf(sub.botId);
+            return `<li class="ext-isc-chan">
+              <div class="ext-isc-chan-main">
+                <b>${esc(sub.name)}</b>
+                <span class="ext-isc-chan-target mono">${esc((sub.chatIds || []).map((id) => (sub.chatTitles && sub.chatTitles[id] ? `${sub.chatTitles[id]} (${id})` : id)).join(' · '))}</span>
+                <small class="ext-isc-chan-events">${esc(bot ? `${t('extTgBot')}: ${bot.name}` : t('extNoBot'))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
+              </div>
+              <div class="ext-isc-chan-actions">
+                ${sub.active ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`}
+                <a class="dd-isc-action" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
+                <button class="dd-isc-action" type="button" data-ext-action="test" data-ext="telegram" data-id="${sub.id}">${esc(t('extTest'))}</button>
+                <button class="dd-isc-action" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="telegram" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
+                <button class="dd-isc-action is-danger" type="button" data-ext-action="delete" data-ext="telegram" data-id="${sub.id}">${esc(t('extDelete'))}</button>
+              </div>
+            </li>`;
+          }).join('')}</ul>` : extEmptyState(EXT_ICON_TG, t('extNoSubscriptions'), t('extNoBotsHint'))}
+        </div>
       </section>`;
   }
 
@@ -8140,21 +8121,33 @@ async function renderBillingPage(main) {
       allowAi: true,
       source: 'default',
     };
-    return `<section class="panel" data-ext-panel="policy">
-      <div class="panel-head">
+    const rows = [
+      { id: 'ext-policy-webhook', label: t('extAllowWebhook'), checked: policy.allowWebhook, icon: EXT_ICON_LINK },
+      { id: 'ext-policy-email', label: t('extAllowEmail'), checked: policy.allowEmail, icon: EXT_ICON_MAIL },
+      { id: 'ext-policy-telegram', label: t('extAllowTelegram'), checked: policy.allowTelegram, icon: EXT_ICON_TG },
+      { id: 'ext-policy-ai', label: t('extAllowAi'), checked: policy.allowAi, icon: EXT_ICON_AI },
+    ];
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="policy">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extPolicyTitle'))}</h2>
-          <p class="sub">${esc(t('extPolicyIntro'))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extPolicyTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extPolicyIntro'))}</p>
         </div>
-        <span class="pill muted">${esc(policy.source === 'stored' ? t('extPolicySourceStored') : t('extPolicySourceDefault'))}</span>
+        <span class="dd-isc-pill is-muted"><i aria-hidden="true"></i>${esc(policy.source === 'stored' ? t('extPolicySourceStored') : t('extPolicySourceDefault'))}</span>
       </div>
-      <div class="ext-switches" style="display:grid;gap:0.75rem;max-width:28rem">
-        <label class="switch"><input id="ext-policy-webhook" type="checkbox" ${policy.allowWebhook ? 'checked' : ''} /><span class="state">${policy.allowWebhook ? 'On' : 'Off'}</span><span>${esc(t('extAllowWebhook'))}</span></label>
-        <label class="switch"><input id="ext-policy-email" type="checkbox" ${policy.allowEmail ? 'checked' : ''} /><span class="state">${policy.allowEmail ? 'On' : 'Off'}</span><span>${esc(t('extAllowEmail'))}</span></label>
-        <label class="switch"><input id="ext-policy-telegram" type="checkbox" ${policy.allowTelegram ? 'checked' : ''} /><span class="state">${policy.allowTelegram ? 'On' : 'Off'}</span><span>${esc(t('extAllowTelegram'))}</span></label>
-        <label class="switch"><input id="ext-policy-ai" type="checkbox" ${policy.allowAi ? 'checked' : ''} /><span class="state">${policy.allowAi ? 'On' : 'Off'}</span><span>${esc(t('extAllowAi'))}</span></label>
+      <div class="ext-isc-policy-list">
+        ${rows.map((row) => `<label class="ext-isc-policy-row switch" for="${row.id}">
+          <span class="ext-isc-policy-lead">
+            <span class="ext-isc-policy-icon" aria-hidden="true">${row.icon}</span>
+            <span class="ext-isc-policy-label">${esc(row.label)}</span>
+          </span>
+          <span class="ext-isc-switch-control">
+            <span class="state">${row.checked ? 'On' : 'Off'}</span>
+            <input id="${row.id}" type="checkbox" ${row.checked ? 'checked' : ''} />
+          </span>
+        </label>`).join('')}
       </div>
-      <div class="dept-hero-actions section-actions" style="margin-block-start:1rem">
+      <div class="dd-isc-panel-foot is-end">
         <button class="btn btn-primary" type="button" id="ext-policy-save">${esc(t('extPolicySave'))}</button>
       </div>
     </section>`;
@@ -8162,65 +8155,101 @@ async function renderBillingPage(main) {
 
   function extHealthPanel(data) {
     const health = data.health || {};
-    const row = (label, value) => `<div class="dept-book-stats" style="border:0;padding:0.55rem 0;border-block-end:1px solid var(--rule)"><dt>${esc(label)}</dt><dd><b dir="ltr">${esc(String(value))}</b></dd></div>`;
-    return `<section class="panel" data-ext-panel="health">
-      <div class="panel-head">
+    const policy = data.policy || {};
+    const enabledCount = [policy.allowWebhook !== false, policy.allowEmail !== false, policy.allowTelegram !== false, policy.allowAi !== false].filter(Boolean).length;
+    const cards = [
+      {
+        label: t('extPolicyTitle'),
+        value: policy.source === 'stored' ? t('extPolicySourceStored') : t('extPolicySourceDefault'),
+        detail: `${num(enabledCount)} / 4`,
+        tone: enabledCount === 4 ? 'is-ok' : 'is-warn',
+        status: enabledCount === 4 ? t('statusActive') : t('extNotVerified'),
+      },
+      {
+        label: t('extHealthEmailTransport'),
+        value: health.emailTransportConfigured ? t('configured') : t('notConfigured'),
+        detail: `${esc(t('extHealthEmail'))}: ${num(health.emailActive ?? 0)} · ${esc(t('extHealthServers'))}: ${num(health.emailServers ?? 0)}`,
+        tone: health.emailTransportConfigured ? 'is-ok' : 'is-warn',
+        status: health.emailTransportConfigured ? t('configured') : t('notConfigured'),
+      },
+      {
+        label: t('extHealthTelegramTransport'),
+        value: health.telegramTransportConfigured ? t('configured') : t('notConfigured'),
+        detail: `${esc(t('extHealthTelegram'))}: ${num(health.telegramActive ?? 0)} · ${esc(t('extHealthBots'))}: ${num(health.telegramBots ?? 0)}`,
+        tone: health.telegramTransportConfigured ? 'is-ok' : 'is-warn',
+        status: health.telegramTransportConfigured ? t('configured') : t('notConfigured'),
+      },
+      {
+        label: t('extHealthAi'),
+        value: health.aiEnabled ? (health.aiHasKey ? t('configured') : t('extSourceNone')) : t('extSourcePlatform'),
+        detail: `${esc(t('extHealthWebhook'))}: ${num(health.webhookActive ?? 0)}`,
+        tone: health.aiEnabled && health.aiHasKey ? 'is-ok' : 'is-muted',
+        status: health.aiEnabled ? (health.aiHasKey ? t('configured') : t('extSourceNone')) : t('extSourcePlatform'),
+      },
+    ];
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="health">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extHealthTitle'))}</h2>
-          <p class="sub">${esc(t('extHealthIntro'))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extHealthTitle'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extHealthIntro'))}</p>
         </div>
       </div>
-      <dl style="margin:0;display:grid;gap:0;max-width:32rem">
-        ${row(t('extHealthWebhook'), num(health.webhookActive ?? 0))}
-        ${row(t('extHealthEmail'), num(health.emailActive ?? 0))}
-        ${row(t('extHealthTelegram'), num(health.telegramActive ?? 0))}
-        ${row(t('extHealthBots'), num(health.telegramBots ?? 0))}
-        ${row(t('extHealthServers'), num(health.emailServers ?? 0))}
-        ${row(t('extHealthEmailTransport'), health.emailTransportConfigured ? t('configured') : t('notConfigured'))}
-        ${row(t('extHealthTelegramTransport'), health.telegramTransportConfigured ? t('configured') : t('notConfigured'))}
-        ${row(t('extHealthAi'), health.aiEnabled ? (health.aiHasKey ? t('configured') : t('extSourceNone')) : t('extSourcePlatform'))}
-      </dl>
-      <p class="note">${esc(t('extensionsNote'))}</p>
+      <div class="dd-isc-panel-body">
+        <div class="ext-isc-health-grid">
+          ${cards.map((card) => `<article class="ext-isc-health-card">
+            <div>
+              <div class="ext-isc-health-label">${esc(card.label)}</div>
+              <div class="ext-isc-health-value">${esc(card.value)}</div>
+              <p class="ext-isc-health-detail">${card.detail}</p>
+            </div>
+            <span class="dd-isc-pill ${card.tone}"><i aria-hidden="true"></i>${esc(card.status)}</span>
+          </article>`).join('')}
+        </div>
+      </div>
+      <div class="dd-isc-panel-foot">
+        <p class="note">${esc(t('extensionsNote'))}</p>
+      </div>
     </section>`;
   }
 
   function extServersPanel(data) {
     const servers = data.emailServers || [];
-    return `<section class="panel" data-ext-panel="smtp-servers">
-      <div class="panel-head">
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="smtp-servers">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extServersLead'))}</h2>
-          <p class="sub">${esc(t('extServersLeadHint'))} · ${esc(servers.length === 1 ? t('extOneServer') : t('extServerCount', { n: num(servers.length) }))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extServersLead'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(t('extServersLeadHint'))}</p>
+        </div>
+        <span class="dd-isc-panel-meta">${esc(servers.length === 1 ? t('extOneServer') : t('extServerCount', { n: num(servers.length) }))}</span>
+      </div>
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${servers.length ? `<ul class="ext-isc-chan-list">${servers.map((server) => `<li class="ext-isc-chan">
+          <div class="ext-isc-chan-main">
+            <b>${esc(server.name)}</b>
+            <span class="ext-isc-chan-target mono">${esc(server.host)}:${server.port}</span>
+            <small class="ext-isc-chan-events">${esc(server.fromAddress)}${server.verifiedAt ? ` · ${esc(t('extVerified'))} ${fmtDate(server.verifiedAt)}` : ''}</small>
+          </div>
+          <div class="ext-isc-chan-actions">
+            ${server.verifiedAt ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('extVerifiedShort'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('extNotVerified'))}</span>`}
+            <button class="dd-isc-action" type="button" data-server-action="test" data-id="${server.id}">${esc(t('extServerTest'))}</button>
+            <button class="dd-isc-action is-danger" type="button" data-server-action="delete" data-id="${server.id}">${esc(t('extDelete'))}</button>
+          </div>
+        </li>`).join('')}</ul>` : `<p class="dd-isc-empty">${esc(t('extNoServers'))}</p>`}
+        <div class="ext-isc-form is-open" id="ext-form-smtp-server">
+          <h3 class="ext-isc-form-title">${esc(t('extAddServerLead'))}</h3>
+          <div class="ext-isc-grid">
+            <label class="field"><span>${esc(t('extServerName'))}</span><input id="ext-server-name" maxlength="120" autocomplete="off" /></label>
+            <label class="field"><span>${esc(t('extServerHost'))}</span><input id="ext-server-host" maxlength="255" placeholder="smtp.example.com" autocomplete="off" /></label>
+            <label class="field"><span>${esc(t('extServerPort'))}</span><input id="ext-server-port" type="number" min="1" max="65535" value="587" /></label>
+            <label class="field"><span>${esc(t('extServerFrom'))}</span><input id="ext-server-from" type="email" maxlength="320" placeholder="alerts@example.com" autocomplete="off" /></label>
+            <label class="field"><span>${esc(t('extServerUser'))}</span><input id="ext-server-user" autocomplete="off" maxlength="320" /></label>
+            <label class="field"><span>${esc(t('extServerPass'))}</span><input id="ext-server-pass" type="password" autocomplete="new-password" maxlength="512" /></label>
+          </div>
+          <label class="check-label"><input type="checkbox" id="ext-server-secure" /> ${esc(t('extServerTls'))}</label>
         </div>
       </div>
-
-      ${servers.length ? `<ul class="chan-list">${servers.map((server) => `<li class="chan">
-        <div class="chan-main">
-          <b>${esc(server.name)}</b>
-          <span class="chan-target mono">${esc(server.host)}:${server.port}</span>
-          <small class="chan-events">${esc(server.fromAddress)}${server.verifiedAt ? ` · ${esc(t('extVerified'))} ${fmtDate(server.verifiedAt)}` : ''}</small>
-        </div>
-        <div class="chan-actions">
-          ${server.verifiedAt ? `<span class="pill ok">${esc(t('extVerifiedShort'))}</span>` : `<span class="pill warn">${esc(t('extNotVerified'))}</span>`}
-          <button class="btn btn-sm" type="button" data-server-action="test" data-id="${server.id}">${esc(t('extServerTest'))}</button>
-          <button class="btn btn-sm btn-danger" type="button" data-server-action="delete" data-id="${server.id}">${esc(t('extDelete'))}</button>
-        </div>
-      </li>`).join('')}</ul>` : `<p class="hint">${esc(t('extNoServers'))}</p>`}
-
-      <div class="chan-form is-open" id="ext-form-smtp-server">
-        <h3 class="panel-title" style="font-size:1rem;margin:0 0 0.75rem">${esc(t('extAddServerLead'))}</h3>
-        <div class="panel-grid">
-          <label class="field"><span>${esc(t('extServerName'))}</span><input id="ext-server-name" maxlength="120" autocomplete="off" /></label>
-          <label class="field"><span>${esc(t('extServerHost'))}</span><input id="ext-server-host" maxlength="255" placeholder="smtp.example.com" autocomplete="off" /></label>
-          <label class="field"><span>${esc(t('extServerPort'))}</span><input id="ext-server-port" type="number" min="1" max="65535" value="587" /></label>
-          <label class="field"><span>${esc(t('extServerFrom'))}</span><input id="ext-server-from" type="email" maxlength="320" placeholder="alerts@example.com" autocomplete="off" /></label>
-          <label class="field"><span>${esc(t('extServerUser'))}</span><input id="ext-server-user" autocomplete="off" maxlength="320" /></label>
-          <label class="field"><span>${esc(t('extServerPass'))}</span><input id="ext-server-pass" type="password" autocomplete="new-password" maxlength="512" /></label>
-        </div>
-        <label class="check-label"><input type="checkbox" id="ext-server-secure" /> ${esc(t('extServerTls'))}</label>
-        <div class="dept-hero-actions section-actions">
-          <button class="btn btn-primary btn-sm" type="button" id="ext-server-create">${esc(t('extAddServer'))}</button>
-        </div>
+      <div class="dd-isc-panel-foot is-end">
+        <button class="btn btn-primary btn-sm" type="button" id="ext-server-create">${esc(t('extAddServer'))}</button>
       </div>
     </section>`;
   }
@@ -8230,31 +8259,31 @@ async function renderBillingPage(main) {
     const servers = data.emailServers || [];
     const base = `#/departments/${row.id}/extensions/email`;
     const serverName = (id) => (servers.find((server) => server.id === id)?.name) || t('extEmailDefaultRelay');
-    return `<section class="panel" data-ext-panel="email-subs">
-      <div class="panel-head">
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="email-subs">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(t('extEmailSubs'))}</h2>
-          <p class="sub">${esc(list.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(list.length) }))}</p>
+          <h2 class="dd-isc-panel-title">${esc(t('extEmailSubs'))}</h2>
+          <p class="dd-isc-panel-sub">${esc(list.length === 1 ? t('extOneSubscription') : t('extSubscriptionCount', { n: num(list.length) }))}</p>
         </div>
-        <a class="btn btn-sm" href="${base}/new">${esc(t('extAdd'))}</a>
+        <a class="btn btn-primary btn-sm" href="${base}/new">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></a>
       </div>
-
-      ${data.transports.email.configured ? '' : `<p class="callout">${esc(t('extSmtpMissing'))}</p>`}
-
-      ${list.length ? `<ul class="chan-list">${list.map((sub) => `<li class="chan">
-        <div class="chan-main">
-          <b>${esc(sub.name)}</b>
-          <span class="chan-target mono">${esc((sub.recipients || []).join(' · '))}</span>
-          <small class="chan-events">${esc(serverName(sub.serverId))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
-        </div>
-        <div class="chan-actions">
-          ${sub.active ? `<span class="pill ok">${esc(t('statusActive'))}</span>` : `<span class="pill warn">${esc(t('statusSuspended'))}</span>`}
-          <a class="btn btn-sm" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
-          <button class="btn btn-sm" type="button" data-ext-action="test" data-ext="email" data-id="${sub.id}">${esc(t('extTest'))}</button>
-          <button class="btn btn-sm" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="email" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
-          <button class="btn btn-sm btn-danger" type="button" data-ext-action="delete" data-ext="email" data-id="${sub.id}">${esc(t('extDelete'))}</button>
-        </div>
-      </li>`).join('')}</ul>` : `<p class="hint">${esc(t('extNoSubscriptions'))}</p>`}
+      <div class="dd-isc-panel-body">
+        ${data.transports.email.configured ? '' : `<p class="ext-isc-callout">${esc(t('extSmtpMissing'))}</p>`}
+        ${list.length ? `<ul class="ext-isc-chan-list">${list.map((sub) => `<li class="ext-isc-chan">
+          <div class="ext-isc-chan-main">
+            <b>${esc(sub.name)}</b>
+            <span class="ext-isc-chan-target mono">${esc((sub.recipients || []).join(' · '))}</span>
+            <small class="ext-isc-chan-events">${esc(serverName(sub.serverId))} · ${esc(sub.events && sub.events.length ? sub.events.join(', ') : t('extEventsAll'))}${sub.severities && sub.severities.length ? ` · ${esc(sub.severities.join(', '))}` : ''}</small>
+          </div>
+          <div class="ext-isc-chan-actions">
+            ${sub.active ? `<span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('statusActive'))}</span>` : `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(t('statusSuspended'))}</span>`}
+            <a class="dd-isc-action" href="${base}/${sub.id}">${esc(t('extEdit'))}</a>
+            <button class="dd-isc-action" type="button" data-ext-action="test" data-ext="email" data-id="${sub.id}">${esc(t('extTest'))}</button>
+            <button class="dd-isc-action" type="button" data-ext-action="${sub.active ? 'disable' : 'enable'}" data-ext="email" data-id="${sub.id}">${esc(sub.active ? t('extSuspend') : t('extResume'))}</button>
+            <button class="dd-isc-action is-danger" type="button" data-ext-action="delete" data-ext="email" data-id="${sub.id}">${esc(t('extDelete'))}</button>
+          </div>
+        </li>`).join('')}</ul>` : extEmptyState(EXT_ICON_MAIL, t('extNoSubscriptions'), t('extSmtpMissing'))}
+      </div>
     </section>`;
   }
 
@@ -8264,86 +8293,104 @@ async function renderBillingPage(main) {
     try {
       data = await api(`/workspaces/${row.id}/extensions`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const servers = data.emailServers || [];
     const sub = subId === null ? null : (data.channels.email || []).find((item) => item.id === subId);
     if (subId !== null && !sub) {
       content.innerHTML = `
-        <a class="back" href="${back}"><span aria-hidden="true">� �</span> ${esc(t('extEmailBack'))}</a>
-        <section class="panel"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></section>`;
+        <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+          <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extEmailBack'))}</span></a>
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></div></section>
+        </div>`;
       return;
     }
     extensionTab = 'email';
 
     content.innerHTML = `
-      <a class="back" href="${back}"><span aria-hidden="true">� �</span> ${esc(t('extEmailBack'))}</a>
-      <header class="tg-form-head">
-        <p class="eyebrow">${esc(t('extEmailSubs'))}</p>
-        <h2 class="section-title">${esc(sub ? t('extEditEmailSub') : t('extNewEmailSub'))}</h2>
-      </header>
-
-      <div class="form-layout">
-        <div class="form-sections">
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">01</span>${esc(t('extSecIdentity'))}</h2>
-            </div>
-            <label class="field">
-              <span>${esc(t('extName'))}</span>
-              <input id="email-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
-            </label>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">02</span>${esc(t('extSecRelay'))}</h2>
-            </div>
-            <div class="chips" id="email-server">
-              <label class="chip"><input type="radio" name="email-server" value="" ${!sub || !sub.serverId ? 'checked' : ''} /><span>${esc(t('extEmailDefaultRelay'))}</span></label>
-              ${servers.map((server) => `<label class="chip"><input type="radio" name="email-server" value="${server.id}" ${sub && sub.serverId === server.id ? 'checked' : ''} /><span>${esc(server.name)} · ${esc(server.host)}</span></label>`).join('')}
-            </div>
-            <p class="hint">${esc(t('extEmailDefaultHint'))}</p>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">03</span>${esc(t('extSecRecipients'))}</h2>
-              <span class="pill" id="email-recipients-pill">${num(sub ? (sub.recipients || []).length : 0)}</span>
-            </div>
-            <label class="field">
-              <span>${esc(t('extRecipients'))}</span>
-              <textarea id="email-recipients" rows="3" maxlength="2000">${sub ? esc((sub.recipients || []).join('\n')) : ''}</textarea>
-              <small class="hint">${esc(t('extRecipientsHint'))}</small>
-            </label>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">04</span>${esc(t('extSecEvents'))}</h2>
-            </div>
-            ${extEventChips('email-events', data.events, sub ? (sub.events || []) : [])}
-            <small class="hint">${esc(t('extEventsChipsHint'))}</small>
-            <div class="field ext-field-block">
-              <span>${esc(t('extSeverityFilter'))}</span>
-              ${extSeverityChips('email-severities', sub ? (sub.severities || []) : [])}
-              <small class="hint">${esc(t('extSeverityHint'))}</small>
-            </div>
-          </section>
-        </div>
-
-        <aside class="side">
-          <p class="aside-title">${esc(t('extSummary'))}</p>
-          <div class="summary-row"><span>${esc(t('extSecRelay'))}</span><b id="email-sum-server">�</b></div>
-          <div class="summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="email-sum-recipients">0</b></div>
-          <div class="summary-row"><span>${esc(t('extEvents'))}</span><b id="email-sum-events">${esc(t('extEventsAll'))}</b></div>
-          <p class="form-error" id="email-error" role="alert" hidden></p>
-          <div class="side-actions">
-            <button class="btn btn-primary" id="email-save" type="button">${esc(sub ? t('save') : t('extAdd'))}</button>
-            <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
+      <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+        <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extEmailBack'))}</span></a>
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(sub ? t('extEditEmailSub') : t('extNewEmailSub'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extEmailSubs'))}</p>
           </div>
-        </aside>
+        </header>
+
+        <div class="ext-isc-form-layout">
+          <div class="ext-isc-form-sections">
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">1</span>${esc(t('extSecIdentity'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extName'))}</span>
+                  <input id="email-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">2</span>${esc(t('extSecRelay'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <div class="chips dd-isc-chips" id="email-server">
+                  <label class="chip"><input type="radio" name="email-server" value="" ${!sub || !sub.serverId ? 'checked' : ''} /><span>${esc(t('extEmailDefaultRelay'))}</span></label>
+                  ${servers.map((server) => `<label class="chip"><input type="radio" name="email-server" value="${server.id}" ${sub && sub.serverId === server.id ? 'checked' : ''} /><span>${esc(server.name)} · ${esc(server.host)}</span></label>`).join('')}
+                </div>
+                <p class="hint">${esc(t('extEmailDefaultHint'))}</p>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">3</span>${esc(t('extSecRecipients'))}</h2>
+                <span class="dd-isc-pill is-muted" id="email-recipients-pill">${num(sub ? (sub.recipients || []).length : 0)}</span>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extRecipients'))}</span>
+                  <textarea id="email-recipients" rows="3" maxlength="2000">${sub ? esc((sub.recipients || []).join('\n')) : ''}</textarea>
+                  <small class="hint">${esc(t('extRecipientsHint'))}</small>
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">4</span>${esc(t('extSecEvents'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                ${extEventChips('email-events', data.events, sub ? (sub.events || []) : [])}
+                <small class="hint">${esc(t('extEventsChipsHint'))}</small>
+                <div class="field ext-field-block">
+                  <span>${esc(t('extSeverityFilter'))}</span>
+                  ${extSeverityChips('email-severities', sub ? (sub.severities || []) : [])}
+                  <small class="hint">${esc(t('extSeverityHint'))}</small>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="ext-isc-summary dd-isc-panel">
+            <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('extSummary'))}</h2></div>
+            <div class="dd-isc-panel-body">
+              <div class="ext-isc-summary-row"><span>${esc(t('extSecRelay'))}</span><b id="email-sum-server">—</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="email-sum-recipients">0</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extEvents'))}</span><b id="email-sum-events">${esc(t('extEventsAll'))}</b></div>
+              <p class="form-error" id="email-error" role="alert" hidden></p>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <div class="ext-isc-summary-actions">
+                <button class="btn btn-primary" id="email-save" type="button">${esc(sub ? t('save') : t('extAdd'))}</button>
+                <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>`;
 
     const error = $('#email-error');
@@ -8419,25 +8466,27 @@ async function renderBillingPage(main) {
 
   function extChannelPanel(kind, data, secret) {
     const labels = { webhook: t('extWebhook'), email: t('extEmail'), telegram: t('extTelegram') };
+    const icons = { webhook: EXT_ICON_LINK, email: EXT_ICON_MAIL, telegram: EXT_ICON_TG };
     const list = data.channels[kind] || [];
     const count = list.length === 1 ? t('extChannelOne') : t('extChannelCount', { n: num(list.length) });
-    return `<section class="panel" data-ext-panel="${kind}">
-      <div class="panel-head">
+    return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="${kind}">
+      <div class="dd-isc-panel-head">
         <div>
-          <h2 class="panel-title">${esc(labels[kind])}</h2>
-          <p class="sub">${esc(count)}</p>
+          <h2 class="dd-isc-panel-title">${esc(labels[kind])}</h2>
+          <p class="dd-isc-panel-sub">${esc(count)} · ${esc(t('extensionsNote'))}</p>
         </div>
-        <button class="btn btn-sm" type="button" data-ext-add="${kind}">${esc(t('extAdd'))}</button>
+        <button class="btn btn-primary btn-sm" type="button" data-ext-add="${kind}">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></button>
       </div>
-      ${extTransportNote(kind, data)}
-      ${kind === 'webhook' && secret ? `<div class="callout" role="status">
-        <b>${esc(t('extSecretTitle'))}</b>
-        <p class="hint">${esc(t('extSecretOnce'))}</p>
-        <code class="secret-value">${esc(secret.secret)}</code>
-      </div>` : ''}
-      ${list.length ? `<ul class="chan-list">${list.map((channel) => extChannelRow(kind, channel)).join('')}</ul>` : `<p class="hint">${esc(t('extNoChannels'))}</p>`}
-      ${extChannelForm(kind)}
-      <p class="note">${esc(t('extensionsNote'))}</p>
+      <div class="dd-isc-panel-body ext-isc-stack">
+        ${extTransportNote(kind, data)}
+        ${kind === 'webhook' && secret ? `<div class="ext-isc-callout" role="status">
+          <b>${esc(t('extSecretTitle'))}</b>
+          <p class="hint">${esc(t('extSecretOnce'))}</p>
+          <code class="secret-value">${esc(secret.secret)}</code>
+        </div>` : ''}
+        ${list.length ? `<ul class="ext-isc-chan-list">${list.map((channel) => extChannelRow(kind, channel)).join('')}</ul>` : extEmptyState(icons[kind], t('extNoChannels'), t('extensionsNote'))}
+        ${extChannelForm(kind)}
+      </div>
     </section>`;
   }
 
@@ -8455,11 +8504,20 @@ async function renderBillingPage(main) {
     try {
       data = await api(`/workspaces/${row.id}/extensions`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const pendingSecret = extensionSecret;
     extensionSecret = null;
+    const tabIcons = {
+      policy: EXT_ICON_SHIELD,
+      transports: EXT_ICON_SLIDERS,
+      webhook: EXT_ICON_LINK,
+      email: EXT_ICON_MAIL,
+      telegram: EXT_ICON_TG,
+      ai: EXT_ICON_AI,
+      health: EXT_ICON_PULSE,
+    };
     const tabs = [
       { key: 'policy', label: 'extTabPolicy' },
       { key: 'transports', label: 'extTabTransports' },
@@ -8475,36 +8533,45 @@ async function renderBillingPage(main) {
     extensionTab = activeTab;
 
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secExtensions'))}</h2><p class="sub">${esc(t('extensionsSub'))}</p></div>
-      </header>
+      <div class="dd-isc-section dd-isc-extensions">
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(t('secExtensions'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extensionsSub'))}</p>
+          </div>
+        </header>
 
-      <div class="tabbar" role="tablist" aria-label="${esc(t('secExtensions'))}">
-        ${tabs.map((tab) => `<button class="tab" type="button" role="tab" id="ext-tab-${tab.key}" aria-controls="ext-panel-${tab.key}" aria-selected="${tab.key === activeTab}" tabindex="${tab.key === activeTab ? 0 : -1}">${esc(t(tab.label))}${tab.count ? `<span class="tab-count">${num(tab.count)}</span>` : ''}</button>`).join('')}
-      </div>
+        <div class="ext-isc-tabs" role="tablist" aria-label="${esc(t('secExtensions'))}">
+          ${tabs.map((tab) => `<button class="ext-isc-tab${tab.key === activeTab ? ' is-on' : ''}" type="button" role="tab" id="ext-tab-${tab.key}" aria-controls="ext-panel-${tab.key}" aria-selected="${tab.key === activeTab}" tabindex="${tab.key === activeTab ? 0 : -1}">${tabIcons[tab.key] || ''}<span>${esc(t(tab.label))}</span>${tab.count ? `<span class="ext-isc-tab-count">${num(tab.count)}</span>` : ''}</button>`).join('')}
+        </div>
 
-      <div class="tabpanel" role="tabpanel" id="ext-panel-policy" aria-labelledby="ext-tab-policy" tabindex="0" ${activeTab === 'policy' ? '' : 'hidden'}>
-        ${extPolicyPanel(data)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-transports" aria-labelledby="ext-tab-transports" tabindex="0" ${activeTab === 'transports' ? '' : 'hidden'}>
-        ${extServersPanel(data)}
-        ${extSmtpPanel(data)}
-        ${extTelegramBotsPanel(data)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-webhook" aria-labelledby="ext-tab-webhook" tabindex="0" ${activeTab === 'webhook' ? '' : 'hidden'}>
-        ${extChannelPanel('webhook', data, pendingSecret)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-email" aria-labelledby="ext-tab-email" tabindex="0" ${activeTab === 'email' ? '' : 'hidden'}>
-        ${extEmailPanel(data, row)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-telegram" aria-labelledby="ext-tab-telegram" tabindex="0" ${activeTab === 'telegram' ? '' : 'hidden'}>
-        ${extTelegramPanel(data, row)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-ai" aria-labelledby="ext-tab-ai" tabindex="0" ${activeTab === 'ai' ? '' : 'hidden'}>
-        ${extAiPanel(data)}
-      </div>
-      <div class="tabpanel" role="tabpanel" id="ext-panel-health" aria-labelledby="ext-tab-health" tabindex="0" ${activeTab === 'health' ? '' : 'hidden'}>
-        ${extHealthPanel(data)}
+        <div class="ext-isc-panels">
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-policy" aria-labelledby="ext-tab-policy" tabindex="0" ${activeTab === 'policy' ? '' : 'hidden'}>
+            ${extPolicyPanel(data)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-transports" aria-labelledby="ext-tab-transports" tabindex="0" ${activeTab === 'transports' ? '' : 'hidden'}>
+            <div class="ext-isc-stack">
+              ${extServersPanel(data)}
+              ${extSmtpPanel(data)}
+              ${extTelegramBotsPanel(data)}
+            </div>
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-webhook" aria-labelledby="ext-tab-webhook" tabindex="0" ${activeTab === 'webhook' ? '' : 'hidden'}>
+            ${extChannelPanel('webhook', data, pendingSecret)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-email" aria-labelledby="ext-tab-email" tabindex="0" ${activeTab === 'email' ? '' : 'hidden'}>
+            ${extEmailPanel(data, row)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-telegram" aria-labelledby="ext-tab-telegram" tabindex="0" ${activeTab === 'telegram' ? '' : 'hidden'}>
+            ${extTelegramPanel(data, row)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-ai" aria-labelledby="ext-tab-ai" tabindex="0" ${activeTab === 'ai' ? '' : 'hidden'}>
+            ${extAiPanel(data)}
+          </div>
+          <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-health" aria-labelledby="ext-tab-health" tabindex="0" ${activeTab === 'health' ? '' : 'hidden'}>
+            ${extHealthPanel(data)}
+          </div>
+        </div>
       </div>`;
 
     const selectTab = (key, focus = false) => {
@@ -8513,6 +8580,7 @@ async function renderBillingPage(main) {
         const isActive = tab.id === `ext-tab-${key}`;
         tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
         tab.tabIndex = isActive ? 0 : -1;
+        tab.classList.toggle('is-on', isActive);
         if (isActive && focus) tab.focus();
       });
       content.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
@@ -8524,7 +8592,7 @@ async function renderBillingPage(main) {
       tab.addEventListener('click', () => selectTab(tab.id.replace('ext-tab-', '')));
     });
 
-    content.querySelector('.tabbar')?.addEventListener('keydown', (event) => {
+    content.querySelector('.ext-isc-tabs')?.addEventListener('keydown', (event) => {
       if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
       const order = Array.from(content.querySelectorAll('[role="tab"]'));
@@ -8543,13 +8611,14 @@ async function renderBillingPage(main) {
       await renderDeptExtensions(content, row);
     };
 
-    content.querySelectorAll('.switch input').forEach((input) => {
+    content.querySelectorAll('.switch input, .ext-isc-switch input').forEach((input) => {
       input.addEventListener('change', () => {
-        const state = input.parentElement.querySelector('.state');
+        const state = input.closest('label')?.querySelector('.state');
         if (state) state.textContent = input.checked ? 'On' : 'Off';
         if (input.id === 'ext-ai-enabled') {
           content.querySelectorAll('#ext-panel-ai .ext-switches input').forEach((feature) => {
             feature.disabled = !input.checked;
+            feature.closest('label')?.classList.toggle('is-disabled', !input.checked);
           });
         }
       });
@@ -8864,15 +8933,17 @@ async function renderBillingPage(main) {
     try {
       data = await api(`/workspaces/${row.id}/extensions`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const bots = data.telegramBots || [];
     const sub = subId === null ? null : (data.channels.telegram || []).find((item) => item.id === subId);
     if (subId !== null && !sub) {
       content.innerHTML = `
-        <a class="back" href="${back}"><span aria-hidden="true">� �</span> ${esc(t('extTgBack'))}</a>
-        <section class="panel"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></section>`;
+        <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+          <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extTgBack'))}</span></a>
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></div></section>
+        </div>`;
       return;
     }
     // Returning through the back link lands on the Telegram tab, not on whichever
@@ -8880,88 +8951,101 @@ async function renderBillingPage(main) {
     extensionTab = 'telegram';
 
     content.innerHTML = `
-      <a class="back" href="${back}"><span aria-hidden="true">� �</span> ${esc(t('extTgBack'))}</a>
-      <header class="tg-form-head">
-        <p class="eyebrow">${esc(t('extTgSubscriptions'))}</p>
-        <h2 class="section-title">${esc(sub ? t('extEditSubscription') : t('extNewSubscription'))}</h2>
-      </header>
+      <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+        <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extTgBack'))}</span></a>
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(sub ? t('extEditSubscription') : t('extNewSubscription'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extTgSubscriptions'))}</p>
+          </div>
+        </header>
 
-      <div class="form-layout">
-        <div class="form-sections">
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">01</span>${esc(t('extSecIdentity'))}</h2>
-            </div>
-            <label class="field">
-              <span>${esc(t('extName'))}</span>
-              <input id="tg-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
-            </label>
-          </section>
+        <div class="ext-isc-form-layout">
+          <div class="ext-isc-form-sections">
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">1</span>${esc(t('extSecIdentity'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extName'))}</span>
+                  <input id="tg-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" />
+                </label>
+              </div>
+            </section>
 
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">02</span>${esc(t('extSecBot'))}</h2>
-            </div>
-            ${bots.length ? extBotChips('tg-bot', bots, sub ? sub.botId : (bots[0]?.id ?? null)) : `<p class="callout">${esc(t('extNoBotsHint'))}</p>`}
-          </section>
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">2</span>${esc(t('extSecBot'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                ${bots.length ? extBotChips('tg-bot', bots, sub ? sub.botId : (bots[0]?.id ?? null)) : `<p class="ext-isc-callout">${esc(t('extNoBotsHint'))}</p>`}
+              </div>
+            </section>
 
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">03</span>${esc(t('extSecRecipients'))}</h2>
-              <span class="pill" id="tg-recipients-pill">${num(sub ? (sub.chatIds || []).length : 0)}</span>
-            </div>
-
-            <div class="field">
-              <span>${esc(t('extTgKnown'))}</span>
-              <div id="tg-picker" class="chat-picker"><p class="hint">${esc(t('extTgKnownLoading'))}</p></div>
-              <small class="hint" id="tg-selected"></small>
-              <small class="hint">${esc(t('extTgKnownHint'))}</small>
-            </div>
-
-            <div class="ext-divider"></div>
-
-            <div class="panel-grid">
-              <label class="field">
-                <span>${esc(t('extTgChats'))}</span>
-                <textarea id="tg-chats" rows="3" maxlength="1000">${sub ? esc((sub.chatIds || []).join('\n')) : ''}</textarea>
-                <small class="hint">${esc(t('extChatIdsHint'))}</small>
-              </label>
-              <div class="field">
-                <span>${esc(t('extTgNames'))}</span>
-                <div class="lookup-row">
-                  <button class="btn btn-ghost btn-sm" id="tg-lookup-btn" type="button">${esc(t('extTgLookup'))}</button>
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">3</span>${esc(t('extSecRecipients'))}</h2>
+                <span class="dd-isc-pill is-muted" id="tg-recipients-pill">${num(sub ? (sub.chatIds || []).length : 0)}</span>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                <div class="field">
+                  <span>${esc(t('extTgKnown'))}</span>
+                  <div id="tg-picker" class="chat-picker"><p class="hint">${esc(t('extTgKnownLoading'))}</p></div>
+                  <small class="hint" id="tg-selected"></small>
+                  <small class="hint">${esc(t('extTgKnownHint'))}</small>
                 </div>
-                <small class="hint">${esc(t('extTgLookupHint'))}</small>
-                <div id="tg-lookup"></div>
+                <div class="ext-divider"></div>
+                <div class="ext-isc-grid">
+                  <label class="field">
+                    <span>${esc(t('extTgChats'))}</span>
+                    <textarea id="tg-chats" rows="3" maxlength="1000">${sub ? esc((sub.chatIds || []).join('\n')) : ''}</textarea>
+                    <small class="hint">${esc(t('extChatIdsHint'))}</small>
+                  </label>
+                  <div class="field">
+                    <span>${esc(t('extTgNames'))}</span>
+                    <div class="lookup-row">
+                      <button class="btn btn-ghost btn-sm" id="tg-lookup-btn" type="button">${esc(t('extTgLookup'))}</button>
+                    </div>
+                    <small class="hint">${esc(t('extTgLookupHint'))}</small>
+                    <div id="tg-lookup"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">4</span>${esc(t('extSecEvents'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                ${extEventChips('tg-events', data.events, sub ? (sub.events || []) : [])}
+                <small class="hint">${esc(t('extEventsChipsHint'))}</small>
+                <div class="field ext-field-block">
+                  <span>${esc(t('extSeverityFilter'))}</span>
+                  ${extSeverityChips('tg-severities', sub ? (sub.severities || []) : [])}
+                  <small class="hint">${esc(t('extSeverityHint'))}</small>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="ext-isc-summary dd-isc-panel">
+            <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('extSummary'))}</h2></div>
+            <div class="dd-isc-panel-body">
+              <div class="ext-isc-summary-row"><span>${esc(t('extTgBot'))}</span><b id="tg-sum-bot">—</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="tg-sum-chats">0</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extEvents'))}</span><b id="tg-sum-events">${esc(t('extEventsAll'))}</b></div>
+              <p class="form-error" id="tg-error" role="alert" hidden></p>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <div class="ext-isc-summary-actions">
+                <button class="btn btn-primary" id="tg-save" type="button" ${bots.length ? '' : 'disabled'}>${esc(sub ? t('save') : t('extAdd'))}</button>
+                <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
               </div>
             </div>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title section-step"><span class="step-num">04</span>${esc(t('extSecEvents'))}</h2>
-            </div>
-            ${extEventChips('tg-events', data.events, sub ? (sub.events || []) : [])}
-            <small class="hint">${esc(t('extEventsChipsHint'))}</small>
-            <div class="field ext-field-block">
-              <span>${esc(t('extSeverityFilter'))}</span>
-              ${extSeverityChips('tg-severities', sub ? (sub.severities || []) : [])}
-              <small class="hint">${esc(t('extSeverityHint'))}</small>
-            </div>
-          </section>
+          </aside>
         </div>
-
-        <aside class="side">
-          <p class="aside-title">${esc(t('extSummary'))}</p>
-          <div class="summary-row"><span>${esc(t('extTgBot'))}</span><b id="tg-sum-bot">�</b></div>
-          <div class="summary-row"><span>${esc(t('extSecRecipients'))}</span><b id="tg-sum-chats">0</b></div>
-          <div class="summary-row"><span>${esc(t('extEvents'))}</span><b id="tg-sum-events">${esc(t('extEventsAll'))}</b></div>
-          <p class="form-error" id="tg-error" role="alert" hidden></p>
-          <div class="side-actions">
-            <button class="btn btn-primary" id="tg-save" type="button" ${bots.length ? '' : 'disabled'}>${esc(sub ? t('save') : t('extAdd'))}</button>
-            <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
-          </div>
-        </aside>
       </div>`;
 
     const error = $('#tg-error');
@@ -9008,7 +9092,7 @@ async function renderBillingPage(main) {
         const node = $(selector);
         if (node) node.textContent = value;
       };
-      set('#tg-sum-bot', bot ? bot.name : '�');
+      set('#tg-sum-bot', bot ? bot.name : '—');
       set('#tg-sum-chats', String(ids.length));
       set('#tg-sum-events', events ? String(events) : t('extEventsAll'));
       set('#tg-recipients-pill', String(ids.length));
@@ -9049,7 +9133,7 @@ async function renderBillingPage(main) {
           if (chat.photo) photos[chat.id] = chat.photo;
         });
         if (result.unavailable) {
-          picker.innerHTML = `<p class="callout">${esc(t('extTgKnownUnavailable'))}</p>`;
+          picker.innerHTML = `<p class="ext-isc-callout">${esc(t('extTgKnownUnavailable'))}</p>`;
           return;
         }
         if (!chats.length) {
@@ -9064,7 +9148,7 @@ async function renderBillingPage(main) {
         syncCards();
         renderLookup();
       } catch (failure) {
-        picker.innerHTML = `<p class="callout">${esc(failure.message)}</p>`;
+        picker.innerHTML = `<p class="ext-isc-callout">${esc(failure.message)}</p>`;
       }
     };
 

@@ -8269,3 +8269,320 @@ html[data-theme="dark"] .plans-isc-price-wrap input:disabled {
   .dd-isc-toolbar-start { width: 100%; }
   .dd-isc-settings-row .btn { width: 100%; justify-content: center; }
 }
+
+/* Extensions (Stitch ISC) */
+.dd-isc-extensions { display: grid; gap: 16px; }
+.ext-isc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--panel));
+}
+.ext-isc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ext-isc-tab svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.ext-isc-tab:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 3%, var(--panel));
+}
+.ext-isc-tab.is-on,
+.ext-isc-tab[aria-selected="true"] {
+  color: var(--brand);
+  background: var(--panel);
+  border-color: color-mix(in srgb, var(--rule) 80%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.ext-isc-tab.is-on svg,
+.ext-isc-tab[aria-selected="true"] svg { color: var(--brand); }
+.ext-isc-tab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  outline-offset: 2px;
+}
+.ext-isc-tab-count {
+  min-width: 1.25rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, var(--panel));
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.ext-isc-panels { display: grid; gap: 16px; max-width: 56rem; }
+.ext-isc-tabpanel[hidden] { display: none !important; }
+.ext-isc-stack { display: grid; gap: 16px; }
+.ext-isc-panel { max-width: 56rem; }
+.ext-isc-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .ext-isc-grid { grid-template-columns: 1fr 1fr; }
+}
+.ext-isc-switch,
+.ext-isc-policy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+  cursor: pointer;
+}
+.ext-isc-switch:hover,
+.ext-isc-policy-row:hover {
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+}
+.ext-isc-switch.is-disabled { opacity: 0.55; cursor: not-allowed; }
+.ext-isc-switch-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ext-isc-switch-copy strong,
+.ext-isc-policy-label {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.ext-isc-switch-copy small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ext-isc-switch-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.ext-isc-switch-control .state,
+.ext-isc-policy-row .state {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ok, #0f7a4c);
+}
+.ext-isc-switch-control input,
+.ext-isc-policy-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+}
+.ext-isc-policy-list { display: grid; }
+.ext-isc-policy-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ext-isc-policy-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand) 12%, var(--panel));
+  color: var(--brand);
+  flex-shrink: 0;
+}
+.ext-isc-policy-icon svg { width: 16px; height: 16px; }
+.ext-isc-feature-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+}
+.ext-isc-feature-row .ext-isc-switch {
+  flex: 1 1 12rem;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 2%, var(--panel));
+}
+.ext-isc-chan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.ext-isc-chan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+}
+.ext-isc-chan:last-child { border-bottom: 0; }
+.ext-isc-chan-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+.ext-isc-chan-main b { color: var(--ink); font-size: 14px; }
+.ext-isc-chan-target,
+.ext-isc-chan-events {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ext-isc-chan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.ext-isc-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2%, var(--panel));
+}
+.ext-isc-form-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ext-isc-callout {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--rule));
+  background: color-mix(in srgb, var(--brand) 8%, var(--panel));
+  color: var(--ink);
+  font-size: 13px;
+}
+.ext-isc-empty { margin: 8px 0; }
+.ext-isc-health-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .ext-isc-health-grid { grid-template-columns: 1fr 1fr; }
+}
+.ext-isc-health-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--panel));
+}
+.ext-isc-health-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ext-isc-health-value {
+  margin-top: 4px;
+  font-family: var(--font-display, "Plus Jakarta Sans", Inter, system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ext-isc-health-detail {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ext-isc-form-page { max-width: 72rem; }
+.ext-isc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 650;
+}
+.ext-isc-back:hover { color: var(--brand); }
+.ext-isc-back svg { width: 14px; height: 14px; }
+.ext-isc-form-layout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .ext-isc-form-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+.ext-isc-form-sections { display: grid; gap: 16px; min-width: 0; }
+.ext-isc-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.ext-isc-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand) 14%, var(--panel));
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 700;
+}
+.ext-isc-summary { position: sticky; top: 88px; }
+.ext-isc-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+  font-size: 12px;
+}
+.ext-isc-summary-row span { color: var(--muted); }
+.ext-isc-summary-row b { color: var(--ink); font-weight: 650; text-align: end; }
+.ext-isc-summary-actions {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.ext-isc-summary-actions .btn { width: 100%; justify-content: center; }
+.dd-isc-extensions .btn svg,
+.ext-isc-chan-actions .dd-isc-action svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 719px) {
+  .ext-isc-tabs { width: 100%; }
+  .ext-isc-chan-actions { width: 100%; justify-content: flex-start; }
+  .ext-isc-summary { position: static; }
+}
