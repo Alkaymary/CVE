@@ -50,6 +50,8 @@ const info = await page.evaluate(() => {
     crumbsDisplay: cs(crumbs)?.display,
     crumbsText: crumbCurrent?.textContent?.trim() || crumbs?.textContent?.trim() || '',
     crumbsTransform: cs(crumbs)?.textTransform,
+    crumbHome: Boolean(document.querySelector('.crumbs .crumb-home')),
+    crumbCurrentId: Boolean(document.querySelector('#crumb-current')),
     activeColor: cs(active)?.color,
     activeBg: cs(active)?.backgroundColor,
     acctRadius: cs(acct)?.borderRadius,
@@ -75,6 +77,8 @@ const ok = info.hash.includes('/overview')
   && info.topbarBrandDisplay === 'none'
   && info.crumbsDisplay === 'flex'
   && info.crumbsTransform === 'none'
+  && info.crumbHome
+  && info.crumbCurrentId
   && info.menuHidden
   && radius >= 20
   && errors.filter((e) => !/favicon/.test(e)).length === 0;

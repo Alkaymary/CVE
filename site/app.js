@@ -3448,9 +3448,11 @@
     ]);
     const user = (Array.isArray(directory) ? directory : []).find((row) => row.id === userId);
     if (!user) {
+      setActiveNav(currentRoute(), { current: t('userNotFound') });
       main.innerHTML = `<div class="uid-isc"><div class="uid-isc-panel"><div class="uid-isc-panel-head"><h2>${esc(t('titleUsers'))}</h2></div><div class="uid-isc-empty-pad"><p class="uid-isc-empty">${esc(t('userNotFound'))}</p><a class="btn btn-ghost" href="#/users">${esc(t('userBack'))}</a></div></div></div>`;
       return;
     }
+    setActiveNav(currentRoute(), { current: user.displayName || user.username });
     const groups = [...new Set((catalog?.permissions || []).map((entry) => entry.group))];
     const presets = catalog?.presets || {};
     const memberships = Array.isArray(user.memberships) ? user.memberships : [];
@@ -3678,7 +3680,133 @@
     return { page: parts[0] || 'overview', param: parts[1] || '', section: parts[2] || '', parts };
   }
 
-  function setActiveNav(route) {
+  const CRUMB_HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>';
+  const CRUMB_SEP_SVG = '<svg class="crumb-sep" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+
+  function paintShellCrumbs(segments) {
+    const nav = $('#crumbs');
+    if (!nav) return;
+    const items = Array.isArray(segments) && segments.length
+      ? segments
+      : [{ label: t('titleOverview') }];
+    const html = [
+      `<a class="crumb-home" href="#/overview" title="${esc(t('navOverview'))}" aria-label="${esc(t('navOverview'))}">${CRUMB_HOME_SVG}</a>`,
+    ];
+    items.forEach((segment, index) => {
+      const label = String(segment?.label || '').trim() || t('titleOverview');
+      const isLast = index === items.length - 1;
+      html.push(CRUMB_SEP_SVG);
+      if (!isLast && segment.href) {
+        html.push(`<a class="crumb-link" href="${esc(segment.href)}">${esc(label)}</a>`);
+      } else {
+        html.push(`<span class="crumb-current" id="crumb-current">${esc(label)}</span>`);
+      }
+    });
+    nav.innerHTML = html.join('');
+  }
+
+  function departmentCrumbLabel(id) {
+    const row = (state.departments || []).find((item) => Number(item.id) === Number(id));
+    if (row?.name) return row.name;
+    return t('ddDeptLabel', { id });
+  }
+
+  function shellCrumbsForRoute(route, overrides = {}) {
+    const page = route.page || 'overview';
+    const param = route.param || '';
+    const section = route.section || '';
+    const parts = route.parts || [];
+
+    if (page === 'departments' && param === 'new') {
+      return [
+        { label: t('titleDepartments'), href: '#/departments' },
+        { label: overrides.current || t('titleNew') },
+      ];
+    }
+    if (page === 'departments' && /^\d+$/.test(param)) {
+      const deptLabel = overrides.department || departmentCrumbLabel(param);
+      const crumbs = [
+        { label: t('titleWorkspaces'), href: '#/workspaces' },
+        { label: deptLabel, href: `#/departments/${param}` },
+      ];
+      if (parts[2] === 'members' && parts[3]) {
+        crumbs.push({ label: t('secMembers'), href: `#/departments/${param}/members` });
+        crumbs.push({ label: overrides.member || `#${parts[3]}` });
+        return crumbs;
+      }
+      if (section && section !== 'overview') {
+        const sectionKeys = {
+          overview: 'secOverview',
+          assets: 'secAssets',
+          members: 'secMembers',
+          grants: 'secGrants',
+          extensions: 'secExtensions',
+          settings: 'secSettings',
+          activity: 'secActivity',
+          reports: 'secReports',
+        };
+        const sectionKey = sectionKeys[section] || null;
+        crumbs.push({ label: overrides.section || (sectionKey ? t(sectionKey) : section) });
+        return crumbs;
+      }
+      if (!overrides.keepDeptLink) crumbs[crumbs.length - 1] = { label: deptLabel };
+      return crumbs;
+    }
+    if (page === 'users' && /^\d+$/.test(param)) {
+      return [
+        { label: t('titleUsers'), href: '#/users' },
+        { label: overrides.current || `#${param}` },
+      ];
+    }
+    if (page === 'workspaces' && /^\d+$/.test(param)) {
+      return [
+        { label: t('titleWorkspaces'), href: '#/workspaces' },
+        { label: overrides.current || departmentCrumbLabel(param) },
+      ];
+    }
+    if (page === 'subscribers' && /^\d+$/.test(param)) {
+      return [
+        { label: t('titleSubscribers'), href: '#/subscribers' },
+        { label: overrides.current || `#${param}` },
+      ];
+    }
+    if (page === 'plans' && param === 'new') {
+      return [
+        { label: t('titlePlans'), href: '#/plans' },
+        { label: overrides.current || t('planNewTitle') },
+      ];
+    }
+    if (page === 'plans' && param && section === 'edit') {
+      return [
+        { label: t('titlePlans'), href: '#/plans' },
+        { label: overrides.current || param },
+      ];
+    }
+    if (page === 'audit' && param) {
+      return [
+        { label: t('titleAudit'), href: '#/audit' },
+        { label: overrides.current || departmentCrumbLabel(param) },
+      ];
+    }
+
+    const titleKey = {
+      overview: 'titleOverview',
+      departments: 'titleDepartments',
+      users: 'titleUsers',
+      accounts: 'titleAccounts',
+      identity: 'titleIdentity',
+      audit: 'titleAudit',
+      signups: 'titleSignups',
+      plans: 'titlePlans',
+      subscriptions: 'titleSubscriptions',
+      subscribers: 'titleSubscribers',
+      billing: 'titleBilling',
+      workspaces: 'titleWorkspaces',
+    }[page] || 'titleOverview';
+    return [{ label: overrides.current || t(titleKey) }];
+  }
+
+  function setActiveNav(route, crumbOverrides) {
     const isDetail = route.page === 'departments' && /^\d+$/.test(route.param);
     const key = route.page === 'departments' && route.param === 'new'
       ? 'departments/new'
@@ -3690,10 +3818,7 @@
       if (link.dataset.nav === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    const titleKey = { overview: 'titleOverview', departments: 'titleDepartments', 'departments/new': 'titleNew', users: 'titleUsers', accounts: 'titleAccounts', identity: 'titleIdentity', audit: 'titleAudit', signups: 'titleSignups', plans: 'titlePlans', subscriptions: 'titleSubscriptions', subscribers: 'titleSubscribers', billing: 'titleBilling', workspaces: 'titleWorkspaces' }[key] || 'titleOverview';
-    const crumbCurrent = $('#crumb-current');
-    if (crumbCurrent) crumbCurrent.textContent = t(titleKey);
-    else if ($('#crumbs')) $('#crumbs').textContent = t(titleKey);
+    paintShellCrumbs(shellCrumbsForRoute(route, crumbOverrides || {}));
   }
 
   let routeToken = 0;
@@ -3724,6 +3849,7 @@
       if (route.page === 'departments' && route.param === 'new') return await renderCreateWizard(main);
       await loadDepartments();
       if (token !== routeToken) return;
+      setActiveNav(route);
       if (route.page === 'audit') return await renderAuditPage(main, route);
       if (route.page === 'departments' && /^\d+$/.test(route.param)) {
         const [, , third, fourth, fifth] = route.parts;
@@ -3995,11 +4121,13 @@ function deptTabs(id, active = '') {
 async function renderWorkspaceManage(main, id) {
   const row = await api(`/billing/workspaces/${id}`).catch(() => null);
   if (!row) {
+    setActiveNav(currentRoute(), { current: t('wsNotFound') });
     main.innerHTML = `<div class="dash"><p class="muted">${esc(t('wsNotFound'))}</p><a class="btn btn-sm" href="#/workspaces">${esc(t('wsBack'))}</a></div>`;
     return;
   }
   const plans = await api('/billing/plans').catch(() => []);
   await loadDepartments();
+  setActiveNav(currentRoute(), { current: row.name });
 
   main.innerHTML = `
     <div class="dash">
@@ -4598,6 +4726,7 @@ async function renderSubscriberDetailLegacy(main, id) {
 async function renderSubscriberDetail(main, id) {
   const row = await api(`/billing/subscribers/${id}`).catch(() => null);
   if (!row) {
+    setActiveNav(currentRoute(), { current: t('subscriberNotFound') });
     main.innerHTML = `<div class="sid-isc"><div class="sid-isc-panel"><div class="sid-isc-panel-head"><h2>${esc(t('subscribersTitle'))}</h2></div><div class="sid-isc-empty-pad"><p class="sid-isc-empty">${esc(t('subscriberNotFound'))}</p><a class="btn btn-ghost" href="#/subscribers">${esc(t('subBack'))}</a></div></div></div>`;
     return;
   }
@@ -4606,6 +4735,7 @@ async function renderSubscriberDetail(main, id) {
     ? '<span class="muted">—</span>'
     : esc(input);
   const name = row.displayName || row.username;
+  setActiveNav(currentRoute(), { current: name });
   const memberships = Array.isArray(row.memberships) ? row.memberships : [];
   const canSuspendSubscriber = memberships.some((workspace) => !workspace.workspaceIsDefault && workspace.workspaceStatus === 'active');
   const backIcon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
@@ -5297,6 +5427,7 @@ async function renderBillingPage(main) {
 
   /** Stitch /plans/new (Redesigned). */
   async function renderPlanCreatePage(main) {
+    setActiveNav(currentRoute(), { current: t('planNewTitle') || t('planCreateTitle') });
     main.innerHTML = `
       <div class="plans-isc plans-isc--form">
         <header class="plans-isc-form-head">
@@ -5399,9 +5530,11 @@ async function renderBillingPage(main) {
       plan = plans.find((row) => row.code === code);
       if (!plan) throw new Error(t('planCreateErr') || 'Plan not found');
     } catch (failure) {
+      setActiveNav(currentRoute(), { current: code });
       main.innerHTML = `<div class="plans-isc"><div class="plans-isc-panel"><div class="plans-isc-empty">${esc(failure.message)}</div><p><a href="#/plans">${esc(t('planBack'))}</a></p></div></div>`;
       return;
     }
+    setActiveNav(currentRoute(), { current: plan.name || code });
 
     const active = plan.active !== false;
     main.innerHTML = `
@@ -5996,10 +6129,12 @@ async function renderBillingPage(main) {
   async function renderDepartmentDetail(main, id, section, subSection = '', subId = '') {
     const row = state.departments.find((item) => item.id === id);
     if (!row) {
+      setActiveNav(currentRoute(), { department: t('deptNotFound') });
       main.innerHTML = `<div class="card empty"><p>${esc(t('deptNotFound'))}</p><a class="btn btn-sm" href="#/departments">${esc(t('backToDepartments'))}</a></div>`;
       return;
     }
     const active = DEPT_SECTIONS.includes(section) ? section : 'overview';
+    setActiveNav(currentRoute(), { department: row.name });
     const billing = await api(`/billing/workspaces/${row.id}`).catch(() => null);
     const planName = billing?.planName || '';
     const statusClass = row.status === 'active' ? 'is-ok' : row.status === 'archived' ? 'is-muted' : 'is-warn';
@@ -6909,12 +7044,14 @@ async function renderBillingPage(main) {
     const user = (Array.isArray(all) ? all : []).find((item) => item.id === userId);
     const membership = (user?.memberships || []).find((item) => item.workspaceId === workspaceId);
     if (!department || !user || !membership) {
+      setActiveNav(currentRoute(), { department: department?.name, member: t('memberNotFound') });
       main.innerHTML = `<div class="card empty"><p>${esc(t('memberNotFound'))}</p><a class="btn btn-ghost btn-sm" href="#/departments/${workspaceId}/members">${esc(t('secMembers'))}</a></div>`;
       return;
     }
     const active = MEMBER_SECTIONS.includes(section) ? section : 'overview';
     const tabs = { overview: 'secOverview', activity: 'secActivity', settings: 'secSettings', reports: 'secReports' };
     const initial = (user.username || '?').slice(0, 1).toUpperCase();
+    setActiveNav(currentRoute(), { department: department.name, member: user.displayName || user.username });
 
     main.innerHTML = `
       <p class="crumb-line"><a href="#/departments/${workspaceId}/members">� � ${esc(t('secMembers'))}</a></p>
@@ -10717,8 +10854,11 @@ async function renderBillingPage(main) {
     const itemId = /^\d+$/.test(route.parts[3] || '') ? Number(route.parts[3]) : 0;
     const row = deptId ? state.departments.find((item) => item.id === deptId) : null;
     if (deptId) state.auditWorkspaceId = deptId;
+    if (row) setActiveNav(route, { current: row.name });
+    else if (!deptId) setActiveNav(route);
 
     if (deptId && !row) {
+      setActiveNav(route, { current: t('audDeptMissing') });
       main.innerHTML = `${auditHubHead(t('titleAudit'), t('audDeptMissing'))}
         <a class="btn btn-sm" href="#/audit">${esc(t('audBackHub'))}</a>`;
       return;
