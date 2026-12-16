@@ -3566,3 +3566,13 @@ ode --check).
 - **Verification:** 
 ode --check site/app.js; docker compose up -d --build --wait --wait-timeout 120 site healthy; 
 ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no native select, hash #/departments/11, 0 console errors). Not redesigned: assets/members/extensions/settings/activity/reports content.
+
+### 2026-12-16 - Department detail Assets / Members / Grants ISC (Stitch)
+
+- **Request:** Apply Stitch redesign for department detail CONTENT sections only: assets, members, grants. Keep existing `dd-isc` shell.
+- **Reference:** `.stitch/admin-redesign/departments-11-redesigned/{assets,members,grants}.html` (main content).
+- **Assets:** KPI strip (total / critical exposure / open findings), search + filter chips (all/critical/open/unassigned), sort + register/tree toggles, register table with severity badges and audit links, client pagination (10/page). Tree mode and structure API preserved.
+- **Members:** KPI strip (total/active/suspended/expired), Add member form, search + status filters, table with Manage + Suspend/Activate. Same directory + membership PATCH APIs.
+- **Grants:** KPI strip (active/expired/revoked), New grant form (role/duration/permissions chips), search + status filters, table or empty state, create/revoke APIs + one-time code callout.
+- **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-dept-detail-sections.mjs`, `docs/agent-memory.md`.
+- **Verification:** `node --check site/app.js`; `docker compose up -d --build --wait --wait-timeout 120 site` healthy; `node scripts/verify-dept-detail-sections.mjs` ok on `#/departments/11/{assets,members,grants}` (`.dd-isc-*` classes, no native select, 0 console errors). Not redesigned: extensions/settings/activity/reports.

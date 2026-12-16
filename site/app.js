@@ -300,6 +300,22 @@
       ddUsageQuotas: 'Usage & quotas',
       ddQuotaUnlimited: 'Unlimited quota',
       ddQuotaOf: 'Quota {n}',
+      ddAssetTotal: 'Total Assets',
+      ddAssetAssignedNote: '{assigned} assigned · {unassigned} unassigned',
+      ddCriticalExposure: 'Critical Exposure',
+      ddCriticalAssetsHint: 'Assets with critical findings',
+      ddOpenFindingsAssets: 'Across {n} assets with findings',
+      ddNoOpenFindings: 'No open findings',
+      ddView: 'View',
+      ddShowingAssets: 'Showing {from}–{to} of {total} assets',
+      ddAssetSearchPh: 'Search asset name, host, or location',
+      ddMemberSearchPh: 'Search member name, handle, or role',
+      ddShowingMembers: 'Showing {shown} of {total} members',
+      ddGrantSearchPh: 'Search grant code, role, or creator',
+      ddGrantEmptyTitle: 'No access grants yet',
+      ddGrantEmptyHint: 'Create a one-time grant code to let someone from another department join with the role, permissions, and deadline you choose.',
+      ddPrev: 'Previous',
+      ddNext: 'Next',
       ovLedeSubscribers: 'Subscriber health, workspace load and plan revenue at a glance.',
       ovStatusSub: 'Share of subscribers by subscription state.',
       ovSubscribers: 'Newest subscribers',
@@ -1315,6 +1331,22 @@
       ddUsageQuotas: 'الاستخدام والحصص',
       ddQuotaUnlimited: 'حصة بلا حدود',
       ddQuotaOf: 'الحصة {n}',
+      ddAssetTotal: 'إجمالي الأصول',
+      ddAssetAssignedNote: '{assigned} مسند · {unassigned} غير مسند',
+      ddCriticalExposure: 'تعرض حرج',
+      ddCriticalAssetsHint: 'أصول فيها نتائج حرجة',
+      ddOpenFindingsAssets: 'عبر {n} أصول فيها نتائج',
+      ddNoOpenFindings: 'لا نتائج مفتوحة',
+      ddView: 'عرض',
+      ddShowingAssets: 'عرض {from}–{to} من {total} أصول',
+      ddAssetSearchPh: 'ابحث باسم الأصل أو المضيف أو الموقع',
+      ddMemberSearchPh: 'ابحث باسم العضو أو المعرف أو الدور',
+      ddShowingMembers: 'عرض {shown} من {total} أعضاء',
+      ddGrantSearchPh: 'ابحث برمز المنحة أو الدور أو المنشئ',
+      ddGrantEmptyTitle: 'لا منح وصول بعد',
+      ddGrantEmptyHint: 'أنشئ رمز منحة لمرة واحدة ليتمكن شخص من قسم آخر من الانضمام بالدور والصلاحيات والموعد الذي تختاره.',
+      ddPrev: 'السابق',
+      ddNext: 'التالي',
       ovLedeSubscribers: 'صحة ا��&شترْ�`�  ��ضغط ا��&ساحات ��إ�`راد ا�با�ات ف�` �&ْا�  ��احد.',
       ovStatusSub: 'ت��ز�`ع ا��&شترْ�`�  حسب حا�ة ا�اشتراْ.',
       ovSubscribers: 'أحدث ا��&شترْ�`� ',
@@ -5531,7 +5563,9 @@ async function renderBillingPage(main) {
   }
 
   const deptState = { q: '', status: '', sort: 'critical' };
-  const assetPage = { q: '', filter: 'all', mode: 'register', sort: 'critical' };
+  const assetPage = { q: '', filter: 'all', mode: 'register', sort: 'critical', page: 1 };
+  let memberQuery = '';
+  const grantPage = { q: '', filter: 'all' };
 
   function renderDepartmentsPage(main) {
     const t0 = totals();
@@ -6053,12 +6087,12 @@ async function renderBillingPage(main) {
   }
 
   async function renderDeptAssets(content, row) {
-    content.innerHTML = `<section class="card card-pad"><p class="muted">${esc(t('ovLoading'))}</p></section>`;
+    content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section>`;
     let data;
     try {
       data = await api(`/workspaces/${row.id}/structure`);
     } catch (failure) {
-      content.innerHTML = `<section class="card card-pad"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
 
@@ -6067,6 +6101,14 @@ async function renderBillingPage(main) {
       tasks: '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m8.5 12 2.2 2.2 4.3-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       assets: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4c2.5 2.4 3.8 5.1 3.8 8S14.5 17.6 12 20c-2.5-2.4-3.8-5.1-3.8-8S9.5 6.4 12 4Z" stroke="currentColor" stroke-width="1.2"/></svg>',
     };
+    const ICON_GLOBE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.5"/></svg>';
+    const ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v4M12 15.5h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
+    const ICON_FOLDER = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="1.6"/></svg>';
+    const ICON_DASH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.6"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+
     const chips = (parts) => parts.map(([icon, value, label]) =>
       `<span class="count-chip" title="${esc(label)}"><span class="count-chip-icon" aria-hidden="true">${icon}</span><b>${num(value)}</b></span>`).join('');
     const countText = (services, tasks, assets) => `<span class="tree-counts" aria-label="${esc(t('kvServices'))} ${services}, ${esc(t('kvTasks'))} ${tasks}, ${esc(t('deptAssets'))} ${assets}">${chips([
@@ -6074,16 +6116,24 @@ async function renderBillingPage(main) {
       [COUNT_ICONS.tasks, tasks, t('kvTasks')],
       [COUNT_ICONS.assets, assets, t('deptAssets')],
     ])}</span>`;
-    const SEVERITIES = [
-      ['critical', 'sevCritical'],
-      ['high', 'sevHigh'],
-      ['medium', 'sevMedium'],
-      ['low', 'sevInfo'],
-    ];
-    const severityChips = (severity = {}) => `<span class="sev-group">${SEVERITIES.map(([key, labelKey]) =>
-      `<span class="sev sev-${key}" title="${esc(t(labelKey))}"><span class="sev-dot" aria-hidden="true"></span>${num(severity[key] ?? 0)}</span>`).join('')}</span>`;
     const openCount = (severity = {}) => Number(severity.critical || 0) + Number(severity.high || 0) + Number(severity.medium || 0) + Number(severity.low || 0);
     const locationOf = (asset) => [asset.container, asset.service, asset.task].filter(Boolean).join(' · ') || t('unassigned');
+    const isUnassigned = (asset) => !asset.container && !asset.service && !asset.task;
+
+    const severityBadges = (severity = {}) => {
+      const parts = [
+        ['critical', 'C', Number(severity.critical || 0)],
+        ['high', 'H', Number(severity.high || 0)],
+        ['medium', 'M', Number(severity.medium || 0)],
+        ['low', 'L', Number(severity.low || 0)],
+      ].filter(([, , count]) => count > 0);
+      if (!parts.length) {
+        return `<span class="dd-isc-sev-empty">${ICON_OK}<span>${esc(t('ddNoOpenFindings'))}</span></span>`;
+      }
+      const labels = { critical: 'sevCritical', high: 'sevHigh', medium: 'sevMedium', low: 'sevInfo' };
+      return `<div class="dd-isc-sev">${parts.map(([tone, letter, count]) =>
+        `<span class="dd-isc-sev-chip is-${tone}" title="${esc(t(labels[tone]))}">${num(count)} ${letter}</span>`).join('')}</div>`;
+    };
 
     const collectAssets = (payload) => {
       const rows = [];
@@ -6119,6 +6169,7 @@ async function renderBillingPage(main) {
     };
 
     const all = collectAssets(data);
+    const PAGE_SIZE = 10;
     const matches = (asset) => {
       const query = assetPage.q.trim().toLowerCase();
       if (query) {
@@ -6127,7 +6178,7 @@ async function renderBillingPage(main) {
       }
       if (assetPage.filter === 'critical') return Number(asset.severity.critical) > 0;
       if (assetPage.filter === 'open') return openCount(asset.severity) > 0;
-      if (assetPage.filter === 'unassigned') return !asset.container && !asset.service && !asset.task;
+      if (assetPage.filter === 'unassigned') return isUnassigned(asset);
       return true;
     };
     const sorted = (list) => {
@@ -6148,7 +6199,7 @@ async function renderBillingPage(main) {
             <span class="asset-name">${esc(asset.name)}</span>
             ${asset.host ? `<span class="asset-host mono">${esc(asset.host)}</span>` : ''}
           </span>
-          ${severityChips(asset.severity)}
+          ${severityBadges(asset.severity)}
         </li>`).join('')}</ul>`
       : `<p class="tree-empty">${esc(t('noAssetsInNode'))}</p>`);
 
@@ -6158,7 +6209,6 @@ async function renderBillingPage(main) {
         const summary = `<span class="tree-name">${esc(task.name)}</span>
           <span class="tree-counts">
             ${chips([[COUNT_ICONS.assets, task.assets ?? taskAssets.length, t('deptAssets')]])}
-            ${severityChips(task.severity)}
           </span>`;
         if (!taskAssets.length) return `<li class="tree-leaf">${summary}</li>`;
         return `<li>
@@ -6180,7 +6230,6 @@ async function renderBillingPage(main) {
               [COUNT_ICONS.tasks, service.taskCount ?? (service.tasks || []).length, t('kvTasks')],
               [COUNT_ICONS.assets, service.assets ?? 0, t('deptAssets')],
             ])}
-            ${severityChips(service.severity)}
           </span>
         </summary>
         <div class="tree-children">
@@ -6197,7 +6246,6 @@ async function renderBillingPage(main) {
           <span class="tree-name">${esc(container.name)}</span>
           <span class="tree-counts">
             ${countText(container.serviceCount ?? (container.services || []).length, container.taskCount ?? 0, container.assets ?? 0)}
-            ${severityChips(container.severity)}
           </span>
         </summary>
         <div class="tree-children">
@@ -6223,79 +6271,130 @@ async function renderBillingPage(main) {
         </ul>`
       : `<p class="muted small">${esc(t('noStructure'))}</p>`;
 
-    const filterChip = (value, label) => `<label class="chip"><input type="radio" name="asset-filter" value="${value}" ${assetPage.filter === value ? 'checked' : ''}><span>${esc(label)}</span></label>`;
+    const filterBtn = (value, label, count) => {
+      const active = assetPage.filter === value;
+      return `<button type="button" class="dd-isc-filter${active ? ' is-on' : ''}" data-asset-filter="${value}" aria-pressed="${active}">${esc(label)} (${num(count)})</button>`;
+    };
 
     const shell = () => {
+      const criticalCount = all.filter((asset) => Number(asset.severity.critical) > 0).length;
+      const openAssets = all.filter((asset) => openCount(asset.severity) > 0).length;
+      const unassignedCount = all.filter(isUnassigned).length;
+      const assignedCount = all.length - unassignedCount;
+      const totalOpen = all.reduce((sum, asset) => sum + openCount(asset.severity), 0);
       const shown = sorted(all.filter(matches));
+      const pageCount = Math.max(1, Math.ceil(shown.length / PAGE_SIZE) || 1);
+      if (assetPage.page > pageCount) assetPage.page = pageCount;
+      if (assetPage.page < 1) assetPage.page = 1;
+      const start = (assetPage.page - 1) * PAGE_SIZE;
+      const pageRows = shown.slice(start, start + PAGE_SIZE);
+      const from = shown.length ? start + 1 : 0;
+      const to = Math.min(start + PAGE_SIZE, shown.length);
+
       const registerBody = !all.length
-        ? `<p class="empty ast-empty">${esc(t('noAssetsYet'))}</p>`
+        ? `<p class="dd-isc-empty">${esc(t('noAssetsYet'))}</p>`
         : !shown.length
-          ? `<p class="empty ast-empty">${esc(t('assetNone'))}</p>`
-          : `<div class="ast-board">
-              <div class="ast-headrow" aria-hidden="true">
-                <span>${esc(t('colName'))}</span>
-                <span>${esc(t('colHost'))}</span>
-                <span>${esc(t('colLocation'))}</span>
-                <span>${esc(t('colOpen'))}</span>
+          ? `<p class="dd-isc-empty">${esc(t('assetNone'))}</p>`
+          : `<div class="dd-isc-table-wrap"><table class="dd-isc-table dd-isc-assets-table">
+              <thead><tr>
+                <th>${esc(t('colName'))}</th>
+                <th>${esc(t('colLocation'))}</th>
+                <th>${esc(t('colOpen'))}</th>
+                <th class="num">${esc(t('colActions'))}</th>
+              </tr></thead>
+              <tbody>${pageRows.map((asset) => {
+                const critical = Number(asset.severity.critical) > 0;
+                const open = openCount(asset.severity) > 0;
+                const unassigned = isUnassigned(asset);
+                const tone = critical ? 'is-crit' : open ? 'is-open' : 'is-quiet';
+                return `<tr class="${tone}" data-critical="${critical}" data-unassigned="${unassigned}">
+                  <td>
+                    <div class="dd-isc-asset-cell">
+                      <span class="dd-isc-asset-icon ${tone}" aria-hidden="true">${ICON_GLOBE}</span>
+                      <span class="dd-isc-asset-copy">
+                        <b>${esc(asset.name)}</b>
+                        <small class="mono" dir="ltr">${asset.host ? esc(asset.host) : '—'}</small>
+                      </span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="dd-isc-loc">${unassigned ? ICON_DASH : ICON_FOLDER}<span>${esc(locationOf(asset))}</span></span>
+                  </td>
+                  <td>${severityBadges(asset.severity)}</td>
+                  <td class="num"><a class="dd-isc-link" href="#/departments/${row.id}/assets/${asset.id}">${esc(t('ddView'))}</a></td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table></div>
+            <div class="dd-isc-pager">
+              <span>${esc(t('ddShowingAssets', { from: num(from), to: num(to), total: num(shown.length) }))}</span>
+              <div class="dd-isc-pager-nav">
+                <button type="button" class="dd-isc-page-btn" id="asset-prev" ${assetPage.page <= 1 ? 'disabled' : ''}>${esc(t('ddPrev'))}</button>
+                <span class="dd-isc-page-ind" dir="ltr">${num(assetPage.page)} / ${num(pageCount)}</span>
+                <button type="button" class="dd-isc-page-btn" id="asset-next" ${assetPage.page >= pageCount ? 'disabled' : ''}>${esc(t('ddNext'))}</button>
               </div>
-              <ul class="ast-list">
-                ${shown.map((asset) => `<li class="ast-item${Number(asset.severity.critical) > 0 ? ' is-critical' : ''}">
-                  <div class="ast-id">
-                    <a class="ast-name" href="#/departments/${row.id}/assets/${asset.id}">${esc(asset.name)}</a>
-                    <span class="ast-host-mobile mono">${asset.host ? esc(asset.host) : '�'}</span>
-                  </div>
-                  <span class="ast-host mono">${asset.host ? esc(asset.host) : '�'}</span>
-                  <span class="ast-path">${esc(locationOf(asset))}</span>
-                  ${severityChips(asset.severity)}
-                </li>`).join('')}
-              </ul>
             </div>`;
 
       return `
-        <div class="ast">
-          <header class="ast-hero">
-            <div class="ast-hero-copy">
-              <h2 class="section-title">${esc(t('secAssets'))}</h2>
-              <p class="sub">${esc(t('assetsSub'))}</p>
-            </div>
-            <p class="ast-lead">
-              <span class="ast-lead-n">${num(all.length)}</span>
-              <span class="ast-lead-label">${esc(t('deptAssets'))}</span>
-              <span class="ast-lead-meta">${esc(t('kvContainers'))} ${num(data.counts.containers)} · ${esc(t('kvServices'))} ${num(data.counts.services)} · ${esc(t('kvTasks'))} ${num(data.counts.tasks)}</span>
-            </p>
-          </header>
+        <div class="dd-isc-section dd-isc-assets">
+          <section class="dd-isc-kpis is-three" aria-label="${esc(t('secAssets'))}">
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddAssetTotal'))}</span>
+                <b class="dd-isc-kpi-value" dir="ltr">${num(all.length)}</b>
+                <small>${esc(t('ddAssetAssignedNote', { assigned: num(assignedCount), unassigned: num(unassignedCount) }))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_GLOBE}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddCriticalExposure'))}</span>
+                <b class="dd-isc-kpi-value is-crit" dir="ltr">${num(criticalCount)}</b>
+                <small>${esc(t('ddCriticalAssetsHint'))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-danger" aria-hidden="true">${ICON_WARN}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddOpenFindings'))}</span>
+                <b class="dd-isc-kpi-value" dir="ltr">${num(totalOpen)}</b>
+                <small>${esc(t('ddOpenFindingsAssets', { n: num(openAssets) }))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-warn" aria-hidden="true">${ICON_SHIELD}</span>
+            </article>
+          </section>
+
           ${data.provisioned ? '' : `<p class="note">${esc(t('notProvisioned'))}</p>`}
-          <div class="ast-toolbar">
-            <label class="field ast-search">
-              <span class="visually-hidden">${esc(t('assetSearch'))}</span>
-              <input class="input" id="asset-q" type="search" maxlength="120" placeholder="${esc(t('assetSearch'))}" value="${esc(assetPage.q)}" />
-            </label>
-            <div class="ast-tools">
-              <fieldset class="chips" id="asset-filter">
-                <legend class="visually-hidden">${esc(t('secAssets'))}</legend>
-                ${filterChip('all', t('assetFilterAll'))}
-                ${filterChip('critical', t('assetFilterCritical'))}
-                ${filterChip('open', t('assetFilterOpen'))}
-                ${filterChip('unassigned', t('assetFilterUnassigned'))}
-              </fieldset>
-              <div class="ast-toggles">
-                <button class="btn btn-sm" type="button" id="asset-sort-name" aria-pressed="${assetPage.sort === 'name'}">${esc(t('assetSortName'))}</button>
-                <button class="btn btn-sm" type="button" id="asset-sort-critical" aria-pressed="${assetPage.sort === 'critical'}">${esc(t('assetSortCritical'))}</button>
-                <button class="btn btn-sm" type="button" id="asset-mode-register" aria-pressed="${assetPage.mode === 'register'}">${esc(t('assetViewRegister'))}</button>
-                <button class="btn btn-sm" type="button" id="asset-mode-tree" aria-pressed="${assetPage.mode === 'tree'}">${esc(t('assetViewTree'))}</button>
+
+          <section class="dd-isc-panel dd-isc-list-card">
+            <div class="dd-isc-toolbar">
+              <label class="dd-isc-search">
+                <span class="visually-hidden">${esc(t('assetSearch'))}</span>
+                <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+                <input id="asset-q" type="search" maxlength="120" placeholder="${esc(t('ddAssetSearchPh'))}" value="${esc(assetPage.q)}" />
+              </label>
+              <div class="dd-isc-toolbar-end">
+                <div class="dd-isc-filters" role="group" aria-label="${esc(t('secAssets'))}">
+                  ${filterBtn('all', t('assetFilterAll'), all.length)}
+                  ${filterBtn('critical', t('assetFilterCritical'), criticalCount)}
+                  ${filterBtn('open', t('assetFilterOpen'), openAssets)}
+                  ${filterBtn('unassigned', t('assetFilterUnassigned'), unassignedCount)}
+                </div>
+                <div class="dd-isc-toggles">
+                  <button class="btn btn-sm" type="button" id="asset-sort-name" aria-pressed="${assetPage.sort === 'name'}">${esc(t('assetSortName'))}</button>
+                  <button class="btn btn-sm" type="button" id="asset-sort-critical" aria-pressed="${assetPage.sort === 'critical'}">${esc(t('assetSortCritical'))}</button>
+                  <button class="btn btn-sm" type="button" id="asset-mode-register" aria-pressed="${assetPage.mode === 'register'}">${esc(t('assetViewRegister'))}</button>
+                  <button class="btn btn-sm" type="button" id="asset-mode-tree" aria-pressed="${assetPage.mode === 'tree'}">${esc(t('assetViewTree'))}</button>
+                </div>
               </div>
             </div>
-          </div>
-          <p class="ast-countline">${esc(t('assetsShowing', { shown: num(shown.length), total: num(all.length) }))}</p>
-          <section class="ov-panel ast-panel">
-            ${assetPage.mode === 'tree' ? `<div class="ov-panel-head">
-              <h2 class="ov-panel-title">${esc(t('assetViewTree'))}</h2>
+            ${assetPage.mode === 'tree' ? `<div class="dd-isc-panel-head">
+              <h2 class="dd-isc-panel-title">${esc(t('assetViewTree'))}</h2>
               <div class="topbar-actions">
                 <button class="btn btn-ghost btn-sm" id="tree-expand" type="button">${esc(t('expandAll'))}</button>
                 <button class="btn btn-ghost btn-sm" id="tree-collapse" type="button">${esc(t('collapseAll'))}</button>
               </div>
             </div>
-            <div class="card-pad ast-tree">${treeMarkup}</div>` : registerBody}
+            <div class="dd-isc-panel-body dd-isc-tree">${treeMarkup}</div>` : registerBody}
           </section>
         </div>`;
     };
@@ -6304,6 +6403,7 @@ async function renderBillingPage(main) {
       const search = content.querySelector('#asset-q');
       search?.addEventListener('input', () => {
         assetPage.q = search.value;
+        assetPage.page = 1;
         paint();
         const next = content.querySelector('#asset-q');
         if (next) {
@@ -6312,20 +6412,21 @@ async function renderBillingPage(main) {
           next.setSelectionRange(end, end);
         }
       });
-      content.querySelectorAll('input[name="asset-filter"]').forEach((input) => {
-        input.addEventListener('change', () => {
-          if (input.checked) {
-            assetPage.filter = input.value;
-            paint();
-          }
+      content.querySelectorAll('[data-asset-filter]').forEach((button) => {
+        button.addEventListener('click', () => {
+          assetPage.filter = button.dataset.assetFilter;
+          assetPage.page = 1;
+          paint();
         });
       });
-      content.querySelector('#asset-sort-name')?.addEventListener('click', () => { assetPage.sort = 'name'; paint(); });
-      content.querySelector('#asset-sort-critical')?.addEventListener('click', () => { assetPage.sort = 'critical'; paint(); });
+      content.querySelector('#asset-sort-name')?.addEventListener('click', () => { assetPage.sort = 'name'; assetPage.page = 1; paint(); });
+      content.querySelector('#asset-sort-critical')?.addEventListener('click', () => { assetPage.sort = 'critical'; assetPage.page = 1; paint(); });
       content.querySelector('#asset-mode-register')?.addEventListener('click', () => { assetPage.mode = 'register'; paint(); });
       content.querySelector('#asset-mode-tree')?.addEventListener('click', () => { assetPage.mode = 'tree'; paint(); });
       content.querySelector('#tree-expand')?.addEventListener('click', () => content.querySelectorAll('details').forEach((node) => { node.open = true; }));
       content.querySelector('#tree-collapse')?.addEventListener('click', () => content.querySelectorAll('details').forEach((node) => { node.open = false; }));
+      content.querySelector('#asset-prev')?.addEventListener('click', () => { assetPage.page -= 1; paint(); });
+      content.querySelector('#asset-next')?.addEventListener('click', () => { assetPage.page += 1; paint(); });
     };
 
     function paint() {
@@ -6375,7 +6476,24 @@ async function renderBillingPage(main) {
   }
 
   async function renderDeptMembers(content, row) {
-    const all = await api('/users/directory').catch(() => []);
+    content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section>`;
+    let all;
+    try {
+      all = await api('/users/directory');
+    } catch (failure) {
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
+      return;
+    }
+    const ICON_USERS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M16 6.5a3 3 0 0 1 0 5.8M17 14.6c2 .5 3.2 2 3.6 4.4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5M14 9.5v5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_ADD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.6 19M18 6v6M15 9h6" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_GEAR = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.5"/></svg>';
+    const ICON_ROLE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 19c1.2-3.2 3.6-4.8 7-4.8s5.8 1.6 7 4.8" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.7"/></svg>';
+
     const rows = (Array.isArray(all) ? all : [])
       .map((user) => {
         const membership = (user.memberships || []).find((m) => m.workspaceId === row.id);
@@ -6388,7 +6506,13 @@ async function renderBillingPage(main) {
       suspended: rows.filter((entry) => entry.status === 'suspended').length,
       expired: rows.filter((entry) => entry.status === 'expired').length,
     };
-    const visible = memberFilter === 'all' ? rows : rows.filter((entry) => entry.status === memberFilter);
+    const query = memberQuery.trim().toLowerCase();
+    const visible = rows.filter((entry) => {
+      if (memberFilter !== 'all' && entry.status !== memberFilter) return false;
+      if (!query) return true;
+      const hay = [entry.user.displayName, entry.user.username, entry.membership.role, t(`role_${entry.membership.role}`)].join(' ').toLowerCase();
+      return hay.includes(query);
+    });
     const filterOptions = [
       ['all', t('memberAll'), counts.total],
       ['active', t('statusActive'), counts.active],
@@ -6397,87 +6521,130 @@ async function renderBillingPage(main) {
     ];
 
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secMembers'))}</h2><p class="sub">${esc(t('membersSub'))}</p></div>
-        <div class="topbar-actions">
-          <span class="count-pill">${esc(t('countMembers', { n: num(counts.total) }))}</span>
-          <button class="btn btn-primary" id="member-add" type="button">${esc(t('memberAdd'))}</button>
+      <div class="dd-isc-section dd-isc-members">
+        <div class="dd-isc-section-actions">
+          <button class="btn btn-primary" id="member-add" type="button">${ICON_ADD}<span>${esc(t('memberAdd'))}</span></button>
         </div>
-      </header>
 
-      <section class="ov-stats is-four" aria-label="${esc(t('secMembers'))}">
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('deptMembers'))}</span>
-          <span class="ov-stat-value">${num(counts.total)}</span>
-          <span class="ov-stat-note">${esc(t('ovActiveCount', { n: num(counts.active) }))} · ${esc(t('ovInactiveCount', { n: num(counts.suspended + counts.expired) }))}</span>
-          ${cardWatermark('members')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('statusActive'))}</span>
-          <span class="ov-stat-value">${num(counts.active)}</span>
-          ${cardWatermark('ok')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('memberSuspended'))}</span>
-          <span class="ov-stat-value">${num(counts.suspended)}</span>
-          ${cardWatermark('paused')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('memberExpired'))}</span>
-          <span class="ov-stat-value">${num(counts.expired)}</span>
-          ${cardWatermark('departments')}
-        </article>
-      </section>
+        <section class="dd-isc-kpis is-four" aria-label="${esc(t('secMembers'))}">
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('deptMembers'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.total)}</b>
+              <small>${esc(t('ovActiveCount', { n: num(counts.active) }))} · ${esc(t('ovInactiveCount', { n: num(counts.suspended + counts.expired) }))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_USERS}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('statusActive'))}</span>
+              <b class="dd-isc-kpi-value is-ok" dir="ltr">${num(counts.active)}</b>
+              <small>${esc(t('statusActive'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_OK}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('memberSuspended'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.suspended)}</b>
+              <small>${esc(t('memberSuspended'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_PAUSE}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('memberExpired'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.expired)}</b>
+              <small>${esc(t('memberExpired'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_CLOCK}</span>
+          </article>
+        </section>
 
-      <section class="ov-panel" id="member-form-card" hidden>
-        <div class="ov-panel-head"><h2 class="ov-panel-title">${esc(t('memberAdd'))}</h2></div>
-        <div class="card-pad">
-          <div class="form-grid">
-            <label class="field"><span>${esc(t('wizUsername'))}</span><input id="member-username" maxlength="32" /></label>
-            <label class="field"><span>${esc(t('wizPassword'))}</span><input id="member-password" type="password" maxlength="128" /></label>
-            <label class="field"><span>${esc(t('rvManager'))}</span>
-              <div class="chips" id="member-role">
-                ${['analyst', 'viewer', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="member-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
-              </div>
+        <section class="dd-isc-panel" id="member-form-card" hidden>
+          <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('memberAdd'))}</h2></div>
+          <div class="dd-isc-panel-body">
+            <div class="form-grid">
+              <label class="field"><span>${esc(t('wizUsername'))}</span><input id="member-username" maxlength="32" /></label>
+              <label class="field"><span>${esc(t('wizPassword'))}</span><input id="member-password" type="password" maxlength="128" /></label>
+              <label class="field"><span>${esc(t('rvManager'))}</span>
+                <div class="chips dd-isc-chips" id="member-role" role="radiogroup">
+                  ${['analyst', 'viewer', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="member-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
+                </div>
+              </label>
+            </div>
+            <p class="form-error" id="member-error" hidden></p>
+            <div class="dept-hero-actions">
+              <button class="btn btn-primary" id="member-save" type="button">${esc(t('memberCreate'))}</button>
+              <button class="btn btn-ghost" id="member-cancel" type="button">${esc(t('cancel'))}</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="dd-isc-panel dd-isc-list-card" aria-labelledby="member-list-title">
+          <div class="dd-isc-toolbar">
+            <label class="dd-isc-search">
+              <span class="visually-hidden">${esc(t('ddMemberSearchPh'))}</span>
+              <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+              <input id="member-q" type="search" maxlength="120" placeholder="${esc(t('ddMemberSearchPh'))}" value="${esc(memberQuery)}" />
             </label>
+            <div class="dd-isc-filters" role="group" aria-label="${esc(t('memberFilterLabel'))}">
+              ${filterOptions.map(([key, label, count]) => `<button type="button" class="dd-isc-filter${memberFilter === key ? ' is-on' : ''}" data-member-filter="${key}" aria-pressed="${String(memberFilter === key)}">${esc(label)} (${num(count)})</button>`).join('')}
+            </div>
           </div>
-          <p class="form-error" id="member-error" hidden></p>
-          <div class="dept-hero-actions">
-            <button class="btn btn-primary" id="member-save" type="button">${esc(t('memberCreate'))}</button>
-            <button class="btn btn-ghost" id="member-cancel" type="button">${esc(t('cancel'))}</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="ov-panel" aria-labelledby="member-list-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="member-list-title">${esc(t('secMembers'))}</h2>
-          <span class="reg-count">${esc(t('deptShowing', { shown: num(visible.length), total: num(counts.total) }))}</span>
-        </div>
-        <div class="member-filter" role="group" aria-label="${esc(t('memberFilterLabel'))}">
-          ${filterOptions.map(([key, label, count]) => `<button type="button" data-member-filter="${key}" aria-pressed="${String(memberFilter === key)}">${esc(label)} <b>${num(count)}</b></button>`).join('')}
-        </div>
-        ${visible.length ? `<ul class="dept-members member-list">${visible.map(({ user, membership, status }) => {
-          const initial = (user.displayName || user.username || '?').slice(0, 1).toUpperCase();
-          return `<li>
-            <span class="dept-member-avatar" aria-hidden="true">${esc(initial)}</span>
-            <span class="dept-member-copy">
-              <b><a class="dept-member-link" href="#/departments/${row.id}/members/${user.id}">${esc(user.displayName || user.username)}</a></b>
-              <span dir="ltr">@${esc(user.username)}</span>
-              ${user.isActive === false ? `<span class="member-account-off">${esc(t('memberAccountOff'))}</span>` : ''}
-            </span>
-            <span class="dept-member-role">${esc(t(`role_${membership.role}`))}</span>
-            <span class="pill ${status === 'active' ? 'ok' : status === 'expired' ? 'muted' : 'warn'}">${esc(status === 'active' ? t('statusActive') : status === 'expired' ? t('memberExpired') : t('memberSuspended'))}</span>
-            <span class="row-actions">
-              <a class="btn btn-sm btn-ghost" href="#/departments/${row.id}/members/${user.id}">${esc(t('userManage'))}</a>
-              ${status !== 'expired' ? `<button class="btn btn-sm" data-member-toggle="${user.id}" data-member-active="${status === 'active'}" type="button">${esc(status === 'active' ? t('memberSuspend') : t('memberActivate'))}</button>` : ''}
-            </span>
-          </li>`;
-        }).join('')}</ul>` : `<p class="ov-empty">${esc(counts.total ? t('memberNoMatch') : t('noMembers'))}</p>`}
-      </section>`;
+          ${visible.length ? `<div class="dd-isc-table-wrap"><table class="dd-isc-table dd-isc-members-table">
+            <thead><tr>
+              <th id="member-list-title">${esc(t('secMembers'))}</th>
+              <th>${esc(t('memberRole'))}</th>
+              <th>${esc(t('memberStatus'))}</th>
+              <th class="num">${esc(t('colActions'))}</th>
+            </tr></thead>
+            <tbody>${visible.map(({ user, membership, status }) => {
+              const initial = (user.displayName || user.username || '?').slice(0, 1).toUpperCase();
+              const manager = membership.role === 'manager';
+              const statusClass = status === 'active' ? 'is-ok' : status === 'expired' ? 'is-muted' : 'is-warn';
+              const statusLabel = status === 'active' ? t('statusActive') : status === 'expired' ? t('memberExpired') : t('memberSuspended');
+              return `<tr data-status="${esc(status)}">
+                <td>
+                  <div class="dd-isc-member-cell">
+                    <span class="dd-isc-avatar" aria-hidden="true">${esc(initial)}</span>
+                    <span class="dd-isc-member-copy">
+                      <b><a class="dd-isc-link" href="#/departments/${row.id}/members/${user.id}">${esc(user.displayName || user.username)}</a></b>
+                      <small class="mono" dir="ltr">@${esc(user.username)}</small>
+                      ${user.isActive === false ? `<span class="dd-isc-note">${esc(t('memberAccountOff'))}</span>` : ''}
+                    </span>
+                  </div>
+                </td>
+                <td><span class="dd-isc-role${manager ? ' is-manager' : ''}">${manager ? ICON_SHIELD : ICON_ROLE}<span>${esc(t(`role_${membership.role}`))}</span></span></td>
+                <td><span class="dd-isc-pill ${statusClass}"><i aria-hidden="true"></i>${esc(statusLabel)}</span></td>
+                <td class="num">
+                  <div class="dd-isc-row-actions">
+                    <a class="dd-isc-action" href="#/departments/${row.id}/members/${user.id}">${ICON_GEAR}<span>${esc(t('userManage'))}</span></a>
+                    ${status !== 'expired' ? `<button class="dd-isc-action is-danger" data-member-toggle="${user.id}" data-member-active="${status === 'active'}" type="button">${ICON_PAUSE}<span>${esc(status === 'active' ? t('memberSuspend') : t('memberActivate'))}</span></button>` : ''}
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>
+          <div class="dd-isc-pager">
+            <span>${esc(t('ddShowingMembers', { shown: num(visible.length), total: num(counts.total) }))}</span>
+            <span class="muted mono" dir="ltr">${esc(row.schemaName || `ws_${row.id}`)}</span>
+          </div>` : `<p class="dd-isc-empty">${esc(counts.total ? t('memberNoMatch') : t('noMembers'))}</p>`}
+        </section>
+      </div>`;
 
     content.querySelector('#member-add')?.addEventListener('click', () => { $('#member-form-card').hidden = false; $('#member-username').focus(); });
     content.querySelector('#member-cancel')?.addEventListener('click', () => { $('#member-form-card').hidden = true; });
+    content.querySelector('#member-q')?.addEventListener('input', (event) => {
+      memberQuery = event.target.value;
+      void renderDeptMembers(content, row);
+      const next = content.querySelector('#member-q');
+      if (next) {
+        next.focus();
+        const end = next.value.length;
+        next.setSelectionRange(end, end);
+      }
+    });
     content.querySelector('#member-save')?.addEventListener('click', async () => {
       const username = $('#member-username').value.trim();
       const password = $('#member-password').value;
@@ -6511,15 +6678,15 @@ async function renderBillingPage(main) {
     content.querySelectorAll('[data-member-toggle]').forEach((button) => {
       button.addEventListener('click', async () => {
         const active = button.dataset.memberActive === 'true';
-          const reason = active
-            ? await collectSuspensionReason(t('accountSuspendReasonTitle'), t('usersMembershipReasonHint'))
-            : undefined;
-          if (active && reason === null) return;
+        const reason = active
+          ? await collectSuspensionReason(t('accountSuspendReasonTitle'), t('usersMembershipReasonHint'))
+          : undefined;
+        if (active && reason === null) return;
         button.disabled = true;
         try {
           await api(`/users/${button.dataset.memberToggle}/memberships/${row.id}`, {
             method: 'PATCH',
-              body: JSON.stringify({ isActive: !active, ...(reason ? { reason } : {}) }),
+            body: JSON.stringify({ isActive: !active, ...(reason ? { reason } : {}) }),
           });
           toast(!active ? t('memberActivated') : t('memberSuspendedToast'));
           state.loaded = false;
@@ -6532,8 +6699,6 @@ async function renderBillingPage(main) {
       });
     });
   }
-
-  const MEMBER_SECTIONS = ['overview', 'activity', 'settings', 'reports'];
 
   async function renderMemberDetail(main, workspaceId, userId, section) {
     const department = state.departments.find((item) => item.id === workspaceId);
@@ -7320,118 +7485,193 @@ async function renderBillingPage(main) {
   }
 
   async function renderDeptGrants(content, row) {
+    content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section>`;
     let grants;
     try {
       grants = await api(`/workspaces/${row.id}/grants`);
     } catch (failure) {
-      content.innerHTML = `<section class="panel"><p class="muted">${esc(failure.message)}</p></section>`;
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
       return;
     }
     const pending = pendingGrant;
     pendingGrant = null;
-    const statuses = grants.map((grant) => grantStatus(grant));
-    const activeGrants = statuses.filter((status) => status.key === 'grantActive' || status.key === 'grantUsed').length;
-    const expiredGrants = statuses.filter((status) => status.key === 'grantExpired').length;
-    const revokedGrants = statuses.filter((status) => status.key === 'grantRevoked').length;
+    const ICON_KEY = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="15" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 12.5 7.5-7.5M15.5 7.5l2 2M18 5l2 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_X = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m15 9-6 6M9 9l6 6" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+
+    const enriched = grants.map((grant) => {
+      const status = grantStatus(grant);
+      let filterKey = 'active';
+      if (status.key === 'grantExpired') filterKey = 'expired';
+      else if (status.key === 'grantRevoked') filterKey = 'revoked';
+      return { grant, status, filterKey };
+    });
+    const counts = {
+      total: enriched.length,
+      active: enriched.filter((entry) => entry.filterKey === 'active').length,
+      expired: enriched.filter((entry) => entry.filterKey === 'expired').length,
+      revoked: enriched.filter((entry) => entry.filterKey === 'revoked').length,
+    };
+    const query = grantPage.q.trim().toLowerCase();
+    const visible = enriched.filter((entry) => {
+      if (grantPage.filter !== 'all' && entry.filterKey !== grantPage.filter) return false;
+      if (!query) return true;
+      const permissions = Array.isArray(entry.grant.permissions) ? entry.grant.permissions.join(' ') : '';
+      const hay = [entry.grant.role, t(`role_${entry.grant.role}`), entry.grant.slug, entry.grant.code, permissions, t(entry.status.key)].join(' ').toLowerCase();
+      return hay.includes(query);
+    });
 
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secGrants'))}</h2><p class="sub">${esc(t('grantsSub'))}</p></div>
-        <div class="topbar-actions">
-          <button class="btn btn-primary" id="grant-new" type="button">${esc(t('newGrant'))}</button>
+      <div class="dd-isc-section dd-isc-grants">
+        <div class="dd-isc-section-actions">
+          <button class="btn btn-primary" id="grant-new" type="button">${ICON_KEY}<span>${esc(t('newGrant'))}</span></button>
         </div>
-      </header>
 
-      <section class="ov-stats" aria-label="${esc(t('secGrants'))}">
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('grantActive'))}</span>
-          <span class="ov-stat-value">${num(activeGrants)}</span>
-          ${cardWatermark('ok')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('grantExpired'))}</span>
-          <span class="ov-stat-value">${num(expiredGrants)}</span>
-          ${cardWatermark('paused')}
-        </article>
-        <article class="ov-stat">
-          <span class="ov-stat-label">${esc(t('grantRevoked'))}</span>
-          <span class="ov-stat-value">${num(revokedGrants)}</span>
-          ${cardWatermark('members')}
-        </article>
-      </section>
-
-      ${pending ? `<div class="callout" role="status">
-        <b>${esc(t('grantCodeTitle'))}</b>
-        <p class="hint">${esc(t('grantCodeOnce'))}</p>
-        <code class="secret-value">${esc(pending.slug)} · ${esc(pending.code)}</code>
-      </div>` : ''}
-
-      <div class="chan-form" id="grant-form" hidden>
-        <div class="field">
-          <span>${esc(t('grantRole'))}</span>
-          <div class="chips" id="grant-role">
-            ${['viewer', 'analyst', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="grant-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
-          </div>
-        </div>
-        <div class="field ext-field-block">
-          <span>${esc(t('grantDuration'))}</span>
-          <div class="chips" id="grant-days">
-            ${[1, 7, 30, 90].map((days) => `<label class="chip"><input type="radio" name="grant-days" value="${days}" ${days === 7 ? 'checked' : ''} /><span>${days}d</span></label>`).join('')}
-          </div>
-        </div>
-        <div class="field ext-field-block">
-          <span>${esc(t('grantPermissions'))}</span>
-          <div class="chips" id="grant-permissions">
-            ${GRANT_PERMISSIONS.map((permission) => `<label class="chip"><input type="checkbox" value="${permission}" /><span>${esc(permission)}</span></label>`).join('')}
-          </div>
-          <small class="hint">${esc(t('grantPermissionsHint'))}</small>
-        </div>
-        <p class="form-error" id="grant-error" hidden></p>
-        <div class="dept-hero-actions section-actions">
-          <button class="btn btn-primary" id="grant-create" type="button">${esc(t('newGrant'))}</button>
-          <button class="btn btn-ghost" id="grant-cancel" type="button">${esc(t('cancel'))}</button>
-        </div>
-      </div>
-
-      <section class="ov-panel" aria-labelledby="grant-list-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="grant-list-title">${esc(t('secGrants'))}</h2>
-          <span class="reg-count">${num(grants.length)}</span>
-        </div>
-        ${grants.length ? `<ul class="grant-list">${grants.map((grant) => {
-          const status = grantStatus(grant);
-          const permissions = Array.isArray(grant.permissions) ? grant.permissions : [];
-          const shown = permissions.slice(0, 4);
-          return `<li class="grant-row">
-            <div class="grant-main">
-              <div class="grant-head">
-                <b>${esc(t(`role_${grant.role}`))}</b>
-                <span class="pill ${status.tone}">${esc(t(status.key))}</span>
-              </div>
-              <div class="grant-chips">
-                ${permissions.length
-                  ? shown.map((permission) => `<span class="perm-chip">${esc(permission)}</span>`).join('') + (permissions.length > shown.length ? `<span class="perm-chip is-more">+${num(permissions.length - shown.length)}</span>` : '')
-                  : `<span class="muted small">${esc(t('grantRolePreset'))}</span>`}
-              </div>
-              <small class="grant-meta">${esc(t('grantExpires', { date: fmtDate(grant.expiresAt) }))}${grant.usedAt ? ` · ${esc(t('grantUsedAt', { date: fmtDate(grant.usedAt) }))}` : ''}</small>
+        <section class="dd-isc-kpis is-three" aria-label="${esc(t('secGrants'))}">
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('grantActive'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.active)}</b>
+              <small>${esc(t('grantActive'))}</small>
             </div>
-            <div class="grant-actions">
-              ${!grant.revokedAt ? `<button class="btn btn-sm btn-danger" data-grant-revoke="${grant.id}" data-used="${grant.usedAt ? '1' : ''}" type="button">${esc(t('grantRevoke'))}</button>` : ''}
+            <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_OK}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('grantExpired'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.expired)}</b>
+              <small>${esc(t('grantExpired'))}</small>
             </div>
-          </li>`;
-        }).join('')}</ul>` : `<p class="ov-empty">${esc(t('grantNoGrants'))}</p>`}
-      </section>`;
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_CLOCK}</span>
+          </article>
+          <article class="dd-isc-kpi">
+            <div>
+              <span class="dd-isc-kpi-label">${esc(t('grantRevoked'))}</span>
+              <b class="dd-isc-kpi-value" dir="ltr">${num(counts.revoked)}</b>
+              <small>${esc(t('grantRevoked'))}</small>
+            </div>
+            <span class="dd-isc-kpi-icon is-muted" aria-hidden="true">${ICON_X}</span>
+          </article>
+        </section>
 
-    $('#grant-new').addEventListener('click', () => {
+        ${pending ? `<div class="dd-isc-callout" role="status">
+          <b>${esc(t('grantCodeTitle'))}</b>
+          <p class="hint">${esc(t('grantCodeOnce'))}</p>
+          <code class="secret-value">${esc(pending.slug)} · ${esc(pending.code)}</code>
+        </div>` : ''}
+
+        <div class="dd-isc-panel" id="grant-form" hidden>
+          <div class="dd-isc-panel-body">
+            <div class="field">
+              <span>${esc(t('grantRole'))}</span>
+              <div class="chips dd-isc-chips" id="grant-role" role="radiogroup">
+                ${['viewer', 'analyst', 'auditor', 'manager'].map((role, index) => `<label class="chip"><input type="radio" name="grant-role" value="${role}" ${index === 0 ? 'checked' : ''} /><span>${esc(t(`role_${role}`))}</span></label>`).join('')}
+              </div>
+            </div>
+            <div class="field ext-field-block">
+              <span>${esc(t('grantDuration'))}</span>
+              <div class="chips dd-isc-chips" id="grant-days" role="radiogroup">
+                ${[1, 7, 30, 90].map((days) => `<label class="chip"><input type="radio" name="grant-days" value="${days}" ${days === 7 ? 'checked' : ''} /><span>${days}d</span></label>`).join('')}
+              </div>
+            </div>
+            <div class="field ext-field-block">
+              <span>${esc(t('grantPermissions'))}</span>
+              <div class="chips dd-isc-chips" id="grant-permissions">
+                ${GRANT_PERMISSIONS.map((permission) => `<label class="chip"><input type="checkbox" value="${permission}" /><span>${esc(permission)}</span></label>`).join('')}
+              </div>
+              <small class="hint">${esc(t('grantPermissionsHint'))}</small>
+            </div>
+            <p class="form-error" id="grant-error" hidden></p>
+            <div class="dept-hero-actions section-actions">
+              <button class="btn btn-primary" id="grant-create" type="button">${esc(t('newGrant'))}</button>
+              <button class="btn btn-ghost" id="grant-cancel" type="button">${esc(t('cancel'))}</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="dd-isc-panel dd-isc-list-card" aria-labelledby="grant-list-title">
+          <div class="dd-isc-toolbar">
+            <label class="dd-isc-search">
+              <span class="visually-hidden">${esc(t('ddGrantSearchPh'))}</span>
+              <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+              <input id="grant-q" type="search" maxlength="120" placeholder="${esc(t('ddGrantSearchPh'))}" value="${esc(grantPage.q)}" />
+            </label>
+            <div class="dd-isc-filters" role="group" aria-label="${esc(t('secGrants'))}">
+              ${[['all', t('memberAll'), counts.total], ['active', t('grantActive'), counts.active], ['expired', t('grantExpired'), counts.expired], ['revoked', t('grantRevoked'), counts.revoked]].map(([key, label, count]) =>
+                `<button type="button" class="dd-isc-filter${grantPage.filter === key ? ' is-on' : ''}" data-grant-filter="${key}" aria-pressed="${String(grantPage.filter === key)}">${esc(label)} (${num(count)})</button>`).join('')}
+            </div>
+          </div>
+          ${visible.length ? `<div class="dd-isc-table-wrap"><table class="dd-isc-table dd-isc-grants-table">
+            <thead><tr>
+              <th id="grant-list-title">${esc(t('secGrants'))}</th>
+              <th>${esc(t('grantPermissions'))}</th>
+              <th>${esc(t('memberStatus'))}</th>
+              <th class="num">${esc(t('colActions'))}</th>
+            </tr></thead>
+            <tbody>${visible.map(({ grant, status }) => {
+              const permissions = Array.isArray(grant.permissions) ? grant.permissions : [];
+              const shown = permissions.slice(0, 4);
+              const tone = status.tone === 'ok' ? 'is-ok' : status.tone === 'warn' ? 'is-warn' : 'is-muted';
+              return `<tr>
+                <td>
+                  <div class="dd-isc-grant-main">
+                    <b>${esc(t(`role_${grant.role}`))}</b>
+                    <small>${esc(t('grantExpires', { date: fmtDate(grant.expiresAt) }))}${grant.usedAt ? ` · ${esc(t('grantUsedAt', { date: fmtDate(grant.usedAt) }))}` : ''}</small>
+                  </div>
+                </td>
+                <td>
+                  <div class="dd-isc-perm">
+                    ${permissions.length
+                      ? shown.map((permission) => `<span class="dd-isc-perm-chip">${esc(permission)}</span>`).join('') + (permissions.length > shown.length ? `<span class="dd-isc-perm-chip is-more">+${num(permissions.length - shown.length)}</span>` : '')
+                      : `<span class="muted small">${esc(t('grantRolePreset'))}</span>`}
+                  </div>
+                </td>
+                <td><span class="dd-isc-pill ${tone}"><i aria-hidden="true"></i>${esc(t(status.key))}</span></td>
+                <td class="num">
+                  ${!grant.revokedAt ? `<button class="btn btn-sm btn-danger" data-grant-revoke="${grant.id}" data-used="${grant.usedAt ? '1' : ''}" type="button">${esc(t('grantRevoke'))}</button>` : '—'}
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>` : `<div class="dd-isc-empty-state">
+            <span class="dd-isc-empty-icon" aria-hidden="true">${ICON_KEY}</span>
+            <h2 class="dd-isc-empty-title">${esc(counts.total ? t('memberNoMatch') : t('ddGrantEmptyTitle'))}</h2>
+            <p>${esc(counts.total ? t('memberNoMatch') : t('ddGrantEmptyHint'))}</p>
+            ${counts.total ? '' : `<button class="btn btn-primary" id="grant-empty-new" type="button">${ICON_PLUS}<span>${esc(t('newGrant'))}</span></button>`}
+          </div>`}
+        </section>
+      </div>`;
+
+    const openForm = () => {
       $('#grant-form').hidden = false;
       $('#grant-new').hidden = true;
-    });
-    $('#grant-cancel').addEventListener('click', () => {
+    };
+    $('#grant-new')?.addEventListener('click', openForm);
+    $('#grant-empty-new')?.addEventListener('click', openForm);
+    $('#grant-cancel')?.addEventListener('click', () => {
       $('#grant-form').hidden = true;
       $('#grant-new').hidden = false;
     });
+    content.querySelector('#grant-q')?.addEventListener('input', (event) => {
+      grantPage.q = event.target.value;
+      void renderDeptGrants(content, row);
+      const next = content.querySelector('#grant-q');
+      if (next) {
+        next.focus();
+        const end = next.value.length;
+        next.setSelectionRange(end, end);
+      }
+    });
+    content.querySelectorAll('[data-grant-filter]').forEach((button) => {
+      button.addEventListener('click', () => {
+        grantPage.filter = button.dataset.grantFilter;
+        void renderDeptGrants(content, row);
+      });
+    });
 
-    $('#grant-create').addEventListener('click', async () => {
+    $('#grant-create')?.addEventListener('click', async () => {
       const role = document.querySelector('input[name="grant-role"]:checked')?.value ?? 'viewer';
       const days = Number(document.querySelector('input[name="grant-days"]:checked')?.value ?? 7);
       const permissions = Array.from(content.querySelectorAll('#grant-permissions input:checked')).map((box) => box.value);
