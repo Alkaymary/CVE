@@ -3640,3 +3640,7 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - Symptom: site webhook/new showed flat name chips only; user asked why only that.
 - Fix: `extEventGroups` with category headers + name/description cards; extensions API now returns `category`.
 - Verify: `node scripts/verify-dept-extensions-isc.mjs` expects `#wh-events .ext-event-card small`.
+### 2026-12-16 — Restore Stitch AppShell header + sidebar
+- Reference: `.stitch/admin-redesign/overview.html` (260px rail, logo tile, UAT badge, uppercase crumbs, rounded account pill).
+- Applied in `site/index.html` + `site/styles.css`; Ink light tokens aligned to ISC Stitch surfaces.
+- Verify: `node scripts/verify-site-appshell.mjs`.
