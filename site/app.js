@@ -899,6 +899,22 @@
       extSecBot: 'Bot',
       extSecRecipients: 'Recipients',
       extSecEvents: 'Events',
+      extSecEndpoint: 'Endpoint & signing',
+      extNewWebhook: 'New webhook channel',
+      extEditWebhook: 'Edit webhook channel',
+      extWebhookBack: 'Webhooks',
+      extWebhookIntro: 'Stream department security events, findings, and sync updates to an HTTPS endpoint.',
+      extWebhookRequired: 'Name and HTTPS endpoint are required.',
+      extSecretAuto: 'Generated automatically when you save. Shown once after creation.',
+      extSecretPlaceholder: 'whsec_auto_generated_on_save',
+      extSecretHint: 'Payloads are signed with HMAC-SHA256. The secret is stored encrypted and never shown again after creation.',
+      extSigningAlgo: 'HMAC-SHA256',
+      extRetries: 'Retries',
+      extRetriesValue: '3x exponential',
+      extEndpointSummary: 'Endpoint',
+      extSigningSummary: 'Signing',
+      extSelectAllEvents: 'Select all',
+      extClearEvents: 'Clear',
       extServersTitle: 'SMTP servers',
       extServersHint: 'The relay above is the department default. Extra servers appear as choices when creating an email subscription.',
       extAddServer: 'Add server',
@@ -1983,6 +1999,22 @@
       extSecBot: 'ا�ب��ت',
       extSecRecipients: 'ا��&ست��&��� ',
       extSecEvents: 'ا�أحداث',
+      extSecEndpoint: 'نقطة النهاية والتوقيع',
+      extNewWebhook: 'قناة webhook جديدة',
+      extEditWebhook: 'تعديل قناة webhook',
+      extWebhookBack: 'Webhooks',
+      extWebhookIntro: 'أرسل أحداث القسم والنتائج وتحديثات المزامنة إلى نقطة نهاية HTTPS.',
+      extWebhookRequired: 'الاسم وعنوان HTTPS مطلوبان.',
+      extSecretAuto: 'يُولَّد تلقائياً عند الحفظ. يُعرض مرة واحدة بعد الإنشاء.',
+      extSecretPlaceholder: 'whsec_auto_generated_on_save',
+      extSecretHint: 'تُوقَّع الحمولات بـ HMAC-SHA256. يُخزَّن المفتاح مشفراً ولا يُعرض بعد الإنشاء.',
+      extSigningAlgo: 'HMAC-SHA256',
+      extRetries: 'إعادة المحاولة',
+      extRetriesValue: '3 مرات متصاعدة',
+      extEndpointSummary: 'نقطة النهاية',
+      extSigningSummary: 'التوقيع',
+      extSelectAllEvents: 'تحديد الكل',
+      extClearEvents: 'مسح',
       extServersTitle: 'خ��اد�& SMTP',
       extServersHint: 'ا�خاد�& أع�ا�! �!�� ا�افتراض�` ���س�&. ا�خ��اد�& ا�إضاف�`ة تظ�!ر �خ�`ارات ع� د إ� شاء اشترا� بر�`د.',
       extAddServer: 'إضافة خاد�&',
@@ -6002,6 +6034,9 @@ async function renderBillingPage(main) {
       if (subSection === 'email' && subId) {
         return renderEmailForm(content, row, subId === 'new' ? null : Number(subId));
       }
+      if (subSection === 'webhook' && subId) {
+        return renderWebhookForm(content, row, subId === 'new' ? null : Number(subId));
+      }
       return renderDeptExtensions(content, row);
     }
     if (active === 'settings') return renderDeptSettings(content, row);
@@ -8287,6 +8322,189 @@ async function renderBillingPage(main) {
     </section>`;
   }
 
+  async function renderWebhookForm(content, row, subId) {
+    const back = `#/departments/${row.id}/extensions`;
+    let data;
+    try {
+      data = await api(`/workspaces/${row.id}/extensions`);
+    } catch (failure) {
+      content.innerHTML = `<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section>`;
+      return;
+    }
+    const sub = subId === null ? null : (data.channels.webhook || []).find((item) => item.id === subId);
+    if (subId !== null && !sub) {
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+          <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extWebhookBack'))}</span></a>
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('extSubscriptionNotFound'))}</p></div></section>
+        </div>`;
+      return;
+    }
+    extensionTab = 'webhook';
+    const eventTotal = (data.events || []).length;
+
+    content.innerHTML = `
+      <div class="dd-isc-section dd-isc-extensions ext-isc-form-page">
+        <a class="dd-isc-back ext-isc-back" href="${back}">${EXT_ICON_BACK}<span>${esc(t('extWebhookBack'))}</span></a>
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(sub ? t('extEditWebhook') : t('extNewWebhook'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('extWebhookIntro'))}</p>
+          </div>
+        </header>
+
+        <div class="ext-isc-form-layout">
+          <div class="ext-isc-form-sections">
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">1</span>${esc(t('extSecIdentity'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body">
+                <label class="field">
+                  <span>${esc(t('extName'))}</span>
+                  <input id="wh-name" maxlength="200" value="${sub ? esc(sub.name) : ''}" placeholder="e.g. SIEM Security Collector" autocomplete="off" />
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">2</span>${esc(t('extSecEndpoint'))}</h2>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                <label class="field">
+                  <span>${esc(t('extUrl'))}</span>
+                  <input id="wh-url" class="mono" type="url" maxlength="2048" value="${sub ? esc(sub.url) : ''}" placeholder="https://siem.example/v1/webhooks/ingest" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span>${esc(t('extSecretTitle'))}</span>
+                  <input id="wh-secret" class="mono" type="text" value="" placeholder="${esc(t('extSecretPlaceholder'))}" readonly disabled />
+                  <small class="hint">${esc(sub ? t('extSecretHint') : `${t('extSecretAuto')} ${t('extSecretHint')}`)}</small>
+                </label>
+              </div>
+            </section>
+
+            <section class="dd-isc-panel">
+              <div class="dd-isc-panel-head">
+                <h2 class="dd-isc-panel-title ext-isc-step"><span class="ext-isc-step-num">3</span>${esc(t('extSecEvents'))}</h2>
+                <span class="dd-isc-pill is-muted" id="wh-events-pill">${esc(t('extEventsAll'))}</span>
+              </div>
+              <div class="dd-isc-panel-body ext-isc-stack">
+                <div class="dd-isc-row-actions">
+                  <button class="btn btn-ghost btn-sm" type="button" id="wh-events-all">${esc(t('extSelectAllEvents'))}</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="wh-events-clear">${esc(t('extClearEvents'))}</button>
+                </div>
+                ${extEventChips('wh-events', data.events, sub ? (sub.events || []) : [])}
+                <small class="hint">${esc(t('extEventsChipsHint'))}</small>
+                <div class="field ext-field-block">
+                  <span>${esc(t('extSeverityFilter'))}</span>
+                  ${extSeverityChips('wh-severities', sub ? (sub.severities || []) : [])}
+                  <small class="hint">${esc(t('extSeverityHint'))}</small>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="ext-isc-summary dd-isc-panel">
+            <div class="dd-isc-panel-head"><h2 class="dd-isc-panel-title">${esc(t('extSummary'))}</h2></div>
+            <div class="dd-isc-panel-body">
+              <div class="ext-isc-summary-row"><span>${esc(t('extEndpointSummary'))}</span><b id="wh-sum-endpoint">—</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extSigningSummary'))}</span><b>${esc(t('extSigningAlgo'))}</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extEvents'))}</span><b id="wh-sum-events">${esc(t('extEventsAll'))}</b></div>
+              <div class="ext-isc-summary-row"><span>${esc(t('extRetries'))}</span><b>${esc(t('extRetriesValue'))}</b></div>
+              <p class="form-error" id="wh-error" role="alert" hidden></p>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <div class="ext-isc-summary-actions">
+                <button class="btn btn-primary" id="wh-save" type="button">${esc(sub ? t('save') : t('extAdd'))}</button>
+                <a class="btn btn-ghost" href="${back}">${esc(t('cancel'))}</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>`;
+
+    const error = $('#wh-error');
+    const fail = (message) => {
+      error.hidden = false;
+      error.textContent = message;
+    };
+
+    function updateSummary() {
+      const url = ($('#wh-url')?.value || '').trim();
+      let endpointLabel = '—';
+      if (url) {
+        try {
+          endpointLabel = new URL(url).host || url;
+        } catch {
+          endpointLabel = url.slice(0, 28) || '—';
+        }
+      }
+      const selected = content.querySelectorAll('#wh-events input:checked').length;
+      const set = (selector, value) => {
+        const node = $(selector);
+        if (node) node.textContent = value;
+      };
+      set('#wh-sum-endpoint', endpointLabel);
+      set('#wh-sum-events', selected ? String(selected) : t('extEventsAll'));
+      set('#wh-events-pill', selected
+        ? `${selected} / ${eventTotal}`
+        : `${t('extEventsAll')}${eventTotal ? ` (${eventTotal})` : ''}`);
+    }
+    updateSummary();
+
+    content.querySelectorAll('#wh-events input').forEach((input) => {
+      input.addEventListener('change', updateSummary);
+    });
+    $('#wh-url')?.addEventListener('input', updateSummary);
+    $('#wh-events-all')?.addEventListener('click', () => {
+      content.querySelectorAll('#wh-events input').forEach((box) => { box.checked = true; });
+      updateSummary();
+    });
+    $('#wh-events-clear')?.addEventListener('click', () => {
+      content.querySelectorAll('#wh-events input').forEach((box) => { box.checked = false; });
+      updateSummary();
+    });
+
+    $('#wh-save').addEventListener('click', async () => {
+      const name = $('#wh-name').value.trim();
+      const url = $('#wh-url').value.trim();
+      const events = Array.from(content.querySelectorAll('#wh-events input:checked')).map((box) => box.value);
+      const severities = Array.from(content.querySelectorAll('#wh-severities input:checked')).map((box) => box.value);
+      error.hidden = true;
+      if (!name || !url) {
+        fail(t('extWebhookRequired'));
+        return;
+      }
+      const button = $('#wh-save');
+      button.disabled = true;
+      try {
+        const result = await api(`/workspaces/${row.id}/extensions/webhooks${sub ? `/${sub.id}` : ''}`, {
+          method: sub ? 'PATCH' : 'POST',
+          body: JSON.stringify({ name, url, events, severities }),
+        });
+        if (!sub && result?.secret) {
+          extensionSecret = { secret: result.secret };
+        }
+        extensionTab = 'webhook';
+        toast(t('savedToast'));
+        window.location.hash = back;
+      } catch (failure) {
+        fail(failure.message);
+        button.disabled = false;
+      }
+    });
+
+    content.querySelectorAll('#wh-name, #wh-url').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          $('#wh-save').click();
+        }
+      });
+    });
+  }
+
   async function renderEmailForm(content, row, subId) {
     const back = `#/departments/${row.id}/extensions`;
     let data;
@@ -8464,18 +8682,22 @@ async function renderBillingPage(main) {
     });
   }
 
-  function extChannelPanel(kind, data, secret) {
+  function extChannelPanel(kind, data, secret, row) {
     const labels = { webhook: t('extWebhook'), email: t('extEmail'), telegram: t('extTelegram') };
     const icons = { webhook: EXT_ICON_LINK, email: EXT_ICON_MAIL, telegram: EXT_ICON_TG };
     const list = data.channels[kind] || [];
     const count = list.length === 1 ? t('extChannelOne') : t('extChannelCount', { n: num(list.length) });
+    const webhookBase = row ? `#/departments/${row.id}/extensions/webhook` : '';
+    const addControl = kind === 'webhook' && webhookBase
+      ? `<a class="btn btn-primary btn-sm" href="${webhookBase}/new">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></a>`
+      : `<button class="btn btn-primary btn-sm" type="button" data-ext-add="${kind}">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></button>`;
     return `<section class="dd-isc-panel ext-isc-panel" data-ext-panel="${kind}">
       <div class="dd-isc-panel-head">
         <div>
           <h2 class="dd-isc-panel-title">${esc(labels[kind])}</h2>
           <p class="dd-isc-panel-sub">${esc(count)} · ${esc(t('extensionsNote'))}</p>
         </div>
-        <button class="btn btn-primary btn-sm" type="button" data-ext-add="${kind}">${EXT_ICON_PLUS}<span>${esc(t('extAdd'))}</span></button>
+        ${addControl}
       </div>
       <div class="dd-isc-panel-body ext-isc-stack">
         ${extTransportNote(kind, data)}
@@ -8484,8 +8706,16 @@ async function renderBillingPage(main) {
           <p class="hint">${esc(t('extSecretOnce'))}</p>
           <code class="secret-value">${esc(secret.secret)}</code>
         </div>` : ''}
-        ${list.length ? `<ul class="ext-isc-chan-list">${list.map((channel) => extChannelRow(kind, channel)).join('')}</ul>` : extEmptyState(icons[kind], t('extNoChannels'), t('extensionsNote'))}
-        ${extChannelForm(kind)}
+        ${list.length ? `<ul class="ext-isc-chan-list">${list.map((channel) => {
+          const rowHtml = extChannelRow(kind, channel);
+          if (kind !== 'webhook' || !webhookBase) return rowHtml;
+          // Insert an Edit link before Test, matching email/telegram subscription rows.
+          return rowHtml.replace(
+            '<div class="ext-isc-chan-actions">',
+            `<div class="ext-isc-chan-actions"><a class="dd-isc-action" href="${webhookBase}/${channel.id}">${esc(t('extEdit'))}</a>`,
+          );
+        }).join('')}</ul>` : extEmptyState(icons[kind], t('extNoChannels'), t('extensionsNote'))}
+        ${kind === 'webhook' ? '' : extChannelForm(kind)}
       </div>
     </section>`;
   }
@@ -8557,7 +8787,7 @@ async function renderBillingPage(main) {
             </div>
           </div>
           <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-webhook" aria-labelledby="ext-tab-webhook" tabindex="0" ${activeTab === 'webhook' ? '' : 'hidden'}>
-            ${extChannelPanel('webhook', data, pendingSecret)}
+            ${extChannelPanel('webhook', data, pendingSecret, row)}
           </div>
           <div class="tabpanel ext-isc-tabpanel" role="tabpanel" id="ext-panel-email" aria-labelledby="ext-tab-email" tabindex="0" ${activeTab === 'email' ? '' : 'hidden'}>
             ${extEmailPanel(data, row)}

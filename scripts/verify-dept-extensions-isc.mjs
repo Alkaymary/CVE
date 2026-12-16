@@ -12,7 +12,7 @@ const tabs = ['policy', 'transports', 'webhook', 'email', 'telegram', 'ai', 'hea
 const tabNeed = {
   policy: ['.ext-isc-panel[data-ext-panel="policy"]', '#ext-policy-save'],
   transports: ['#ext-smtp-save', '#ext-bot-create', '#ext-server-create'],
-  webhook: ['[data-ext-panel="webhook"]', '[data-ext-add="webhook"]'],
+  webhook: ['[data-ext-panel="webhook"]', 'a[href*="/extensions/webhook/new"]'],
   email: ['[data-ext-panel="email-subs"]'],
   telegram: ['[data-ext-panel="telegram-subs"]'],
   ai: ['#ext-ai-save', '#ext-ai-enabled'],
@@ -85,10 +85,17 @@ const formRoutes = [
   {
     hash: '#/departments/11/extensions/telegram/new',
     need: ['.ext-isc-form-page', '#tg-name', '#tg-save', '.ext-isc-summary'],
+    shot: 'telegram-new',
   },
   {
     hash: '#/departments/11/extensions/email/new',
     need: ['.ext-isc-form-page', '#email-name', '#email-save', '.ext-isc-summary'],
+    shot: 'email-new',
+  },
+  {
+    hash: '#/departments/11/extensions/webhook/new',
+    need: ['.ext-isc-form-page', '#wh-name', '#wh-url', '#wh-save', '.ext-isc-summary', '#wh-events'],
+    shot: 'webhook-new',
   },
 ];
 
@@ -100,7 +107,7 @@ for (const route of formRoutes) {
     await page.waitForSelector(sel, { timeout: 15000 });
   }
   await page.waitForTimeout(250);
-  const shot = `site/.shots/dd-isc-ext-${route.hash.includes('telegram') ? 'telegram' : 'email'}-new.png`;
+  const shot = `site/.shots/dd-isc-ext-${route.shot}.png`;
   await page.screenshot({ path: shot, fullPage: true }).catch(() => null);
   const info = await page.evaluate((selectors) => ({
     hash: window.location.hash,

@@ -3597,3 +3597,12 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - **Behavior preserved:** policy save, SMTP/servers/bots CRUD+test, webhook create/secret once, email/telegram subscription create/edit/test/suspend/delete, AI config/reset, health snapshot, chat picker/lookup.
 - **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-dept-extensions-isc.mjs`, `docs/agent-memory.md`.
 - **Verification:** `node --check site/app.js`; `docker compose up -d --build --wait --wait-timeout 120 site` healthy; `node scripts/verify-dept-extensions-isc.mjs` ok on all 7 tabs + telegram/new + email/new (`.dd-isc-extensions` / `.ext-isc-*`, 0 native select, 0 console errors).
+
+### 2026-12-16 - Department webhook/new ISC form (Stitch)
+
+- **Request:** Implement Stitch redesign for `#/departments/11/extensions/webhook/new` like telegram/email new forms.
+- **Reference:** `.stitch/admin-redesign/departments-11-redesigned/ext-webhook-new.html` (project `5238049012482412136`).
+- **UI:** Stepped form (identity, endpoint & signing, events + severity) + sticky summary; Add on Webhooks tab links to `/webhook/new`; Edit link on existing rows; signing secret is server-generated (readonly placeholder — never client-invented). Custom headers from the mock omitted (API unsupported).
+- **Behavior:** POST/PATCH `/workspaces/:id/extensions/webhooks`; create still surfaces `secret` once via `extensionSecret` callout on the webhook tab.
+- **Files:** `site/{app.js,index.html}`, `scripts/verify-dept-extensions-isc.mjs`, `docs/agent-memory.md`.
+- **Verification:** `node --check site/app.js`; docker site rebuild; Playwright verify includes webhook/new.
