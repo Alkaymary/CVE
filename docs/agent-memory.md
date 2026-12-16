@@ -3644,3 +3644,8 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - Reference: `.stitch/admin-redesign/overview.html` (260px rail, logo tile, UAT badge, uppercase crumbs, rounded account pill).
 - Applied in `site/index.html` + `site/styles.css`; Ink light tokens aligned to ISC Stitch surfaces.
 - Verify: `node scripts/verify-site-appshell.mjs`.
+
+### 2026-12-16 — Site AppShell from Stitch Sidebar & Header (Redesigned)
+- **Source:** Stitch project `5238049012482412136` screen `Sidebar & Header (Redesigned)` (`node_278840203393353688`) saved as `.stitch/admin-redesign/shell-sidebar-header.html`.
+- **Applied:** grouped sidebar (Platform / Access & Identity / Commercial / Governance), primary New department CTA, health footer, breadcrumb header with search/env/account pill, rail 268px. Brand name/tag still driven by platform identity.
+- **Verify:** `node scripts/verify-site-appshell.mjs` against `:4300`.

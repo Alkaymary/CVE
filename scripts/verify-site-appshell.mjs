@@ -31,8 +31,8 @@ await page.screenshot({ path: 'site/.shots/appshell-overview.png', fullPage: fal
 const info = await page.evaluate(() => {
   const sidebar = document.querySelector('.sidebar');
   const active = document.querySelector('.side-link.is-active');
-  const topbar = document.querySelector('.topbar');
   const crumbs = document.querySelector('.crumbs');
+  const crumbCurrent = document.querySelector('#crumb-current');
   const acct = document.querySelector('.acct-trigger');
   const mark = document.querySelector('.sidebar-head .mark');
   const cs = (el) => (el ? getComputedStyle(el) : null);
@@ -42,9 +42,13 @@ const info = await page.evaluate(() => {
     sideDisplay: cs(sidebar)?.display,
     hasMarkTile: mark?.classList.contains('mark-tile') === true,
     hasTopbarStart: Boolean(document.querySelector('.topbar-start')),
+    hasGroups: document.querySelectorAll('.side-group-label').length >= 4,
+    hasCta: Boolean(document.querySelector('.side-cta-btn')),
+    hasSearch: Boolean(document.querySelector('.shell-search')),
+    hasHealth: Boolean(document.querySelector('.side-health')),
     topbarBrandDisplay: cs(document.querySelector('.topbar-brand'))?.display,
     crumbsDisplay: cs(crumbs)?.display,
-    crumbsText: crumbs?.textContent?.trim() || '',
+    crumbsText: crumbCurrent?.textContent?.trim() || crumbs?.textContent?.trim() || '',
     crumbsTransform: cs(crumbs)?.textTransform,
     activeColor: cs(active)?.color,
     activeBg: cs(active)?.backgroundColor,
@@ -57,17 +61,22 @@ const info = await page.evaluate(() => {
   };
 });
 
+const radius = Number.parseFloat(String(info.acctRadius || '0'));
 const ok = info.hash.includes('/overview')
   && info.sideDisplay === 'flex'
-  && info.sideWidth >= 240
+  && info.sideWidth >= 250
   && info.sideWidth <= 280
   && info.hasMarkTile
   && info.hasTopbarStart
+  && info.hasGroups
+  && info.hasCta
+  && info.hasSearch
+  && info.hasHealth
   && info.topbarBrandDisplay === 'none'
-  && info.crumbsDisplay !== 'none'
-  && info.crumbsTransform === 'uppercase'
+  && info.crumbsDisplay === 'flex'
+  && info.crumbsTransform === 'none'
   && info.menuHidden
-  && info.acctRadius.includes('12px') // 0.75rem
+  && radius >= 20
   && errors.filter((e) => !/favicon/.test(e)).length === 0;
 
 console.log(JSON.stringify({ ok, info, consoleErrors: errors }, null, 2));

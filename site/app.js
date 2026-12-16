@@ -5,6 +5,16 @@
     en: {
       skip: 'Skip to content',
       brandTag: 'Platform',
+      navGroupPlatform: 'Platform',
+      navGroupAccess: 'Access & Identity',
+      navGroupCommercial: 'Commercial',
+      navGroupGovernance: 'Governance',
+      shellHealthy: 'Control plane healthy',
+      shellSearch: 'Search platform',
+      shellSearchPlaceholder: 'Search platform...',
+      shellNotify: 'Notifications',
+      shellDocs: 'Documentation',
+      breadcrumb: 'Breadcrumb',
       loginTitle: 'Sign in',
       loginSub: 'Departments and audit, for platform administrators only.',
       loginKicker: 'Platform administration',
@@ -1204,6 +1214,16 @@
       subscribersDetails: 'عرض تفاصيل المشترك',
       skip: 'تخط�}� إ��0 ا��&حت���0',
       brandTag: 'ا��&� صة',
+      navGroupPlatform: 'المنصة',
+      navGroupAccess: 'الوصول والهوية',
+      navGroupCommercial: 'التجاري',
+      navGroupGovernance: 'الحوكمة',
+      shellHealthy: 'مستوى التحكم سليم',
+      shellSearch: 'بحث في المنصة',
+      shellSearchPlaceholder: 'ابحث في المنصة...',
+      shellNotify: 'الإشعارات',
+      shellDocs: 'التوثيق',
+      breadcrumb: 'مسار التنقل',
       loginTitle: 'تسج�`� ا�دخ���',
       loginSub: '���حة إدارة ا�أ�سا�& ��ا�تد��`��R ��&سؤ����` ا��&� صة ف�ط.',
       loginKicker: 'إدارة ا��&� صة',
@@ -3671,7 +3691,9 @@
       else link.removeAttribute('aria-current');
     });
     const titleKey = { overview: 'titleOverview', departments: 'titleDepartments', 'departments/new': 'titleNew', users: 'titleUsers', accounts: 'titleAccounts', identity: 'titleIdentity', audit: 'titleAudit', signups: 'titleSignups', plans: 'titlePlans', subscriptions: 'titleSubscriptions', subscribers: 'titleSubscribers', billing: 'titleBilling', workspaces: 'titleWorkspaces' }[key] || 'titleOverview';
-    $('#crumbs').textContent = t(titleKey);
+    const crumbCurrent = $('#crumb-current');
+    if (crumbCurrent) crumbCurrent.textContent = t(titleKey);
+    else if ($('#crumbs')) $('#crumbs').textContent = t(titleKey);
   }
 
   let routeToken = 0;
