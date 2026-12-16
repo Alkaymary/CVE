@@ -7994,9 +7994,278 @@ html[data-theme="dark"] .plans-isc-price-wrap input:disabled {
 .dd-isc-tree { padding: 12px 16px 16px; }
 .dd-isc-members-table td,
 .dd-isc-assets-table td,
-.dd-isc-grants-table td { vertical-align: middle; }
+.dd-isc-grants-table td,
+.dd-isc-activity-table td { vertical-align: middle; }
+
+/* Activity / Reports / Settings (Stitch ISC) */
+.dd-isc-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dd-isc-section-title {
+  margin: 0;
+  font-family: var(--font-display, "Plus Jakarta Sans", Inter, system-ui, sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dd-isc-section-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.dd-isc-toolbar-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.dd-isc-toolbar-start .field {
+  margin: 0;
+  min-width: 9rem;
+}
+.dd-isc-panel-meta {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.dd-isc-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2%, var(--panel));
+}
+.dd-isc-panel-foot.is-end { justify-content: flex-end; }
+.dd-isc-panel-foot .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dd-isc-panel-foot .btn svg,
+.dd-isc-section-actions .btn svg,
+.dd-isc-row-actions .btn svg {
+  width: 14px;
+  height: 14px;
+}
+.dd-isc-panel.is-danger {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--rule));
+}
+.dd-isc-panel-head.is-danger {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  border-bottom-color: color-mix(in srgb, var(--accent) 20%, var(--rule));
+}
+.dd-isc-panel-head.is-danger .dd-isc-panel-title { color: var(--accent); }
+.dd-isc-pill.is-fail {
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--rule));
+}
+.dd-isc-activity-table tr.is-fail {
+  background: color-mix(in srgb, var(--accent) 5%, var(--panel));
+}
+.is-fail-text { color: var(--accent); font-weight: 650; }
+.is-fail-link {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 650;
+}
+.is-fail-link:hover { text-decoration: underline; }
+.is-brand-text { color: var(--brand); font-weight: 650; }
+.dd-isc-note-line {
+  margin: 0;
+  padding: 0 16px 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.dd-isc-settings-stack {
+  display: grid;
+  gap: 16px;
+  max-width: 56rem;
+}
+.dd-isc-settings-identity { display: grid; gap: 20px; }
+.dd-isc-logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.dd-isc-logo.is-lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+.dd-isc-logo-actions { display: grid; gap: 8px; }
+.dd-isc-logo-label { font-size: 12px; font-weight: 650; color: var(--ink); }
+.dd-isc-settings-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .dd-isc-settings-fields { grid-template-columns: 2fr 1fr; }
+}
+.dd-isc-field-grow { min-width: 0; }
+.dd-isc-settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dd-isc-settings-lead {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.dd-isc-report-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .dd-isc-report-grid { grid-template-columns: 1fr 1fr; }
+}
+.dd-isc-report-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.dd-isc-report-card .dd-isc-panel-body { flex: 1; }
+.dd-isc-report-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.dd-isc-facts-3 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .dd-isc-facts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.dd-isc-fact-tile {
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--panel));
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+.dd-isc-fact-tile.is-crit {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--rule));
+}
+.dd-isc-evidence-box {
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--panel));
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.dd-isc-incident-hero { display: grid; gap: 8px; }
+.dd-isc-incident-title {
+  margin: 0;
+  font-family: var(--font-display, "Plus Jakarta Sans", Inter, system-ui, sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dd-isc-incident-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 960px) {
+  .dd-isc-incident-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.dd-isc-actor-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.dd-isc-payload { margin-top: 16px; display: grid; gap: 8px; }
+.dd-isc-pre {
+  margin: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--panel));
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.dd-isc-hash-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .dd-isc-hash-grid { grid-template-columns: 1fr 1fr; }
+}
+.dd-isc-hash-card {
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--panel));
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+.dd-isc-handling { display: grid; gap: 14px; }
+.dd-isc-handling .dd-isc-chips { margin-top: 8px; }
+.dd-isc-related { display: grid; }
+.dd-isc-related-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+  text-decoration: none;
+  color: inherit;
+}
+.dd-isc-related-row:last-child { border-bottom: 0; }
+.dd-isc-related-row:hover { background: color-mix(in srgb, var(--ink) 2.5%, var(--panel)); }
+.dd-isc-related-row.is-current {
+  background: color-mix(in srgb, var(--brand) 8%, var(--panel));
+}
+.dd-isc-related-row span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.dd-isc-related-row small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 719px) {
   .dd-isc-search { max-width: none; }
   .dd-isc-toolbar-end { width: 100%; justify-content: stretch; }
   .dd-isc-filters { width: 100%; }
+  .dd-isc-toolbar-start { width: 100%; }
+  .dd-isc-settings-row .btn { width: 100%; justify-content: center; }
 }

@@ -3576,3 +3576,15 @@ ode scripts/verify-dept-detail-overview.mjs ok (.dd-isc, 4 KPIs, 8 tabs, no nati
 - **Grants:** KPI strip (active/expired/revoked), New grant form (role/duration/permissions chips), search + status filters, table or empty state, create/revoke APIs + one-time code callout.
 - **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-dept-detail-sections.mjs`, `docs/agent-memory.md`.
 - **Verification:** `node --check site/app.js`; `docker compose up -d --build --wait --wait-timeout 120 site` healthy; `node scripts/verify-dept-detail-sections.mjs` ok on `#/departments/11/{assets,members,grants}` (`.dd-isc-*` classes, no native select, 0 console errors). Not redesigned: extensions/settings/activity/reports.
+
+### 2026-12-16 - Department detail Activity / Incident / Reports / Settings ISC (Stitch)
+
+- **Request:** Apply Stitch redesign for Activity, Activity incident, Reports, and Settings under department detail. Keep existing `dd-isc` shell. Do not redesign assets/members/grants/extensions/overview.
+- **Reference:** `.stitch/admin-redesign/departments-11-redesigned/{activity,activity-incident,reports,settings}.html`.
+- **Routing:** `#/departments/:id/activity/incident` and `#/departments/:id/activity/:entryId` render `renderDeptActivityIncident`. Template `incident` path picks the first failure-like audit entry when available.
+- **Activity:** KPI strip (total / succeeded / failed / chain), search + date range + outcome filter chips, table with Inspect/Investigate links, client pagination (10/page), verify + evidence JSON/CSV preserved via `/audit`.
+- **Incident:** diagnostics from `/audit` (+ `/audit/events/:id` when available), chain hashes, related failures, handling form uses chip radios (no native select); notes saved in `sessionStorage` only.
+- **Reports:** summary + evidence cards with real department/audit counts; recent-exports empty state (no fake history). Downloads preserved.
+- **Settings:** Name & Logo, Status, Danger Zone panels; rename/logo/suspend/activate/delete APIs preserved.
+- **Files:** `site/{app.js,styles.css,index.html}`, `scripts/verify-dept-activity-reports-settings.mjs`, `docs/agent-memory.md`.
+- **Verification:** `node --check site/app.js`; docker site rebuild; Playwright verify script on activity / activity/incident / reports / settings.

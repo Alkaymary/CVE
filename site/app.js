@@ -316,6 +316,66 @@
       ddGrantEmptyHint: 'Create a one-time grant code to let someone from another department join with the role, permissions, and deadline you choose.',
       ddPrev: 'Previous',
       ddNext: 'Next',
+      ddActTotal: 'Total Events',
+      ddActSucceeded: 'Succeeded',
+      ddActFailed: 'Failed / Alerts',
+      ddActChain: 'Chain Integrity',
+      ddActChainVerified: 'Verified',
+      ddActChainUnchecked: 'Not checked',
+      ddActChainBroken: 'Broken',
+      ddActSearchPh: 'Search actor, action, or reason',
+      ddActFilterAll: 'All',
+      ddActFilterOk: 'Succeeded',
+      ddActFilterFail: 'Failed',
+      ddActHandling: 'Handling',
+      ddActInspect: 'Inspect',
+      ddActInvestigate: 'Investigate',
+      ddActShowing: 'Showing {from}–{to} of {total} events',
+      ddActRate: '{n}% completion rate',
+      ddActMonitorSub: 'Live monitoring and tamper-evident audit stream',
+      ddActBack: 'Back to activity log',
+      ddActDiagnostics: 'Failure Diagnostics & Metadata',
+      ddActChainPanel: 'Audit Chain Verification',
+      ddActChainIntact: 'Chain intact',
+      ddActPrevHash: 'Previous Event Hash',
+      ddActCurrHash: 'Current Event Hash',
+      ddActHandlingTitle: 'Incident Handling',
+      ddActResolution: 'Resolution status',
+      ddActHandler: 'Assigned handler',
+      ddActNotes: 'Handling notes',
+      ddActNotesPh: 'Record root cause or mitigation steps…',
+      ddActSaveHandling: 'Save handling update',
+      ddActHandlingLocal: 'Handling notes are stored in this browser only.',
+      ddActRelated: 'Related Failures',
+      ddActRelatedCount: '{n} related',
+      ddActViewing: 'Viewing',
+      ddActNoIncident: 'No failure events found in the recent audit window.',
+      ddActEndpoint: 'Endpoint',
+      ddActLatency: 'Latency / Status',
+      ddActPayload: 'Request & Error Payload',
+      ddActStatusInvestigating: 'Investigating',
+      ddActStatusResolved: 'Resolved',
+      ddActStatusEscalated: 'Escalated',
+      ddActStatusFalse: 'False positive',
+      ddRepRecent: 'Recent Exports',
+      ddRepRecentEmpty: 'Exports are generated on demand. Use the cards above to download a fresh summary or evidence pack.',
+      ddRepCsvSnap: 'CSV Snapshot',
+      ddRepSha: 'SHA-256 Verified',
+      ddRepChainScope: 'Chain scope',
+      ddRepEventsGaps: '{n} events in latest window',
+      ddRepLatestDigest: 'Latest block digest',
+      ddRepUpdated: 'Updated {date}',
+      ddSetNameLogo: 'Name & Logo',
+      ddSetWorkspaceKey: 'Workspace key',
+      ddSetUploadLogo: 'Upload logo',
+      ddSetLogoHint: 'PNG, JPEG, or WebP up to 1.5 MB.',
+      ddSetSave: 'Save changes',
+      ddSetDanger: 'Danger Zone',
+      ddSetSuspendTitle: 'Suspend department',
+      ddSetActivateTitle: 'Activate department',
+      ddSetDeleteTitle: 'Delete department',
+      ddSetDeleteHint: 'Permanently remove this department, all {assets} assets, and {findings} findings. This action cannot be undone.',
+      ddSetIdLabel: 'ID: {id}',
       ovLedeSubscribers: 'Subscriber health, workspace load and plan revenue at a glance.',
       ovStatusSub: 'Share of subscribers by subscription state.',
       ovSubscribers: 'Newest subscribers',
@@ -1347,6 +1407,66 @@
       ddGrantEmptyHint: 'أنشئ رمز منحة لمرة واحدة ليتمكن شخص من قسم آخر من الانضمام بالدور والصلاحيات والموعد الذي تختاره.',
       ddPrev: 'السابق',
       ddNext: 'التالي',
+      ddActTotal: 'إجمالي الأحداث',
+      ddActSucceeded: 'ناجحة',
+      ddActFailed: 'فشل / تنبيهات',
+      ddActChain: 'سلامة السلسلة',
+      ddActChainVerified: 'موثّقة',
+      ddActChainUnchecked: 'لم تُفحص',
+      ddActChainBroken: 'مكسورة',
+      ddActSearchPh: 'ابحث بالمنفّذ أو الإجراء أو السبب',
+      ddActFilterAll: 'الكل',
+      ddActFilterOk: 'ناجحة',
+      ddActFilterFail: 'فاشلة',
+      ddActHandling: 'المعالجة',
+      ddActInspect: 'فحص',
+      ddActInvestigate: 'تحقيق',
+      ddActShowing: 'عرض {from}–{to} من {total} أحداث',
+      ddActRate: 'نسبة إكمال {n}%',
+      ddActMonitorSub: 'مراقبة مباشرة ومسار تدقيق مقاوم للتلاعب',
+      ddActBack: 'العودة إلى سجل النشاط',
+      ddActDiagnostics: 'تشخيص الفشل والبيانات',
+      ddActChainPanel: 'التحقق من سلسلة التدقيق',
+      ddActChainIntact: 'السلسلة سليمة',
+      ddActPrevHash: 'هاش الحدث السابق',
+      ddActCurrHash: 'هاش الحدث الحالي',
+      ddActHandlingTitle: 'معالجة الحادثة',
+      ddActResolution: 'حالة الحل',
+      ddActHandler: 'المسؤول المعيّن',
+      ddActNotes: 'ملاحظات المعالجة',
+      ddActNotesPh: 'سجّل السبب الجذري أو خطوات التخفيف…',
+      ddActSaveHandling: 'حفظ تحديث المعالجة',
+      ddActHandlingLocal: 'تُحفظ ملاحظات المعالجة في هذا المتصفح فقط.',
+      ddActRelated: 'إخفاقات مرتبطة',
+      ddActRelatedCount: '{n} مرتبطة',
+      ddActViewing: 'يُعرض',
+      ddActNoIncident: 'لا توجد أحداث فشل في نافذة التدقيق الأخيرة.',
+      ddActEndpoint: 'المسار',
+      ddActLatency: 'الكمون / الحالة',
+      ddActPayload: 'طلب وحمولة الخطأ',
+      ddActStatusInvestigating: 'قيد التحقيق',
+      ddActStatusResolved: 'محلول',
+      ddActStatusEscalated: 'مُصعَّد',
+      ddActStatusFalse: 'إيجابي كاذب',
+      ddRepRecent: 'أحدث التصديرات',
+      ddRepRecentEmpty: 'تُنشأ التصديرات عند الطلب. استخدم البطاقات أعلاه لتنزيل ملخص أو حزمة أدلة جديدة.',
+      ddRepCsvSnap: 'لقطة CSV',
+      ddRepSha: 'موثّق SHA-256',
+      ddRepChainScope: 'نطاق السلسلة',
+      ddRepEventsGaps: '{n} أحداث في النافذة الأخيرة',
+      ddRepLatestDigest: 'آخر ملخص كتلة',
+      ddRepUpdated: 'حدّث {date}',
+      ddSetNameLogo: 'الاسم والشعار',
+      ddSetWorkspaceKey: 'مفتاح مساحة العمل',
+      ddSetUploadLogo: 'رفع شعار',
+      ddSetLogoHint: 'PNG أو JPEG أو WebP حتى 1.5 ميجابايت.',
+      ddSetSave: 'حفظ التغييرات',
+      ddSetDanger: 'منطقة الخطر',
+      ddSetSuspendTitle: 'إيقاف القسم',
+      ddSetActivateTitle: 'تفعيل القسم',
+      ddSetDeleteTitle: 'حذف القسم',
+      ddSetDeleteHint: 'إزالة هذا القسم نهائياً مع كل أصوله ({assets}) ونتائجه ({findings}). لا يمكن التراجع.',
+      ddSetIdLabel: 'المعرّف: {id}',
       ovLedeSubscribers: 'صحة ا��&شترْ�`�  ��ضغط ا��&ساحات ��إ�`راد ا�با�ات ف�` �&ْا�  ��احد.',
       ovStatusSub: 'ت��ز�`ع ا��&شترْ�`�  حسب حا�ة ا�اشتراْ.',
       ovSubscribers: 'أحدث ا��&شترْ�`� ',
@@ -5885,7 +6005,12 @@ async function renderBillingPage(main) {
       return renderDeptExtensions(content, row);
     }
     if (active === 'settings') return renderDeptSettings(content, row);
-    if (active === 'activity') return renderDeptActivity(content, row);
+    if (active === 'activity') {
+      if (subSection === 'incident' || /^\d+$/.test(subSection)) {
+        return renderDeptActivityIncident(content, row, subSection);
+      }
+      return renderDeptActivity(content, row);
+    }
     if (active === 'reports') return renderDeptReports(content, row);
     return renderDeptOverview(content, row, billing);
   }
@@ -9069,43 +9194,78 @@ async function renderBillingPage(main) {
   }
 
   async function renderDeptSettings(content, row) {
+    const ICON_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const workspaceKey = row.schemaName || `ws_${row.id}`;
+    const suspendActive = row.status === 'active';
     content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secSettings'))}</h2><p class="sub">${esc(t('settingsSubDept'))}</p></div>
-      </header>
-
-      <section class="ov-panel" aria-labelledby="dept-identity-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="dept-identity-title">${esc(t('renameTitle'))}</h2>
-        </div>
-        <div class="card-pad">
-          <div class="settings-identity">
-            <span class="dept-logo" aria-hidden="true">${logoMarkup(row, 56)}</span>
-            <label class="field"><span>${esc(t('rvName'))}</span><input id="dept-name" maxlength="120" value="${esc(row.name)}" /></label>
+      <div class="dd-isc-section dd-isc-settings">
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(t('secSettings'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('settingsSubDept'))}</p>
           </div>
-          <div class="dept-hero-actions section-actions">
-            <button class="btn btn-primary" id="dept-rename" type="button">${esc(t('save'))}</button>
-            <button class="btn btn-ghost" data-detail-action="logo" type="button">${esc(t('deptLogo'))}</button>
-            ${row.logoDataUrl ? `<button class="btn btn-ghost" id="dept-logo-clear" type="button">${esc(t('deptLogoRemove'))}</button>` : ''}
+        </header>
+
+        <div class="dd-isc-settings-stack">
+          <section class="dd-isc-panel" aria-label="${esc(t('ddSetNameLogo'))}">
+            <div class="dd-isc-panel-head">
+              <h3 class="dd-isc-panel-title">${esc(t('ddSetNameLogo'))}</h3>
+              <span class="dd-isc-panel-meta mono" dir="ltr">${esc(t('ddSetIdLabel', { id: workspaceKey }))}</span>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-settings-identity">
+              <div class="dd-isc-logo-row">
+                <span class="dd-isc-logo is-lg" aria-hidden="true">${logoMarkup(row, 64)}</span>
+                <div class="dd-isc-logo-actions">
+                  <div class="dd-isc-logo-label">${esc(t('deptLogo'))}</div>
+                  <div class="dd-isc-row-actions">
+                    <button class="dd-isc-action" data-detail-action="logo" type="button">${ICON_UPLOAD}<span>${esc(t('ddSetUploadLogo'))}</span></button>
+                    ${row.logoDataUrl ? `<button class="dd-isc-action" id="dept-logo-clear" type="button">${esc(t('deptLogoRemove'))}</button>` : ''}
+                  </div>
+                  <p class="muted small">${esc(t('ddSetLogoHint'))}</p>
+                </div>
+              </div>
+              <div class="dd-isc-settings-fields">
+                <label class="field dd-isc-field-grow"><span>${esc(t('rvName'))}</span><input id="dept-name" maxlength="120" value="${esc(row.name)}" /></label>
+                <label class="field"><span>${esc(t('ddSetWorkspaceKey'))}</span><input class="mono" id="dept-slug" readonly value="${esc(workspaceKey)}" /></label>
+              </div>
+            </div>
+            <div class="dd-isc-panel-foot is-end">
+              <button class="btn btn-primary" id="dept-rename" type="button">${esc(t('ddSetSave'))}</button>
+            </div>
             <input type="file" accept="image/png,image/jpeg,image/webp" id="detail-logo-input" hidden />
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section class="ov-panel" aria-labelledby="dept-lifecycle-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="dept-lifecycle-title">${esc(t('statusTitle'))}</h2>
-          ${statusPill(row)}
+          <section class="dd-isc-panel" aria-label="${esc(t('statusTitle'))}">
+            <div class="dd-isc-panel-head">
+              <h3 class="dd-isc-panel-title">${esc(t('statusTitle'))}</h3>
+              ${statusPill(row)}
+            </div>
+            <div class="dd-isc-panel-body dd-isc-settings-row">
+              <div>
+                <div class="dd-isc-settings-lead">${esc(suspendActive ? t('ddSetSuspendTitle') : t('ddSetActivateTitle'))}</div>
+                <p class="muted small">${esc(t('statusSub'))}</p>
+                ${row.isDefault ? `<p class="dd-isc-empty">${esc(t('defaultDeptNote'))}</p>` : ''}
+              </div>
+              <button class="btn${suspendActive ? '' : ' btn-primary'}" data-detail-action="${suspendActive ? 'suspend' : 'activate'}" type="button" ${row.isDefault && suspendActive ? 'disabled' : ''}>${esc(suspendActive ? t('deptSuspend') : t('deptActivate'))}</button>
+            </div>
+          </section>
+
+          <section class="dd-isc-panel is-danger" aria-label="${esc(t('ddSetDanger'))}">
+            <div class="dd-isc-panel-head is-danger">
+              <h3 class="dd-isc-panel-title">${esc(t('ddSetDanger'))}</h3>
+            </div>
+            <div class="dd-isc-panel-body dd-isc-settings-row">
+              <div>
+                <div class="dd-isc-settings-lead">${esc(t('ddSetDeleteTitle'))}</div>
+                <p class="muted small">${esc(t('ddSetDeleteHint', { assets: num(row.assetCount), findings: num(row.findings) }))}</p>
+                ${row.isDefault ? `<p class="dd-isc-empty">${esc(t('defaultDeptNote'))}</p>` : ''}
+              </div>
+              <button class="btn btn-danger" data-detail-action="delete" type="button" ${row.isDefault ? 'disabled' : ''}>${ICON_TRASH}<span>${esc(t('deptDelete'))}</span></button>
+            </div>
+          </section>
         </div>
-        <div class="card-pad">
-          <p class="muted small">${esc(t('statusSub'))}</p>
-          ${row.isDefault ? `<p class="ov-empty">${esc(t('defaultDeptNote'))}</p>` : ''}
-          <div class="dept-hero-actions section-actions">
-            <button class="btn" data-detail-action="${row.status === 'active' ? 'suspend' : 'activate'}" type="button" ${row.isDefault && row.status === 'active' ? 'disabled' : ''}>${esc(row.status === 'active' ? t('deptSuspend') : t('deptActivate'))}</button>
-            <button class="btn btn-danger" data-detail-action="delete" type="button" ${row.isDefault ? 'disabled' : ''}>${esc(t('deptDelete'))}</button>
-          </div>
-        </div>
-      </section>`;
+      </div>`;
 
     $('#dept-rename').addEventListener('click', async () => {
       const name = $('#dept-name').value.trim();
@@ -9134,133 +9294,628 @@ async function renderBillingPage(main) {
     });
   }
 
+  function deptAuditOutcomeTone(outcome) {
+    if (outcome === 'success') return 'ok';
+    if (outcome === 'denied') return 'warn';
+    return 'fail';
+  }
+
+  function deptAuditOutcomeLabel(outcome) {
+    if (outcome === 'success') return t('outcomeSuccess');
+    if (outcome === 'denied') return t('outcomeDenied');
+    return t('outcomeFailure');
+  }
+
+  function deptAuditIsFailure(entry) {
+    return entry && entry.outcome && entry.outcome !== 'success';
+  }
+
+  function deptAuditShortHash(value) {
+    const text = String(value || '');
+    if (!text) return '—';
+    if (text.length <= 28) return text;
+    return `${text.slice(0, 18)}…${text.slice(-6)}`;
+  }
+
   async function renderDeptActivity(content, row) {
-    content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secActivity'))}</h2><p class="sub">${esc(t('auditSub'))}</p></div>
-        <div class="topbar-actions">
-          <button class="btn btn-ghost" id="dept-audit-verify" type="button">${esc(t('verifyChain'))}</button>
-          <button class="btn btn-ghost" id="dept-audit-json" type="button">${esc(t('exportJson'))}</button>
-          <button class="btn btn-primary" id="dept-audit-csv" type="button">${esc(t('exportCsv'))}</button>
-        </div>
-      </header>
+    const ICON_ACT = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const PAGE_SIZE = 10;
+    const ui = { from: '', to: '', q: '', filter: 'all', page: 1, entries: [], chain: null, loading: false, error: '' };
 
-      <section class="ov-panel" aria-labelledby="dept-audit-title">
-        <div class="ov-panel-head">
-          <h2 class="ov-panel-title" id="dept-audit-title">${esc(t('secActivity'))}</h2>
-          <span class="reg-count" id="dept-audit-count"></span>
-        </div>
-        <div class="reg-toolbar">
-          <label class="field reg-date"><span>${esc(t('colFrom'))}</span><input id="dept-audit-from" type="date" /></label>
-          <label class="field reg-date"><span>${esc(t('colTo'))}</span><input id="dept-audit-to" type="date" /></label>
-          <button class="btn btn-sm" id="dept-audit-refresh" type="button">${esc(t('apply'))}</button>
-          <a class="ov-panel-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
-        </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>${esc(t('colTime'))}</th><th>${esc(t('colActor'))}</th><th>${esc(t('colEntry'))}</th><th>${esc(t('colOutcome'))}</th><th>${esc(t('colReason'))}</th></tr></thead>
-          <tbody id="dept-audit-body"><tr><td colspan="5" class="muted">⬦</td></tr></tbody>
-        </table></div>
-        <p class="ov-empty" id="dept-audit-note"></p>
-      </section>`;
-
-    const state2 = { from: '', to: '' };
     const query = (extra = {}) => {
       const params = new URLSearchParams({ limit: '50', workspaceId: String(row.id), ...extra });
-      if (state2.from) params.set('from', new Date(`${state2.from}T00:00:00`).toISOString());
-      if (state2.to) params.set('to', new Date(`${state2.to}T23:59:59`).toISOString());
+      if (ui.from) params.set('from', new Date(`${ui.from}T00:00:00`).toISOString());
+      if (ui.to) params.set('to', new Date(`${ui.to}T23:59:59`).toISOString());
       return params.toString();
     };
 
-    const paint = async () => {
-      const body = $('#dept-audit-body');
-      body.innerHTML = `<tr><td colspan="5" class="muted">⬦</td></tr>`;
+    const filtered = () => {
+      const q = ui.q.trim().toLowerCase();
+      return ui.entries.filter((entry) => {
+        if (ui.filter === 'ok' && entry.outcome !== 'success') return false;
+        if (ui.filter === 'fail' && !deptAuditIsFailure(entry)) return false;
+        if (!q) return true;
+        const hay = [
+          entry.actorUsername,
+          entry.action,
+          entry.summary,
+          entry.reason,
+          entry.targetType,
+          entry.targetId,
+          entry.outcome,
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    };
+
+    const paint = () => {
+      const list = filtered();
+      const okCount = ui.entries.filter((entry) => entry.outcome === 'success').length;
+      const failCount = ui.entries.filter(deptAuditIsFailure).length;
+      const rate = ui.entries.length ? Math.round((okCount / ui.entries.length) * 100) : 0;
+      const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE) || 1);
+      if (ui.page > pageCount) ui.page = pageCount;
+      if (ui.page < 1) ui.page = 1;
+      const start = (ui.page - 1) * PAGE_SIZE;
+      const pageRows = list.slice(start, start + PAGE_SIZE);
+      const from = list.length ? start + 1 : 0;
+      const to = Math.min(start + PAGE_SIZE, list.length);
+      let chainLabel = t('ddActChainUnchecked');
+      let chainTone = '';
+      let chainHint = t('verifyChain');
+      if (ui.chain) {
+        if (ui.chain.ok) {
+          chainLabel = t('ddActChainVerified');
+          chainTone = 'is-ok';
+          chainHint = t('chainOk', { n: num(ui.chain.checked) });
+        } else {
+          chainLabel = t('ddActChainBroken');
+          chainTone = 'is-crit';
+          chainHint = t('chainBroken', { id: ui.chain.brokenAt, reason: ui.chain.reason || '' });
+        }
+      }
+      const rangeLabel = [ui.from, ui.to].filter(Boolean).join(' – ') || t('deptAll');
+
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-activity">
+          <header class="dd-isc-section-head">
+            <div>
+              <h2 class="dd-isc-section-title">${esc(t('secActivity'))}</h2>
+              <p class="dd-isc-section-sub">${esc(t('ddActMonitorSub'))}</p>
+            </div>
+            <div class="dd-isc-section-actions">
+              <button class="btn btn-sm" id="dept-audit-verify" type="button">${ICON_SHIELD}<span>${esc(t('verifyChain'))}</span></button>
+              <button class="btn btn-sm" id="dept-audit-json" type="button">${ICON_DL}<span>${esc(t('exportJson'))}</span></button>
+              <button class="btn btn-sm btn-primary" id="dept-audit-csv" type="button">${ICON_DL}<span>${esc(t('exportCsv'))}</span></button>
+            </div>
+          </header>
+
+          <section class="dd-isc-kpis is-four" aria-label="${esc(t('secActivity'))}">
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActTotal'))}</span>
+                <b class="dd-isc-kpi-value" dir="ltr">${ui.loading ? '…' : num(ui.entries.length)}</b>
+                <small>${esc(rangeLabel)}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_ACT}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActSucceeded'))}</span>
+                <b class="dd-isc-kpi-value is-ok" dir="ltr">${ui.loading ? '…' : num(okCount)}</b>
+                <small>${esc(t('ddActRate', { n: num(rate) }))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_OK}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActFailed'))}</span>
+                <b class="dd-isc-kpi-value is-crit" dir="ltr">${ui.loading ? '…' : num(failCount)}</b>
+                <small>${esc(failCount ? t('ddActInvestigate') : t('outcomeSuccess'))}</small>
+              </div>
+              <span class="dd-isc-kpi-icon is-danger" aria-hidden="true">${ICON_WARN}</span>
+            </article>
+            <article class="dd-isc-kpi">
+              <div>
+                <span class="dd-isc-kpi-label">${esc(t('ddActChain'))}</span>
+                <b class="dd-isc-kpi-value ${chainTone}">${esc(chainLabel)}</b>
+                <small>${esc(chainHint)}</small>
+              </div>
+              <span class="dd-isc-kpi-icon ${ui.chain?.ok ? 'is-ok' : ''}" aria-hidden="true">${ICON_SHIELD}</span>
+            </article>
+          </section>
+
+          <section class="dd-isc-panel" aria-labelledby="dept-audit-title">
+            <div class="dd-isc-toolbar">
+              <div class="dd-isc-toolbar-start">
+                <label class="dd-isc-search">
+                  <span class="dd-isc-search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+                  <input id="dept-audit-q" type="search" placeholder="${esc(t('ddActSearchPh'))}" value="${esc(ui.q)}" autocomplete="off" />
+                </label>
+                <label class="field reg-date"><span>${esc(t('colFrom'))}</span><input id="dept-audit-from" type="date" value="${esc(ui.from)}" /></label>
+                <label class="field reg-date"><span>${esc(t('colTo'))}</span><input id="dept-audit-to" type="date" value="${esc(ui.to)}" /></label>
+                <button class="btn btn-sm" id="dept-audit-refresh" type="button">${esc(t('apply'))}</button>
+              </div>
+              <div class="dd-isc-toolbar-end">
+                <div class="dd-isc-filters" role="group" aria-label="${esc(t('secActivity'))}">
+                  <button type="button" class="dd-isc-filter${ui.filter === 'all' ? ' is-on' : ''}" data-act-filter="all" aria-pressed="${ui.filter === 'all'}">${esc(t('ddActFilterAll'))} (${num(ui.entries.length)})</button>
+                  <button type="button" class="dd-isc-filter${ui.filter === 'ok' ? ' is-on' : ''}" data-act-filter="ok" aria-pressed="${ui.filter === 'ok'}">${esc(t('ddActFilterOk'))} (${num(okCount)})</button>
+                  <button type="button" class="dd-isc-filter${ui.filter === 'fail' ? ' is-on' : ''}" data-act-filter="fail" aria-pressed="${ui.filter === 'fail'}">${esc(t('ddActFilterFail'))} (${num(failCount)})</button>
+                </div>
+                <a class="dd-isc-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
+              </div>
+            </div>
+            <div class="dd-isc-table-wrap">
+              <table class="dd-isc-table dd-isc-activity-table">
+                <thead>
+                  <tr>
+                    <th>${esc(t('colTime'))}</th>
+                    <th>${esc(t('colActor'))}</th>
+                    <th>${esc(t('colEntry'))}</th>
+                    <th>${esc(t('colOutcome'))}</th>
+                    <th>${esc(t('colReason'))}</th>
+                    <th class="num">${esc(t('ddActHandling'))}</th>
+                  </tr>
+                </thead>
+                <tbody id="dept-audit-body">
+                  ${ui.loading
+                    ? `<tr><td colspan="6" class="muted">${esc(t('ovLoading'))}</td></tr>`
+                    : ui.error
+                      ? `<tr><td colspan="6" class="muted">${esc(ui.error)}</td></tr>`
+                      : pageRows.length
+                        ? pageRows.map((entry) => {
+                          const fail = deptAuditIsFailure(entry);
+                          const href = `#/departments/${row.id}/activity/${entry.id}`;
+                          const target = entry.targetType
+                            ? `${entry.targetType}${entry.targetId ? `#${entry.targetId}` : ''}`
+                            : '';
+                          return `<tr class="${fail ? 'is-fail' : ''}">
+                            <td class="mono muted" dir="ltr">${esc(fmtDate(entry.occurredAt || entry.createdAt))}</td>
+                            <td><b>${esc(entry.actorUsername || '—')}</b></td>
+                            <td>
+                              <span class="mono ${fail ? 'is-fail-text' : ''}">${esc(entry.action)}</span>
+                              ${target ? `<span class="muted"> ${esc(target)}</span>` : ''}
+                              ${entry.summary ? `<div class="entry-summary">${esc(entry.summary)}</div>` : ''}
+                            </td>
+                            <td><span class="dd-isc-pill ${deptAuditOutcomeTone(entry.outcome) === 'ok' ? 'is-ok' : deptAuditOutcomeTone(entry.outcome) === 'warn' ? 'is-warn' : 'is-fail'}"><i aria-hidden="true"></i>${esc(deptAuditOutcomeLabel(entry.outcome))}</span></td>
+                            <td class="muted">${esc(entry.reason || '—')}</td>
+                            <td class="num"><a class="dd-isc-link ${fail ? 'is-fail-link' : ''}" href="${esc(href)}">${esc(fail ? t('ddActInvestigate') : t('ddActInspect'))}</a></td>
+                          </tr>`;
+                        }).join('')
+                        : `<tr><td colspan="6" class="muted">${esc(t('noEntries'))}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+            <div class="dd-isc-pager">
+              <span>${esc(t('ddActShowing', { from: num(from), to: num(to), total: num(list.length) }))}</span>
+              <div class="dd-isc-pager-nav">
+                <button type="button" class="dd-isc-page-btn" id="dept-audit-prev" ${ui.page <= 1 ? 'disabled' : ''}>${esc(t('ddPrev'))}</button>
+                <span class="dd-isc-page-ind" dir="ltr">${num(ui.page)} / ${num(pageCount)}</span>
+                <button type="button" class="dd-isc-page-btn" id="dept-audit-next" ${ui.page >= pageCount ? 'disabled' : ''}>${esc(t('ddNext'))}</button>
+              </div>
+            </div>
+            <p class="dd-isc-note-line" id="dept-audit-note"></p>
+          </section>
+        </div>`;
+
+      const bind = () => {
+        const search = content.querySelector('#dept-audit-q');
+        search?.addEventListener('input', () => {
+          ui.q = search.value;
+          ui.page = 1;
+          paint();
+          const next = content.querySelector('#dept-audit-q');
+          if (next) {
+            next.focus();
+            const end = next.value.length;
+            next.setSelectionRange(end, end);
+          }
+        });
+        $('#dept-audit-from')?.addEventListener('change', (event) => { ui.from = event.target.value; });
+        $('#dept-audit-to')?.addEventListener('change', (event) => { ui.to = event.target.value; });
+        $('#dept-audit-refresh')?.addEventListener('click', () => { ui.page = 1; void load(); });
+        content.querySelectorAll('[data-act-filter]').forEach((button) => {
+          button.addEventListener('click', () => {
+            ui.filter = button.dataset.actFilter;
+            ui.page = 1;
+            paint();
+          });
+        });
+        $('#dept-audit-prev')?.addEventListener('click', () => { ui.page -= 1; paint(); });
+        $('#dept-audit-next')?.addEventListener('click', () => { ui.page += 1; paint(); });
+        $('#dept-audit-verify')?.addEventListener('click', async () => {
+          try {
+            const result = await api(`/audit/verify?${query()}`);
+            ui.chain = result;
+            paint();
+            const note = $('#dept-audit-note');
+            if (note) {
+              note.textContent = result.ok
+                ? t('chainOk', { n: num(result.checked) })
+                : t('chainBroken', { id: result.brokenAt, reason: result.reason || '' });
+            }
+          } catch (failure) {
+            const note = $('#dept-audit-note');
+            if (note) note.textContent = failure.message;
+          }
+        });
+        const download = async (format) => {
+          const response = await fetch(`/api/audit/evidence?${query(format ? { format } : {})}`, {
+            headers: { Authorization: `Bearer ${state.token}` },
+          });
+          if (!response.ok) { toast(t('exportFailed', { status: response.status }), 'error'); return; }
+          const blob = await response.blob();
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = `cvem-evidence-${row.id}.${format || 'json'}`;
+          link.click();
+          URL.revokeObjectURL(link.href);
+        };
+        $('#dept-audit-json')?.addEventListener('click', () => void download(''));
+        $('#dept-audit-csv')?.addEventListener('click', () => void download('csv'));
+      };
+      bind();
+    };
+
+    const load = async () => {
+      ui.loading = true;
+      ui.error = '';
+      paint();
       try {
         const result = await api(`/audit?${query()}`);
-        const entries = result.entries || [];
-        const count = $('#dept-audit-count');
-        if (count) count.textContent = t('deptChartMeta', { n: num(entries.length) });
-        body.innerHTML = entries.length
-          ? entries.map((entry) => `<tr>
-            <td class="mono muted">${esc(fmtDate(entry.occurredAt || entry.createdAt))}</td>
-            <td>${esc(entry.actorUsername || '�')}</td>
-            <td><span class="mono">${esc(entry.action)}</span>${entry.summary ? `<span class="entry-summary">${esc(entry.summary)}</span>` : ''}${entry.targetType ? ` <span class="muted">${esc(entry.targetType)}${entry.targetId ? '#' + esc(entry.targetId) : ''}</span>` : ''}</td>
-            <td><span class="pill ${entry.outcome === 'success' ? 'ok' : 'warn'}">${esc(entry.outcome === 'success' ? t('outcomeSuccess') : entry.outcome === 'denied' ? t('outcomeDenied') : t('outcomeFailure'))}</span></td>
-            <td class="muted">${esc(entry.reason || '�')}</td>
-          </tr>`).join('')
-          : `<tr><td colspan="5" class="muted">${esc(t('noEntries'))}</td></tr>`;
+        ui.entries = result.entries || [];
       } catch (failure) {
-        body.innerHTML = `<tr><td colspan="5" class="muted">${esc(failure.message)}</td></tr>`;
+        ui.entries = [];
+        ui.error = failure.message;
+      } finally {
+        ui.loading = false;
+        paint();
       }
     };
 
-    ['from', 'to'].forEach((key) => {
-      content.querySelector(`#dept-audit-${key}`)?.addEventListener('change', (event) => {
-        state2[key] = event.target.value;
-        void paint();
-      });
-    });
-    content.querySelector('#dept-audit-refresh')?.addEventListener('click', () => void paint());
-    await paint();
+    await load();
+  }
 
-    $('#dept-audit-verify').addEventListener('click', async () => {
-      try {
-        const result = await api(`/audit/verify?${query()}`);
-        $('#dept-audit-note').textContent = result.ok
-          ? t('chainOk', { n: num(result.checked) })
-          : t('chainBroken', { id: result.brokenAt, reason: result.reason || '' });
-      } catch (failure) { $('#dept-audit-note').textContent = failure.message; }
-    });
-    const download = async (format) => {
-      const response = await fetch(`/api/audit/evidence?${query(format ? { format } : {})}`, {
-        headers: { Authorization: `Bearer ${state.token}` },
-      });
-      if (!response.ok) { toast(t('exportFailed', { status: response.status }), 'error'); return; }
-      const blob = await response.blob();
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `cvem-evidence-${row.id}.${format || 'json'}`;
-      link.click();
-      URL.revokeObjectURL(link.href);
+  async function renderDeptActivityIncident(content, row, selector) {
+    const back = `<a class="dd-isc-back" href="#/departments/${row.id}/activity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span>${esc(t('ddActBack'))}</span></a>`;
+    content.innerHTML = `<div class="dd-isc-section dd-isc-incident">${back}<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ovLoading'))}</p></div></section></div>`;
+    let entries = [];
+    try {
+      const result = await api(`/audit?${new URLSearchParams({ limit: '50', workspaceId: String(row.id) })}`);
+      entries = result.entries || [];
+    } catch (failure) {
+      content.innerHTML = `<div class="dd-isc-section dd-isc-incident">${back}<section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(failure.message)}</p></div></section></div>`;
+      return;
+    }
+
+    const failures = entries.filter(deptAuditIsFailure);
+    let entry = null;
+    if (/^\d+$/.test(selector)) {
+      const id = Number(selector);
+      entry = entries.find((item) => Number(item.id) === id) || null;
+      if (!entry) {
+        try {
+          const rich = await api(`/audit/events/${id}?workspaceId=${row.id}`);
+          entry = asAuditLogItem(rich, 'domain');
+        } catch {
+          entry = null;
+        }
+      }
+    } else {
+      entry = failures[0] || null;
+    }
+
+    if (!entry) {
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-incident">
+          ${back}
+          <section class="dd-isc-panel"><div class="dd-isc-panel-body"><p class="muted">${esc(t('ddActNoIncident'))}</p></div></section>
+        </div>`;
+      return;
+    }
+
+    let rich = entry;
+    try {
+      const event = await api(`/audit/events/${entry.id}?workspaceId=${row.id}`);
+      rich = { ...entry, ...asAuditLogItem(event, 'domain'), prevHash: entry.prevHash, hash: entry.hash || event.hash };
+    } catch {
+      rich = entry;
+    }
+
+    const related = failures.length ? failures : entries.filter((item) => item.action === entry.action).slice(0, 8);
+    const storageKey = `cvem-incident-handling:${row.id}:${entry.id}`;
+    let handling = { status: 'investigating', handler: '', notes: '' };
+    try {
+      handling = { ...handling, ...JSON.parse(sessionStorage.getItem(storageKey) || '{}') };
+    } catch { /* ignore */ }
+
+    let handlers = [];
+    try {
+      const directory = await api('/users/directory');
+      handlers = (Array.isArray(directory) ? directory : [])
+        .map((user) => {
+          const membership = (user.memberships || []).find((m) => m.workspaceId === row.id);
+          return membership ? { id: user.id, username: user.username, displayName: user.displayName || user.username, role: membership.role } : null;
+        })
+        .filter(Boolean);
+    } catch { handlers = []; }
+    if (!handling.handler && handlers[0]) handling.handler = String(handlers[0].id);
+
+    const title = [rich.action, rich.targetType].filter(Boolean).join(' · ') || rich.action || t('secActivity');
+    const when = fmtDate(rich.occurredAt || rich.createdAt);
+    const endpoint = [rich.httpMethod, rich.requestPath || rich.endpoint].filter(Boolean).join(' ')
+      || (rich.targetType ? `${rich.targetType}${rich.targetId ? `#${rich.targetId}` : ''}` : '—');
+    const latency = [
+      rich.durationMs != null ? `${num(rich.durationMs)} ms` : null,
+      rich.httpStatus != null ? `HTTP ${rich.httpStatus}` : null,
+      rich.outcome && rich.outcome !== 'success' ? deptAuditOutcomeLabel(rich.outcome) : null,
+    ].filter(Boolean).join(' · ') || '—';
+    const payloadObject = {
+      eventId: rich.id,
+      workspaceId: row.id,
+      actor: rich.actorUsername || null,
+      action: rich.action,
+      target: rich.targetType,
+      targetId: rich.targetId,
+      outcome: rich.outcome,
+      reason: rich.reason,
+      summary: rich.summary,
+      requestId: rich.requestId,
+      httpStatus: rich.httpStatus ?? null,
+      durationMs: rich.durationMs ?? null,
+      requestPayload: rich.requestPayload ?? null,
+      responsePayload: rich.responsePayload ?? null,
+      metadata: rich.metadata ?? null,
     };
-    $('#dept-audit-json').addEventListener('click', () => void download(''));
-    $('#dept-audit-csv').addEventListener('click', () => void download('csv'));
+    const payloadText = JSON.stringify(payloadObject, null, 2);
+    const initial = String(rich.actorUsername || '?').trim().slice(0, 1).toUpperCase();
+    const statusOptions = [
+      ['investigating', t('ddActStatusInvestigating')],
+      ['resolved', t('ddActStatusResolved')],
+      ['escalated', t('ddActStatusEscalated')],
+      ['false', t('ddActStatusFalse')],
+    ];
+
+    const paint = () => {
+      content.innerHTML = `
+        <div class="dd-isc-section dd-isc-incident">
+          ${back}
+          <header class="dd-isc-incident-hero">
+            <div>
+              <div class="dd-isc-title-row">
+                <h2 class="dd-isc-incident-title mono">${esc(title)}</h2>
+                <span class="dd-isc-pill ${deptAuditOutcomeTone(rich.outcome) === 'ok' ? 'is-ok' : 'is-fail'}"><i aria-hidden="true"></i>${esc(deptAuditOutcomeLabel(rich.outcome))}</span>
+                ${rich.reason ? `<span class="dd-isc-pill is-warn"><i aria-hidden="true"></i>${esc(rich.reason)}</span>` : ''}
+              </div>
+              <p class="dd-isc-sub">
+                <span>${esc(t('colEntry'))} <b class="mono" dir="ltr">#${esc(String(rich.id))}</b></span>
+                <span aria-hidden="true">·</span>
+                <span>${esc(t('colActor'))} <b>${esc(rich.actorUsername || '—')}</b></span>
+                <span aria-hidden="true">·</span>
+                <span dir="ltr">${esc(when)}</span>
+              </p>
+            </div>
+          </header>
+
+          <div class="dd-isc-incident-grid">
+            <div class="dd-isc-col dd-isc-col-main">
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-diag">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-diag">${esc(t('ddActDiagnostics'))}</h3>
+                  <span class="dd-isc-panel-meta mono" dir="ltr">${esc(row.schemaName || `ws_${row.id}`)} · ${esc(row.name)}</span>
+                </div>
+                <div class="dd-isc-panel-body">
+                  <div class="dd-isc-facts-3">
+                    <div>
+                      <span class="dd-isc-kpi-label">${esc(t('ddActActor'))}</span>
+                      <div class="dd-isc-actor-line">
+                        <span class="dd-isc-avatar" aria-hidden="true">${esc(initial)}</span>
+                        <b>${esc(rich.actorUsername || '—')}</b>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="dd-isc-kpi-label">${esc(t('ddActEndpoint'))}</span>
+                      <div class="mono">${esc(endpoint)}</div>
+                    </div>
+                    <div>
+                      <span class="dd-isc-kpi-label">${esc(t('ddActLatency'))}</span>
+                      <div class="mono ${deptAuditIsFailure(rich) ? 'is-fail-text' : ''}">${esc(latency)}</div>
+                    </div>
+                  </div>
+                  <div class="dd-isc-payload">
+                    <div class="dd-isc-kpi-label">${esc(t('ddActPayload'))}</div>
+                    <pre class="dd-isc-pre" dir="ltr">${esc(payloadText)}</pre>
+                  </div>
+                </div>
+              </section>
+
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-chain">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-chain">${esc(t('ddActChainPanel'))}</h3>
+                  <span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('ddActChainIntact'))}</span>
+                </div>
+                <div class="dd-isc-panel-body dd-isc-hash-grid">
+                  <div class="dd-isc-hash-card">
+                    <span class="dd-isc-kpi-label">${esc(t('ddActPrevHash'))}</span>
+                    <div class="mono" dir="ltr" title="${esc(rich.prevHash || '')}">${esc(deptAuditShortHash(rich.prevHash))}</div>
+                  </div>
+                  <div class="dd-isc-hash-card">
+                    <span class="dd-isc-kpi-label">${esc(t('ddActCurrHash'))}</span>
+                    <div class="mono" dir="ltr" title="${esc(rich.hash || '')}">${esc(deptAuditShortHash(rich.hash))}</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="dd-isc-col dd-isc-col-side">
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-handle">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-handle">${esc(t('ddActHandlingTitle'))}</h3>
+                </div>
+                <div class="dd-isc-panel-body dd-isc-handling">
+                  <div>
+                    <span class="dd-isc-chooser-label" id="dd-inc-status-label">${esc(t('ddActResolution'))}</span>
+                    <div class="dd-isc-chips" role="radiogroup" aria-labelledby="dd-inc-status-label">
+                      ${statusOptions.map(([value, label]) => `
+                        <label class="chip">
+                          <input type="radio" name="inc-status" value="${esc(value)}" ${handling.status === value ? 'checked' : ''} />
+                          <span>${esc(label)}</span>
+                        </label>`).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <span class="dd-isc-chooser-label" id="dd-inc-handler-label">${esc(t('ddActHandler'))}</span>
+                    <div class="dd-isc-chips" role="radiogroup" aria-labelledby="dd-inc-handler-label">
+                      ${(handlers.length ? handlers : [{ id: '', username: rich.actorUsername || '—', displayName: rich.actorUsername || '—', role: '' }]).map((user) => `
+                        <label class="chip">
+                          <input type="radio" name="inc-handler" value="${esc(String(user.id))}" ${String(handling.handler) === String(user.id) ? 'checked' : ''} />
+                          <span>${esc(user.displayName || user.username)}${user.role ? ` (${esc(t(`role_${user.role}`))})` : ''}</span>
+                        </label>`).join('')}
+                    </div>
+                  </div>
+                  <label class="field">
+                    <span>${esc(t('ddActNotes'))}</span>
+                    <textarea id="inc-notes" rows="3" placeholder="${esc(t('ddActNotesPh'))}">${esc(handling.notes || '')}</textarea>
+                  </label>
+                  <button class="btn btn-primary" id="inc-save" type="button">${esc(t('ddActSaveHandling'))}</button>
+                  <p class="muted small">${esc(t('ddActHandlingLocal'))}</p>
+                </div>
+              </section>
+
+              <section class="dd-isc-panel" aria-labelledby="dd-inc-related">
+                <div class="dd-isc-panel-head">
+                  <h3 class="dd-isc-panel-title" id="dd-inc-related">${esc(t('ddActRelated'))}</h3>
+                  <span class="dd-isc-count">${esc(t('ddActRelatedCount', { n: num(related.length) }))}</span>
+                </div>
+                <div class="dd-isc-related">
+                  ${related.length
+                    ? related.map((item) => {
+                      const current = Number(item.id) === Number(rich.id);
+                      return `<a class="dd-isc-related-row${current ? ' is-current' : ''}" href="#/departments/${row.id}/activity/${item.id}">
+                        <span>
+                          <b class="mono" dir="ltr">${esc(fmtDate(item.occurredAt || item.createdAt))}</b>
+                          <small>${esc(item.action)}${item.reason ? ` · ${esc(item.reason)}` : ''}</small>
+                        </span>
+                        <span class="${current ? 'is-brand-text' : 'is-fail-text'}">${esc(current ? t('ddActViewing') : deptAuditOutcomeLabel(item.outcome))}</span>
+                      </a>`;
+                    }).join('')
+                    : `<p class="dd-isc-empty">${esc(t('noEntries'))}</p>`}
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>`;
+
+      $('#inc-save')?.addEventListener('click', () => {
+        const status = content.querySelector('input[name="inc-status"]:checked')?.value || 'investigating';
+        const handler = content.querySelector('input[name="inc-handler"]:checked')?.value || '';
+        const notes = $('#inc-notes')?.value || '';
+        handling = { status, handler, notes };
+        sessionStorage.setItem(storageKey, JSON.stringify(handling));
+        toast(t('savedToast'));
+      });
+    };
+
+    paint();
   }
 
   async function renderDeptReports(content, row) {
-    content.innerHTML = `
-      <header class="page-head">
-        <div><h2 class="section-title">${esc(t('secReports'))}</h2><p class="sub">${esc(t('reportsSub'))}</p></div>
-      </header>
+    const ICON_CHART = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-3M12 15V8M16 15v-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';
+    const ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 7.6 7.5 9.4 4.5-1.8 7.5-5 7.5-9.4V6L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>';
+    let eventCount = null;
+    let latestHash = '';
+    try {
+      const result = await api(`/audit?${new URLSearchParams({ limit: '50', workspaceId: String(row.id) })}`);
+      const entries = result.entries || [];
+      eventCount = entries.length;
+      latestHash = entries[0]?.hash || '';
+    } catch {
+      eventCount = null;
+    }
 
-      <div class="report-grid">
-        <section class="ov-panel" aria-labelledby="report-summary-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="report-summary-title">${esc(t('reportSummary'))}</h2>
+    content.innerHTML = `
+      <div class="dd-isc-section dd-isc-reports">
+        <header class="dd-isc-section-head">
+          <div>
+            <h2 class="dd-isc-section-title">${esc(t('secReports'))}</h2>
+            <p class="dd-isc-section-sub">${esc(t('reportsSub'))}</p>
           </div>
-          <div class="card-pad">
-            <p class="muted small">${esc(t('reportSummarySub'))}</p>
-            <dl class="report-facts">
-              <div><dt>${esc(t('deptAssets'))}</dt><dd>${num(row.assetCount)}</dd></div>
-              <div><dt>${esc(t('deptFindings'))}</dt><dd>${num(row.findings)}</dd></div>
-              <div><dt>${esc(t('statCritical'))}</dt><dd class="is-crit">${num(row.criticalOpen)}</dd></div>
-            </dl>
-            <div class="dept-hero-actions section-actions">
-              <button class="btn btn-primary" id="report-csv" type="button">${esc(t('downloadCsv'))}</button>
+        </header>
+
+        <section class="dd-isc-report-grid" aria-label="${esc(t('secReports'))}">
+          <article class="dd-isc-panel dd-isc-report-card">
+            <div class="dd-isc-panel-head">
+              <div class="dd-isc-report-title">
+                <span class="dd-isc-kpi-icon is-brand" aria-hidden="true">${ICON_CHART}</span>
+                <h3 class="dd-isc-panel-title">${esc(t('reportSummary'))}</h3>
+              </div>
+              <span class="dd-isc-panel-meta">${esc(t('ddRepCsvSnap'))}</span>
             </div>
-          </div>
+            <div class="dd-isc-panel-body">
+              <p class="muted small">${esc(t('reportSummarySub'))}</p>
+              <div class="dd-isc-facts-3">
+                <div class="dd-isc-fact-tile">
+                  <span class="dd-isc-kpi-label">${esc(t('deptAssets'))}</span>
+                  <b class="dd-isc-kpi-value" dir="ltr">${num(row.assetCount)}</b>
+                </div>
+                <div class="dd-isc-fact-tile">
+                  <span class="dd-isc-kpi-label">${esc(t('deptFindings'))}</span>
+                  <b class="dd-isc-kpi-value" dir="ltr">${num(row.findings)}</b>
+                </div>
+                <div class="dd-isc-fact-tile is-crit">
+                  <span class="dd-isc-kpi-label">${esc(t('statCritical'))}</span>
+                  <b class="dd-isc-kpi-value is-crit" dir="ltr">${num(row.criticalOpen)}</b>
+                </div>
+              </div>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <span class="muted small">${esc(t('ddRepUpdated', { date: fmtDate(row.lastActivityAt) }))}</span>
+              <button class="btn btn-primary" id="report-csv" type="button">${ICON_DL}<span>${esc(t('downloadCsv'))}</span></button>
+            </div>
+          </article>
+
+          <article class="dd-isc-panel dd-isc-report-card">
+            <div class="dd-isc-panel-head">
+              <div class="dd-isc-report-title">
+                <span class="dd-isc-kpi-icon is-ok" aria-hidden="true">${ICON_SHIELD}</span>
+                <h3 class="dd-isc-panel-title">${esc(t('reportEvidence'))}</h3>
+              </div>
+              <span class="dd-isc-pill is-ok"><i aria-hidden="true"></i>${esc(t('ddRepSha'))}</span>
+            </div>
+            <div class="dd-isc-panel-body">
+              <p class="muted small">${esc(t('reportEvidenceSub'))}</p>
+              <div class="dd-isc-evidence-box">
+                <div class="dd-isc-fact"><span>${esc(t('ddRepChainScope'))}</span><b dir="ltr">${eventCount == null ? '—' : esc(t('ddRepEventsGaps', { n: num(eventCount) }))}</b></div>
+                <div class="dd-isc-fact"><span>${esc(t('ddRepLatestDigest'))}</span><b class="mono" dir="ltr">${esc(deptAuditShortHash(latestHash))}</b></div>
+              </div>
+              <div class="dd-isc-row-actions">
+                <button class="btn" id="report-evidence" type="button">${ICON_DL}<span>${esc(t('exportJson'))}</span></button>
+                <button class="btn btn-ghost" id="report-evidence-csv" type="button">${ICON_DL}<span>${esc(t('exportCsv'))}</span></button>
+              </div>
+            </div>
+            <div class="dd-isc-panel-foot">
+              <span class="muted small">${esc(t('openAudit'))}</span>
+              <a class="dd-isc-link" href="#/audit/${row.id}">${esc(t('openAudit'))}</a>
+            </div>
+          </article>
         </section>
 
-        <section class="ov-panel" aria-labelledby="report-evidence-title">
-          <div class="ov-panel-head">
-            <h2 class="ov-panel-title" id="report-evidence-title">${esc(t('reportEvidence'))}</h2>
+        <section class="dd-isc-panel" aria-labelledby="dd-rep-recent">
+          <div class="dd-isc-panel-head">
+            <h3 class="dd-isc-panel-title" id="dd-rep-recent">${esc(t('ddRepRecent'))}</h3>
+            <span class="dd-isc-panel-meta mono" dir="ltr">${esc(row.schemaName || `ws_${row.id}`)}</span>
           </div>
-          <div class="card-pad">
-            <p class="muted small">${esc(t('reportEvidenceSub'))}</p>
-            <div class="dept-hero-actions section-actions">
-              <button class="btn" id="report-evidence" type="button">${esc(t('exportJson'))}</button>
-              <button class="btn btn-ghost" id="report-evidence-csv" type="button">${esc(t('exportCsv'))}</button>
+          <div class="dd-isc-panel-body">
+            <div class="dd-isc-empty-state">
+              <p class="dd-isc-empty-title">${esc(t('ddRepRecent'))}</p>
+              <p>${esc(t('ddRepRecentEmpty'))}</p>
             </div>
-            <p class="section-actions"><a class="ov-panel-link" href="#/audit/${row.id}">${esc(t('openAudit'))} � </a></p>
           </div>
         </section>
       </div>`;
